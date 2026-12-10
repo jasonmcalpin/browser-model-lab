@@ -36,6 +36,9 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   async initialize(candidate: BrowserModelCandidate): Promise<InitializationMetrics> {
     if (candidate.backend !== this.config.accelerator || candidate.compatibilityProfile.runtime.kind !== "external")
       throw new Error("ADAPTER_FAILURE: candidate and external execution profile disagree");
+    if (candidate.compatibilityProfile.chat.promptPlacement !== "preserve-roles"
+      || candidate.compatibilityProfile.tools.mode !== "native-template")
+      throw new Error("ADAPTER_FAILURE: external execution requires role-preserving native tool profiles");
     const started = performance.now();
     const response = await fetch(new URL("models", this.config.endpoint), {
       redirect: "error", signal: AbortSignal.timeout(10000),
@@ -53,7 +56,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
     if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external generation");
     const candidate = this.candidate;
-    const invocation = buildModelInvocation(candidate, request);
+    const invocation = structuredClone(buildModelInvocation(candidate, request));
     const settings = invocation.settings;
     if ([settings.topK, settings.minP, settings.repetitionPenalty, settings.presencePenalty].some(value => value !== undefined))
       throw new Error("ADAPTER_FAILURE: this provider plugin does not support the requested sampling controls");
@@ -107,9 +110,12 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       const parsed = parseAdapterOutput(candidate, raw);
       if ((result.toolCalls?.length ?? 0) > 1)
         throw new Error("ADAPTER_FAILURE: benchmark turn supports one tool call");
-      const call = result.toolCalls?.[0];
+      const historyCalls = result.toolCalls?.length ? result.toolCalls : parsed.turn?.type === "tool_call"
+        ? [{ id: `bml-${result.executionId}`, name: parsed.turn.call.tool,
+          arguments: parsed.turn.call.args as import("arcanai").JsonRecord }] : [];
+      const call = historyCalls[0];
       return { raw, final: parsed.final, invocation, providerResponse: result,
-        ...(call ? { nativeToolCalls: result.toolCalls!, turn: { type: "tool_call" as const,
+        ...(call ? { toolHistoryCalls: historyCalls, turn: { type: "tool_call" as const,
           call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn } : {}),
         metrics: { generationMs: elapsed, generatedTokens: count, tokensPerSecond: count / (elapsed / 1000),
           ...(firstTokenAt === undefined ? {} : { firstTokenMs: firstTokenAt - started }),

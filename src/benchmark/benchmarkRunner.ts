@@ -266,13 +266,13 @@ async function toolLoop(client: BenchmarkRuntimeClient, task: string, tools: rea
     }
     calls.push(turn.call);
     conversation.push({ role: "assistant", content: result.raw,
-      ...(result.nativeToolCalls ? { toolCalls: result.nativeToolCalls } : {}) });
+      ...(result.toolHistoryCalls ? { toolCalls: result.toolHistoryCalls } : {}) });
     events.push({ sequence: ++eventSequence, type: "tool-call", data: turn.call });
     const toolStarted = performance.now();
     const receipt = await executeTool(turn.call, mode);
     receipts.push(receipt);
     conversation.push({ role: "tool", name: receipt.tool, content: JSON.stringify(receipt),
-      ...(result.nativeToolCalls?.[0] ? { toolCallId: result.nativeToolCalls[0].id } : {}) });
+      ...(result.toolHistoryCalls?.[0] ? { toolCallId: result.toolHistoryCalls[0].id } : {}) });
     events.push({ sequence: ++eventSequence, type: "tool-result", data: receipt });
     toolMs += performance.now() - toolStarted;
     if (receipt.ok && tokensToFirstValidToolCall === undefined) tokensToFirstValidToolCall = cumulativeTokens;

@@ -25,7 +25,7 @@ beforeAll(async () => {
     if (behavior === "malformed-sse") { res.end("data: invalid\n\n"); return; }
     const delta = behavior === "tool" ? { tool_calls: [{ index: 0, id: "call-17", type: "function",
       function: { name: "inspect_relay", arguments: '{"id":"R-17"}' } }] }
-      : { content: behavior === "bad-model-output" ? "<tool_call>broken" : "READY" };
+      : { content: behavior === "canonical-tool" ? '{"type":"tool_call","call":{"tool":"inspect_relay","args":{"id":"R-17"}}}' : behavior === "bad-model-output" ? "<tool_call>broken" : "READY" };
     res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
     res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: behavior === "limit" ? "length" : behavior === "tool" ? "tool_calls" : "stop" }], usage: { prompt_tokens: 9, completion_tokens: 2 } })}\n\n`);
     res.end("data: [DONE]\n\n");
@@ -59,10 +59,26 @@ describe("external ArcanAI integration", () => {
     }
     behavior = "hang";
     const pending = client.generate(request);
+    await expect(client.generate(request)).rejects.toThrow("concurrent");
     setTimeout(() => client.cancel(), 30);
     await expect(pending).rejects.toThrow();
     behavior = "success";
     expect((await client.generate(request)).raw).toBe("READY");
+    await client.disposeModel();
+  });
+  it("bridges BML canonical tool output into provider receipt history", async () => {
+    const client = new ExternalBenchmarkRuntimeClient({ ...config, endpoint });
+    await client.initialize(candidate);
+    behavior = "canonical-tool";
+    const output = await client.generate({ ...request, workload: "tool" });
+    expect(output.turn?.type).toBe("tool_call");
+    expect(output.toolHistoryCalls?.[0]?.name).toBe("inspect_relay");
+    expect(output.raw).toContain('"type":"tool_call"');
+    const messages = [{ role: "user" as const, content: "original" }];
+    behavior = "success";
+    const snapshot = await client.generate({ ...request, messages });
+    messages[0]!.content = "later mutation";
+    expect(snapshot.invocation!.messages[0]!.content).toBe("original");
     await client.disposeModel();
   });
   it("preserves native tool call IDs through receipt continuation", async () => {
@@ -74,7 +90,7 @@ describe("external ArcanAI integration", () => {
     expect(output.turn).toEqual({ type: "tool_call", call: { tool: "inspect_relay", args: { id: "R-17" } } });
     behavior = "success";
     await client.generate({ ...request, workload: "tool", messages: [...request.messages,
-      { role: "assistant", content: output.raw, toolCalls: output.nativeToolCalls! },
+      { role: "assistant", content: output.raw, toolCalls: output.toolHistoryCalls! },
       { role: "tool", content: '{"ok":true}', name: "inspect_relay", toolCallId: "call-17" }] });
     expect(lastBody!.messages[1].tool_calls[0].id).toBe("call-17");
     expect(lastBody!.messages[2].tool_call_id).toBe("call-17");

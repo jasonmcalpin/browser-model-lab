@@ -229,7 +229,7 @@ export interface GenerationResult {
   readonly metrics: GenerationMetrics;
   readonly invocation?: ModelInvocation;
   readonly turn?: ModelTurn;
-  readonly nativeToolCalls?: import("arcanai").ToolCall[];
+  readonly toolHistoryCalls?: import("arcanai").ToolCall[];
   readonly providerResponse?: unknown;
 }
 
