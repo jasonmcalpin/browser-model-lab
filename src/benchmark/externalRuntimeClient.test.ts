@@ -94,6 +94,10 @@ describe("external ArcanAI integration", () => {
       { role: "tool", content: '{"ok":true}', name: "inspect_relay", toolCallId: "call-17" }] });
     expect(lastBody!.messages[1].tool_calls[0].id).toBe("call-17");
     expect(lastBody!.messages[2].tool_call_id).toBe("call-17");
+    const final = await client.generate({ ...request, workload: "tool" });
+    expect(final.turn).toEqual({ type: "final", answer: "READY" });
+    behavior = "limit";
+    expect((await client.generate({ ...request, workload: "tool" })).turn).toBeUndefined();
     await client.disposeModel();
   });
 });

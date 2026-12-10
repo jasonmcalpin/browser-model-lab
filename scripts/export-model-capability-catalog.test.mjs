@@ -104,6 +104,20 @@ test("same engine profile aggregates repeated runs instead of keeping the best s
   assert.equal(result.profiles[0].observationSummary.totalRuns, 3);
 });
 
+test("audited infrastructure exclusions preserve raw evidence without qualifying a model", () => {
+  const invalid = artifact({ generatedAt: "2026-12-10T00:00:00Z", production: 120 });
+  const before = JSON.stringify(invalid);
+  const exclusion = { artifact: "docs/benchmarks/runs/adapter-error.json", classification: "ADAPTER_FAILURE",
+    reason: "Native final output was dropped by the adapter; corrected integration requires a rerun." };
+  const result = buildModelRuntimeCatalog({ artifacts: [
+    { ref: exclusion.artifact, artifact: invalid },
+    { ref: "docs/benchmarks/runs/valid.json", artifact: artifact({ generatedAt: "2026-12-10T01:00:00Z", production: 70 }) },
+  ], evidenceExclusions: [exclusion] });
+  assert.equal(result.profiles[0].currentQualification.production.median, 70);
+  assert.deepEqual(result.excludedEvidence, [exclusion]);
+  assert.equal(JSON.stringify(invalid), before);
+});
+
 test("new scorer revision becomes current without mixing superseded evidence", () => {
   const result = buildModelRuntimeCatalog({
     artifacts: [

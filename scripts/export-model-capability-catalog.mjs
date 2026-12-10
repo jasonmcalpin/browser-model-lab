@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v1";
+const GENERATOR_VERSION = "model-runtime-catalog-v2";
 
 function median(values) {
   if (!values.length) return null;
@@ -210,7 +210,16 @@ function summarizeCurrent(observations, declaredProtocol) {
 }
 
 export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generatedAt = new Date().toISOString(),
-  sourceRevision = null } = {}) {
+  sourceRevision = null, evidenceExclusions = [] } = {}) {
+  const exclusions = new Map();
+  for (const entry of evidenceExclusions) {
+    if (!entry || typeof entry.artifact !== "string" || !entry.artifact.startsWith("docs/benchmarks/runs/")
+      || !["ADAPTER_FAILURE", "HARNESS_FAILURE", "RESOURCE_FAILURE"].includes(entry.classification)
+      || typeof entry.reason !== "string" || !entry.reason.trim() || exclusions.has(entry.artifact))
+      throw new Error("Invalid or duplicate evidence exclusion");
+    exclusions.set(entry.artifact, entry);
+  }
+  const excludedEvidence = artifacts.filter(entry => exclusions.has(entry.ref)).map(entry => exclusions.get(entry.ref));
   const declarations = new Map(cards.map((card) => {
     const candidate = card.candidate ?? card;
     return [candidate.id, {
@@ -225,6 +234,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
   const groups = new Map();
   for (const { artifact, ref } of artifacts) {
+    if (exclusions.has(ref)) continue;
     if (!artifact || !Array.isArray(artifact.candidates)) continue;
     for (const candidate of artifact.candidates) {
       const identity = executionProfileIdentity(artifact, candidate);
@@ -277,6 +287,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
     generatedAt,
     generatorVersion: GENERATOR_VERSION,
     sourceRevision,
+    excludedEvidence,
     profiles,
     declaredModelsWithoutEvidence: [...declarations.values()].filter((declared) =>
       !profiles.some((profile) => profile.model.modelId === declared.modelId && profile.model.revision === declared.revision)),
@@ -285,6 +296,15 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, "utf8"));
+}
+
+function loadEvidenceExclusions(root) {
+  const filename = path.join(root, "catalog/evidence-exclusions.json");
+  if (!existsSync(filename)) return [];
+  const document = readJson(filename);
+  if (document.schemaVersion !== 1 || !Array.isArray(document.exclusions))
+    throw new Error("Invalid evidence-exclusions document");
+  return document.exclusions;
 }
 
 function loadCards(root, directory) {
@@ -320,6 +340,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
       cards: [...loadCards(root, cardsDir), ...loadCards(root, arg(args, "--additional-cards-dir", ".artifacts/no-additional-cards"))],
       artifacts: loadArtifacts(root, runsDir),
       sourceRevision,
+      evidenceExclusions: loadEvidenceExclusions(root),
     });
     const destination = path.resolve(root, output);
     mkdirSync(path.dirname(destination), { recursive: true });

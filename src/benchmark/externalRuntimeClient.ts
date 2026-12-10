@@ -116,7 +116,9 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       const call = historyCalls[0];
       return { raw, final: parsed.final, invocation, providerResponse: result,
         ...(call ? { toolHistoryCalls: historyCalls, turn: { type: "tool_call" as const,
-          call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn } : {}),
+          call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn }
+          : request.workload === "tool" && result.finishReason === "stop" && parsed.final.trim()
+            ? { turn: { type: "final" as const, answer: parsed.final } } : {}),
         metrics: { generationMs: elapsed, generatedTokens: count, tokensPerSecond: count / (elapsed / 1000),
           ...(firstTokenAt === undefined ? {} : { firstTokenMs: firstTokenAt - started }),
           termination: result.finishReason === "length" ? "TOKEN_LIMIT" : result.finishReason === "stop" ? "EOS" : "UNKNOWN" } };

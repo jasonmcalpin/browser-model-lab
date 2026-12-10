@@ -97,3 +97,7 @@ The generated file is derived state and must not be hand-edited. Its schema is `
 ## Delivery
 
 Add a catalog export command after the schema and runtime adapter contract are validated. Keep generated catalog artifacts separate from authoritative model cards and raw benchmark evidence. This is a planned interface, not an implemented exporter.
+
+## Invalid integration evidence
+
+Catalog generator v2 reads optional schema-v1 `catalog/evidence-exclusions.json` annotations. Each exclusion names an exact raw artifact, an infrastructure/adapter/harness failure classification, and a concrete reason. Matched exclusions appear in `excludedEvidence` and do not contribute to qualifications. Raw files stay unchanged. Corrected integration runs provide replacement evidence under the existing scorers. Exclusions must not be used to hide model-quality failures.

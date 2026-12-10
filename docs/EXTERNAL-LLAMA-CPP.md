@@ -24,6 +24,8 @@ Plans select `execution.runtime: ["node"]` and `execution.runtimeConfig` (a repo
 
 External artifacts use schema version 15. Historical version 13/14 files are not rewritten. Artifacts identify llama.cpp, its exact commit, effective settings, hardware and accelerator, without claiming a Transformers.js inference engine. Catalog profile identity includes the runtime configuration and a digest of context/inference settings, separating offload/speculation changes even when a configuration ID is reused.
 
+A nonempty terminal assistant response with provider finish reason `stop` maps to BML’s final turn when no tool call was produced. Token-limit output does not become a completed final turn.
+
 Native tool calls and their receipt IDs survive multi-turn BML tool execution. Canonical JSON tool turns already accepted by BML are projected into provider history with adapter-owned call IDs; original provider output is retained. ArcanAI owns provider tool parsing; BML projects the normalized result onto its canonical tool turn. Native provider results are retained alongside normalized tool evidence. Transport errors, malformed provider responses, unsupported controls and timeouts fail as infrastructure/adapter problems rather than being scored as incorrect answers. Existing BML failure records use their `runtime` class plus an explicit `RESOURCE_FAILURE` or `ADAPTER_FAILURE` message. Model output that successfully reaches a scorer retains the existing model-failure classification.
 
 This integration is text-only and supports one tool call per benchmark turn. External profiles must preserve roles and use native tool schemas. Provider controls are limited to the plugin's supported temperature, top-p, token limit and native tool schemas. Unsupported extra sampling controls fail visibly. The transport enforces a 180-second total deadline and a 90-second idle deadline per request. Request reasoning overrides cannot conflict with the server profile. This experiment disables thinking in the server template; reasoning tasks therefore measure that execution profile, not unrestricted thinking mode.
@@ -37,3 +39,5 @@ pnpm benchmark:catalog:materialize -- --additional-cards-dir experiments/qwen4-m
 ```
 
 Raw run artifacts remain authoritative. A healthy endpoint, passing adapter tests, or a completed benchmark command does not establish model quality or production readiness; inspect the recorded validity, failures, scores and coverage.
+
+Known invalid runs are listed by exact artifact path, failure classification and evidence-backed reason in `catalog/evidence-exclusions.json`. The catalog generator reports these exclusions and omits them from model qualification; raw artifacts are never edited. This records integration failures, not alternative model scoring criteria.
