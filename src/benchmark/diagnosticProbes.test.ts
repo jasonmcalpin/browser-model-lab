@@ -8,12 +8,18 @@ function generated(final: string, turn?: ModelTurn): GenerationResult {
     metrics: { generatedTokens: Math.min(32, Math.max(1, final.length >> 2)), generationMs: 1,
       tokensPerSecond: 1, termination: "UNKNOWN" },
     ...(turn ? { turn } : {}),
+    ...(turn?.type === "tool_call" ? { toolHistoryCalls: [{ id: "diagnostic-call", name: turn.call.tool, arguments: turn.call.args as import("arcanai").JsonRecord }] } : {}),
   };
 }
 
 describe("browser AI focused diagnostic probes", () => {
   it("keeps the diagnostic suite deterministic and unscored", async () => {
     const generate = async (request: CanonicalGenerationRequest): Promise<GenerationResult> => {
+      const receipt = request.messages.find(message => message.role === "tool");
+      if (receipt) {
+        expect(receipt.toolCallId).toBe("diagnostic-call");
+        expect(request.messages.find(message => message.role === "assistant")?.toolCalls?.[0]?.id).toBe(receipt.toolCallId);
+      }
       const user = [...request.messages].reverse().find((message) => message.role === "user")?.content ?? "";
       if (user.includes("Return the supported record")) return generated('{"sourceId":"record-7","status":"stable","owner":"Mara"}');
       if (user.includes("CLASSIFY: R-17") || user.includes("CLASSIFICATION OPTIONS")) return generated("NO_ACTION");
