@@ -1,5 +1,6 @@
 import { buildBrowserAiBenchmarkArtifact } from "./artifact";
 import { runCandidateBenchmark, runLiveWikipediaSmoke, BENCHMARK_REASONING_BUDGETS } from "./benchmarkRunner";
+import { ExternalBenchmarkRuntimeClient } from "./externalRuntimeClient";
 import { NodeBenchmarkRuntimeClient } from "./nodeRuntimeClient";
 import { parseBrowserModelCard } from "./modelCards";
 import type { BenchmarkReasoningBudget, BrowserAiBenchmarkArtifact, BrowserAiBenchmarkTest,
@@ -13,6 +14,7 @@ export interface NodeBenchmarkRunOptions {
   readonly machine: string;
   readonly benchmarkRevision: string;
   readonly liveWikipedia: boolean;
+  readonly externalRuntime?: import("./types").ExternalRuntimeConfig;
   readonly executor?: "native" | "arcanai";
   readonly progress?: (message: string) => void;
 }
@@ -40,6 +42,10 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
     ? candidates
     : candidates.filter((candidate) => candidate.id === options.candidate);
   if (!selected.length) throw new Error(`No headless benchmark candidate matched ${options.candidate}.`);
+  if (options.externalRuntime && options.executor === "native")
+    throw new Error("External endpoints require the ArcanAI executor.");
+  if (!options.externalRuntime && selected.some(candidate => candidate.backend !== "webgpu"))
+    throw new Error("External model cards require --runtime-config.");
   if (options.liveWikipedia && selected.length !== 1)
     throw new Error("Live Wikipedia smoke requires exactly one candidate.");
 
@@ -48,7 +54,8 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
   const executionPlan = plan(options.test, selectedBudgets);
   const results: CandidateBenchmarkResult[] = [];
   const clientFactory = (onProgress: (phase: string, detail?: string) => void) =>
-    new NodeBenchmarkRuntimeClient(onProgress, options.executor ?? "arcanai");
+    options.externalRuntime ? new ExternalBenchmarkRuntimeClient(options.externalRuntime)
+      : new NodeBenchmarkRuntimeClient(onProgress, options.executor ?? "arcanai");
   const userAgent = `node/${process.version} ${process.platform}/${process.arch}`;
 
   for (const candidate of selected) {
@@ -70,6 +77,7 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
     machine: options.machine,
     benchmarkRevision: options.benchmarkRevision,
     selectedTests: [options.test],
-    environment: { userAgent, webgpu: true, executor: options.executor ?? "arcanai" },
+    ...(options.externalRuntime ? { externalRuntime: options.externalRuntime } : {}),
+    environment: { userAgent, webgpu: !options.externalRuntime, executor: options.executor ?? "arcanai" },
   });
 }

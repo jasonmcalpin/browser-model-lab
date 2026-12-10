@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const GENERATOR_VERSION = "model-runtime-catalog-v1";
@@ -25,6 +26,7 @@ function hostFromArtifact(artifact) {
 }
 
 function engineFromArtifact(artifact) {
+  if (artifact.environment?.externalRuntime) return { name: artifact.environment.externalRuntime.engine, version: artifact.environment.externalRuntime.engineVersion };
   if (artifact.environment?.transformersJs) return {
     name: "transformers-js",
     version: artifact.environment.transformersJs,
@@ -40,9 +42,11 @@ export function executionProfileIdentity(artifact, candidate) {
   const modelId = candidate.modelId;
   const revision = candidate.revision ?? "unknown";
   const dtype = candidate.dtype ?? "unknown";
+  const external = artifact.environment?.externalRuntime;
   const id = [
     slug(modelId), slug(revision), slug(engine.name), slug(engine.version ?? "unknown"),
     host, slug(accelerator), slug(dtype), slug(protocol),
+    ...(external ? [slug(external.configurationId), createHash("sha256").update(JSON.stringify(stable({ context: external.context, inference: external.inference }))).digest("hex").slice(0, 12)] : []),
   ].join("--");
   return {
     id,
@@ -50,6 +54,7 @@ export function executionProfileIdentity(artifact, candidate) {
     execution: {
       engine: engine.name,
       engineVersion: engine.version,
+      ...(external ? { configurationId: external.configurationId, context: external.context, inference: external.inference } : {}),
       host,
       accelerator,
       dtype,
@@ -312,7 +317,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   const sourceRevision = arg(args, "--source-revision", null);
   try {
     const catalog = buildModelRuntimeCatalog({
-      cards: loadCards(root, cardsDir),
+      cards: [...loadCards(root, cardsDir), ...loadCards(root, arg(args, "--additional-cards-dir", ".artifacts/no-additional-cards"))],
       artifacts: loadArtifacts(root, runsDir),
       sourceRevision,
     });

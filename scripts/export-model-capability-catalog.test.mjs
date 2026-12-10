@@ -72,6 +72,21 @@ test("execution profile identity separates browser and node hosts", () => {
     executionProfileIdentity(browser, browser.candidates[0]).id);
 });
 
+test("external profiles preserve runtime commit and separate offload/speculation settings", () => {
+  const run = artifact({ generatedAt: "2026-12-10T00:00:00Z" });
+  run.schemaVersion = 15;
+  delete run.environment.transformersJs;
+  run.environment.externalRuntime = { engine: "llama-cpp", engineVersion: "abc123",
+    context: 4096, configurationId: "mini-cpu", inference: { gpuLayers: 0, specType: "none" } };
+  run.settings.backend = "cpu";
+  const cpu = executionProfileIdentity(run, run.candidates[0]);
+  assert.equal(cpu.execution.engine, "llama-cpp");
+  assert.equal(cpu.execution.engineVersion, "abc123");
+  run.environment.externalRuntime.configurationId = "mini-speculative";
+  assert.notEqual(cpu.id, executionProfileIdentity(run, run.candidates[0]).id);
+  assert.equal(cpu.execution.inference.gpuLayers, 0);
+});
+
 test("same engine profile aggregates repeated runs instead of keeping the best score", () => {
   const result = buildModelRuntimeCatalog({
     cards: [currentCard],

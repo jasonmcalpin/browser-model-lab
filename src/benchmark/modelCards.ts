@@ -4,7 +4,7 @@ import hostSelectedCardModules from "virtual:bml-model-cards";
 export const MODEL_CARD_SCHEMA_VERSION = 3 as const;
 
 export interface BrowserModelCard {
-  readonly schemaVersion: typeof MODEL_CARD_SCHEMA_VERSION;
+  readonly schemaVersion: typeof MODEL_CARD_SCHEMA_VERSION | 4;
   readonly default?: boolean;
   readonly runOrder?: number;
   readonly tags?: readonly string[];
@@ -96,7 +96,7 @@ export function parseBrowserModelCard(value: unknown, source = "model card"): Br
   rejectExecutableContent(value, source);
   const card = object(value, source);
   onlyKeys(card, ["schemaVersion", "default", "runOrder", "tags", "notes", "candidate"], source);
-  if (card.schemaVersion !== MODEL_CARD_SCHEMA_VERSION)
+  if (card.schemaVersion !== MODEL_CARD_SCHEMA_VERSION && card.schemaVersion !== 4)
     throw new Error(`${source} uses unsupported schemaVersion ${String(card.schemaVersion)}.`);
   if (card.default !== undefined && typeof card.default !== "boolean") throw new Error(`${source}.default must be boolean.`);
   if (card.runOrder !== undefined && (!Number.isInteger(card.runOrder) || Number(card.runOrder) < 0))
@@ -114,6 +114,13 @@ export function parseBrowserModelCard(value: unknown, source = "model card"): Br
   if (typeof candidate.id !== "string" || !candidate.id.trim()) throw new Error(`${source} has no candidate id.`);
   const template = object(candidate.template, `${source}.candidate.template`);
   onlyKeys(template, ["kind", "enableThinking"], `${source}.candidate.template`);
+  if (card.schemaVersion === 3 && (candidate.backend !== "webgpu" || !["q4f16", "q4", "q8", "mixed"].includes(String(candidate.dtype))))
+    throw new Error(`${source}: external models require schemaVersion 4.`);
+  if (card.schemaVersion === 4 && (!["cpu", "vulkan", "hybrid"].includes(String(candidate.backend))
+    || !/^[A-Za-z0-9_.-]{1,80}$/.test(String(candidate.dtype))
+    || object(candidate.compatibilityProfile, "external profile").runtime === undefined
+    || object(object(candidate.compatibilityProfile, "external profile").runtime, "external runtime").kind !== "external"))
+    throw new Error(`${source}: schemaVersion 4 requires an external backend.`);
   const compatibilityProfile = validateCompatibilityProfile(candidate.compatibilityProfile, `${source}.candidate.compatibilityProfile`);
   if (compatibilityProfile.id !== candidate.compatibilityProfileId)
     throw new Error(`${source} compatibility profile id does not match candidate.compatibilityProfileId.`);

@@ -31,6 +31,7 @@ Paths are relative to the repository root. Every valid model card in `cardsDir` 
 | `execution.machine` | string | 1–80 characters: letters, digits, `.`, `_`, `-` | No | Defaults to hostname |
 | `execution.timeoutMs` | integer | 1–86,400,000 | No | Browser CLI timeout; Node runner does not consume this option |
 | `execution.profileDir` | string | Nonempty, repository-relative, no `..` | No | Chrome profile path, browser only |
+| `execution.runtimeConfig` | string | Repository-relative JSON file; Node-only plan | No | Explicit loopback llama.cpp deployment profile; see [external execution](EXTERNAL-LLAMA-CPP.md) |
 | `execution.port` | integer | 0–65535 | No | Browser Vite port; `0` chooses an available port |
 | `suites` | string array | `production`, `advanced`, `character`, `vision`, `t1`, `t2` | Yes | All distinct; see support table |
 | `matrix.maxNewTokens` | integer array | Unique values, each 64–1536 | Optional axis | Supported technical-suite budgets currently restricted to 256/512/768; production uses 256 |
