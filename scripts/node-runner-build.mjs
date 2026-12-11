@@ -20,4 +20,3 @@ export async function buildNodeRunner(root, cardsDir, outDir = path.resolve(root
   }
   return path.join(outDir, "node-benchmark.mjs");
 }
-
