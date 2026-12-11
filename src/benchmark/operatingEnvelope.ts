@@ -14,6 +14,7 @@ interface EnvelopeInput {
 }
 
 export function buildOperatingEnvelope(input: EnvelopeInput): OperatingEnvelope {
+  const external = input.candidate.compatibilityProfile.runtime.kind === "external";
   const gpuStatus = input.capabilities === undefined ? "UNKNOWN"
     : input.capabilities.deviceAcquired ? "MET" : "NOT_MET";
   const gpuEvidence = input.capabilities?.error ?? input.capabilities?.adapterInfo?.architecture;
@@ -26,8 +27,8 @@ export function buildOperatingEnvelope(input: EnvelopeInput): OperatingEnvelope 
       ...(gpuEvidence === undefined ? {} : { evidence: gpuEvidence }),
     },
     {
-      id: "candidate-backend", category: "hard", expected: "webgpu", observed: input.candidate.backend,
-      status: input.candidate.backend === "webgpu" ? "MET" : "NOT_MET", severity: "blocking", owner: "RUNTIME",
+      id: "candidate-backend", category: "hard", expected: external ? input.candidate.backend : "webgpu", observed: input.candidate.backend,
+      status: external || input.candidate.backend === "webgpu" ? "MET" : "NOT_MET", severity: "blocking", owner: "RUNTIME",
       source: { kind: "artifact-metadata", reference: input.candidate.modelId },
     },
     {
@@ -127,6 +128,13 @@ export function buildOperatingEnvelope(input: EnvelopeInput): OperatingEnvelope 
       source: { kind: "runtime-doc", reference: "Browser AI Benchmark V2 portable WebGPU contract" },
     },
   ];
+  if (external) {
+    for (let index = 0; index < requirements.length; index++) {
+      const entry = requirements[index]!;
+      if (["runtime-webgpu-device", "webgpu-adapter", "webgpu-buffer-limits", "shader-f16", "gpu-memory-capacity"].includes(entry.id))
+        requirements[index] = { ...entry, status: "NOT_APPLICABLE", observed: "external runtime owns accelerator inspection" };
+    }
+  }
   const known = (entry: EnvelopeRequirement) => entry.status !== "UNKNOWN" && entry.status !== "NOT_APPLICABLE";
   return {
     requirements,

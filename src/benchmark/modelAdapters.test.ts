@@ -128,3 +128,12 @@ describe("browser AI compatibility adapters", () => {
     expect(output.turn).toEqual({ type: "tool_call", call: { tool: "wikipedia_search", args: { q: "Kant" } } });
   });
 });
+
+describe("evaluation override validation", () => {
+  it("rejects non-finite, unsupported and out-of-range overrides", () => {
+    const candidate = byId("qwen3-0.6b-q4f16-control");
+    for (const generationOverrides of [{ temperature: NaN }, { topP: 2 }, { topK: -1 }])
+      expect(() => buildModelInvocation(candidate, { messages: [{ role: "user", content: "hello" }],
+        workload: "direct", maxNewTokens: 16, generationOverrides })).toThrow("ADAPTER_FAILURE");
+  });
+});

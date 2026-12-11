@@ -1,7 +1,9 @@
 import path from "node:path";
+import { readFileSync } from "node:fs";
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
 const TESTS = new Set(["production", "advanced", "t1", "t2", "vision", "all"]);
-const BUDGETS = new Set(["256", "512", "768", "all"]);
+const BUDGETS = new Set([...evaluationPolicy.budgets.reasoning.map(String), "all"]);
 
 function valueAfter(args, index, name) {
   const value = args[index + 1];

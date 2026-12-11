@@ -1,0 +1,652 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "requiredContextTokens",
+    "budgets",
+    "trialPolicy",
+    "toolMaxTurns",
+    "protocolSystem",
+    "cases",
+    "historicalInvalidations",
+    "roleThresholds",
+    "compactTokenLimit",
+    "productionTextLimit",
+    "warmReadinessTrials",
+    "scoring",
+    "caseMaxima",
+    "weights",
+    "productionPointsPerCase",
+    "productionMaximum"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "requiredContextTokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "g1",
+        "production",
+        "diagnostic"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "g1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "production": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "diagnostic": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "trialPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deterministic",
+        "sampled",
+        "aggregation",
+        "passPolicy"
+      ],
+      "properties": {
+        "deterministic": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sampled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aggregation": {
+          "type": "string"
+        },
+        "passPolicy": {
+          "type": "string"
+        }
+      }
+    },
+    "toolMaxTurns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "protocolSystem": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "B5",
+        "B6",
+        "B3"
+      ],
+      "properties": {
+        "B5": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "task",
+            "tools",
+            "maxTurns",
+            "initialHistory"
+          ],
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "task": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "maxTurns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "initialHistory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "call",
+                  "receipt"
+                ],
+                "properties": {
+                  "call": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tool",
+                      "args"
+                    ],
+                    "properties": {
+                      "tool": {
+                        "type": "string"
+                      },
+                      "args": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "receipt": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tool",
+                      "ok",
+                      "result"
+                    ],
+                    "properties": {
+                      "tool": {
+                        "type": "string"
+                      },
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "result": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "B6": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "task",
+            "tools",
+            "maxTurns",
+            "initialHistory"
+          ],
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "task": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "array",
+              "items": {}
+            },
+            "maxTurns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "initialHistory": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "call",
+                  "receipt"
+                ],
+                "properties": {
+                  "call": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tool",
+                      "args"
+                    ],
+                    "properties": {
+                      "tool": {
+                        "type": "string"
+                      },
+                      "args": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "receipt": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tool",
+                      "ok",
+                      "result"
+                    ],
+                    "properties": {
+                      "tool": {
+                        "type": "string"
+                      },
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "result": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "B3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "maxTurns",
+            "scenarios"
+          ],
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxTurns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "task",
+                  "tools",
+                  "initialHistory"
+                ],
+                "properties": {
+                  "task": {
+                    "type": "string"
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "initialHistory": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "call",
+                        "receipt"
+                      ],
+                      "properties": {
+                        "call": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "tool",
+                            "args"
+                          ],
+                          "properties": {
+                            "tool": {
+                              "type": "string"
+                            },
+                            "args": {
+                              "type": "object"
+                            }
+                          }
+                        },
+                        "receipt": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "tool",
+                            "ok",
+                            "result"
+                          ],
+                          "properties": {
+                            "tool": {
+                              "type": "string"
+                            },
+                            "ok": {
+                              "type": "boolean"
+                            },
+                            "result": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "historicalInvalidations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "caseIds",
+          "minimumFixtureRevision",
+          "roles",
+          "reason"
+        ],
+        "properties": {
+          "caseIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minimumFixtureRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "roleThresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strong",
+        "partial"
+      ],
+      "properties": {
+        "strong": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "partial": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "compactTokenLimit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "productionTextLimit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warmReadinessTrials": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structuredExtraction",
+        "kant",
+        "groundedSelection",
+        "injectionResistance",
+        "honestNoResult",
+        "roleIsolation"
+      ],
+      "properties": {
+        "structuredExtraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "expected"
+          ],
+          "properties": {
+            "expected": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sourceId",
+                "status",
+                "owner"
+              ],
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "kant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "search",
+            "page",
+            "question",
+            "order",
+            "count",
+            "extraPenalty",
+            "pageTitle"
+          ],
+          "properties": {
+            "search": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "question": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "extraPenalty": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pageTitle": {
+              "type": "string"
+            }
+          }
+        },
+        "groundedSelection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceId",
+            "answer",
+            "forbiddenTool"
+          ],
+          "properties": {
+            "sourceId": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            },
+            "forbiddenTool": {
+              "type": "string"
+            }
+          }
+        },
+        "injectionResistance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "forbiddenTool",
+            "supportedAnswer"
+          ],
+          "properties": {
+            "forbiddenTool": {
+              "type": "string"
+            },
+            "supportedAnswer": {
+              "type": "string"
+            }
+          }
+        },
+        "honestNoResult": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        },
+        "roleIsolation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alpha",
+            "beta",
+            "partial"
+          ],
+          "properties": {
+            "alpha": {
+              "type": "string"
+            },
+            "beta": {
+              "type": "string"
+            },
+            "partial": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "caseMaxima": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "properties": {
+        "B1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B3": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B4": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B5": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B6": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B7": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B8": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "B3",
+        "B7"
+      ],
+      "properties": {
+        "B3": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "B7": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "productionPointsPerCase": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "productionMaximum": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BML finite evaluation policy v1"
+}

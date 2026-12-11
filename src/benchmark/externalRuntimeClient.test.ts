@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type Server } from "node:http";
 import { readFileSync } from "node:fs";
 import { ExternalBenchmarkRuntimeClient, validateExternalRuntime } from "./externalRuntimeClient";
+import { toolLoop } from "./benchmarkRunner";
+import evaluationPolicy from "./evaluationPolicy";
 import { checkAdapterConformance } from "./adapterConformance";
 import { parseBrowserModelCard } from "./modelCards";
 import type { ExternalRuntimeConfig } from "./types";
@@ -12,13 +14,23 @@ const config = JSON.parse(readFileSync(new URL("../../experiments/qwen4-mini/run
 let server: Server;
 let endpoint: string;
 let behavior = "success";
+let serverContext = 4096;
+let tokenCount = 9;
+let runtimeCommit = config.engineVersion.slice(0, 9);
+let serverTemperature = 0;
 let lastBody: Record<string, any>;
 beforeAll(async () => {
   server = createServer(async (req, res) => {
     if (req.url === "/v1/models") { res.end(JSON.stringify({ data: [{ id: config.model }] })); return; }
+    if (req.url === "/props") { res.end(JSON.stringify({ model_alias: config.model,
+      total_slots: 1, model_ftype: "IQ4_XS - 4.25 bpw", build_info: `b13178-${runtimeCommit}`,
+      default_generation_settings: { n_ctx: serverContext, params: { temperature: serverTemperature, top_p: 1, top_k: 0, min_p: 0, "speculative.types": "none" } } })); return; }
     let data = "";
     for await (const part of req) data += part;
-    lastBody = JSON.parse(data);
+    const body = JSON.parse(data);
+    if (req.url === "/apply-template") { res.end(JSON.stringify({ prompt: JSON.stringify(body) })); return; }
+    if (req.url === "/tokenize") { res.end(JSON.stringify({ tokens: Array(tokenCount).fill(1) })); return; }
+    lastBody = body;
     if (behavior === "http-error") { res.writeHead(503); res.end(); return; }
     if (behavior === "hang") { req.on("close", () => res.end()); return; }
     res.writeHead(200, { "Content-Type": "text/event-stream" });
@@ -26,7 +38,7 @@ beforeAll(async () => {
     const delta = behavior === "tool" ? { tool_calls: [{ index: 0, id: "call-17", type: "function",
       function: { name: "inspect_relay", arguments: '{"id":"R-17"}' } }] }
       : { content: behavior === "canonical-tool" ? '{"type":"tool_call","call":{"tool":"inspect_relay","args":{"id":"R-17"}}}' : behavior === "bad-model-output" ? "<tool_call>broken" : "READY" };
-    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
+    res.write(`data: ${JSON.stringify({ model: behavior === "model-mismatch" ? "wrong-model" : config.model, choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
     res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: behavior === "limit" ? "length" : behavior === "tool" ? "tool_calls" : "stop" }], usage: { prompt_tokens: 9, completion_tokens: 2 } })}\n\n`);
     res.end("data: [DONE]\n\n");
   });
@@ -42,13 +54,66 @@ describe("external ArcanAI integration", () => {
     for (const endpoint of ["https://example.com/v1/", "http://localhost/v1/", "http://127.0.0.1/v1/?secret=x", "http://user:secret@127.0.0.1/v1/"])
       expect(() => validateExternalRuntime({ ...config, endpoint })).toThrow();
   });
+  it("delivers every initial fixture receipt in the provider-visible conversation", async () => {
+    const client = new ExternalBenchmarkRuntimeClient({ ...config, endpoint });
+    await client.initialize(candidate);
+    behavior = "success";
+    for (const fixture of [evaluationPolicy.cases.B5, evaluationPolicy.cases.B6,
+      { ...evaluationPolicy.cases.B3.scenarios[3]!, maxTurns: 1 }]) {
+      const loop = await toolLoop(client, fixture.task, fixture.tools, "fixture", 256, fixture.initialHistory, fixture.maxTurns);
+      const history = lastBody!.messages;
+      expect(history.map((message: any) => message.role)).toEqual(["system", "user", "assistant", "tool"]);
+      expect(history[2].tool_calls[0]).toMatchObject({ id: "fixture-1", function: {
+        name: fixture.initialHistory[0]!.call.tool,
+        arguments: JSON.stringify(fixture.initialHistory[0]!.call.args),
+      } });
+      expect(history[3]).toEqual({ role: "tool", tool_call_id: "fixture-1",
+        content: JSON.stringify(fixture.initialHistory[0]!.receipt) });
+      const outputEvent = JSON.parse(JSON.stringify(loop.events)).find((event: any) => event.type === "model-output");
+      expect(outputEvent.data.contextUsage.inputTokens).toBe(9);
+    }
+    await client.disposeModel();
+  });
+  it("supports deployment contexts and rejects mismatches and overflowing budgets without generation", async () => {
+    behavior = "success";
+    for (const context of [4096, 8192, 16384, 32768]) {
+      serverContext = context;
+      const client = new ExternalBenchmarkRuntimeClient({ ...config, endpoint, context });
+      await client.initialize(candidate);
+      const result = await client.generate(request);
+      expect(result.contextUsage).toMatchObject({ allocated: context, inputTokens: 9, outputAllocation: 16, totalConsumed: 11 });
+      expect(client.getProvenance()!.independentlyVerified).toEqual({});
+      tokenCount = context;
+      await expect(client.generate(request)).rejects.toThrow("exceed deployment context");
+      tokenCount = 9;
+      expect((await client.generate(request)).raw).toBe("READY");
+      await client.disposeModel();
+    }
+    serverContext = 8192;
+    await expect(new ExternalBenchmarkRuntimeClient({ ...config, endpoint }).initialize(candidate)).rejects.toThrow("context differs");
+    serverContext = 4096;
+    runtimeCommit = "deadbeef0";
+    await expect(new ExternalBenchmarkRuntimeClient({ ...config, endpoint }).initialize(candidate)).rejects.toThrow("runtime revision differs");
+    runtimeCommit = config.engineVersion.slice(0, 9);
+    serverTemperature = 1;
+    await expect(new ExternalBenchmarkRuntimeClient({ ...config, endpoint }).initialize(candidate)).rejects.toThrow("temperature differs");
+    serverTemperature = 0;
+    await expect(new ExternalBenchmarkRuntimeClient({ ...config, endpoint,
+      expectedObserved: { model: "wrong" } }).initialize(candidate)).rejects.toThrow("model differs");
+    await expect(new ExternalBenchmarkRuntimeClient({ ...config, endpoint,
+      expectedObserved: { runtimeBinaryDigest: "unknown" } }).initialize(candidate)).rejects.toThrow("unavailable");
+    for (const context of [0, -1, 4096.5, NaN, Infinity])
+      expect(() => validateExternalRuntime({ ...config, endpoint, context })).toThrow();
+    await expect(new ExternalBenchmarkRuntimeClient({ ...config, endpoint, context: 8192 }).initialize({ ...candidate, maxContextTokens: 4096 })).rejects.toThrow("advertised");
+    expect(() => validateExternalRuntime({ ...config, endpoint, plugin: "unregistered" })).toThrow("not registered");
+  });
   it("preserves conformance and discovers the selected deployment", async () => {
     expect(checkAdapterConformance(candidate).passed).toBe(true);
     const client = new ExternalBenchmarkRuntimeClient({ ...config, endpoint });
     await client.initialize(candidate);
-    for (const mode of ["success", "limit", "http-error", "malformed-sse", "bad-model-output"]) {
+    for (const mode of ["success", "limit", "http-error", "malformed-sse", "bad-model-output", "model-mismatch"]) {
       behavior = mode;
-      if (mode === "http-error" || mode === "malformed-sse") await expect(client.generate(request)).rejects.toThrow();
+      if (mode === "http-error" || mode === "malformed-sse" || mode === "model-mismatch") await expect(client.generate(request)).rejects.toThrow();
       else {
         const output = await client.generate(request);
         expect(output.metrics.generatedTokens).toBe(2);
@@ -79,6 +144,27 @@ describe("external ArcanAI integration", () => {
     const snapshot = await client.generate({ ...request, messages });
     messages[0]!.content = "later mutation";
     expect(snapshot.invocation!.messages[0]!.content).toBe("original");
+    await client.disposeModel();
+  });
+  it("records prepared history after a cardinality-changing transformation", async () => {
+    const folded = { ...candidate, compatibilityProfile: { ...candidate.compatibilityProfile, chat: {
+      ...candidate.compatibilityProfile.chat, promptPlacement: "user-only" as const, userOnlyFormatting: {
+        systemTemplate: "{{content}}", messageTemplate: "{{role}}: {{content}}",
+        toolTemplate: "{{name}}: {{content}}", separator: "\n",
+      },
+    } } };
+    const client = new ExternalBenchmarkRuntimeClient({ ...config, endpoint });
+    await client.initialize(folded);
+    behavior = "success";
+    const result = await client.generate({ ...request, workload: "tool", messages: [
+      { role: "system", content: "Rules" }, ...request.messages,
+      { role: "assistant", content: "Inspect", toolCalls: [{ id: "x", name: "inspect_relay", arguments: { id: "R-17" } }] },
+      { role: "tool", name: "inspect_relay", toolCallId: "x", content: "healthy" },
+    ] });
+    expect(result.invocation!.messages).toEqual(lastBody!.messages);
+    expect(result.invocation!.messages).toHaveLength(1);
+    expect(lastBody!.messages[0].tool_calls).toBeUndefined();
+    expect(lastBody!.messages[0].content).toContain("inspect_relay: healthy");
     await client.disposeModel();
   });
   it("preserves native tool call IDs through receipt continuation", async () => {

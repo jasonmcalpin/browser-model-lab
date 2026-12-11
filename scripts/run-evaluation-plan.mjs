@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,8 +70,24 @@ async function main() {
   const sourceRevision = git.stdout.trim();
   const inventory = loadModelCardInventory(repo, plan.cardsDir);
   const expanded = expandEvaluationPlan(plan, inventory.candidateIds);
+  const definition = JSON.parse(readFileSync(path.join(repo, "src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
+  const runtimeProfile = plan.execution.runtimeConfig
+    ? JSON.parse(readFileSync(path.join(repo, plan.execution.runtimeConfig), "utf8")) : null;
+  if (runtimeProfile) {
+    const endpoint = new URL(runtimeProfile.endpoint);
+    if (endpoint.username || endpoint.password || endpoint.search || endpoint.hash)
+      throw new Error("Runtime profile endpoint must not contain credentials, queries or fragments.");
+    if (!Number.isSafeInteger(runtimeProfile.context) || runtimeProfile.context < definition.requiredContextTokens)
+      throw new Error(`Runtime context must be at least ${definition.requiredContextTokens} for ${definition.id}.`);
+  }
   const visionCases = plan.suites.includes("vision") ? loadVisionFixtures(repo, expanded.visionFixtures) : [];
   process.stdout.write(JSON.stringify({
+    evaluation: { id: definition.id, revision: definition.revision, requiredContextTokens: definition.requiredContextTokens,
+      budgets: definition.budgets },
+    ...(runtimeProfile ? { runtimeProfile: { configurationId: runtimeProfile.configurationId,
+      model: runtimeProfile.model, plugin: runtimeProfile.plugin, inspection: runtimeProfile.inspection,
+      context: runtimeProfile.context, inference: runtimeProfile.inference,
+      provenance: "Declared profile; endpoint observations are collected during execution." } } : {}),
     id: expanded.planId, digest: expanded.digest, jobs: expanded.count,
     runnable: expanded.runnable, blocked: expanded.blocked,
     machine, matrix: plan.matrix, suites: plan.suites, runtimes: plan.execution.runtime,

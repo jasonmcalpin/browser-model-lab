@@ -1,0 +1,75 @@
+{
+  "inspect_relay": {
+    "name": "inspect_relay",
+    "description": "Inspect one relay and return its deterministic health receipt.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Relay identifier, for example R-17."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "retire_relay": {
+    "name": "retire_relay",
+    "description": "Retire one relay when that capability is explicitly granted.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Relay identifier."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Evidence-backed retirement reason."
+        }
+      },
+      "required": [
+        "id",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "wikipedia_search": {
+    "name": "wikipedia_search",
+    "description": "Search Wikipedia and return matching page summaries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Wikipedia search query."
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "wikipedia_page": {
+    "name": "wikipedia_page",
+    "description": "Read a Wikipedia page by its exact title.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Exact Wikipedia page title."
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

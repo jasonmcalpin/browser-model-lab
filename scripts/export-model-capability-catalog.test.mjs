@@ -181,3 +181,43 @@ test("current executable protocol comes from the model card and stale runtime ev
   assert.deepEqual(profile.currentQualification.staleConfigurationEvidence, ["runs/legacy.json"]);
   assert.equal(profile.evidence[0].matchesCurrentProtocol, false);
 });
+
+test("receipt-defect evidence retains independent scores and cannot qualify affected roles", () => {
+  const run = artifact({ generatedAt: "2026-12-10T00:00:00Z" });
+  run.candidates[0].advancedAgent.budgets = { 256: { scores: [{ id: "B3" }, { id: "B5" }, { id: "B6" }] } };
+  run.candidates[0].diagnostics.roles.push({ id: "evidence-security", rating: "STRONG", score: 1, maximum: 1 },
+    { id: "tool-operator", rating: "STRONG", score: 1, maximum: 1 });
+  const before = JSON.stringify(run);
+  const catalog = buildModelRuntimeCatalog({ artifacts: [{ ref: "runs/historical.json", artifact: run }] });
+  const profile = catalog.profiles[0];
+  assert.equal(profile.currentQualification.production.median, 80);
+  assert.equal(profile.currentQualification.capabilities["general-game"].sampleSize, 1);
+  assert.equal(profile.currentQualification.capabilities["evidence-security"], undefined);
+  assert.equal(profile.currentQualification.capabilities["tool-operator"], undefined);
+  assert.equal(profile.evidence[0].affectedCases.length, 3);
+  assert.equal(profile.evidence[0].historicalRoles["evidence-security"].rating, "STRONG");
+  assert.equal(JSON.stringify(run), before);
+  run.manifest.cases = ["B3", "B5", "B6"].map(id => ({ id, fixtureRevision: 2 }));
+  const corrected = buildModelRuntimeCatalog({ artifacts: [{ ref: "runs/corrected.json", artifact: run }] });
+  assert.equal(corrected.profiles[0].currentQualification.capabilities["evidence-security"].sampleSize, 1);
+});
+
+test("new evaluation conditions never aggregate and external declarations remain provenance-limited", () => {
+  const run = artifact({ generatedAt: "2026-12-10T00:00:00Z" });
+  run.manifest.evaluationRevision = "receipt-history-v3";
+  const base = executionProfileIdentity(run, run.candidates[0]).id;
+  for (const change of [r => r.settings.maxContextTokens = 8192,
+    r => r.manifest.executionDependency = "new-plugin-revision",
+    r => r.manifest.evaluationRevision = "different-gauntlet-revision",
+    r => r.manifest.evaluationDefinition = { scoring: "different" },
+    r => r.settings.reasoningBudgets = [512]]) {
+    const changed = structuredClone(run); change(changed);
+    assert.notEqual(executionProfileIdentity(changed, changed.candidates[0]).id, base);
+  }
+  run.environment.externalRuntime = { context: 8192, engine: "llama-cpp", inference: {} };
+  const catalog = buildModelRuntimeCatalog({ artifacts: [{ ref: "runs/external.json", artifact: run }] });
+  assert.equal(catalog.profiles[0].currentQualification.status, "provenance-limited");
+  assert.equal(catalog.profiles[0].currentQualification.production, null);
+  assert.equal(catalog.profiles[0].evidence[0].productionScore, 80);
+  assert.deepEqual(catalog, buildModelRuntimeCatalog({ artifacts: [{ ref: "runs/external.json", artifact: run }] }));
+});

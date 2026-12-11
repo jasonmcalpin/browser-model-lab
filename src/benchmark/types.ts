@@ -24,11 +24,15 @@ export interface EvalEvent {
   readonly data: unknown;
 }
 export interface EvalCaseDescriptor {
+  readonly fixtureRevision?: number;
   readonly id: string;
   readonly tags: readonly string[];
   readonly scorerRevision: string;
 }
 export interface EvalManifest {
+  readonly evaluationRevision?: string;
+  readonly evaluationDefinition?: unknown;
+  readonly executionDependency?: string;
   readonly manifestVersion: 1;
   readonly benchmarkRevision: string;
   readonly scorerRevision: string;
@@ -176,6 +180,7 @@ export interface AdapterProfileReport {
 }
 
 export interface BrowserModelCandidate {
+  readonly maxContextTokens?: number;
   readonly id: string;
   readonly label: string;
   readonly modelId: string;
@@ -231,6 +236,9 @@ export interface GenerationResult {
   readonly turn?: ModelTurn;
   readonly toolHistoryCalls?: import("arcanai").ToolCall[];
   readonly providerResponse?: unknown;
+  readonly contextUsage?: { readonly allocated: number; readonly required: number;
+    readonly inputTokens?: number; readonly outputAllocation: number; readonly outputTokens: number;
+    readonly totalConsumed?: number; readonly counting: "server-tokenizer" | "provider-usage" };
 }
 
 export type ToolName = "inspect_relay" | "retire_relay" | "wikipedia_search" | "wikipedia_page";
@@ -295,7 +303,7 @@ export interface DiagnosticProbeCaseResult {
 }
 
 export interface DiagnosticProbeResult {
-  readonly maxNewTokens: 256;
+  readonly maxNewTokens: number;
   readonly unscored: true;
   readonly cases: readonly DiagnosticProbeCaseResult[];
 }
@@ -401,7 +409,7 @@ export interface ProductionFitnessCaseResult {
   readonly label: string;
   readonly passed: boolean;
   readonly score: number;
-  readonly maximum: 10;
+  readonly maximum: number;
   readonly evidence: string;
   readonly validity: ResultValidity;
   readonly trialSummary: TrialSummary;
@@ -434,7 +442,7 @@ export interface CharacterRoleplaySample {
 export interface ProductionFitnessResult {
   readonly passed: boolean;
   readonly score?: number;
-  readonly maximum: 120;
+  readonly maximum: number;
   readonly cases: readonly ProductionFitnessCaseResult[];
   readonly totalGeneratedTokens: number;
   readonly medianTtftMs?: number;
@@ -596,29 +604,50 @@ export interface LiveWikipediaSmokeResult {
   readonly observedAt: string;
 }
 
+export interface RuntimeProvenance {
+  readonly observedAt: string;
+  readonly version: 1;
+  readonly declared: Readonly<Record<string, unknown>>;
+  readonly observed: Readonly<Record<string, unknown>>;
+  readonly independentlyVerified: Readonly<Record<string, unknown>>;
+  readonly unavailable: readonly string[];
+  readonly source: string;
+  readonly qualification: "observed-only" | "inventory-only";
+}
+
 export interface ExternalRuntimeConfig {
   readonly endpoint: string;
   readonly model: string;
-  readonly engine: "llama-cpp";
+  readonly engine: string;
+  readonly plugin?: string;
+  readonly inspection?: "inventory" | "llama-cpp";
+  readonly timeouts?: { readonly discoveryMs: number; readonly totalMs: number; readonly idleMs: number };
   readonly engineVersion: string;
   readonly accelerator: "cpu" | "vulkan" | "hybrid";
-  readonly context: 4096;
+  readonly context: number;
+  readonly expectedObserved?: Readonly<Record<string, string | number | boolean>>;
+  readonly deploymentEvidence?: readonly { readonly reference: string; readonly digest: string;
+    readonly description: string }[];
   readonly configurationId: string;
   readonly inference: Readonly<Record<string, string | number | boolean>>;
   readonly hardware?: Readonly<Record<string, string | number>>;
 }
 
 export interface BrowserAiBenchmarkArtifact {
-  readonly schemaVersion: 13 | 14 | 15;
+  readonly schemaVersion: 13 | 14 | 15 | 16;
   readonly manifest: EvalManifest;
   readonly suite: "browser-ai-benchmark-v2";
   readonly benchmarkRevision: string;
   readonly machine: string;
   readonly generatedAt: string;
-  readonly environment: { readonly userAgent: string; readonly webgpu: boolean; readonly transformersJs?: "4.3.2"; readonly externalRuntime?: ExternalRuntimeConfig; readonly executor?: "native" | "arcanai" };
+  readonly environment: { readonly userAgent: string; readonly webgpu: boolean; readonly transformersJs?: "4.3.2"; readonly externalRuntime?: ExternalRuntimeConfig; readonly runtimeProvenance?: readonly RuntimeProvenance[]; readonly executor?: "native" | "arcanai" };
   readonly settings: { readonly backend: "webgpu" | "cpu" | "vulkan" | "hybrid"; readonly dtype: "candidate-defined"; readonly generationPolicy: "candidate-adapter";
-    readonly maxContextTokens: 4096; readonly g1MaxNewTokens: 16;
-    readonly productionFitnessMaxNewTokens: 256;
+    /** Historical suite target, not proof of an allocated browser context. */
+    readonly maxContextTokens?: number;
+    readonly requiredContextTokens?: number;
+    readonly allocatedContextTokens?: number;
+    readonly g1MaxNewTokens: number;
+    readonly productionFitnessMaxNewTokens: number;
     readonly reasoningBudgets: readonly BenchmarkReasoningBudget[] };
   readonly webGpuCapabilities?: WebGpuCapabilities;
   readonly candidates: readonly CandidateBenchmarkResult[];

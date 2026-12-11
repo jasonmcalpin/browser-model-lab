@@ -1,3 +1,4 @@
+import evaluationPolicy from "./evaluationPolicy";
 import { buildEvalManifest } from "./evalManifest";
 import { assertCompactVisionEvidence } from "./visionEvidence";
 import { BENCHMARK_REASONING_BUDGETS, G1_MAX_NEW_TOKENS } from "./benchmarkRunner";
@@ -9,6 +10,7 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
   webGpuCapabilities?: WebGpuCapabilities, liveWikipediaSmoke?: LiveWikipediaSmokeResult,
   reasoningBudgets: readonly BenchmarkReasoningBudget[] = BENCHMARK_REASONING_BUDGETS,
   metadata: { readonly machine: string; readonly benchmarkRevision: string; readonly selectedTests?: readonly string[];
+    readonly runtimeProvenance?: readonly import("./types").RuntimeProvenance[];
     readonly externalRuntime?: import("./types").ExternalRuntimeConfig;
     readonly environment?: { readonly userAgent: string; readonly webgpu: boolean; readonly executor?: "native" | "arcanai" } } = {
     machine: "unlabeled", benchmarkRevision: "uncommitted-browser-session",
@@ -19,7 +21,7 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
   };
   for (const result of results) if (result.visionCapability) assertCompactVisionEvidence(result.visionCapability);
   return {
-    schemaVersion: metadata.externalRuntime ? 15 : 14,
+    schemaVersion: 16,
     manifest: buildEvalManifest({
       benchmarkRevision: metadata.benchmarkRevision,
       candidateIds: results.map((result) => result.candidateId),
@@ -30,13 +32,14 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
     benchmarkRevision: metadata.benchmarkRevision,
     machine: metadata.machine,
     generatedAt: new Date().toISOString(),
-    environment: { ...detectedEnvironment, ...(metadata.externalRuntime
+    environment: { ...detectedEnvironment, ...(metadata.runtimeProvenance ? { runtimeProvenance: metadata.runtimeProvenance } : {}), ...(metadata.externalRuntime
       ? { externalRuntime: metadata.externalRuntime } : { transformersJs: "4.3.2" as const }) },
     settings: {
       backend: metadata.externalRuntime?.accelerator ?? "webgpu",
       dtype: "candidate-defined",
       generationPolicy: "candidate-adapter",
-      maxContextTokens: 4096,
+      requiredContextTokens: evaluationPolicy.requiredContextTokens,
+      ...(metadata.externalRuntime ? { allocatedContextTokens: metadata.externalRuntime.context } : {}),
       g1MaxNewTokens: G1_MAX_NEW_TOKENS,
       productionFitnessMaxNewTokens: PRODUCTION_FITNESS_MAX_NEW_TOKENS,
       reasoningBudgets,

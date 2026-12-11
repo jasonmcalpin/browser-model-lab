@@ -1,3 +1,5 @@
+> Current integrity, configuration and provenance contract: [benchmark integrity correction](BENCHMARK-INTEGRITY.md). Historical examples retain their original evaluation conditions.
+
 # Local llama.cpp evaluation
 
 The Node runner can evaluate an explicitly configured loopback llama.cpp service through ArcanAI's existing `openai-compatible` provider plugin. BML owns its runtime-client integration, benchmark fixtures, scoring, evidence and catalog projection. It does not implement inference, HTTP generation transport, SSE parsing, or a model-specific tool parser.

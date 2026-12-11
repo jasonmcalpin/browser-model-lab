@@ -1,5 +1,5 @@
 import { createArcanAI, parseModelCard } from "arcanai";
-import { arcanaiCardForInvocation, arcanaiCardForVisionInvocation } from "./arcanaiCardBridge";
+import { arcanaiMessages, arcanaiCardForInvocation, arcanaiCardForVisionInvocation } from "./arcanaiCardBridge";
 import type { BrowserModelCandidate, GenerationMetrics, ModelInvocation, VisionInvocation } from "./types";
 import type { ModelRuntime } from "./modelRuntime";
 
@@ -45,7 +45,7 @@ export function createArcanAIModelExecutor(
 
   async function execute(
     card: ReturnType<typeof arcanaiCardForInvocation> | ReturnType<typeof arcanaiCardForVisionInvocation>,
-    messages: Array<{ role: "system" | "user" | "assistant" | "tool"; content: string | Array<{ type: "text"; text: string } | { type: "image"; source: { type: "url"; url: string } }> }>,
+    messages: import("arcanai").Message[],
     signal: AbortSignal,
     callbacks?: StreamCallbacks
   ): Promise<ArcanAIGeneration> {
@@ -79,7 +79,7 @@ export function createArcanAIModelExecutor(
   return {
     generate(invocation, signal, callbacks) {
       return execute(arcanaiCardForInvocation(candidate, invocation),
-        invocation.messages.map(message => ({ role: message.role, content: message.content })),
+        arcanaiMessages(invocation.messages),
         signal, callbacks);
     },
     generateVision(invocation, signal, callbacks) {

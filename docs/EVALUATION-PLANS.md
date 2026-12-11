@@ -1,3 +1,5 @@
+> Current integrity, configuration and provenance contract: [benchmark integrity correction](BENCHMARK-INTEGRITY.md). Historical examples retain their original evaluation conditions.
+
 # Declarative Evaluation Plans
 
 For the exhaustive list of accepted plan keys, value ranges, defaults, and supported combinations, see [Evaluation Plan Field Reference](EVALUATION-PLAN-REFERENCE.md).
