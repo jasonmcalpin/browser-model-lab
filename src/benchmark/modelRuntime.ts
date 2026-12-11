@@ -25,6 +25,7 @@ type Progress = (progress: { status?: string; file?: string; loaded?: number }) 
 
 export async function createModelRuntime(runtime: TransformersRuntime, candidate: BrowserModelCandidate,
   progressCallback: Progress): Promise<ModelRuntime> {
+  if (candidate.backend !== "webgpu") throw new Error("External model cards require the external Node runtime profile.");
   const card = parseModelCard(arcanaiCardForCandidate(candidate));
   const loaded = await loadTransformersJsInstance(card, {
     sdk: runtime,

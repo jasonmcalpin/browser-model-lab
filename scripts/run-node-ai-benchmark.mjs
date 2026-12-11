@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { build } from "vite";
+import { buildNodeRunner } from "./node-runner-build.mjs";
 import { browserAiArtifactBasename, cardsDirFromArgs, formatBrowserAiSummary,
   parseBrowserAiCliArgs, uniqueArtifactPath } from "./browser-ai-benchmark-cli-lib.mjs";
 import { loadModelCardInventory } from "./model-card-inventory.mjs";
@@ -21,6 +21,7 @@ const usage = `Usage: pnpm benchmark:node-ai -- [options]
   --test <name>           production|advanced|t1|t2|all
   --budget <value>        256|512|768|all
   --cached                Reuse the Transformers.js/native cache (default)
+  --runtime-config <file> Operator-selected loopback llama.cpp profile (Node only)
   --executor <mode>       native|arcanai (default arcanai; native available for regression comparison)
   --live-wikipedia        Add the unranked live smoke; requires one candidate
   --timeout-ms <number>   Reserved for parity with browser CLI
@@ -31,9 +32,9 @@ Vision qualification is skipped in the initial Node runner.
 `;
 
 
-function refreshModelRuntimeCatalog(commit) {
+function refreshModelRuntimeCatalog(commit, additionalCardsDir) {
   const script = path.resolve(root, "scripts/export-model-capability-catalog.mjs");
-  const result = spawnSync(process.execPath, [script, "--source-revision", commit], {
+  const result = spawnSync(process.execPath, [script, "--source-revision", commit, ...(additionalCardsDir ? ["--additional-cards-dir", additionalCardsDir] : [])], {
     cwd: root, encoding: "utf8",
   });
   if (result.status !== 0)
@@ -47,24 +48,16 @@ function gitCommit() {
   return result.stdout.trim();
 }
 
-async function buildRunner() {
-  const outDir = path.resolve(root, ".artifacts/node-ai-runner");
-  await build({
-    configFile: false,
-    logLevel: "error",
-    build: {
-      ssr: path.resolve(root, "src/benchmark/nodeBenchmarkMain.ts"),
-      outDir,
-      emptyOutDir: true,
-      target: "node22",
-      rollupOptions: { output: { entryFileNames: "node-benchmark.mjs" } },
-    },
-  });
-  return path.join(outDir, "node-benchmark.mjs");
-}
-
 async function main() {
   const cliArgs = process.argv.slice(2);
+  let externalRuntime;
+  const externalIndex = cliArgs.indexOf("--runtime-config");
+  if (externalIndex >= 0) {
+    const filename = cliArgs[externalIndex + 1];
+    if (!filename || filename.startsWith("--")) throw new Error("--runtime-config requires a file");
+    externalRuntime = JSON.parse(readFileSync(path.resolve(root, filename), "utf8"));
+    cliArgs.splice(externalIndex, 2);
+  }
   let executor = "arcanai";
   const index = cliArgs.indexOf("--executor");
   if (index >= 0) {
@@ -87,10 +80,11 @@ async function main() {
   if (options.port !== 0) throw new Error("--port is browser-only and is not valid for benchmark:node-ai.");
 
   const commit = options.revision ?? gitCommit();
-  const bundle = await buildRunner();
+  const bundle = await buildNodeRunner(root, cardsDir);
   const { runNodeBenchmark } = await import(`${pathToFileURL(bundle).href}?v=${Date.now()}`);
   const artifact = await runNodeBenchmark({
     cards: inventory.cards,
+    ...(externalRuntime ? { externalRuntime } : {}),
     executor,
     candidate: options.candidate,
     test: options.test,
@@ -110,7 +104,7 @@ async function main() {
   const summary = formatBrowserAiSummary(artifact, { machine: options.machine, commit });
   const summaryPath = artifactPath.replace(/\.json$/, ".md");
   writeFileSync(summaryPath, summary, { encoding: "utf8", flag: "wx" });
-    if (!options.skipCatalog) refreshModelRuntimeCatalog(commit);
+    if (!options.skipCatalog) refreshModelRuntimeCatalog(commit, externalRuntime ? cardsDir : undefined);
   if (options.quiet) {
     for (const candidate of artifact.candidates)
       process.stdout.write(`Result: ${candidate.candidateId} | ${candidate.validity} | ${candidate.failures.length} failures\n`);

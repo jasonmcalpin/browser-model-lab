@@ -9,6 +9,7 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
   webGpuCapabilities?: WebGpuCapabilities, liveWikipediaSmoke?: LiveWikipediaSmokeResult,
   reasoningBudgets: readonly BenchmarkReasoningBudget[] = BENCHMARK_REASONING_BUDGETS,
   metadata: { readonly machine: string; readonly benchmarkRevision: string; readonly selectedTests?: readonly string[];
+    readonly externalRuntime?: import("./types").ExternalRuntimeConfig;
     readonly environment?: { readonly userAgent: string; readonly webgpu: boolean; readonly executor?: "native" | "arcanai" } } = {
     machine: "unlabeled", benchmarkRevision: "uncommitted-browser-session",
   }): BrowserAiBenchmarkArtifact {
@@ -18,7 +19,7 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
   };
   for (const result of results) if (result.visionCapability) assertCompactVisionEvidence(result.visionCapability);
   return {
-    schemaVersion: 14,
+    schemaVersion: metadata.externalRuntime ? 15 : 14,
     manifest: buildEvalManifest({
       benchmarkRevision: metadata.benchmarkRevision,
       candidateIds: results.map((result) => result.candidateId),
@@ -29,9 +30,10 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
     benchmarkRevision: metadata.benchmarkRevision,
     machine: metadata.machine,
     generatedAt: new Date().toISOString(),
-    environment: { ...detectedEnvironment, transformersJs: "4.3.2" },
+    environment: { ...detectedEnvironment, ...(metadata.externalRuntime
+      ? { externalRuntime: metadata.externalRuntime } : { transformersJs: "4.3.2" as const }) },
     settings: {
-      backend: "webgpu",
+      backend: metadata.externalRuntime?.accelerator ?? "webgpu",
       dtype: "candidate-defined",
       generationPolicy: "candidate-adapter",
       maxContextTokens: 4096,

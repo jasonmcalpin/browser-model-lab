@@ -72,6 +72,21 @@ test("execution profile identity separates browser and node hosts", () => {
     executionProfileIdentity(browser, browser.candidates[0]).id);
 });
 
+test("external profiles preserve runtime commit and separate offload/speculation settings", () => {
+  const run = artifact({ generatedAt: "2026-12-10T00:00:00Z" });
+  run.schemaVersion = 15;
+  delete run.environment.transformersJs;
+  run.environment.externalRuntime = { engine: "llama-cpp", engineVersion: "abc123",
+    context: 4096, configurationId: "mini-cpu", inference: { gpuLayers: 0, specType: "none" } };
+  run.settings.backend = "cpu";
+  const cpu = executionProfileIdentity(run, run.candidates[0]);
+  assert.equal(cpu.execution.engine, "llama-cpp");
+  assert.equal(cpu.execution.engineVersion, "abc123");
+  run.environment.externalRuntime.configurationId = "mini-speculative";
+  assert.notEqual(cpu.id, executionProfileIdentity(run, run.candidates[0]).id);
+  assert.equal(cpu.execution.inference.gpuLayers, 0);
+});
+
 test("same engine profile aggregates repeated runs instead of keeping the best score", () => {
   const result = buildModelRuntimeCatalog({
     cards: [currentCard],
@@ -87,6 +102,20 @@ test("same engine profile aggregates repeated runs instead of keeping the best s
     median: 90, minimum: 70, maximum: 120, scaleMaximum: 120, sampleSize: 3
   });
   assert.equal(result.profiles[0].observationSummary.totalRuns, 3);
+});
+
+test("audited infrastructure exclusions preserve raw evidence without qualifying a model", () => {
+  const invalid = artifact({ generatedAt: "2026-12-10T00:00:00Z", production: 120 });
+  const before = JSON.stringify(invalid);
+  const exclusion = { artifact: "docs/benchmarks/runs/adapter-error.json", classification: "ADAPTER_FAILURE",
+    reason: "Native final output was dropped by the adapter; corrected integration requires a rerun." };
+  const result = buildModelRuntimeCatalog({ artifacts: [
+    { ref: exclusion.artifact, artifact: invalid },
+    { ref: "docs/benchmarks/runs/valid.json", artifact: artifact({ generatedAt: "2026-12-10T01:00:00Z", production: 70 }) },
+  ], evidenceExclusions: [exclusion] });
+  assert.equal(result.profiles[0].currentQualification.production.median, 70);
+  assert.deepEqual(result.excludedEvidence, [exclusion]);
+  assert.equal(JSON.stringify(invalid), before);
 });
 
 test("new scorer revision becomes current without mixing superseded evidence", () => {

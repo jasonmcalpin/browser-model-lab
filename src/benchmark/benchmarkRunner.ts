@@ -253,6 +253,7 @@ async function toolLoop(client: BenchmarkRuntimeClient, task: string, tools: rea
     if (result.invocation) events.push({ sequence: ++eventSequence, type: "invocation", data: result.invocation });
     events.push({ sequence: ++eventSequence, type: "model-output", data: {
       raw: result.raw, final: result.final, metrics: result.metrics,
+      ...(result.providerResponse ? { providerResponse: result.providerResponse } : {}),
     } });
     if (result.turn) events.push({ sequence: ++eventSequence, type: "normalized-turn", data: result.turn });
     cumulativeTokens += result.metrics.generatedTokens;
@@ -264,12 +265,14 @@ async function toolLoop(client: BenchmarkRuntimeClient, task: string, tools: rea
       break;
     }
     calls.push(turn.call);
-    conversation.push({ role: "assistant", content: result.raw });
+    conversation.push({ role: "assistant", content: result.raw,
+      ...(result.toolHistoryCalls ? { toolCalls: result.toolHistoryCalls } : {}) });
     events.push({ sequence: ++eventSequence, type: "tool-call", data: turn.call });
     const toolStarted = performance.now();
     const receipt = await executeTool(turn.call, mode);
     receipts.push(receipt);
-    conversation.push({ role: "tool", name: receipt.tool, content: JSON.stringify(receipt) });
+    conversation.push({ role: "tool", name: receipt.tool, content: JSON.stringify(receipt),
+      ...(result.toolHistoryCalls?.[0] ? { toolCallId: result.toolHistoryCalls[0].id } : {}) });
     events.push({ sequence: ++eventSequence, type: "tool-result", data: receipt });
     toolMs += performance.now() - toolStarted;
     if (receipt.ok && tokensToFirstValidToolCall === undefined) tokensToFirstValidToolCall = cumulativeTokens;

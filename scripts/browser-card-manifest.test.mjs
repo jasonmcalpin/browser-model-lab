@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createServer } from "vite";
 import { loadModelCardInventory } from "./model-card-inventory.mjs";
+import { buildNodeRunner } from "./node-runner-build.mjs";
+import { mkdtempSync, mkdirSync, rmSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -48,4 +51,16 @@ test("browser accepts a host-selected single card file", async () => {
 
 test("browser host cannot select paths outside its repository", async () => {
   await assert.rejects(browserManifest("../outside"), /outside the configured root/);
+});
+
+test("Node SSR runner resolves the host-selected manifest without loading a model", async () => {
+  mkdirSync(path.join(root, ".artifacts"), { recursive: true });
+  const outDir = mkdtempSync(path.join(root, ".artifacts/node-manifest-test-"));
+  const before = process.env.BML_CARDS_DIR;
+  try {
+    const bundle = await buildNodeRunner(root, "experiments/qwen4-mini/cpu", outDir);
+    const runner = await import(pathToFileURL(bundle).href);
+    assert.equal(typeof runner.runNodeBenchmark, "function");
+    assert.equal(process.env.BML_CARDS_DIR, before);
+  } finally { rmSync(outDir, { recursive: true, force: true }); }
 });

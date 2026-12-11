@@ -5,7 +5,7 @@ export type BrowserAiBenchmarkTest = "production" | "advanced" | "t1" | "t2" | "
 export type BrowserAiBenchmarkCacheMode = "cold" | "cached";
 export type BenchmarkWorkload = "production" | "direct" | "tool";
 export type ModelAdapterId = "declarative-v1";
-export type RuntimeKind = "pipeline" | "direct-model";
+export type RuntimeKind = "pipeline" | "direct-model" | "external";
 export type ToolSupportMode = "native-template" | "prompted-protocol" | "unknown" | "unsupported";
 export type CompatibilityQualificationState = "COMPATIBLE" | "COMPATIBLE_WITH_PROMPTED_TOOLS"
   | "NO_NATIVE_TOOL_CONTRACT" | "INVALID_INTEGRATION" | "RUNTIME_BLOCKED" | "UNSUPPORTED_RUNTIME";
@@ -40,7 +40,7 @@ export interface EvalManifest {
   readonly cases: readonly EvalCaseDescriptor[];
 }
 
-export interface ModelMessage { readonly role: "system" | "user" | "assistant" | "tool"; readonly content: string; readonly name?: string }
+export interface ModelMessage { readonly role: "system" | "user" | "assistant" | "tool"; readonly content: string; readonly name?: string; readonly toolCallId?: string; readonly toolCalls?: import("arcanai").ToolCall[] }
 export interface CanonicalToolDefinition {
   readonly name: string;
   readonly description: string;
@@ -180,8 +180,8 @@ export interface BrowserModelCandidate {
   readonly label: string;
   readonly modelId: string;
   readonly revision: string;
-  readonly backend: "webgpu";
-  readonly dtype: "q4f16" | "q4" | "q8" | "mixed";
+  readonly backend: "webgpu" | "cpu" | "vulkan" | "hybrid";
+  readonly dtype: string;
   readonly pipelineTask: "text-generation" | "direct-model";
   readonly family: string;
   readonly adapterId: ModelAdapterId;
@@ -229,6 +229,8 @@ export interface GenerationResult {
   readonly metrics: GenerationMetrics;
   readonly invocation?: ModelInvocation;
   readonly turn?: ModelTurn;
+  readonly toolHistoryCalls?: import("arcanai").ToolCall[];
+  readonly providerResponse?: unknown;
 }
 
 export type ToolName = "inspect_relay" | "retire_relay" | "wikipedia_search" | "wikipedia_page";
@@ -594,15 +596,27 @@ export interface LiveWikipediaSmokeResult {
   readonly observedAt: string;
 }
 
+export interface ExternalRuntimeConfig {
+  readonly endpoint: string;
+  readonly model: string;
+  readonly engine: "llama-cpp";
+  readonly engineVersion: string;
+  readonly accelerator: "cpu" | "vulkan" | "hybrid";
+  readonly context: 4096;
+  readonly configurationId: string;
+  readonly inference: Readonly<Record<string, string | number | boolean>>;
+  readonly hardware?: Readonly<Record<string, string | number>>;
+}
+
 export interface BrowserAiBenchmarkArtifact {
-  readonly schemaVersion: 13 | 14;
+  readonly schemaVersion: 13 | 14 | 15;
   readonly manifest: EvalManifest;
   readonly suite: "browser-ai-benchmark-v2";
   readonly benchmarkRevision: string;
   readonly machine: string;
   readonly generatedAt: string;
-  readonly environment: { readonly userAgent: string; readonly webgpu: boolean; readonly transformersJs: "4.3.2"; readonly executor?: "native" | "arcanai" };
-  readonly settings: { readonly backend: "webgpu"; readonly dtype: "candidate-defined"; readonly generationPolicy: "candidate-adapter";
+  readonly environment: { readonly userAgent: string; readonly webgpu: boolean; readonly transformersJs?: "4.3.2"; readonly externalRuntime?: ExternalRuntimeConfig; readonly executor?: "native" | "arcanai" };
+  readonly settings: { readonly backend: "webgpu" | "cpu" | "vulkan" | "hybrid"; readonly dtype: "candidate-defined"; readonly generationPolicy: "candidate-adapter";
     readonly maxContextTokens: 4096; readonly g1MaxNewTokens: 16;
     readonly productionFitnessMaxNewTokens: 256;
     readonly reasoningBudgets: readonly BenchmarkReasoningBudget[] };

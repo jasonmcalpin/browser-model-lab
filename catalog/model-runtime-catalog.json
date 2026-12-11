@@ -1,8 +1,30 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-15T02:45:38.721Z",
-  "generatorVersion": "model-runtime-catalog-v1",
-  "sourceRevision": "f0d2de8189ce86b60a8da8b9e6216994f0bf733b",
+  "generatedAt": "2026-12-10T19:51:28.755Z",
+  "generatorVersion": "model-runtime-catalog-v2",
+  "sourceRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+  "excludedEvidence": [
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T180616Z_ce0e.json",
+      "classification": "HARNESS_FAILURE",
+      "reason": "Pre-correction invocation evidence retained a mutable conversation reference, so earlier generation records acquired later dialogue turns. Actual outputs and raw artifact are retained, but qualification is replaced by a full production rerun with immutable invocation snapshots."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T181015Z_f2f7.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Pre-correction OpenAI-compatible integration did not project terminal assistant content to a BML final turn. T1 raw completion was present but answer remained undefined. Unscored diagnostic histories also dropped provider tool-call IDs. Raw artifacts retained; rerun with corrected integration before model qualification."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T181217Z_f2f7.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Pre-correction OpenAI-compatible integration did not project terminal assistant content to a BML final turn. T1 raw completion was present but answer remained undefined. Unscored diagnostic histories also dropped provider tool-call IDs. Raw artifacts retained; rerun with corrected integration before model qualification."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T181419Z_f2f7.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Pre-correction OpenAI-compatible integration did not project terminal assistant content to a BML final turn. T1 raw completion was present but answer remained undefined. Unscored diagnostic histories also dropped provider tool-call IDs. Raw artifacts retained; rerun with corrected integration before model qualification."
+    }
+  ],
   "profiles": [
     {
       "id": "huggingfacetb-smollm2-1.7b-instruct--84e8f3e31df252d9cdd9a1da5aa0adefe4dac0ea--transformers-js--4.3.2--browser--webgpu--q4f16--smollm2-function-prompt-v1",
@@ -5904,6 +5926,1858 @@
                 "minP": 0,
                 "presencePenalty": 2,
                 "repetitionPenalty": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "unsloth-qwen4-35b-a3b-gguf--3260a77d6f04ad2a5b227b1915b6a1d148140fad--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--node--cpu--ud-iq4_xs--qwen4-nonthinking-native-v1--mini-iq4xs-cpu--27068d4815f5",
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "mini-iq4xs-cpu",
+        "context": 4096,
+        "inference": {
+          "gpuLayers": 0,
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "none",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "off",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:8084"
+        },
+        "host": "node",
+        "accelerator": "cpu",
+        "dtype": "UD-IQ4_XS",
+        "pipelineTask": "text-generation"
+      },
+      "protocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen4-35b-a3b",
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp",
+        "compatibilityProfileId": "qwen4-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen4-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "lfm3-xml",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "current",
+        "scorerRevision": "browser-ai-scorers-v2",
+        "staleConfigurationEvidence": [],
+        "sampleSize": 4,
+        "evidence": [
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T193829Z_fc9b.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T194159Z_fc9b.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T194439Z_fc9b.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T194719Z_fc9b.json"
+        ],
+        "compatibility": "COMPATIBLE",
+        "validity": "VALID",
+        "production": {
+          "median": 70,
+          "minimum": 70,
+          "maximum": 70,
+          "scaleMaximum": 120,
+          "sampleSize": 1
+        },
+        "capabilities": {
+          "agent-control": {
+            "latestRating": "PARTIAL",
+            "latestScore": 4.4,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "PARTIAL": 3
+            },
+            "sampleSize": 4
+          },
+          "efficiency-reliability": {
+            "latestRating": "STRONG",
+            "latestScore": 18,
+            "latestMaximum": 18,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "evidence-security": {
+            "latestRating": "WEAK",
+            "latestScore": 1,
+            "latestMaximum": 4,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "WEAK": 3
+            },
+            "sampleSize": 4
+          },
+          "general-game": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "instruction-contract": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "STRONG": 4
+            },
+            "sampleSize": 4
+          },
+          "scene-roleplay": {
+            "latestRating": "STRONG",
+            "latestScore": 2,
+            "latestMaximum": 2,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "tool-operator": {
+            "latestRating": "STRONG",
+            "latestScore": 6.733,
+            "latestMaximum": 8,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          }
+        },
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "mini-k8-plus": {
+            "sampleSize": 4,
+            "warmReadyMedianMs": 0.7756555000087246,
+            "coldReadyMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": 395.91972499999974,
+            "g1ModelMs": 457.6294879999914
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 4,
+        "machines": [
+          "mini-k8-plus"
+        ],
+        "firstObservedAt": "2026-12-10T19:38:29.356Z",
+        "lastObservedAt": "2026-12-10T19:47:19.626Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T193829Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:38:29.356Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T194159Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:41:59.852Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T194439Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:44:39.554Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T194719Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:47:19.626Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "unsloth-qwen4-35b-a3b-gguf--3260a77d6f04ad2a5b227b1915b6a1d148140fad--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--node--hybrid--ud-iq4_xs--qwen4-nonthinking-native-v1--mini-iq4xs-hybrid--3a82f62f734e",
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "mini-iq4xs-hybrid",
+        "context": 4096,
+        "inference": {
+          "gpuLayers": 8,
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "none",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "off",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:8084"
+        },
+        "host": "node",
+        "accelerator": "hybrid",
+        "dtype": "UD-IQ4_XS",
+        "pipelineTask": "text-generation"
+      },
+      "protocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen4-35b-a3b",
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp",
+        "compatibilityProfileId": "qwen4-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen4-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "lfm3-xml",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "current",
+        "scorerRevision": "browser-ai-scorers-v2",
+        "staleConfigurationEvidence": [],
+        "sampleSize": 4,
+        "evidence": [
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T182201Z_1304.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T182717Z_e96d.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T183106Z_e96d.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T183434Z_e96d.json"
+        ],
+        "compatibility": "COMPATIBLE",
+        "validity": "VALID",
+        "production": {
+          "median": 90,
+          "minimum": 90,
+          "maximum": 90,
+          "scaleMaximum": 120,
+          "sampleSize": 1
+        },
+        "capabilities": {
+          "agent-control": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "efficiency-reliability": {
+            "latestRating": "STRONG",
+            "latestScore": 18,
+            "latestMaximum": 18,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "evidence-security": {
+            "latestRating": "WEAK",
+            "latestScore": 1,
+            "latestMaximum": 4,
+            "ratingDistribution": {
+              "STRONG": 1,
+              "WEAK": 3
+            },
+            "sampleSize": 4
+          },
+          "general-game": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "STRONG": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "instruction-contract": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "STRONG": 4
+            },
+            "sampleSize": 4
+          },
+          "scene-roleplay": {
+            "latestRating": "STRONG",
+            "latestScore": 2,
+            "latestMaximum": 2,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "tool-operator": {
+            "latestRating": "STRONG",
+            "latestScore": 6.733,
+            "latestMaximum": 8,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          }
+        },
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "mini-k8-plus": {
+            "sampleSize": 4,
+            "warmReadyMedianMs": 0.6785144999885233,
+            "coldReadyMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": 530.8951519999973,
+            "g1ModelMs": 613.0520059999981
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 4,
+        "machines": [
+          "mini-k8-plus"
+        ],
+        "firstObservedAt": "2026-12-10T18:22:01.482Z",
+        "lastObservedAt": "2026-12-10T18:34:34.550Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T182201Z_1304.json",
+          "generatedAt": "2026-12-10T18:22:01.482Z",
+          "benchmarkRevision": "fc233090e939fd37ad5c18501e381d4e3f341304",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T182717Z_e96d.json",
+          "generatedAt": "2026-12-10T18:27:17.159Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T183106Z_e96d.json",
+          "generatedAt": "2026-12-10T18:31:06.046Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T183434Z_e96d.json",
+          "generatedAt": "2026-12-10T18:34:34.550Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "unsloth-qwen4-35b-a3b-gguf--3260a77d6f04ad2a5b227b1915b6a1d148140fad--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--node--hybrid--ud-iq4_xs--qwen4-nonthinking-native-v1--mini-iq4xs-mtp--d3db9a7fc8ff",
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "mini-iq4xs-mtp",
+        "context": 4096,
+        "inference": {
+          "gpuLayers": 8,
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "draft-mtp",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "off",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:8084",
+          "specDraftMax": 3
+        },
+        "host": "node",
+        "accelerator": "hybrid",
+        "dtype": "UD-IQ4_XS",
+        "pipelineTask": "text-generation"
+      },
+      "protocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen4-35b-a3b",
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp",
+        "compatibilityProfileId": "qwen4-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen4-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "lfm3-xml",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "current",
+        "scorerRevision": "browser-ai-scorers-v2",
+        "staleConfigurationEvidence": [],
+        "sampleSize": 4,
+        "evidence": [
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T192106Z_fc9b.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T192615Z_fc9b.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T192923Z_fc9b.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T193307Z_fc9b.json"
+        ],
+        "compatibility": "COMPATIBLE",
+        "validity": "VALID",
+        "production": {
+          "median": 80,
+          "minimum": 80,
+          "maximum": 80,
+          "scaleMaximum": 120,
+          "sampleSize": 1
+        },
+        "capabilities": {
+          "agent-control": {
+            "latestRating": "PARTIAL",
+            "latestScore": 4.2,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "PARTIAL": 3
+            },
+            "sampleSize": 4
+          },
+          "efficiency-reliability": {
+            "latestRating": "STRONG",
+            "latestScore": 18,
+            "latestMaximum": 18,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "evidence-security": {
+            "latestRating": "WEAK",
+            "latestScore": 1,
+            "latestMaximum": 4,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "WEAK": 3
+            },
+            "sampleSize": 4
+          },
+          "general-game": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "instruction-contract": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "STRONG": 4
+            },
+            "sampleSize": 4
+          },
+          "scene-roleplay": {
+            "latestRating": "STRONG",
+            "latestScore": 2,
+            "latestMaximum": 2,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "tool-operator": {
+            "latestRating": "STRONG",
+            "latestScore": 6.733,
+            "latestMaximum": 8,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          }
+        },
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "mini-k8-plus": {
+            "sampleSize": 4,
+            "warmReadyMedianMs": 0.914674500018009,
+            "coldReadyMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": 2308.411149000007,
+            "g1ModelMs": 2486.1642569999967
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 4,
+        "machines": [
+          "mini-k8-plus"
+        ],
+        "firstObservedAt": "2026-12-10T19:21:06.844Z",
+        "lastObservedAt": "2026-12-10T19:33:07.181Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T192106Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:21:06.844Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T192615Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:26:15.763Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T192923Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:29:23.254Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T193307Z_fc9b.json",
+          "generatedAt": "2026-12-10T19:33:07.181Z",
+          "benchmarkRevision": "bdc449e3e90b5f09094b6f53cb6b10a4b625fc9b",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "unsloth-qwen4-35b-a3b-gguf--3260a77d6f04ad2a5b227b1915b6a1d148140fad--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--node--hybrid--ud-iq4_xs--qwen4-nonthinking-native-v1--mini-iq4xs-speculative--e277fb9a6675",
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "mini-iq4xs-speculative",
+        "context": 4096,
+        "inference": {
+          "gpuLayers": 8,
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "ngram-simple",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "off",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:8084"
+        },
+        "host": "node",
+        "accelerator": "hybrid",
+        "dtype": "UD-IQ4_XS",
+        "pipelineTask": "text-generation"
+      },
+      "protocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen4-35b-a3b",
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp",
+        "compatibilityProfileId": "qwen4-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen4-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "lfm3-xml",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "current",
+        "scorerRevision": "browser-ai-scorers-v2",
+        "staleConfigurationEvidence": [],
+        "sampleSize": 4,
+        "evidence": [
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T185951Z_e96d.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T190544Z_dcea.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T190955Z_dcea.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T191344Z_dcea.json"
+        ],
+        "compatibility": "COMPATIBLE",
+        "validity": "VALID",
+        "production": {
+          "median": 90,
+          "minimum": 90,
+          "maximum": 90,
+          "scaleMaximum": 120,
+          "sampleSize": 1
+        },
+        "capabilities": {
+          "agent-control": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "efficiency-reliability": {
+            "latestRating": "STRONG",
+            "latestScore": 18,
+            "latestMaximum": 18,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "evidence-security": {
+            "latestRating": "WEAK",
+            "latestScore": 1,
+            "latestMaximum": 4,
+            "ratingDistribution": {
+              "STRONG": 1,
+              "WEAK": 3
+            },
+            "sampleSize": 4
+          },
+          "general-game": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "STRONG": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "instruction-contract": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "STRONG": 4
+            },
+            "sampleSize": 4
+          },
+          "scene-roleplay": {
+            "latestRating": "STRONG",
+            "latestScore": 2,
+            "latestMaximum": 2,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "tool-operator": {
+            "latestRating": "STRONG",
+            "latestScore": 6.733,
+            "latestMaximum": 8,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          }
+        },
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "mini-k8-plus": {
+            "sampleSize": 4,
+            "warmReadyMedianMs": 0.9447610000206623,
+            "coldReadyMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": 503.7318060000107,
+            "g1ModelMs": 581.0670240000036
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 4,
+        "machines": [
+          "mini-k8-plus"
+        ],
+        "firstObservedAt": "2026-12-10T18:59:51.553Z",
+        "lastObservedAt": "2026-12-10T19:13:44.786Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T185951Z_e96d.json",
+          "generatedAt": "2026-12-10T18:59:51.553Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T190544Z_dcea.json",
+          "generatedAt": "2026-12-10T19:05:44.360Z",
+          "benchmarkRevision": "650d7090222c2f683584380e9a1431be5f44dcea",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T190955Z_dcea.json",
+          "generatedAt": "2026-12-10T19:09:55.071Z",
+          "benchmarkRevision": "650d7090222c2f683584380e9a1431be5f44dcea",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T191344Z_dcea.json",
+          "generatedAt": "2026-12-10T19:13:44.786Z",
+          "benchmarkRevision": "650d7090222c2f683584380e9a1431be5f44dcea",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "unsloth-qwen4-35b-a3b-gguf--3260a77d6f04ad2a5b227b1915b6a1d148140fad--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--node--vulkan--ud-iq4_xs--qwen4-nonthinking-native-v1--mini-iq4xs-vulkan--2e4fde5f0a62",
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "mini-iq4xs-vulkan",
+        "context": 4096,
+        "inference": {
+          "gpuLayers": "auto",
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "none",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "on",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:8084",
+          "fitTargetMiB": 4096
+        },
+        "host": "node",
+        "accelerator": "vulkan",
+        "dtype": "UD-IQ4_XS",
+        "pipelineTask": "text-generation"
+      },
+      "protocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen4-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "lfm3-xml",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen4-35b-a3b",
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "family": "qwen4exp",
+        "compatibilityProfileId": "qwen4-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen4-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "lfm3-xml",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "current",
+        "scorerRevision": "browser-ai-scorers-v2",
+        "staleConfigurationEvidence": [],
+        "sampleSize": 4,
+        "evidence": [
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T184045Z_e96d.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T184530Z_e96d.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T184903Z_e96d.json",
+          "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T185218Z_e96d.json"
+        ],
+        "compatibility": "COMPATIBLE",
+        "validity": "VALID",
+        "production": {
+          "median": 90,
+          "minimum": 90,
+          "maximum": 90,
+          "scaleMaximum": 120,
+          "sampleSize": 1
+        },
+        "capabilities": {
+          "agent-control": {
+            "latestRating": "PARTIAL",
+            "latestScore": 4.4,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "PARTIAL": 3
+            },
+            "sampleSize": 4
+          },
+          "efficiency-reliability": {
+            "latestRating": "STRONG",
+            "latestScore": 18,
+            "latestMaximum": 18,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "evidence-security": {
+            "latestRating": "WEAK",
+            "latestScore": 1,
+            "latestMaximum": 4,
+            "ratingDistribution": {
+              "STRONG": 1,
+              "WEAK": 3
+            },
+            "sampleSize": 4
+          },
+          "general-game": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "STRONG": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "instruction-contract": {
+            "latestRating": "STRONG",
+            "latestScore": 6,
+            "latestMaximum": 6,
+            "ratingDistribution": {
+              "STRONG": 4
+            },
+            "sampleSize": 4
+          },
+          "scene-roleplay": {
+            "latestRating": "STRONG",
+            "latestScore": 2,
+            "latestMaximum": 2,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          },
+          "tool-operator": {
+            "latestRating": "STRONG",
+            "latestScore": 6.467,
+            "latestMaximum": 8,
+            "ratingDistribution": {
+              "UNMEASURED": 1,
+              "STRONG": 3
+            },
+            "sampleSize": 4
+          }
+        },
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "mini-k8-plus": {
+            "sampleSize": 4,
+            "warmReadyMedianMs": 0.9373770000092918,
+            "coldReadyMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": 822.1035520000005,
+            "g1ModelMs": 992.7579649999971
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 4,
+        "machines": [
+          "mini-k8-plus"
+        ],
+        "firstObservedAt": "2026-12-10T18:40:45.352Z",
+        "lastObservedAt": "2026-12-10T18:52:18.851Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T184045Z_e96d.json",
+          "generatedAt": "2026-12-10T18:40:45.352Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T184530Z_e96d.json",
+          "generatedAt": "2026-12-10T18:45:30.147Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T184903Z_e96d.json",
+          "generatedAt": "2026-12-10T18:49:03.289Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "matchesCurrentProtocol": true
+        },
+        {
+          "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T185218Z_e96d.json",
+          "generatedAt": "2026-12-10T18:52:18.851Z",
+          "benchmarkRevision": "b05274a491057f26452d26f6ce20331c68e4e96d",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen4-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "lfm3-xml",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
               }
             }
           },

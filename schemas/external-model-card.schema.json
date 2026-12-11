@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Browser Model Lab external model card v4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "candidate"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 4
+    },
+    "default": {
+      "type": "boolean"
+    },
+    "runOrder": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "modelId",
+        "revision",
+        "backend",
+        "dtype",
+        "pipelineTask",
+        "family",
+        "adapterId",
+        "compatibilityProfileId",
+        "template",
+        "structuredOutput",
+        "compatibilityProfile"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "backend": {
+          "enum": [
+            "cpu",
+            "vulkan",
+            "hybrid"
+          ]
+        },
+        "dtype": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+        },
+        "pipelineTask": {
+          "enum": [
+            "text-generation",
+            "direct-model"
+          ]
+        },
+        "family": {
+          "type": "string"
+        },
+        "adapterId": {
+          "const": "declarative-v1"
+        },
+        "compatibilityProfileId": {
+          "type": "string"
+        },
+        "approximateArtifactBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "enableThinking": {
+              "type": "boolean"
+            }
+          }
+        },
+        "structuredOutput": {
+          "enum": [
+            "native",
+            "json-fallback",
+            "unsupported"
+          ]
+        },
+        "compatibilityProfile": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

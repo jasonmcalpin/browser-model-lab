@@ -51,6 +51,7 @@ function planArguments(job, p, machine, visionCases, sourceRevision) {
   if (job.runtime === "browser" && p.execution.mode === "headful") options.push("--headful");
   if (job.suite !== "production" && job.suite !== "vision") options.push("--budget", String(job.parameters.maxNewTokens ?? 256));
   if (job.suite === "vision") options.push("--vision-cases", JSON.stringify(visionCases));
+  if (p.execution.runtimeConfig) options.push("--runtime-config", p.execution.runtimeConfig);
   if (p.output.directory) options.push("--output-dir", p.output.directory);
   if (job.runtime === "browser") {
     if (p.execution.timeoutMs !== undefined) options.push("--timeout-ms", String(p.execution.timeoutMs));
@@ -107,7 +108,8 @@ async function main() {
     }, null, 2) + "\n");
   }
   const catalogArgs = ["scripts/export-model-capability-catalog.mjs", "--source-revision", sourceRevision,
-    "--cards-dir", plan.cardsDir, "--runs-dir", plan.output.directory ?? "docs/benchmarks/runs"];
+    "--cards-dir", plan.execution.runtimeConfig ? "testing" : plan.cardsDir, "--runs-dir", plan.output.directory ?? "docs/benchmarks/runs"];
+  if (plan.execution.runtimeConfig) catalogArgs.push("--additional-cards-dir", plan.cardsDir);
   const catalogExit = await runProcess("node", catalogArgs);
   if (catalogExit !== 0 || results.some(result => result.exitCode !== 0)) process.exitCode = 1;
   process.stdout.write(`Plan complete: ${results.filter(x => x.exitCode === 0).length}/${results.length} successful jobs.\n`);

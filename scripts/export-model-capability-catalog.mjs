@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v1";
+const GENERATOR_VERSION = "model-runtime-catalog-v2";
 
 function median(values) {
   if (!values.length) return null;
@@ -25,6 +26,7 @@ function hostFromArtifact(artifact) {
 }
 
 function engineFromArtifact(artifact) {
+  if (artifact.environment?.externalRuntime) return { name: artifact.environment.externalRuntime.engine, version: artifact.environment.externalRuntime.engineVersion };
   if (artifact.environment?.transformersJs) return {
     name: "transformers-js",
     version: artifact.environment.transformersJs,
@@ -40,9 +42,11 @@ export function executionProfileIdentity(artifact, candidate) {
   const modelId = candidate.modelId;
   const revision = candidate.revision ?? "unknown";
   const dtype = candidate.dtype ?? "unknown";
+  const external = artifact.environment?.externalRuntime;
   const id = [
     slug(modelId), slug(revision), slug(engine.name), slug(engine.version ?? "unknown"),
     host, slug(accelerator), slug(dtype), slug(protocol),
+    ...(external ? [slug(external.configurationId), createHash("sha256").update(JSON.stringify(stable({ context: external.context, inference: external.inference }))).digest("hex").slice(0, 12)] : []),
   ].join("--");
   return {
     id,
@@ -50,6 +54,7 @@ export function executionProfileIdentity(artifact, candidate) {
     execution: {
       engine: engine.name,
       engineVersion: engine.version,
+      ...(external ? { configurationId: external.configurationId, context: external.context, inference: external.inference } : {}),
       host,
       accelerator,
       dtype,
@@ -205,7 +210,16 @@ function summarizeCurrent(observations, declaredProtocol) {
 }
 
 export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generatedAt = new Date().toISOString(),
-  sourceRevision = null } = {}) {
+  sourceRevision = null, evidenceExclusions = [] } = {}) {
+  const exclusions = new Map();
+  for (const entry of evidenceExclusions) {
+    if (!entry || typeof entry.artifact !== "string" || !entry.artifact.startsWith("docs/benchmarks/runs/")
+      || !["ADAPTER_FAILURE", "HARNESS_FAILURE", "RESOURCE_FAILURE"].includes(entry.classification)
+      || typeof entry.reason !== "string" || !entry.reason.trim() || exclusions.has(entry.artifact))
+      throw new Error("Invalid or duplicate evidence exclusion");
+    exclusions.set(entry.artifact, entry);
+  }
+  const excludedEvidence = artifacts.filter(entry => exclusions.has(entry.ref)).map(entry => exclusions.get(entry.ref));
   const declarations = new Map(cards.map((card) => {
     const candidate = card.candidate ?? card;
     return [candidate.id, {
@@ -220,6 +234,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
   const groups = new Map();
   for (const { artifact, ref } of artifacts) {
+    if (exclusions.has(ref)) continue;
     if (!artifact || !Array.isArray(artifact.candidates)) continue;
     for (const candidate of artifact.candidates) {
       const identity = executionProfileIdentity(artifact, candidate);
@@ -272,6 +287,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
     generatedAt,
     generatorVersion: GENERATOR_VERSION,
     sourceRevision,
+    excludedEvidence,
     profiles,
     declaredModelsWithoutEvidence: [...declarations.values()].filter((declared) =>
       !profiles.some((profile) => profile.model.modelId === declared.modelId && profile.model.revision === declared.revision)),
@@ -280,6 +296,15 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, "utf8"));
+}
+
+function loadEvidenceExclusions(root) {
+  const filename = path.join(root, "catalog/evidence-exclusions.json");
+  if (!existsSync(filename)) return [];
+  const document = readJson(filename);
+  if (document.schemaVersion !== 1 || !Array.isArray(document.exclusions))
+    throw new Error("Invalid evidence-exclusions document");
+  return document.exclusions;
 }
 
 function loadCards(root, directory) {
@@ -312,9 +337,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   const sourceRevision = arg(args, "--source-revision", null);
   try {
     const catalog = buildModelRuntimeCatalog({
-      cards: loadCards(root, cardsDir),
+      cards: [...loadCards(root, cardsDir), ...loadCards(root, arg(args, "--additional-cards-dir", ".artifacts/no-additional-cards"))],
       artifacts: loadArtifacts(root, runsDir),
       sourceRevision,
+      evidenceExclusions: loadEvidenceExclusions(root),
     });
     const destination = path.resolve(root, output);
     mkdirSync(path.dirname(destination), { recursive: true });

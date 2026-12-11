@@ -49,8 +49,10 @@ export function validateEvaluationPlan(value) {
   if (typeof p.cardsDir !== "string" || !p.cardsDir.trim() || path.isAbsolute(p.cardsDir)
     || p.cardsDir.split(/[\\/]/).includes("..")) fail("cardsDir must be repository relative.");
   const exec = object(p.execution, "execution");
-  onlyKeys(exec, ["runtime", "mode", "cache", "trials", "maxJobs", "machine", "timeoutMs", "profileDir", "port"], "execution");
+  onlyKeys(exec, ["runtime", "mode", "cache", "trials", "maxJobs", "machine", "timeoutMs", "profileDir", "port", "runtimeConfig"], "execution");
   uniqueStrings(exec.runtime, "execution.runtime", RUNTIMES);
+  if (exec.runtimeConfig !== undefined && (typeof exec.runtimeConfig !== "string" || !safeFixturePath(exec.runtimeConfig) || exec.runtime.some(x => x !== "node")))
+    fail("execution.runtimeConfig requires a repository-relative JSON file and node-only execution");
   if (!MODES.has(exec.mode)) fail("execution.mode must be headless or headful.");
   if (!["reuse", "cold"].includes(exec.cache)) fail("execution.cache must be reuse or cold.");
   integer(exec.trials, 1, 20, "execution.trials");

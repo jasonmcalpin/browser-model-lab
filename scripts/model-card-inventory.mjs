@@ -20,7 +20,7 @@ export function loadModelCardInventory(root, directory = "testing") {
   if (!files.length) throw new Error(`No model cards found in ${directory}.`);
   const cards = files.map(({ path: source, value: card }) => {
     rejectExecutableContent(card, source);
-    if (card?.schemaVersion !== 3 || !card.candidate || typeof card.candidate.id !== "string" || !card.candidate.id || !card.candidate.compatibilityProfile)
+    if (![3, 4].includes(card?.schemaVersion) || !card.candidate || typeof card.candidate.id !== "string" || !card.candidate.id || !card.candidate.compatibilityProfile)
       throw new Error(`Invalid model card contract: ${source}`);
     if (card.default !== undefined && typeof card.default !== "boolean") throw new Error(`Invalid default flag: ${source}`);
     if (card.runOrder !== undefined && (!Number.isInteger(card.runOrder) || card.runOrder < 0)) throw new Error(`Invalid runOrder: ${source}`);

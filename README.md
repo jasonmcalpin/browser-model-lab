@@ -140,11 +140,11 @@ Successful benchmark CLI runs refresh the catalog automatically. Repeated runs u
 
 See [capability catalog contract](docs/CAPABILITY-CATALOG.md).
 
-## Planned external runtime support
+## External runtime support
 
-The existing Transformers.js/WebGPU paths remain the current implemented runtimes. Future adapters for Ollama, llama.cpp, OpenAI-compatible endpoints, and other engines should produce the same canonical evidence and materialize additional execution profiles rather than creating parallel catalogs.
+The Node runner supports explicitly configured loopback llama.cpp text endpoints through ArcanAI’s OpenAI-compatible plugin. See [local llama.cpp evaluation](docs/EXTERNAL-LLAMA-CPP.md) for external cards, runtime profiles, plans, evidence and limitations. Browser and Node Transformers.js remain the defaults.
 
-See [runtime adapter contract](docs/RUNTIME-ADAPTER-CONTRACT.md).
+Broader adapters remain governed by the [runtime adapter contract](docs/RUNTIME-ADAPTER-CONTRACT.md).
 
 ## Engineering guidance
 
