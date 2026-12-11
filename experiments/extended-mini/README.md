@@ -43,3 +43,41 @@ loading telemetry without modifying it. The existing `summarize-host.py` and
 The comparison report documents source revisions, scoring corrections, measurement
 coverage and shared-host contention. New raw evidence uses exclusive publication;
 use unique evidence directories rather than overwriting a previous run.
+
+
+## Reproduce the retained projections without inference
+
+Run from the repository root. The scoring source is the committed implementation
+`bb8d92d0160a56b0c70b98be12d6db68d13a5a29`. Existing derived files are verified,
+not overwritten. They reuse their original recorded rescore timestamp.
+
+```sh
+python3 - <<'PYTHON'
+import json, subprocess
+from pathlib import Path
+out = Path('docs/benchmarks/verification/extended-mini-2026-12-11')
+sources = [entry['artifact'] for entry in json.loads((out/'inference-artifact-hashes.json').read_text())['files']]
+subprocess.run(['node', 'scripts/rescore-browser-ai-benchmark.mjs', '--advanced', '--verify', *sources], check=True)
+PYTHON
+python3 experiments/mini-comparison/index-evidence.py \
+  --output-directory docs/benchmarks/verification/extended-mini-2026-12-11 \
+  --evaluation-revision batch-evidence-v4 --scorer-revision browser-ai-scorers-v4 \
+  --planned-jobs 23 --planned-extended 15
+python3 experiments/mini-comparison/summarize-host.py \
+  docs/benchmarks/verification/extended-mini-2026-12-11/matrix
+python3 experiments/mini-comparison/summarize-host.py \
+  docs/benchmarks/verification/extended-mini-2026-12-11/matrix-extended
+python3 experiments/extended-mini/report.py
+node scripts/export-model-capability-catalog.mjs \
+  --additional-cards-dir experiments/extended-mini/qwen3-4b \
+  --additional-cards-dir experiments/extended-mini/qwen3-8b \
+  --additional-cards-dir experiments/extended-mini/qwen4-hybrid \
+  --additional-cards-dir experiments/extended-mini/qwen4-thinking \
+  --source-revision bb8d92d0160a56b0c70b98be12d6db68d13a5a29
+```
+
+`historical-hashes.json` and `inference-artifact-hashes.json` freeze the original
+raw file bytes. `catalog-reproducibility.json` records two identical generator
+outputs. Generated indexes, tables and catalog can be reproduced; historical and
+original inference artifacts must not be rewritten. The `inference-index-v3.json`
+is a separate projection of original scoring, not 23 additional inference jobs.

@@ -108,7 +108,7 @@ The remaining architectural decision is the trusted deployment-attestation sourc
 
 ## Extended qualification successor
 
-`batch-evidence-v4` and `browser-ai-scorers-v3` extend the corrected receipt-history
+`batch-evidence-v4` and scorer v3 at collection (v4 after deterministic rescoring) extend the corrected receipt-history
 contract with native batches, per-call grants/schema validation/action accounting,
 partial evidence and independent capability discovery. The B2 supported-record
 predicate is explicit (fixture revision 2); B6 accepts demonstrably equivalent
@@ -123,3 +123,12 @@ The generated catalog distinguishes purpose, fixture selection, context, output
 budget, execution/scorer revisions and measurement method. Partial or discovery
 observations cannot grant complete qualifications. Observed endpoint metadata and
 operator command-line checks do not become independent deployment attestation.
+
+Scorer v4 additionally accepts the observed equivalent “no commissioning date has
+been established” wording and explicitly enforces diagnostic call counts. It never
+accepts a token-limited prefix without a terminal reply as completed evidence.
+Original v3 artifacts remain immutable; source-digest-linked derived artifacts
+contain current scoring and retain execution evidence. Catalog v5 marks those
+original scoring projections superseded and distinguishes historical contracts.
+See [the completed extended Mini report](benchmarks/extended-qwen-mini-2026-12-11.md)
+for all 15 extended conditions and eight baseline/discovery repairs.

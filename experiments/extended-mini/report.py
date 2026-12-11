@@ -32,9 +32,28 @@ for row in rows:
     key=(row['candidateId'],case);value=(int(budget),row['settings'].get('allocatedContextTokens'))
     if key not in minimum or value[0]<minimum[key][0]:minimum[key]=value
 for (model,case),(budget,context) in sorted(minimum.items()):lines.append(f'| {model} | {case} | {budget} | {context} |')
-lines+=['','## Host observations','', 'RSS includes resident file mappings; host available memory can reclaim file cache. Swap values are host totals and include the starting baseline. Sensors and raw samples remain retained.','', '| Configuration/context | Peak sampled RSS GiB | Kernel high water GiB | Minimum available GiB | Maximum host swap GiB | Maximum sensor °C |','| --- | ---: | ---: | ---: | ---: | ---: |']
+lines+=['','## Host observations','', 'RSS includes resident file mappings; host available memory can reclaim file cache. Swap values are host totals and include the starting baseline. Sensors and raw samples remain retained.','', '| Configuration/context | Peak sampled RSS GiB | Kernel high water GiB | Minimum available GiB | Maximum host swap GiB | Process swap GiB | CPU / GPU °C |','| --- | ---: | ---: | ---: | ---: | ---: | --- |']
 for key,h in sorted(host.items()):
- values=[h['peakSampledRssBytes']/2**30,h['maximumObservedVmHwmBytes']/2**30,h['minimumAvailableBytes']/2**30,h['swapBytes']['maximum']/2**30,max(h['peakTemperatureMilliCelsiusBySensor'].values())/1000]
- lines.append('| '+key+' | '+' | '.join(f'{v:.2f}' for v in values)+' |')
+ values=[h['peakSampledRssBytes']/2**30,h['maximumObservedVmHwmBytes']/2**30,h['minimumAvailableBytes']/2**30,h['swapBytes']['maximum']/2**30,h.get('peakSampledProcessSwapBytes',0)/2**30]
+ lines.append('| '+key+' | '+' | '.join(f'{v:.2f}' for v in values)+f" | {h['peakTemperatureMilliCelsiusBySensor'].get('/sys/class/hwmon/hwmon3/temp1_input',0)/1000:.2f} / {h['peakTemperatureMilliCelsiusBySensor'].get('/sys/class/hwmon/hwmon2/temp1_input',0)/1000:.2f} |")
+lines+=['','## First observed events','', 'Median request-relative milliseconds among events actually exposed by the provider. Tool events may be buffered; missing event classes remain unavailable.','', '| Model | Budget | First reasoning ms | First visible ms | First tool ms |','| --- | ---: | ---: | ---: | ---: |']
+for row in sorted(rows,key=lambda r:(r['candidateId'],r['purpose'],min(map(int,r['advanced'])))):
+ m=row['scoredGenerationStatistics']['measurements']
+ lines.append(f"| {row['candidateId']} ({row['purpose']}) | {','.join(row['advanced'])} | {med(m,'firstReasoningMs')} | {med(m,'firstVisibleMs')} | {med(m,'firstToolCallMs')} |")
+lines+=['','## Operational duration','', 'Plan wall time includes all its listed budgets, gates, diagnostics, warm-up and runner overhead. Launch-to-health readiness uses warm filesystem caches and is not isolated cold weight loading.','', '| Configuration | Launch-to-health seconds | Plan | Budgets | Evaluation wall seconds |','| --- | ---: | --- | --- | ---: |']
+for folder in ['matrix','matrix-extended']:
+ operations=json.loads((OUT/folder/'operations.json').read_text())
+ for config in operations['configurations']:
+  entries=config.get('plans',[])
+  if not entries and folder=='matrix':entries=[{'plan':'extended-qwen4-thinking-ctx4096-repair'}]
+  for entry in entries:
+   results=json.loads((ROOT/'docs/benchmarks/plans'/f"{entry['plan']}-results.json").read_text())
+   budgets=[job['parameters']['maxNewTokens'] for job in results['jobs']]
+   wall=entry.get('wallSeconds',sum(result['durationMs'] for result in results['results'])/1000)
+   lines.append(f"| {config.get('label',config['key'])} | {config.get('launchToReadySeconds',0):.2f} | {entry['plan']} | {','.join(map(str,budgets))} | {wall:.2f} |")
+lines+=['','## Host storage and paging','', 'Whole-device and host paging counter differences between retained first/last samples. Includes production and other host activity; not exclusive per-model SSD traffic. Process I/O counters remain in host-summary.json.','', '| Configuration | SSD read GiB | SSD written GiB | SSD I/O seconds | Swap in MiB | Swap out MiB |','| --- | ---: | ---: | ---: | ---: | ---: |']
+for key,h in sorted(host.items()):
+ disk=h.get('hostSsdActivity');swap=h.get('hostSwapActivityBytes')
+ if disk and swap:lines.append(f"| {key} | {disk['readBytes']/2**30:.2f} | {disk['writtenBytes']/2**30:.2f} | {disk['ioMilliseconds']/1000:.2f} | {swap['pswpin']/2**20:.2f} | {swap['pswpout']/2**20:.2f} |")
 (OUT/'comparison-tables.md').write_text('\n'.join(lines)+'\n')
 print(f'Rendered {len(rows)} recorded attempts; {len(minimum)} observed case minima.')
