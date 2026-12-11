@@ -1,4 +1,4 @@
-import type { BrowserModelCandidate, ModelInvocation, VisionInvocation, GenerationSettings } from "./types";
+import type { BrowserModelCandidate, ModelMessage, ModelInvocation, VisionInvocation, GenerationSettings } from "./types";
 
 /**
  * Versioned migration boundary for BML v3 cards.
@@ -75,4 +75,13 @@ export function arcanaiCardForVisionInvocation(candidate: BrowserModelCandidate,
       ...generationOptions(invocation.settings)
     }
   };
+}
+
+/** Canonical host history maps by fields; preparation owns positions and cardinality. */
+export function arcanaiMessages(messages: readonly ModelMessage[]): import("arcanai").Message[] {
+  return messages.map(message => ({ role: message.role, content: message.content,
+    ...(message.toolCalls ? { toolCalls: structuredClone(message.toolCalls) } : {}),
+    ...(message.toolCallId ? { toolCallId: message.toolCallId } : {}),
+    ...(message.name ? { toolName: message.name } : {}),
+  }));
 }

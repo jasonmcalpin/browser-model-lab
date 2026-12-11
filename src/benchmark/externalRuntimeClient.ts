@@ -1,5 +1,8 @@
 import { createArcanAI, type GenerateResult, type Message } from "arcanai";
-import { openAICompatiblePlugin } from "arcanai/plugins/openai-compatible";
+import defaults from "./fixtures/external-runtime-defaults.json";
+import evaluationPolicy from "./evaluationPolicy";
+import { externalRuntimeRegistrations } from "./externalRuntimeRegistration";
+import { arcanaiMessages } from "./arcanaiCardBridge";
 import { buildModelInvocation, parseAdapterOutput } from "./modelAdapters";
 import type { BenchmarkRuntimeClient } from "./runtimeClient";
 import type { BrowserModelCandidate, CanonicalGenerationRequest, ExternalRuntimeConfig,
@@ -7,47 +10,109 @@ import type { BrowserModelCandidate, CanonicalGenerationRequest, ExternalRuntime
 
 /** Operator-owned endpoint configuration. Cards never select network targets. */
 export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new Error("ADAPTER_FAILURE: runtime profile must be an object");
+  const allowed = new Set(["endpoint", "model", "engine", "engineVersion", "accelerator", "context",
+    "plugin", "inspection", "timeouts", "configurationId", "inference", "hardware", "expectedObserved", "deploymentEvidence"]);
+  for (const key of Object.keys(value)) if (!allowed.has(key))
+    throw new Error(`ADAPTER_FAILURE: unsupported runtime profile field ${key}`);
   const url = new URL(value.endpoint);
   if (url.protocol !== "http:" || url.hostname !== "127.0.0.1" || url.username || url.password
     || url.search || url.hash || url.pathname !== "/v1/")
     throw new Error("ADAPTER_FAILURE: external evaluation requires http://127.0.0.1:<port>/v1/");
-  if (value.engine !== "llama-cpp" || !/^[a-f0-9]{40}$/.test(value.engineVersion)
-    || !["cpu", "vulkan", "hybrid"].includes(value.accelerator) || value.context !== 4096
+  if (!value.engine || !value.engineVersion
+    || !["cpu", "vulkan", "hybrid"].includes(value.accelerator) || (!Number.isSafeInteger(value.context) || value.context <= 0)
     || !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(value.configurationId)
     || !value.model || !value.inference || typeof value.inference !== "object")
     throw new Error("ADAPTER_FAILURE: incomplete external runtime provenance");
+  for (const [field, values] of Object.entries({ inference: value.inference, hardware: value.hardware,
+    expectedObserved: value.expectedObserved })) {
+    if (values === undefined) continue;
+    if (!values || typeof values !== "object" || Array.isArray(values)
+      || Object.values(values).some(entry => !["string", "number", "boolean"].includes(typeof entry)
+        || (typeof entry === "number" && !Number.isFinite(entry))))
+      throw new Error(`ADAPTER_FAILURE: runtime ${field} must contain finite scalar values`);
+  }
+  if (value.deploymentEvidence && (!Array.isArray(value.deploymentEvidence)
+    || value.deploymentEvidence.some(entry => !entry.reference || !entry.description || !/^[a-f0-9]{64}$/.test(entry.digest))))
+    throw new Error("ADAPTER_FAILURE: deployment evidence requires a reference, SHA-256 digest and description");
+  if (!Object.hasOwn(externalRuntimeRegistrations, value.plugin ?? defaults.plugin))
+    throw new Error("ADAPTER_FAILURE: external runtime plugin is not registered");
+  if (value.inspection !== undefined && !["inventory", "llama-cpp"].includes(value.inspection))
+    throw new Error("ADAPTER_FAILURE: unsupported runtime inspection");
+  if (value.timeouts && (Object.keys(value.timeouts).length !== 3
+    || !["discoveryMs", "totalMs", "idleMs"].every(key => Object.hasOwn(value.timeouts!, key))))
+    throw new Error("ADAPTER_FAILURE: runtime timeouts require discoveryMs, totalMs and idleMs");
+  if (value.timeouts && value.timeouts.idleMs > value.timeouts.totalMs)
+    throw new Error("ADAPTER_FAILURE: idle timeout exceeds total timeout");
+  for (const timeout of Object.values(value.timeouts ?? defaults.timeouts))
+    if (!Number.isSafeInteger(timeout) || timeout <= 0 || timeout > 86400000)
+      throw new Error("ADAPTER_FAILURE: invalid runtime timeout");
   return url;
 }
 
 export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   private readonly engine = createArcanAI("off");
+  private readonly plugin: import("arcanai").ModelPlugin;
   private candidate: BrowserModelCandidate | undefined;
   private active: AbortController | undefined;
+  private provenance: import("./types").RuntimeProvenance | undefined;
+  private readonly transport: typeof fetch = (input, init) => fetch(input, { ...init, redirect: "error" });
+  private readonly provenanceHistory: import("./types").RuntimeProvenance[] = [];
+  getProvenanceHistory() { return structuredClone(this.provenanceHistory); }
+  getProvenance() { return this.provenance && structuredClone(this.provenance); }
+  private get registration() { return externalRuntimeRegistrations[this.config.plugin ?? defaults.plugin]!; }
+  private get timeouts() { return this.config.timeouts ?? defaults.timeouts; }
 
   constructor(private readonly config: ExternalRuntimeConfig) {
-    validateExternalRuntime(config);
+    this.config = structuredClone(config);
+    validateExternalRuntime(this.config);
     // Redirects cannot expand the explicitly authorized loopback target.
-    this.engine.register({ id: "external", plugin: openAICompatiblePlugin({
-      baseUrl: config.endpoint,
-      fetch: (input, init) => fetch(input, { ...init, redirect: "error" }),
-    }) });
+    this.plugin = this.registration.create(this.config, this.transport);
+    this.engine.register({ id: "external", plugin: this.plugin });
   }
 
   async initialize(candidate: BrowserModelCandidate): Promise<InitializationMetrics> {
     if (candidate.backend !== this.config.accelerator || candidate.compatibilityProfile.runtime.kind !== "external")
       throw new Error("ADAPTER_FAILURE: candidate and external execution profile disagree");
-    if (candidate.compatibilityProfile.chat.promptPlacement !== "preserve-roles"
-      || candidate.compatibilityProfile.tools.mode !== "native-template")
-      throw new Error("ADAPTER_FAILURE: external execution requires role-preserving native tool profiles");
+    if (this.config.context < evaluationPolicy.requiredContextTokens)
+      throw new Error("ADAPTER_FAILURE: deployment context is insufficient for the evaluation");
+    if (candidate.maxContextTokens !== undefined && this.config.context > candidate.maxContextTokens)
+      throw new Error("ADAPTER_FAILURE: deployment context exceeds advertised model context");
+    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external initialization");
     const started = performance.now();
-    const response = await fetch(new URL("models", this.config.endpoint), {
-      redirect: "error", signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) throw new Error(`RESOURCE_FAILURE: discovery HTTP ${response.status}`);
-    const inventory = await response.json() as { data?: { id: string }[] };
-    if (!inventory.data?.some(model => model.id === this.config.model))
-      throw new Error("RESOURCE_FAILURE: configured model absent from endpoint inventory");
-    this.candidate = candidate;
+    this.candidate = undefined;
+    this.provenance = undefined;
+    const controller = new AbortController();
+    this.active = controller;
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(this.timeouts.discoveryMs)]);
+    let inspection;
+    try { inspection = await this.registration.inspect(this.config, this.transport, signal); }
+    catch (error) { const code = (error as { code?: string }).code ?? "";
+      throw new Error(`${/ADAPTER_FAILURE:/.test(String(error)) || /MISMATCH|INVALID_/.test(code) ? "ADAPTER_FAILURE" : "RESOURCE_FAILURE"}: runtime inspection: ${String(error)}`); }
+    finally { if (this.active === controller) this.active = undefined; }
+    const observed: Record<string, unknown> = { model: inspection.model, ...inspection.attributes };
+    if (observed.context !== undefined && observed.context !== this.config.context)
+      throw new Error("ADAPTER_FAILURE: observed deployment context differs from runtime profile");
+    if (observed.parallel !== undefined && this.config.inference.parallel !== undefined
+      && observed.parallel !== this.config.inference.parallel)
+      throw new Error("ADAPTER_FAILURE: observed deployment parallelism differs from runtime profile");
+    for (const [key, expected] of Object.entries(this.config.expectedObserved ?? {})) {
+      if (!(key in observed)) throw new Error(`ADAPTER_FAILURE: required runtime observation ${key} is unavailable`);
+      if (observed[key] !== expected) throw new Error(`ADAPTER_FAILURE: observed runtime ${key} differs from runtime profile`);
+    }
+    this.provenance = { version: 1, observedAt: new Date().toISOString(), declared: { modelId: candidate.modelId, revision: candidate.revision,
+      quantization: candidate.dtype, engine: this.config.engine, engineVersion: this.config.engineVersion,
+      accelerator: this.config.accelerator, context: this.config.context,
+      inference: this.config.inference, deploymentEvidence: this.config.deploymentEvidence ?? [], hardware: this.config.hardware ?? null }, observed,
+      independentlyVerified: {}, source: inspection.source,
+      unavailable: ["engineVersion", "modelArtifactDigest", "modelRevision", "runtimeBinaryDigest",
+        "accelerator", "gpuOffloading", "reasoningMode", "hardware",
+        ...(observed.quantization === undefined ? ["quantization"] : []),
+        ...(observed.specType === undefined ? ["speculation"] : [])],
+      qualification: observed.context === undefined ? "inventory-only" : "observed-only" };
+    this.provenanceHistory.push(this.provenance);
+    this.candidate = structuredClone(candidate);
     return { readyMs: performance.now() - started, cacheEntriesBefore: [], cacheEntriesAfter: [],
       requestedUrls: [new URL("models", this.config.endpoint).href] };
   }
@@ -58,48 +123,35 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     const candidate = this.candidate;
     const invocation = structuredClone(buildModelInvocation(candidate, request));
     const settings = invocation.settings;
-    if ([settings.topK, settings.minP, settings.repetitionPenalty, settings.presencePenalty].some(value => value !== undefined))
-      throw new Error("ADAPTER_FAILURE: this provider plugin does not support the requested sampling controls");
-    if (request.reasoningOverride !== undefined && request.reasoningOverride !== this.config.inference.thinking)
-      throw new Error("ADAPTER_FAILURE: request reasoning mode differs from server profile");
+    if (!Number.isSafeInteger(settings.maxNewTokens) || settings.maxNewTokens <= 0 || settings.maxNewTokens >= this.config.context)
+      throw new Error("ADAPTER_FAILURE: invalid output allocation for deployment context");
+    const card = this.registration.prepare(this.config, candidate, invocation, request);
     // ArcanAI owns native tool serialization/parsing; BML supplies canonical history.
-    const messages: Message[] = invocation.messages.map(message => ({
-      role: message.role, content: message.content,
-      ...(message.toolCalls ? { toolCalls: message.toolCalls } : {}),
-      ...(message.toolCallId ? { toolCallId: message.toolCallId, toolName: message.name! } : {}),
-    }));
-    // Invocation preparation may project legacy fields away. Native history is
-    // carried from the canonical request at the integration boundary.
-    for (let i = 0; i < messages.length; i++) {
-      const original = request.messages[i];
-      if (original?.toolCalls) messages[i]!.toolCalls = original.toolCalls;
-      if (original?.toolCallId) {
-        messages[i]!.toolCallId = original.toolCallId;
-        messages[i]!.toolName = original.name!;
-      }
-    }
+    const messages: Message[] = arcanaiMessages(invocation.messages);
     const controller = new AbortController();
     this.active = controller;
     const started = performance.now();
     let firstTokenAt: number | undefined;
     let result: GenerateResult | undefined;
     try {
+      const inputTokens = this.registration.countInputTokens
+        ? await this.registration.countInputTokens(this.config, this.transport, {
+          model: card.execution.model, messages, options: card.execution.options ?? {},
+          providerOptions: card.execution.providerOptions ?? {},
+        }, AbortSignal.any([controller.signal, AbortSignal.timeout(this.timeouts.discoveryMs)])) : undefined;
+      if (inputTokens !== undefined && inputTokens + settings.maxNewTokens > this.config.context)
+        throw new Error("ADAPTER_FAILURE: input tokens plus output allocation exceed deployment context");
+      if (inputTokens === undefined) throw new Error("ADAPTER_FAILURE: provider cannot establish input budget before execution");
       for await (const event of this.engine.stream({
-        card: { schemaVersion: "1.0", id: candidate.id, execution: {
-          plugin: "@arcanai/plugin-openai-compatible", instance: "external", model: this.config.model,
-          options: { maxTokens: settings.maxNewTokens,
-            ...(settings.temperature === undefined ? {} : { temperature: settings.temperature }),
-            ...(settings.topP === undefined ? {} : { topP: settings.topP }) },
-          providerOptions: request.tools?.length ? { tools: request.tools.map(tool => ({ type: "function",
-            function: { name: tool.name, description: tool.description, parameters: { ...tool.inputSchema, required: [...tool.inputSchema.required] } } })) } : {},
-        } }, messages, signal: controller.signal, diagnostics: "off", timers: { totalMs: 180000, idleMs: 90000 },
+        card, messages, signal: controller.signal, diagnostics: "off",
+        timers: { totalMs: this.timeouts.totalMs, idleMs: this.timeouts.idleMs },
       })) {
         if (event.type === "text-delta" || event.type === "reasoning-delta" || event.type === "tool-call")
           firstTokenAt ??= performance.now();
         if (event.type === "completed" || event.type === "failed") result = event.result;
       }
       if (!result || result.status !== "success") {
-        const kind = /INVALID_|UNSUPPORTED_/.test(result?.error?.code ?? "") ? "ADAPTER_FAILURE" : "RESOURCE_FAILURE";
+        const kind = /INVALID_|UNSUPPORTED_|MODEL_MISMATCH/.test(result?.error?.code ?? "") ? "ADAPTER_FAILURE" : "RESOURCE_FAILURE";
         throw new Error(`${kind}: ArcanAI ${result?.status ?? "missing-result"} ${result?.error?.code ?? ""}: ${result?.error?.message ?? ""}`);
       }
       const count = result.usage?.outputTokens;
@@ -114,7 +166,15 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
         ? [{ id: `bml-${result.executionId}`, name: parsed.turn.call.tool,
           arguments: parsed.turn.call.args as import("arcanai").JsonRecord }] : [];
       const call = historyCalls[0];
+      const reportedInput = result.usage?.inputTokens;
+      if (reportedInput !== undefined && reportedInput !== inputTokens)
+        throw new Error("ADAPTER_FAILURE: provider input usage disagrees with prepared prompt; possible truncation");
+      if (inputTokens + count > this.config.context)
+        throw new Error("ADAPTER_FAILURE: provider usage exceeds allocated context");
       return { raw, final: parsed.final, invocation, providerResponse: result,
+        contextUsage: { allocated: this.config.context, required: evaluationPolicy.requiredContextTokens,
+          inputTokens, outputAllocation: settings.maxNewTokens, outputTokens: count,
+          totalConsumed: inputTokens + count, counting: "server-tokenizer" },
         ...(call ? { toolHistoryCalls: historyCalls, turn: { type: "tool_call" as const,
           call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn }
           : request.workload === "tool" && result.finishReason === "stop" && parsed.final.trim()
@@ -122,6 +182,10 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
         metrics: { generationMs: elapsed, generatedTokens: count, tokensPerSecond: count / (elapsed / 1000),
           ...(firstTokenAt === undefined ? {} : { firstTokenMs: firstTokenAt - started }),
           termination: result.finishReason === "length" ? "TOKEN_LIMIT" : result.finishReason === "stop" ? "EOS" : "UNKNOWN" } };
+    } catch (error) {
+      if (error instanceof Error && /^(ADAPTER|RESOURCE)_FAILURE:/.test(error.message)) throw error;
+      const code = (error as { code?: string }).code ?? "";
+      throw new Error(`${/INVALID_|UNSUPPORTED_|MISMATCH/.test(code) ? "ADAPTER_FAILURE" : "RESOURCE_FAILURE"}: ${String(error)}`);
     } finally { if (this.active === controller) this.active = undefined; }
   }
 

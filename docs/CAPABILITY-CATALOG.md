@@ -1,3 +1,5 @@
+> Current integrity, configuration and provenance contract: [benchmark integrity correction](BENCHMARK-INTEGRITY.md). Historical examples retain their original evaluation conditions.
+
 # Unified model capability catalog contract
 
 ## Purpose

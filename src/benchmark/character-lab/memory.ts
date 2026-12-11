@@ -1,3 +1,4 @@
+import characterFixture from "../fixtures/character-lab.json";
 import mara from "../fixtures/mara-character.json";
 import type { ModelMessage } from "../types";
 
@@ -30,16 +31,8 @@ export interface CharacterLabSettings {
   readonly memoryStrategy: "rolling" | "full" | "recent" | "none";
   readonly compressionMode: "automatic" | "manual";
 }
-export const DEFAULT_CHARACTER_SETTINGS: CharacterLabSettings = {
-  maxNewTokens: 512,
-  temperature: 0.35,
-  recentPairs: 2,
-  compressAfterPairs: 4,
-  summaryMaxNewTokens: 256,
-  contextWindow: 8192, roleBudget: 768, summaryBudget: 1024,
-  topP: 0.9, topK: 50, minP: 0, repetitionPenalty: 1.1, presencePenalty: 0,
-  sampling: "sample", thinking: "model-default", memoryStrategy: "rolling", compressionMode: "automatic",
-};
+export const DEFAULT_CHARACTER_CANDIDATE_ID = characterFixture.defaultCandidateId;
+export const DEFAULT_CHARACTER_SETTINGS = characterFixture.settings as CharacterLabSettings;
 export const INITIAL_CHARACTER_SESSION: CharacterSession = {
   summary: "", recent: [], transcript: [], compressionCount: 0,
 };

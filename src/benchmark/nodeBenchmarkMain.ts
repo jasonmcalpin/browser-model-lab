@@ -53,9 +53,13 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
   const selectedBudgets = budgets(options.budget);
   const executionPlan = plan(options.test, selectedBudgets);
   const results: CandidateBenchmarkResult[] = [];
-  const clientFactory = (onProgress: (phase: string, detail?: string) => void) =>
-    options.externalRuntime ? new ExternalBenchmarkRuntimeClient(options.externalRuntime)
-      : new NodeBenchmarkRuntimeClient(onProgress, options.executor ?? "arcanai");
+  const externalClients: ExternalBenchmarkRuntimeClient[] = [];
+  const clientFactory = (onProgress: (phase: string, detail?: string) => void) => {
+    if (!options.externalRuntime) return new NodeBenchmarkRuntimeClient(onProgress, options.executor ?? "arcanai");
+    const client = new ExternalBenchmarkRuntimeClient(options.externalRuntime);
+    externalClients.push(client);
+    return client;
+  };
   const userAgent = `node/${process.version} ${process.platform}/${process.arch}`;
 
   for (const candidate of selected) {
@@ -74,6 +78,7 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
     liveWikipediaSmoke = await runLiveWikipediaSmoke(selected[0]!, progress, clientFactory);
 
   return buildBrowserAiBenchmarkArtifact(results, undefined, liveWikipediaSmoke, selectedBudgets, {
+    runtimeProvenance: externalClients.flatMap(client => client.getProvenanceHistory()),
     machine: options.machine,
     benchmarkRevision: options.benchmarkRevision,
     selectedTests: [options.test],

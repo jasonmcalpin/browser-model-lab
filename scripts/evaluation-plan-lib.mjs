@@ -2,8 +2,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const LIMIT = 500;
-const DEFAULT_MATRIX = { maxNewTokens: [256] };
+const DEFAULT_MATRIX = { maxNewTokens: [evaluationPolicy.budgets.reasoning[0]] };
 const SUITES = new Set(["production", "advanced", "character", "t1", "t2", "vision"]);
 const RUNTIMES = new Set(["browser", "node"]);
 const MODES = new Set(["headless", "headful"]);
@@ -111,7 +112,7 @@ export function expandEvaluationPlan(plan, candidateIds) {
         const unsupported = [];
         if (suite === "character") unsupported.push("dedicated character runner not yet implemented");
         if (suite === "vision" && runtime === "node") unsupported.push("node vision qualification is currently unsupported");
-        if (suite === "vision" && "maxNewTokens" in parameters && parameters.maxNewTokens !== 256)
+        if (suite === "vision" && "maxNewTokens" in parameters && parameters.maxNewTokens !== evaluationPolicy.budgets.production)
           unsupported.push("vision response cap belongs to each vision fixture, not the technical token matrix");
         if ("temperature" in parameters) unsupported.push("CLI temperature sweep requires request-scoped suite support");
         if ("memoryStrategy" in parameters) unsupported.push("memory strategy sweep requires character suite support");
@@ -119,10 +120,10 @@ export function expandEvaluationPlan(plan, candidateIds) {
         if (runtime === "node" && p.execution.cache === "cold") unsupported.push("node cold-cache reset unsupported");
         if (p.output.publishCatalog === false) unsupported.push("current benchmark CLIs automatically refresh catalog");
         if (p.output.retainTranscripts === false) unsupported.push("current benchmark artifacts always retain raw transcripts");
-        if (suite === "production" && "maxNewTokens" in parameters && parameters.maxNewTokens !== 256)
+        if (suite === "production" && "maxNewTokens" in parameters && parameters.maxNewTokens !== evaluationPolicy.budgets.production)
           unsupported.push("production suite output cap is fixed at 256; this axis does not change it");
         if (!["production", "character", "vision"].includes(suite) && "maxNewTokens" in parameters
-          && ![256, 512, 768].includes(parameters.maxNewTokens))
+          && !evaluationPolicy.budgets.reasoning.includes(parameters.maxNewTokens))
           unsupported.push("current advanced suite supports 256/512/768 only");
         const job = { model, runtime, suite, parameters, trial, blocked: unsupported };
         jobs.push({ ...job, id: createHash("sha256").update(JSON.stringify(job)).digest("hex").slice(0, 16) });

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BML operator-owned external runtime profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "endpoint",
+    "model",
+    "engine",
+    "engineVersion",
+    "accelerator",
+    "context",
+    "configurationId",
+    "inference"
+  ],
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "pattern": "^http://127\\.0\\.0\\.1(?::[0-9]+)?/v1/$"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accelerator": {
+      "enum": [
+        "cpu",
+        "vulkan",
+        "hybrid"
+      ]
+    },
+    "context": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "configurationId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number"
+        ]
+      }
+    },
+    "plugin": {
+      "enum": [
+        "openai-compatible"
+      ]
+    },
+    "inspection": {
+      "enum": [
+        "inventory",
+        "llama-cpp"
+      ]
+    },
+    "timeouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discoveryMs",
+        "totalMs",
+        "idleMs"
+      ],
+      "properties": {
+        "discoveryMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        },
+        "totalMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        },
+        "idleMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        }
+      }
+    },
+    "expectedObserved": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    },
+    "deploymentEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference",
+          "digest",
+          "description"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

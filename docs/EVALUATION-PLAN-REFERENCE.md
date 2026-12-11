@@ -1,3 +1,5 @@
+> Current integrity, configuration and provenance contract: [benchmark integrity correction](BENCHMARK-INTEGRITY.md). Historical examples retain their original evaluation conditions.
+
 # Evaluation plan field reference (schema v1)
 
 This is the **complete accepted input vocabulary** for the plan validator in `scripts/evaluation-plan-lib.mjs` at this revision. Unknown properties are rejected. A property being accepted by the validator does **not** necessarily mean the current runner can execute it; consult the support table below.

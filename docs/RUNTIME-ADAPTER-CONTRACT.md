@@ -4,7 +4,7 @@
 
 BML retains its current browser/WebGPU benchmark path as the default. The same canonical benchmark definitions, evidence classification, and deterministic scorers must be usable against external inference services without making BML depend on Ollama, llama.cpp, or any consumer's orchestration.
 
-This document specifies the broader adapter contract. A bounded local llama.cpp text integration is implemented through ArcanAI; see [implementation and limitations](EXTERNAL-LLAMA-CPP.md). The broader adapters below remain planned. Existing `benchmark:browser-ai` behavior and schema v3 cards remain unchanged; external cards use version 4 and external evidence uses artifact version 15.
+This document specifies the broader adapter contract. A bounded local llama.cpp text integration is implemented through ArcanAI; see [implementation and limitations](EXTERNAL-LLAMA-CPP.md). The broader adapters below remain planned. Existing `benchmark:browser-ai` behavior and schema v3 cards remain unchanged; external cards use version 4 and new evidence uses artifact version 16 (historical versions 13–15 remain readable).
 
 ## Runtime selection
 

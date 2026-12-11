@@ -6,9 +6,10 @@
   "required": ["schemaVersion", "generatedAt", "generatorVersion", "profiles", "declaredModelsWithoutEvidence"],
   "properties": {
     "schemaVersion": { "const": 1 },
-    "generatedAt": { "type": "string" },
-    "generatorVersion": { "const": "model-runtime-catalog-v1" },
+    "generatedAt": { "type": ["string", "null"] },
+    "generatorVersion": { "enum": ["model-runtime-catalog-v1", "model-runtime-catalog-v2", "model-runtime-catalog-v3"] },
     "sourceRevision": { "type": ["string", "null"] },
+    "excludedEvidence": { "type": "array", "items": { "type": "object" } },
     "profiles": {
       "type": "array",
       "items": {

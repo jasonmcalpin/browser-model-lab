@@ -4,7 +4,7 @@ import { parseBrowserModelCard } from "../modelCards";
 import { BenchmarkWorkerClient } from "../workerClient";
 import type { BrowserModelCandidate, CanonicalGenerationRequest, InitializationMetrics, ModelMessage } from "../types";
 import { acceptCompression, characterMessages, compressionRequest, contextUsage,
-  DEFAULT_CHARACTER_SETTINGS, dueForCompression, INITIAL_CHARACTER_SESSION,
+  DEFAULT_CHARACTER_SETTINGS, DEFAULT_CHARACTER_CANDIDATE_ID, dueForCompression, INITIAL_CHARACTER_SESSION,
   recordCharacterExchange, validateCharacterSettings, type CharacterLabSettings,
   type CharacterSession } from "./memory";
 import { estimateRoleTokens, estimateSummaryTokens, requestEvidence, validateContextBudget,
@@ -13,7 +13,7 @@ import "./characterLab.css";
 
 type ImportedExperiment = { session: CharacterSession; settings?: CharacterLabSettings;
   traces?: RequestEvidence[]; model?: unknown };
-const defaultCandidate = BROWSER_AI_BENCHMARK_CANDIDATES.find(c => c.id === "lfm3-1.7b-q4f16")
+const defaultCandidate = BROWSER_AI_BENCHMARK_CANDIDATES.find(c => c.id === DEFAULT_CHARACTER_CANDIDATE_ID)
   ?? BROWSER_AI_BENCHMARK_CANDIDATES[0]!;
 const now = () => new Date().toISOString();
 function metricSeconds(ms: number | undefined): string { return ms === undefined ? "—" : (ms / 1000).toFixed(2) + "s"; }

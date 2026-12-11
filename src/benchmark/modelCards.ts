@@ -1,3 +1,4 @@
+import { validateGenerationProfile as validateSettings } from "./compatibilityProfiles";
 import type { BrowserModelCandidate, ModelCompatibilityProfile } from "./types";
 import hostSelectedCardModules from "virtual:bml-model-cards";
 
@@ -40,11 +41,7 @@ function rejectExecutableContent(value: unknown, path = "card"): void {
 function validateGenerationProfile(value: unknown, label: string): void {
   const profile = object(value, label);
   onlyKeys(profile, ["doSample", "temperature", "topP", "topK", "presencePenalty", "repetitionPenalty", "minP"], label);
-  for (const [key, entry] of Object.entries(profile)) {
-    if (entry === "auto") continue;
-    if (key === "doSample" ? typeof entry !== "boolean" : typeof entry !== "number")
-      throw new Error(`${label}.${key} must be a concrete value or "auto".`);
-  }
+  validateSettings(profile as import("./types").GenerationProfileSpec, label);
 }
 function validateCompatibilityProfile(value: unknown, label: string): ModelCompatibilityProfile {
   const profile = object(value, label);
@@ -108,10 +105,12 @@ export function parseBrowserModelCard(value: unknown, source = "model card"): Br
   }
 
   const candidate = object(card.candidate, `${source}.candidate`);
-  onlyKeys(candidate, ["id", "label", "modelId", "revision", "backend", "dtype", "pipelineTask", "family",
+  onlyKeys(candidate, ["id", "label", "modelId", "revision", "maxContextTokens", "backend", "dtype", "pipelineTask", "family",
     "adapterId", "compatibilityProfileId", "approximateArtifactBytes", "template", "structuredOutput", "compatibilityProfile"],
     `${source}.candidate`);
   if (typeof candidate.id !== "string" || !candidate.id.trim()) throw new Error(`${source} has no candidate id.`);
+  if (candidate.maxContextTokens !== undefined && (!Number.isSafeInteger(candidate.maxContextTokens)
+    || Number(candidate.maxContextTokens) <= 0)) throw new Error(`${source}: invalid advertised model context.`);
   const template = object(candidate.template, `${source}.candidate.template`);
   onlyKeys(template, ["kind", "enableThinking"], `${source}.candidate.template`);
   if (card.schemaVersion === 3 && (candidate.backend !== "webgpu" || !["q4f16", "q4", "q8", "mixed"].includes(String(candidate.dtype))))

@@ -1,7 +1,7 @@
 import { parseModelCard } from "arcanai";
 import { prepareModelInvocationFromCard, prepareVisionInvocationFromCard, parseModelOutputFromCard } from "arcanai/plugins/transformersjs";
 import { arcanaiCardForCandidate } from "./arcanaiCardBridge";
-import { compatibilityProfileFor, resolveGenerationProfile } from "./compatibilityProfiles";
+import { compatibilityProfileFor, resolveGenerationProfile, validateGenerationProfile } from "./compatibilityProfiles";
 import type { AdapterProfileReport, BrowserModelCandidate, CanonicalGenerationRequest, ModelInvocation,
   ModelTurn, VisionInvocation } from "./types";
 
@@ -41,6 +41,7 @@ export function buildVisionInvocation(candidate: BrowserModelCandidate, imageUrl
 
 export function buildModelInvocation(candidate: BrowserModelCandidate,
   request: CanonicalGenerationRequest): ModelInvocation {
+  if (request.generationOverrides) validateGenerationProfile(request.generationOverrides, "evaluation override");
   return prepareModelInvocationFromCard(parseModelCard(arcanaiCardForCandidate(candidate)),
     request) as ModelInvocation;
 }

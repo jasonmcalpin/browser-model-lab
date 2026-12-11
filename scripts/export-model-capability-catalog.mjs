@@ -4,7 +4,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v2";
+const GENERATOR_VERSION = "model-runtime-catalog-v3";
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
 function median(values) {
   if (!values.length) return null;
@@ -43,10 +44,19 @@ export function executionProfileIdentity(artifact, candidate) {
   const revision = candidate.revision ?? "unknown";
   const dtype = candidate.dtype ?? "unknown";
   const external = artifact.environment?.externalRuntime;
+  const externalConditions = external ? { context: external.context, inference: external.inference,
+    ...(artifact.manifest?.evaluationRevision ? { plugin: external.plugin, model: external.model,
+      expectedObserved: external.expectedObserved } : {}),
+  } : null;
   const id = [
     slug(modelId), slug(revision), slug(engine.name), slug(engine.version ?? "unknown"),
     host, slug(accelerator), slug(dtype), slug(protocol),
-    ...(external ? [slug(external.configurationId), createHash("sha256").update(JSON.stringify(stable({ context: external.context, inference: external.inference }))).digest("hex").slice(0, 12)] : []),
+    ...(external ? [slug(external.configurationId), createHash("sha256").update(JSON.stringify(stable(externalConditions))).digest("hex").slice(0, 12)] : []),
+    ...(artifact.manifest?.evaluationRevision ? [createHash("sha256").update(JSON.stringify(stable({
+      evaluationRevision: artifact.manifest.evaluationRevision, evaluationDefinition: artifact.manifest.evaluationDefinition, cases: artifact.manifest.cases,
+      settings: artifact.settings, protocol: protocolSnapshotFromCandidate(candidate),
+      executionDependency: artifact.manifest.executionDependency,
+    }))).digest("hex").slice(0, 16)] : []),
   ].join("--");
   return {
     id,
@@ -117,6 +127,15 @@ function roleSnapshot(candidate) {
 }
 
 function observationFromArtifact(artifact, artifactRef, candidate) {
+  const affected = evaluationPolicy.historicalInvalidations.flatMap(rule => {
+    const scored = Object.values(candidate.advancedAgent?.budgets ?? {}).flatMap(budget => budget?.scores ?? []);
+    return rule.caseIds.filter(id => scored.some(score => score.id === id)
+      && (artifact.manifest?.cases?.find(entry => entry.id === id)?.fixtureRevision ?? 1) < rule.minimumFixtureRevision)
+      .map(id => ({ caseId: id, classification: "HARNESS_FAILURE", reason: rule.reason, roles: rule.roles }));
+  });
+  const historicalRoles = roleSnapshot(candidate);
+  const invalidRoles = new Set(affected.flatMap(entry => entry.roles));
+  const roles = Object.fromEntries(Object.entries(historicalRoles).filter(([id]) => !invalidRoles.has(id)));
   return {
     artifact: artifactRef,
     generatedAt: artifact.generatedAt,
@@ -139,7 +158,16 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
       maximum: candidate.visionCapability.supported ? candidate.visionCapability.maximum : null,
       completed: candidate.visionCapability.cases?.filter(entry => !entry.error && entry.attemptCount > 0).length ?? 0,
     } : { status: "not-run", score: null, maximum: null, completed: 0 },
-    roles: roleSnapshot(candidate),
+    roles,
+    historicalRoles,
+    affectedCases: affected,
+    provenanceLimited: Boolean(artifact.environment?.externalRuntime),
+    definitionSnapshotPresent: Boolean(artifact.manifest?.evaluationDefinition),
+    limitations: [
+      ...(artifact.environment?.externalRuntime ? ["Deployment identity, quantization and execution configuration lack independent verification."] : []),
+      ...(!artifact.manifest?.evaluationDefinition ? ["Legacy comparability is limited to recorded fields; definition/dependency snapshots are absent."] : []),
+      ...(!/^[a-f0-9]{40}$/i.test(candidate.revision ?? "") ? ["Model revision is mutable or unresolved; exact artifact equivalence is not established."] : []),
+    ],
     performance: {
       coldReadyMs: candidate.coldReadyMs ?? null,
       warmReadyMedianMs: candidate.warmReadyMedianMs ?? null,
@@ -162,12 +190,13 @@ function summarizeCurrent(observations, declaredProtocol) {
   const staleConfigurationEvidence = scorerCurrent
     .filter((entry) => declaredProtocol && !sameProtocol(entry.protocol, declaredProtocol))
     .map((entry) => entry.artifact);
-  const production = current.filter((entry) => Number.isFinite(entry.productionScore));
-  const roleIds = new Set(current.flatMap((entry) => Object.keys(entry.roles)));
+  const qualificationEvidence = current.filter(entry => !entry.provenanceLimited);
+  const production = qualificationEvidence.filter((entry) => Number.isFinite(entry.productionScore));
+  const roleIds = new Set(qualificationEvidence.flatMap((entry) => Object.keys(entry.roles)));
   const capabilities = {};
   for (const roleId of [...roleIds].sort()) {
-    const samples = current.flatMap((entry) => entry.roles[roleId] ? [entry.roles[roleId]] : []);
-    const latestRole = [...current].reverse().find((entry) => entry.roles[roleId])?.roles[roleId];
+    const samples = qualificationEvidence.flatMap((entry) => entry.roles[roleId] ? [entry.roles[roleId]] : []);
+    const latestRole = [...qualificationEvidence].reverse().find((entry) => entry.roles[roleId])?.roles[roleId];
     const distribution = {};
     for (const sample of samples) distribution[sample.rating] = (distribution[sample.rating] ?? 0) + 1;
     capabilities[roleId] = {
@@ -179,11 +208,14 @@ function summarizeCurrent(observations, declaredProtocol) {
     };
   }
   return {
-    status: current.length ? "current" : staleConfigurationEvidence.length ? "stale-config" : "unqualified",
+    status: current.length && !qualificationEvidence.length ? "provenance-limited" : current.length ? "current" : staleConfigurationEvidence.length ? "stale-config" : "unqualified",
     scorerRevision,
+    comparability: current.every(entry => entry.definitionSnapshotPresent) ? "definition-and-execution-snapshot" : "legacy-recorded-fields",
     staleConfigurationEvidence,
-    sampleSize: current.length,
-    evidence: current.map((entry) => entry.artifact),
+    affectedHistoricalEvidence: current.filter(entry => entry.affectedCases.length).map(entry => ({ artifact: entry.artifact, cases: entry.affectedCases })),
+    provenanceLimitedEvidence: current.filter(entry => entry.provenanceLimited).map(entry => entry.artifact),
+    sampleSize: qualificationEvidence.length,
+    evidence: qualificationEvidence.map((entry) => entry.artifact),
     compatibility: current.at(-1)?.compatibility ?? null,
     validity: current.at(-1)?.validity ?? null,
     production: production.length ? {
@@ -209,7 +241,7 @@ function summarizeCurrent(observations, declaredProtocol) {
   };
 }
 
-export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generatedAt = new Date().toISOString(),
+export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generatedAt = null,
   sourceRevision = null, evidenceExclusions = [] } = {}) {
   const exclusions = new Map();
   for (const entry of evidenceExclusions) {
@@ -277,6 +309,11 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
         scorerRevision: entry.scorerRevision,
         machine: entry.machine,
         protocol: entry.protocol,
+        affectedCases: entry.affectedCases,
+        historicalRoles: entry.historicalRoles,
+        productionScore: entry.productionScore,
+        runtimeProvenance: entry.environment?.runtimeProvenance ?? null,
+        qualificationLimitations: entry.limitations,
         matchesCurrentProtocol: declaration ? sameProtocol(entry.protocol, declaration.protocol) : null,
       })),
     };
@@ -284,7 +321,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
   return {
     schemaVersion: 1,
-    generatedAt,
+    generatedAt: generatedAt ?? artifacts.map(entry => entry.artifact?.generatedAt).filter(Boolean).sort().at(-1) ?? null,
     generatorVersion: GENERATOR_VERSION,
     sourceRevision,
     excludedEvidence,
