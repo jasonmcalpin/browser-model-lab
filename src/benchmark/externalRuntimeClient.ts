@@ -1,4 +1,5 @@
 import { createArcanAI, type GenerateResult, type Message } from "arcanai";
+import executionPolicy, { validateOutputBudget } from "./executionPolicy";
 import defaults from "./fixtures/external-runtime-defaults.json";
 import evaluationPolicy from "./evaluationPolicy";
 import { externalRuntimeRegistrations } from "./externalRuntimeRegistration";
@@ -13,7 +14,7 @@ export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new Error("ADAPTER_FAILURE: runtime profile must be an object");
   const allowed = new Set(["endpoint", "model", "engine", "engineVersion", "accelerator", "context",
-    "plugin", "inspection", "timeouts", "configurationId", "inference", "hardware", "expectedObserved", "deploymentEvidence"]);
+    "plugin", "inspection", "timeouts", "capacity", "configurationId", "inference", "hardware", "expectedObserved", "deploymentEvidence"]);
   for (const key of Object.keys(value)) if (!allowed.has(key))
     throw new Error(`ADAPTER_FAILURE: unsupported runtime profile field ${key}`);
   const url = new URL(value.endpoint);
@@ -48,6 +49,11 @@ export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
   for (const timeout of Object.values(value.timeouts ?? defaults.timeouts))
     if (!Number.isSafeInteger(timeout) || timeout <= 0 || timeout > 86400000)
       throw new Error("ADAPTER_FAILURE: invalid runtime timeout");
+  if (value.capacity && (!Number.isSafeInteger(value.capacity.maxOutputTokens)
+    || value.capacity.maxOutputTokens < 1 || value.capacity.maxOutputTokens > executionPolicy.runtimes.external.scoredOutputTokens
+    || !Number.isFinite(value.capacity.minimumTokensPerSecond) || value.capacity.minimumTokensPerSecond <= 0
+    || !Number.isSafeInteger(value.capacity.requestAllowanceMs) || value.capacity.requestAllowanceMs < 1))
+    throw new Error("ADAPTER_FAILURE: invalid runtime capacity");
   return url;
 }
 
@@ -120,9 +126,13 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
     if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
     if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external generation");
+    const requestStarted = performance.now();
     const candidate = this.candidate;
     const invocation = structuredClone(buildModelInvocation(candidate, request));
     const settings = invocation.settings;
+    validateOutputBudget(settings.maxNewTokens, "external");
+    if (settings.maxNewTokens > (this.config.capacity?.maxOutputTokens ?? executionPolicy.runtimes.external.scoredOutputTokens))
+      throw new Error("UNSUPPORTED_EVALUATION: output allocation exceeds runtime profile capacity");
     if (!Number.isSafeInteger(settings.maxNewTokens) || settings.maxNewTokens <= 0 || settings.maxNewTokens >= this.config.context)
       throw new Error("ADAPTER_FAILURE: invalid output allocation for deployment context");
     const card = this.registration.prepare(this.config, candidate, invocation, request);
@@ -133,8 +143,11 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     const started = performance.now();
     let firstTokenAt: number | undefined;
     let result: GenerateResult | undefined;
+    let inputTokens: number | undefined;
+    let preflightMs: number | undefined;
+    const preparationMs = started - requestStarted;
     try {
-      const inputTokens = this.registration.countInputTokens
+      inputTokens = this.registration.countInputTokens
         ? await this.registration.countInputTokens(this.config, this.transport, {
           model: card.execution.model, messages, options: card.execution.options ?? {},
           providerOptions: card.execution.providerOptions ?? {},
@@ -142,11 +155,16 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       if (inputTokens !== undefined && inputTokens + settings.maxNewTokens > this.config.context)
         throw new Error("ADAPTER_FAILURE: input tokens plus output allocation exceed deployment context");
       if (inputTokens === undefined) throw new Error("ADAPTER_FAILURE: provider cannot establish input budget before execution");
+      preflightMs = performance.now() - started;
+      const capacity = this.config.capacity;
+      const totalMs = capacity ? Math.ceil(capacity.requestAllowanceMs + 1000 * settings.maxNewTokens / capacity.minimumTokensPerSecond) : this.timeouts.totalMs;
+      if (totalMs > Math.min(this.timeouts.totalMs, executionPolicy.runtimes.external.maxRequestMs))
+        throw new Error("UNSUPPORTED_EVALUATION: required request deadline exceeds execution policy");
       for await (const event of this.engine.stream({
         card, messages, signal: controller.signal, diagnostics: "off",
-        timers: { totalMs: this.timeouts.totalMs, idleMs: this.timeouts.idleMs },
+        timers: { totalMs, idleMs: Math.min(this.timeouts.idleMs, totalMs) },
       })) {
-        if (event.type === "text-delta" || event.type === "reasoning-delta" || event.type === "tool-call")
+        if (event.type === "text-delta" || event.type === "reasoning-delta" || event.type === "tool-call" || event.type === "tool-call-delta")
           firstTokenAt ??= performance.now();
         if (event.type === "completed" || event.type === "failed") result = event.result;
       }
@@ -160,8 +178,6 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       const elapsed = performance.now() - started;
       const raw = result.text ?? "";
       const parsed = parseAdapterOutput(candidate, raw);
-      if ((result.toolCalls?.length ?? 0) > 1)
-        throw new Error("ADAPTER_FAILURE: benchmark turn supports one tool call");
       const historyCalls = result.toolCalls?.length ? result.toolCalls : parsed.turn?.type === "tool_call"
         ? [{ id: `bml-${result.executionId}`, name: parsed.turn.call.tool,
           arguments: parsed.turn.call.args as import("arcanai").JsonRecord }] : [];
@@ -172,20 +188,37 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       if (inputTokens + count > this.config.context)
         throw new Error("ADAPTER_FAILURE: provider usage exceeds allocated context");
       return { raw, final: parsed.final, invocation, providerResponse: result,
-        contextUsage: { allocated: this.config.context, required: evaluationPolicy.requiredContextTokens,
+        contextUsage: { allocated: this.config.context, required: Math.max(evaluationPolicy.requiredContextTokens, inputTokens + settings.maxNewTokens),
+          evaluationMinimumTokens: evaluationPolicy.requiredContextTokens,
+          ...(candidate.maxContextTokens ? { modelAdvertisedMaximum: candidate.maxContextTokens } : {}),
           inputTokens, outputAllocation: settings.maxNewTokens, outputTokens: count,
           totalConsumed: inputTokens + count, counting: "server-tokenizer" },
         ...(call ? { toolHistoryCalls: historyCalls, turn: { type: "tool_call" as const,
           call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn }
           : request.workload === "tool" && result.finishReason === "stop" && parsed.final.trim()
             ? { turn: { type: "final" as const, answer: parsed.final } } : {}),
-        metrics: { generationMs: elapsed, generatedTokens: count, tokensPerSecond: count / (elapsed / 1000),
+        metrics: { generationMs: result.timings?.provider?.outputGenerationMs ?? elapsed - preflightMs,
+          generatedTokens: count, tokensPerSecond: result.timings?.provider?.outputTokensPerSecond ?? count / ((elapsed - preflightMs) / 1000),
+          requestPreparationMs: preparationMs, preflightMs, inputTokens,
+          requestInclusiveMs: performance.now() - requestStarted,
+          requestInclusiveTokensPerSecond: count / ((performance.now() - requestStarted) / 1000),
+          ...(result.timings?.provider ? { providerTimings: result.timings.provider } : {}),
+          ...(result.usage?.reasoningTokens === undefined ? {} : { reasoningTokens: result.usage.reasoningTokens }),
+          ...(result.usage?.visibleOutputTokens === undefined ? {} : { visibleOutputTokens: result.usage.visibleOutputTokens }),
+          ...Object.fromEntries(["firstReasoningMs", "firstVisibleMs", "firstToolCallMs"].flatMap(key => {
+            const value = result!.timings?.[key as "firstVisibleMs"];
+            return value === undefined ? [] : [[key, preparationMs + preflightMs! + value]];
+          })),
           ...(firstTokenAt === undefined ? {} : { firstTokenMs: firstTokenAt - started }),
           termination: result.finishReason === "length" ? "TOKEN_LIMIT" : result.finishReason === "stop" ? "EOS" : "UNKNOWN" } };
     } catch (error) {
-      if (error instanceof Error && /^(ADAPTER|RESOURCE)_FAILURE:/.test(error.message)) throw error;
+      const evidence = { invocation, ...(result ? { providerResponse: result } : {}),
+        contextUsage: { allocated: this.config.context, outputAllocation: settings.maxNewTokens, inputTokens },
+        requestPreparationMs: preparationMs, preflightMs, requestInclusiveMs: performance.now() - requestStarted };
+      if (error instanceof Error && /^(ADAPTER|RESOURCE|UNSUPPORTED)_/.test(error.message))
+        throw Object.assign(error, { evidence: structuredClone(evidence) });
       const code = (error as { code?: string }).code ?? "";
-      throw new Error(`${/INVALID_|UNSUPPORTED_|MISMATCH/.test(code) ? "ADAPTER_FAILURE" : "RESOURCE_FAILURE"}: ${String(error)}`);
+      throw Object.assign(new Error(`${/INVALID_|UNSUPPORTED_|MISMATCH/.test(code) ? "ADAPTER_FAILURE" : "RESOURCE_FAILURE"}: ${String(error)}`), { evidence: structuredClone(evidence) });
     } finally { if (this.active === controller) this.active = undefined; }
   }
 

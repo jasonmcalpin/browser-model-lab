@@ -1,3 +1,4 @@
+import executionPolicy from "../executionPolicy";
 import { useEffect, useRef, useState } from "react";
 import { BROWSER_AI_BENCHMARK_CANDIDATES } from "../candidates";
 import { parseBrowserModelCard } from "../modelCards";
@@ -227,7 +228,7 @@ export function CharacterLab() {
   const usage = contextUsage(preview, settings);
   const lastReply = [...traces].reverse().find(t => t.kind === "dialogue");
   const inputOptions = [
-    { key: "maxNewTokens", label: "Response tokens", min: 64, max: 1536, step: 64 },
+    { key: "maxNewTokens", label: "Response tokens", min: 64, max: executionPolicy.runtimes.browser.characterOutputTokens, step: 64 },
     { key: "temperature", label: "Temperature", min: 0, max: 2, step: 0.05 },
     { key: "topP", label: "Top-p", min: 0, max: 1, step: 0.05 },
     { key: "topK", label: "Top-k", min: 0, max: 200, step: 1 },

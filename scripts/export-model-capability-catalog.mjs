@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v3";
+const GENERATOR_VERSION = "model-runtime-catalog-v4";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
 function median(values) {
@@ -56,6 +56,9 @@ export function executionProfileIdentity(artifact, candidate) {
       evaluationRevision: artifact.manifest.evaluationRevision, evaluationDefinition: artifact.manifest.evaluationDefinition, cases: artifact.manifest.cases,
       settings: artifact.settings, protocol: protocolSnapshotFromCandidate(candidate),
       executionDependency: artifact.manifest.executionDependency,
+      scorerRevision: artifact.manifest.scorerRevision, purpose: artifact.manifest.purpose,
+      selectedCases: artifact.manifest.selectedCases, executionPolicy: artifact.manifest.executionPolicy,
+      measurementRevision: artifact.manifest.measurementRevision,
     }))).digest("hex").slice(0, 16)] : []),
   ].join("--");
   return {
@@ -161,6 +164,14 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     roles,
     historicalRoles,
     affectedCases: affected,
+    discoveryOnly: artifact.manifest?.purpose === "discovery",
+    partial: Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
+    budgets: Object.fromEntries(Object.entries(candidate.advancedAgent?.budgets ?? {}).map(([budget, result]) => [budget, {
+      status: result.status, completionStatus: result.completionStatus, purpose: result.purpose ?? "qualification",
+      gatePass: result.gatePass, qualityScore: result.qualityScore ?? null, caseStatus: result.caseStatus,
+      scores: result.scores?.map(score => ({id: score.id, score: score.score, maximum: score.maximum, validity: score.validity})),
+      totalGeneratedTokens: result.totalGeneratedTokens, failureLocation: result.failureLocation,
+    }])),
     provenanceLimited: Boolean(artifact.environment?.externalRuntime),
     definitionSnapshotPresent: Boolean(artifact.manifest?.evaluationDefinition),
     limitations: [
@@ -190,7 +201,7 @@ function summarizeCurrent(observations, declaredProtocol) {
   const staleConfigurationEvidence = scorerCurrent
     .filter((entry) => declaredProtocol && !sameProtocol(entry.protocol, declaredProtocol))
     .map((entry) => entry.artifact);
-  const qualificationEvidence = current.filter(entry => !entry.provenanceLimited);
+  const qualificationEvidence = current.filter(entry => !entry.provenanceLimited && !entry.discoveryOnly && !entry.partial);
   const production = qualificationEvidence.filter((entry) => Number.isFinite(entry.productionScore));
   const roleIds = new Set(qualificationEvidence.flatMap((entry) => Object.keys(entry.roles)));
   const capabilities = {};

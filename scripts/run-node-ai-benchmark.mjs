@@ -19,7 +19,7 @@ const usage = `Usage: pnpm benchmark:node-ai -- [options]
   --cards-dir <path>      Model-card folder (default: testing)
   --candidate <id|all>    Candidate selector within folder (default: all)
   --test <name>           production|advanced|t1|t2|all
-  --budget <value>        256|512|768|all
+  --budget <value>        positive integer|all (constrained defaults)
   --cached                Reuse the Transformers.js/native cache (default)
   --runtime-config <file> Operator-selected loopback llama.cpp profile (Node only)
   --executor <mode>       native|arcanai (default arcanai; native available for regression comparison)
@@ -86,6 +86,7 @@ async function main() {
     cards: inventory.cards,
     ...(externalRuntime ? { externalRuntime } : {}),
     executor,
+    purpose: options.purpose, selectedCases: options.selectedCases,
     candidate: options.candidate,
     test: options.test,
     budget: options.budget,
@@ -110,6 +111,7 @@ async function main() {
       process.stdout.write(`Result: ${candidate.candidateId} | ${candidate.validity} | ${candidate.failures.length} failures\n`);
     process.stdout.write(`Artifact: ${path.relative(root, artifactPath)}\nSummary: ${path.relative(root, summaryPath)}\n`);
   } else process.stdout.write(`\n${summary}\nArtifact: ${path.relative(root, artifactPath)}\nSummary: ${path.relative(root, summaryPath)}\n`);
+  if (artifact.candidates.some(candidate => candidate.validity === "RUNTIME_BLOCKED" || candidate.validity === "INVALID_INTEGRATION" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"))) process.exitCode = 1;
 }
 
 main().catch((error) => {

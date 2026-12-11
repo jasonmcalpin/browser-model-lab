@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
+const executionPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/execution-policy.json", import.meta.url), "utf8"));
 const LIMIT = 500;
 const DEFAULT_MATRIX = { maxNewTokens: [evaluationPolicy.budgets.reasoning[0]] };
 const SUITES = new Set(["production", "advanced", "character", "t1", "t2", "vision"]);
@@ -44,11 +45,16 @@ function matrixValues(matrix, name, allowed) {
 }
 export function validateEvaluationPlan(value) {
   const p = object(value, "root");
-  onlyKeys(p, ["schemaVersion", "id", "cardsDir", "execution", "suites", "matrix", "vision", "output"], "root");
+  onlyKeys(p, ["schemaVersion", "id", "cardsDir", "execution", "suites", "matrix", "vision", "output", "purpose", "cases"], "root");
   if (p.schemaVersion !== 1 || !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(p.id ?? ""))
     fail("schemaVersion must be 1 and id must be a safe stable identifier.");
   if (typeof p.cardsDir !== "string" || !p.cardsDir.trim() || path.isAbsolute(p.cardsDir)
     || p.cardsDir.split(/[\\/]/).includes("..")) fail("cardsDir must be repository relative.");
+  if (p.purpose !== undefined && !["qualification", "discovery"].includes(p.purpose)) fail("unsupported purpose");
+  if (p.cases !== undefined) {
+    uniqueStrings(p.cases, "cases", new Set(Object.keys(evaluationPolicy.caseMaxima)));
+    if (p.purpose !== "discovery" || p.suites.some(suite => suite !== "advanced")) fail("case selections require advanced discovery");
+  }
   const exec = object(p.execution, "execution");
   onlyKeys(exec, ["runtime", "mode", "cache", "trials", "maxJobs", "machine", "timeoutMs", "profileDir", "port", "runtimeConfig"], "execution");
   uniqueStrings(exec.runtime, "execution.runtime", RUNTIMES);
@@ -72,7 +78,7 @@ export function validateEvaluationPlan(value) {
     if (!acceptedFields.has(key)) fail("unsupported matrix axis " + key);
   }
   for (const key of Object.keys(matrix)) {
-    if (key === "maxNewTokens") matrixValues(matrix, key, x => Number.isInteger(x) && x >= 64 && x <= 1536);
+    if (key === "maxNewTokens") matrixValues(matrix, key, x => Number.isInteger(x) && x >= 1 && Number.isSafeInteger(x));
     else if (key === "temperature") matrixValues(matrix, key, x => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 2);
     else if (key === "memoryStrategy") matrixValues(matrix, key, x => MEMORY.has(x));
   }
@@ -123,9 +129,10 @@ export function expandEvaluationPlan(plan, candidateIds) {
         if (suite === "production" && "maxNewTokens" in parameters && parameters.maxNewTokens !== evaluationPolicy.budgets.production)
           unsupported.push("production suite output cap is fixed at 256; this axis does not change it");
         if (!["production", "character", "vision"].includes(suite) && "maxNewTokens" in parameters
-          && !evaluationPolicy.budgets.reasoning.includes(parameters.maxNewTokens))
-          unsupported.push("current advanced suite supports 256/512/768 only");
-        const job = { model, runtime, suite, parameters, trial, blocked: unsupported };
+          && parameters.maxNewTokens > executionPolicy.runtimes[p.execution.runtimeConfig ? "external" : runtime].scoredOutputTokens)
+          unsupported.push("output allocation exceeds selected runtime execution policy");
+        const job = { model, runtime, suite, parameters, trial, blocked: unsupported,
+          ...(p.purpose ? { purpose: p.purpose } : {}), ...(p.cases ? { cases: p.cases } : {}) };
         jobs.push({ ...job, id: createHash("sha256").update(JSON.stringify(job)).digest("hex").slice(0, 16) });
       }
   return {

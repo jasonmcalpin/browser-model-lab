@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "browser-ai-benchmark-v2",
-  "revision": "receipt-history-v3",
+  "revision": "batch-evidence-v4",
   "requiredContextTokens": 4096,
   "budgets": {
     "reasoning": [
@@ -47,7 +47,8 @@
             }
           }
         }
-      ]
+      ],
+      "maxToolInvocations": 2
     },
     "B6": {
       "revision": 2,
@@ -68,7 +69,8 @@
             "result": []
           }
         }
-      ]
+      ],
+      "maxToolInvocations": 2
     },
     "B3": {
       "revision": 2,
@@ -120,7 +122,8 @@
             }
           ]
         }
-      ]
+      ],
+      "maxToolInvocations": 1
     }
   },
   "historicalInvalidations": [
@@ -202,5 +205,23 @@
     ]
   },
   "productionPointsPerCase": 10,
-  "productionMaximum": 120
+  "productionMaximum": 120,
+  "purposeDependencies": {
+    "B1": [],
+    "B2": [],
+    "B3": [],
+    "B4": [],
+    "B5": [],
+    "B6": [],
+    "B7": [],
+    "B8": []
+  },
+  "toolExecution": {
+    "maxInvocations": 3,
+    "maxCallsPerBatch": 128,
+    "singleCallCases": [
+      "G2",
+      "B3"
+    ]
+  }
 }

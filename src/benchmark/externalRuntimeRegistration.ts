@@ -37,7 +37,7 @@ export const externalRuntimeRegistrations: Readonly<Record<string, ExternalRunti
         })) } : {},
       } };
     },
-    create: (config, transport) => openAICompatiblePlugin({ baseUrl: config.endpoint, fetch: transport }),
+    create: (config, transport) => openAICompatiblePlugin({ baseUrl: config.endpoint, fetch: transport, captureFailurePayloads: true }),
     async inspect(config, transport, signal) {
       const observation = await inspectOpenAICompatibleRuntime(
         { baseUrl: config.endpoint, fetch: transport }, config.model, signal,

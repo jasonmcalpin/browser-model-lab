@@ -1,3 +1,4 @@
+import { validateOutputBudget } from "./executionPolicy";
 import { buildModelInvocation, buildVisionInvocation, parseAdapterOutput } from "./modelAdapters";
 import { createModelRuntime, type ModelRuntime } from "./modelRuntime";
 import { createArcanAIModelExecutor, type ArcanAIModelExecutor } from "./arcanaiExecution";
@@ -111,6 +112,7 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   }
 
   async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    validateOutputBudget(request.maxNewTokens, "node");
     if (!this.modelRuntime || !this.candidate || !this.runtimeModule || !this.stoppingCriteria)
       throw new Error("Benchmark model is not initialized.");
     const invocation = buildModelInvocation(this.candidate, request);

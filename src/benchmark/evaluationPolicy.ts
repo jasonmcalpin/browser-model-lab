@@ -18,7 +18,9 @@ export function validateEvaluationPolicy(value: typeof policy): void {
   for (const key of ["requiredContextTokens", "toolMaxTurns", "compactTokenLimit", "productionTextLimit", "warmReadinessTrials"] as const)
     if (!positive(value[key])) fail(key);
   if (value.toolMaxTurns > 64 || value.warmReadinessTrials > 20
-    || Object.values(value.budgets).flat().some(entry => !positive(entry) || entry > 1536)) fail("trusted execution limits");
+    || Object.values(value.budgets).flat().some(entry => !positive(entry))) fail("trusted execution limits");
+  if (!positive(value.toolExecution.maxInvocations) || value.toolExecution.maxInvocations > 64
+    || !positive(value.toolExecution.maxCallsPerBatch) || value.toolExecution.maxCallsPerBatch > 128) fail("tool execution policy");
   for (const [key, fixture] of Object.entries(value.cases)) {
     if (!positive(fixture.revision) || !positive(fixture.maxTurns) || fixture.maxTurns > 64) fail(`${key} revision or turns`);
   }

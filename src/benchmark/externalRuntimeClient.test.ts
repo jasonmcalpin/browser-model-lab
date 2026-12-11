@@ -35,11 +35,13 @@ beforeAll(async () => {
     if (behavior === "hang") { req.on("close", () => res.end()); return; }
     res.writeHead(200, { "Content-Type": "text/event-stream" });
     if (behavior === "malformed-sse") { res.end("data: invalid\n\n"); return; }
-    const delta = behavior === "tool" ? { tool_calls: [{ index: 0, id: "call-17", type: "function",
+    const delta = behavior === "batch" && !body.messages.some((message: any) => message.role === "tool")
+      ? {reasoning_content:"Think separately.",tool_calls:[{index:0,id:"batch-one",function:{name:"inspect_relay",arguments:'{"id":"R-17"}'}},{index:1,id:"batch-two",function:{name:"retire_relay",arguments:'{"id":"R-17"}'}}]}
+      : behavior === "tool" ? { tool_calls: [{ index: 0, id: "call-17", type: "function",
       function: { name: "inspect_relay", arguments: '{"id":"R-17"}' } }] }
       : { content: behavior === "canonical-tool" ? '{"type":"tool_call","call":{"tool":"inspect_relay","args":{"id":"R-17"}}}' : behavior === "bad-model-output" ? "<tool_call>broken" : "READY" };
     res.write(`data: ${JSON.stringify({ model: behavior === "model-mismatch" ? "wrong-model" : config.model, choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
-    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: behavior === "limit" ? "length" : behavior === "tool" ? "tool_calls" : "stop" }], usage: { prompt_tokens: 9, completion_tokens: 2 } })}\n\n`);
+    res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: behavior === "limit" ? "length" : behavior === "tool" ? "tool_calls" : "stop" }], usage: { prompt_tokens: 9, completion_tokens: 2 }, timings: {prompt_ms:1,predicted_ms:2,predicted_per_second:1000} })}\n\n`);
     res.end("data: [DONE]\n\n");
   });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -186,4 +188,23 @@ describe("external ArcanAI integration", () => {
     expect((await client.generate({ ...request, workload: "tool" })).turn).toBeUndefined();
     await client.disposeModel();
   });
+});
+
+it("completes a native batch through provider normalization, authorization and associated receipts",async()=>{
+ const client=new ExternalBenchmarkRuntimeClient({...config,endpoint});await client.initialize(candidate);behavior="batch";
+ const result=await toolLoop(client,"Inspect",["inspect_relay"],"fixture",1024);
+ expect(result.calls).toHaveLength(2);expect(result.receipts.map(r=>r.ok)).toEqual([true,false]);
+ expect(lastBody.messages.slice(-2).map((m:any)=>m.tool_call_id)).toEqual(["batch-one","batch-two"]);
+ expect((result.generations[0]?.providerResponse as import("arcanai").GenerateResult)?.reasoning).toBe("Think separately.");
+ expect(result.generations[0]?.metrics.reasoningTokens).toBeUndefined();
+ expect(result.generations[0]?.metrics.providerTimings?.outputGenerationMs).toBe(2);
+ expect(result.generations[0]?.metrics.preflightMs).toBeGreaterThanOrEqual(0);
+ expect(result.generations[0]?.metrics.requestInclusiveMs).toBeGreaterThanOrEqual(2);
+ behavior="success";expect((await client.generate(request)).final).toBe("READY");await client.disposeModel();
+});
+it("retains failed provider response and invocation evidence and enforces runtime output capacity",async()=>{
+ const client=new ExternalBenchmarkRuntimeClient({...config,endpoint,capacity:{maxOutputTokens:2048,minimumTokensPerSecond:4,requestAllowanceMs:1000},timeouts:{discoveryMs:1000,totalMs:1000000,idleMs:1000}});
+ await client.initialize(candidate);await expect(client.generate({...request,maxNewTokens:4096})).rejects.toThrow("capacity");
+ behavior="malformed-sse";try{await client.generate(request);throw Error("expected failure");}catch(error:any){expect(error.evidence.invocation).toBeDefined();expect(error.evidence.providerResponse.status).toBe("error");}
+ behavior="success";expect((await client.generate(request)).final).toBe("READY");await client.disposeModel();
 });

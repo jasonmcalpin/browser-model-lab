@@ -21,7 +21,7 @@ const usage = `Usage: pnpm benchmark:browser-ai -- [options]
   --cards-dir <path>      Host-selected card directory or JSON file (default: testing)
   --candidate <id|all>    Candidate selector within folder (default: all)
   --test <name>           production|advanced|t1|t2|all
-  --budget <value>        256|512|768|all
+  --budget <value>        positive integer|all (constrained defaults)
   --cold | --cached       Clear candidate cache or reuse it (default: cached)
   --live-wikipedia        Add the unranked live smoke; requires one candidate
   --headful               Show Chrome instead of using headless mode

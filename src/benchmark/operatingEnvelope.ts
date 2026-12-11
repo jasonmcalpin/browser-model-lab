@@ -86,7 +86,7 @@ export function buildOperatingEnvelope(input: EnvelopeInput): OperatingEnvelope 
     },
     {
       id: "output-budget-guidance", category: "recommended", expected: "undocumented",
-      observed: "benchmark ceilings 16/256/512/768", status: "UNKNOWN", severity: "informational", owner: "UNKNOWN",
+      observed: "output allocation selected by plan within runtime execution policy", status: "UNKNOWN", severity: "informational", owner: "UNKNOWN",
       source: { kind: "empirical", reference: "No candidate-specific minimum/maximum output guidance established" },
     },
     {
