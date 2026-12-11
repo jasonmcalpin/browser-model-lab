@@ -56,3 +56,18 @@ in `docs/benchmarks/plans/`. Reproduction needs new evidence paths because
 retained evidence is immutable. OS/model caches are reused, runtime default
 warm-up and prompt caching are enabled; no cache eviction or speculation is used.
 Startup/readiness is warm-cache launch-to-health, not cold disk loading.
+
+The thinking card has a distinct candidate ID so the established catalog can
+retain both current nonthinking and thinking protocol declarations. It still
+uses the same Qwen4 artifact and endpoint model alias. `catalog-cards/` links the
+four distinct declarations without duplicating their data. Materialize twice
+with identical arguments and compare bytes:
+
+```sh
+node scripts/export-model-capability-catalog.mjs --additional-cards-dir experiments/mini-comparison/catalog-cards
+```
+
+`reproduce-reasoning-gap.mjs` captures the pinned ArcanAI provider's omission of
+reasoning deltas and split usage at its owning boundary. It performs no model
+inference. This measurement limit does not change baseline visible-answer
+scoring; no dependency or scorer correction is applied.
