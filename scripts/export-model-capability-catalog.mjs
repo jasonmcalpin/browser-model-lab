@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v4";
+const GENERATOR_VERSION = "model-runtime-catalog-v5";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
 function median(values) {
@@ -73,6 +73,11 @@ export function executionProfileIdentity(artifact, candidate) {
       dtype,
       pipelineTask: candidate.pipelineTask ?? null,
     },
+    evaluation: { revision: artifact.manifest?.evaluationRevision ?? null, scorerRevision: artifact.manifest?.scorerRevision ?? null,
+      purpose: artifact.manifest?.purpose ?? "qualification", selectedTests: artifact.manifest?.selectedTests ?? [],
+      selectedCases: artifact.manifest?.selectedCases ?? null, outputBudgets: artifact.settings?.reasoningBudgets ?? [],
+      executionDependency: artifact.manifest?.executionDependency ?? null, measurementRevision: artifact.manifest?.measurementRevision ?? null,
+      executionPolicy: artifact.manifest?.executionPolicy ?? null },
     protocol: {
       profileId: protocol,
       adapterId: candidate.adapter?.adapterId ?? null,
@@ -145,6 +150,8 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     benchmarkRevision: artifact.benchmarkRevision,
     suite: artifact.suite,
     scorerRevision: artifact.manifest?.scorerRevision ?? null,
+    purpose: artifact.manifest?.purpose ?? "qualification", selectedCases: artifact.manifest?.selectedCases ?? null,
+    evaluationRevision: artifact.manifest?.evaluationRevision ?? null, rescoreEvidence: artifact.rescoreEvidence ?? null,
     machine: artifact.machine,
     environment: artifact.environment,
     protocol: protocolSnapshotFromCandidate(candidate),
@@ -201,7 +208,7 @@ function summarizeCurrent(observations, declaredProtocol) {
   const staleConfigurationEvidence = scorerCurrent
     .filter((entry) => declaredProtocol && !sameProtocol(entry.protocol, declaredProtocol))
     .map((entry) => entry.artifact);
-  const qualificationEvidence = current.filter(entry => !entry.provenanceLimited && !entry.discoveryOnly && !entry.partial);
+  const qualificationEvidence = current.filter(entry => !entry.provenanceLimited && !entry.discoveryOnly && !entry.partial && !entry.scoringSupersededBy?.length);
   const production = qualificationEvidence.filter((entry) => Number.isFinite(entry.productionScore));
   const roleIds = new Set(qualificationEvidence.flatMap((entry) => Object.keys(entry.roles)));
   const capabilities = {};
@@ -223,7 +230,9 @@ function summarizeCurrent(observations, declaredProtocol) {
       : current.every(entry => entry.discoveryOnly) && current.length ? "discovery-only"
       : current.some(entry => entry.partial) && !qualificationEvidence.length ? "partial"
       : current.length ? "current" : staleConfigurationEvidence.length ? "stale-config" : "unqualified",
-    scorerRevision,
+    scorerRevision, activeScorerRevision: evaluationPolicy.scorerRevision, scope: "recorded-profile-contract",
+    contractStatus: scorerRevision === evaluationPolicy.scorerRevision ? "current-scorer" : "historical-scorer",
+    supersededScoringEvidence: current.filter(entry => entry.scoringSupersededBy?.length).map(entry => ({artifact: entry.artifact, derived: entry.scoringSupersededBy})),
     comparability: current.every(entry => entry.definitionSnapshotPresent) ? "definition-and-execution-snapshot" : "legacy-recorded-fields",
     staleConfigurationEvidence,
     affectedHistoricalEvidence: current.filter(entry => entry.affectedCases.length).map(entry => ({ artifact: entry.artifact, cases: entry.affectedCases })),
@@ -278,15 +287,42 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
     }];
   }));
 
+  const byReference = new Map(artifacts.map(entry => [entry.ref, entry]));
+  const supersededScoring = new Map();
+  for (const entry of artifacts) {
+    const provenance = entry.artifact?.rescoreEvidence;
+    if (!provenance?.inferenceReused) continue;
+    const original = byReference.get(provenance.sourceArtifact);
+    if (!original) continue;
+    if (original.sha256 && original.sha256 !== provenance.sourceSha256)
+      throw new Error("Rescoring source digest mismatch: " + provenance.sourceArtifact);
+    if (JSON.stringify(original.artifact.manifest) !== JSON.stringify(entry.artifact.originalManifest))
+      throw new Error("Rescoring original manifest mismatch");
+    if (!original.sha256) continue; // a structured input alone cannot verify raw file bytes
+    const replacements = supersededScoring.get(original.ref) ?? [];
+    replacements.push(entry.ref); supersededScoring.set(original.ref, replacements);
+  }
   const groups = new Map();
   for (const { artifact, ref } of artifacts) {
     if (exclusions.has(ref)) continue;
     if (!artifact || !Array.isArray(artifact.candidates)) continue;
     for (const candidate of artifact.candidates) {
-      const identity = executionProfileIdentity(artifact, candidate);
-      const existing = groups.get(identity.id) ?? { identity, observations: [] };
-      existing.observations.push(observationFromArtifact(artifact, ref, candidate));
-      groups.set(identity.id, existing);
+      const budgets = Object.entries(candidate.advancedAgent?.budgets ?? {});
+      const views = artifact.schemaVersion >= 17 && budgets.length > 1 ? budgets.map(([budget, result]) => ({
+        artifact: {...artifact, settings: {...artifact.settings, reasoningBudgets: [Number(budget)]},
+          manifest: {...artifact.manifest, reasoningBudgets: [Number(budget)]}},
+        candidate: {...candidate, advancedAgent: {...candidate.advancedAgent, budgets: {[budget]: result}},
+          diagnostics: result.diagnostics ?? {roles: [], failures: []}},
+      })) : [{artifact, candidate}];
+      for (const view of views) {
+        const identity = executionProfileIdentity(view.artifact, view.candidate);
+        const existing = groups.get(identity.id) ?? { identity, observations: [] };
+        existing.observations.push({...observationFromArtifact(view.artifact, ref, view.candidate),
+          scoringSupersededBy: supersededScoring.get(ref) ?? [],
+          sourceBudgetSelection: artifact.settings?.reasoningBudgets ?? [],
+          inferenceArtifact: artifact.rescoreEvidence?.sourceArtifact ?? ref});
+        groups.set(identity.id, existing);
+      }
     }
   }
 
@@ -320,7 +356,11 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
         artifact: entry.artifact,
         generatedAt: entry.generatedAt,
         benchmarkRevision: entry.benchmarkRevision,
-        scorerRevision: entry.scorerRevision,
+        scorerRevision: entry.scorerRevision, evaluationRevision: entry.evaluationRevision,
+        scoringContractStatus: entry.scorerRevision === evaluationPolicy.scorerRevision ? "current-scorer" : "historical-scorer",
+        scoringSupersededBy: entry.scoringSupersededBy, inferenceArtifact: entry.inferenceArtifact,
+        sourceBudgetSelection: entry.sourceBudgetSelection, purpose: entry.purpose,
+        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence,
         machine: entry.machine,
         protocol: entry.protocol,
         affectedCases: entry.affectedCases,
@@ -335,6 +375,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
   return {
     schemaVersion: 1,
+    activeScorerRevision: evaluationPolicy.scorerRevision,
     generatedAt: generatedAt ?? artifacts.map(entry => entry.artifact?.generatedAt).filter(Boolean).sort().at(-1) ?? null,
     generatorVersion: GENERATOR_VERSION,
     sourceRevision,
@@ -368,10 +409,11 @@ function loadCards(root, directory) {
 function loadArtifacts(root, directory) {
   const dir = path.resolve(root, directory);
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((name) => name.endsWith(".json")).sort().map((name) => ({
-    artifact: readJson(path.join(dir, name)),
-    ref: path.relative(root, path.join(dir, name)).replaceAll(path.sep, "/"),
-  }));
+  return readdirSync(dir).filter((name) => name.endsWith(".json")).sort().map((name) => {
+    const bytes = readFileSync(path.join(dir, name));
+    return {artifact: JSON.parse(bytes.toString("utf8")), sha256: createHash("sha256").update(bytes).digest("hex"),
+      ref: path.relative(root, path.join(dir, name)).replaceAll(path.sep, "/")};
+  });
 }
 
 function arg(args, name, fallback) {

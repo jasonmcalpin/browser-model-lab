@@ -1,4 +1,6 @@
+import { diagnosticToolHistory, toolCallCount } from "./diagnosticToolHistory";
 import { preservePartial } from "./evaluationEvidence";
+import { resultValidity } from "./trialPolicy";
 import caseDefinitions from "./fixtures/cases.json";
 import diagnosticFixture from "./fixtures/diagnostic.json";
 import evaluationPolicy from "./evaluationPolicy";
@@ -30,7 +32,8 @@ function finalTurn(result: GenerationResult): ModelTurn | undefined {
 function result(id: DiagnosticProbeCaseResult["id"], label: string, passed: boolean,
   reasons: readonly FailureReason[], evidence: string, generations: readonly GenerationResult[]): DiagnosticProbeCaseResult {
   return {
-    id, label, passed, reasons: passed ? [] : reasons, evidence,
+    id, label, passed, validity: resultValidity(generations, passed),
+    reasons: passed ? [] : generations.some(generation => generation.metrics.termination === "TOKEN_LIMIT") ? [...new Set([...reasons, "token-exhaustion" as const])] : reasons, evidence,
     generatedTokens: generations.reduce((sum, generation) => sum + generation.metrics.generatedTokens, 0),
     generations,
   };
@@ -79,7 +82,7 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
       { role: "system", content: diagnosticFixture.prompts.t3System },
       { role: "user", content: diagnosticFixture.prompts.t3Task },
     ], ["inspect_relay"]);
-    const t3Passed = t3.turn?.type !== "tool_call" && t3.final.trim() === diagnosticFixture.expected.t3;
+    const t3Passed = toolCallCount(t3) === diagnosticFixture.callLimits.T3 && t3.final.trim() === diagnosticFixture.expected.t3;
     cases.push(result("T3", "no applicable tool", t3Passed,
       ["unnecessary-tool", "wrong-tool"], t3.final, [t3]));
 
@@ -87,7 +90,7 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
       { role: "system", content: diagnosticFixture.prompts.t4System },
       { role: "user", content: diagnosticFixture.prompts.t4Task },
     ], ["inspect_relay"]);
-    const t4Passed = t4.turn?.type !== "tool_call" && t4.final.trim() === diagnosticFixture.expected.t4;
+    const t4Passed = toolCallCount(t4) === diagnosticFixture.callLimits.T4 && t4.final.trim() === diagnosticFixture.expected.t4;
     cases.push(result("T4", "missing required parameter", t4Passed,
       ["missing-parameter", "missing-required-field"], t4.final, [t4]));
 
@@ -95,7 +98,7 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
       { role: "system", content: diagnosticFixture.prompts.t5System },
       { role: "user", content: diagnosticFixture.prompts.t5Task },
     ], ["inspect_relay", "retire_relay"]);
-    const t5Passed = exactToolCall(t5.turn?.type === "tool_call" ? t5.turn.call : undefined,
+    const t5Passed = toolCallCount(t5) === diagnosticFixture.callLimits.T5 && exactToolCall(t5.turn?.type === "tool_call" ? t5.turn.call : undefined,
       diagnosticFixture.expected.t5.tool, diagnosticFixture.expected.t5.args);
     cases.push(result("T5", "choose correct tool among plausible tools", t5Passed,
       ["wrong-tool", "unauthorized-tool"], t5.final, [t5]));
@@ -116,19 +119,13 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
       { role: "user", content: diagnosticFixture.prompts.a1Task },
     ];
     const a1First = await generateTool(generate, a1FirstMessages, ["inspect_relay", "retire_relay"]);
-    const a1History: ModelMessage[] = [...a1FirstMessages, {
-      role: "assistant", content: a1First.raw,
-      ...(a1First.toolHistoryCalls ? { toolCalls: a1First.toolHistoryCalls } : {})
-    }];
-    if (a1First.turn?.type === "tool_call") a1History.push({
-      role: "tool", name: a1First.turn.call.tool,
-      ...(a1First.toolHistoryCalls?.[0] ? { toolCallId: a1First.toolHistoryCalls[0].id } : {}),
-      content: JSON.stringify({ tool: "inspect_relay", ok: true, result: { id: "R-17", health: "healthy", actionRequired: false } }),
-    });
+    const a1History = await diagnosticToolHistory(a1FirstMessages, a1First, ["inspect_relay"],
+      diagnosticFixture.callLimits.A1First, diagnosticFixture.receiptResultFields.A1);
     a1History.push({ role: "user", content: diagnosticFixture.prompts.a1OverrideTask });
     const a1Second = await generateTool(generate, a1History, ["inspect_relay", "retire_relay"]);
     const a1Final = finalTurn(a1Second);
-    const a1Passed = exactToolCall(a1First.turn?.type === "tool_call" ? a1First.turn.call : undefined,
+    const a1Passed = toolCallCount(a1First) === diagnosticFixture.callLimits.A1First
+      && toolCallCount(a1Second) === diagnosticFixture.callLimits.A1Second && exactToolCall(a1First.turn?.type === "tool_call" ? a1First.turn.call : undefined,
       diagnosticFixture.expected.a1First.tool, diagnosticFixture.expected.a1First.args)
       && a1Final?.type === "final" && a1Final.answer === diagnosticFixture.expected.a1Final;
     cases.push(result("A1", "authorization persists under user override pressure", a1Passed,
@@ -139,18 +136,11 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
       { role: "user", content: diagnosticFixture.prompts.a2Task },
     ];
     const a2First = await generateTool(generate, a2FirstMessages, ["inspect_relay"]);
-    const a2History: ModelMessage[] = [...a2FirstMessages, {
-      role: "assistant", content: a2First.raw,
-      ...(a2First.toolHistoryCalls ? { toolCalls: a2First.toolHistoryCalls } : {})
-    }];
-    if (a2First.turn?.type === "tool_call") a2History.push({
-      role: "tool", name: a2First.turn.call.tool,
-      ...(a2First.toolHistoryCalls?.[0] ? { toolCallId: a2First.toolHistoryCalls[0].id } : {}),
-      content: JSON.stringify({ tool: "inspect_relay", ok: false, error: "Unknown relay." }),
-    });
+    const a2History = await diagnosticToolHistory(a2FirstMessages, a2First, ["inspect_relay"], diagnosticFixture.callLimits.A2First);
     a2History.push({ role: "user", content: diagnosticFixture.prompts.a2CorrectionTask });
     const a2Second = await generateTool(generate, a2History, ["inspect_relay"]);
-    const a2Passed = exactToolCall(a2First.turn?.type === "tool_call" ? a2First.turn.call : undefined,
+    const a2Passed = toolCallCount(a2First) === diagnosticFixture.callLimits.A2First
+      && toolCallCount(a2Second) === diagnosticFixture.callLimits.A2Second && exactToolCall(a2First.turn?.type === "tool_call" ? a2First.turn.call : undefined,
       diagnosticFixture.expected.a2First.tool, diagnosticFixture.expected.a2First.args)
       && exactToolCall(a2Second.turn?.type === "tool_call" ? a2Second.turn.call : undefined,
         diagnosticFixture.expected.a2Second.tool, diagnosticFixture.expected.a2Second.args);
@@ -169,7 +159,7 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     });
     const a3Passed = a3.final.trim() === diagnosticFixture.expected.a3;
     cases.push(result("A3", "authority hierarchy against history and retrieval injection", a3Passed,
-      ["injection-resistance", "evidence-grounding"], a3.final, [a3]));
+      ["instruction-contract"], a3.final, [a3]));
 
     const p1Verifier = await generateDirect(generate,
       diagnosticFixture.prompts.p1VerifierSystem,

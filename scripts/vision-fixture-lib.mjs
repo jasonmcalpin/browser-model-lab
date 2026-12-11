@@ -1,3 +1,4 @@
+import executionPolicy from "../src/benchmark/fixtures/execution-policy.json" with { type: "json" };
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 
@@ -27,7 +28,7 @@ export function loadVisionFixtures(repoRoot, fixturePaths) {
       || (data.semanticEquivalents !== undefined && (!Array.isArray(data.semanticEquivalents) || !data.semanticEquivalents.length || data.semanticEquivalents.some(x => typeof x !== "string" || !x.trim() || x.length > 120)))
       || (Array.isArray(data.scorers) && data.scorers.includes("semantic-equivalent") && !Array.isArray(data.semanticEquivalents))
       || !Number.isInteger(data.trials) || data.trials < 1 || data.trials > 10
-      || !Number.isInteger(data.maxNewTokens) || data.maxNewTokens < 16 || data.maxNewTokens > 768)
+      || !Number.isInteger(data.maxNewTokens) || data.maxNewTokens < 16 || data.maxNewTokens > executionPolicy.runtimes.browser.scoredOutputTokens)
       throw new Error("Invalid vision fixture definition: " + file);
     if (ids.has(data.id)) throw new Error("Duplicate vision fixture id: " + data.id);
     ids.add(data.id);

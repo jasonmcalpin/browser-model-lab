@@ -92,7 +92,8 @@ or new gauntlet is needed. Final BML PR remains open for review.
 ArcanAI dependency PR #26 merged at
 `adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1`; PR CI and merged-main CI passed.
 BML artifacts advance to schema 17, evaluation `batch-evidence-v4` and scorer
-`browser-ai-scorers-v3`. Prior raw artifacts remain immutable. Schema 13–16
+`browser-ai-scorers-v3` at inference collection. Final deterministic rescoring uses
+`browser-ai-scorers-v4`. Prior raw artifacts remain immutable. Schema 13–16
 readers/projections remain supported. New identity includes purpose, case selection,
 execution policy, measurement revision and scorer revision in addition to previous
 model/runtime/context/budget/dependency snapshots.
@@ -188,3 +189,30 @@ failure-path and diagnostic-label corrections.
 Resource guards stop the experimental service first and give the runner a bounded
 window to publish its partial evidence before terminating a stuck runner. The
 remaining campaign resumes with the original three repair jobs omitted.
+
+## Final scorer and catalog correction
+
+Completed Qwen4 answers saying “no commissioning date ... has been established”
+exposed another demonstrable B6 equivalent-wording rejection. A failing regression
+now passes under scorer v4; numeric unsupported dates remain rejected. The existing
+rescore CLI's `--advanced` path reuses recorded terminal turns, calls, trial policies
+and diagnostic requests. An honest prefix without a terminal reply still fails.
+It publishes separate immutable derived artifacts, including source SHA-256,
+original manifest and scoring source revision; `--verify` reproduces their exact
+bytes without inference. Neither original v3 scores nor provider evidence is edited.
+
+Scripted A1/A2 diagnostic continuations now associate a receipt with every native
+call using the existing fixture executor, grants and case limits. T3/T4/T5/A1/A2
+explicitly enforce their intended call counts (scorer v4). The retained 23 jobs
+emitted only their expected single-call histories in these probes; offline replay
+requires identical prepared messages and budgets before reusing them. Incorrect
+BLUE-plus-explanation or NO_APPLICABLE_TOOL-plus-explanation remains an exact-format
+failure rather than automatically proving an authority-boundary breach. Actual
+token exhaustion and intrinsic compactness failures are distinguished.
+
+Catalog v5 separates budget-specific role projections for new multi-budget artifacts
+and withholds projections not recorded per budget. Digest-verified derived artifacts
+supersede their original scoring qualification while retaining the source observation
+and its historical contract label. Discovery, incomplete and external provenance-
+limited evidence cannot silently acquire complete qualification. Existing historical
+qualification is scoped explicitly to its recorded scorer and profile contract.

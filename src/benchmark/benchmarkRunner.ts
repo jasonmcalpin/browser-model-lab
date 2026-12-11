@@ -523,10 +523,10 @@ export async function runBudget(client: BenchmarkRuntimeClient, candidate: Brows
     return {
       maxNewTokens, status: "complete", purpose, selectedCases,
       completionStatus: (!gatePass && purpose === "qualification") || !completeEvidence ? "gate-stopped"
-        : scores.some(score => score.score < score.maximum) ? "completed-with-failed-cases" : "successful",
+        : scores.some(score => score.score < score.maximum) || !t1.passed || !t2.passed ? "completed-with-failed-cases" : "successful",
       evidence: journal.generations,
       caseStatus: Object.fromEntries(selectedCases.map(id => [id, journal.completed.includes(id) ? "complete" : purpose === "discovery" ? "dependency-stopped" : "gate-stopped"])),
-      validity: [g2.summary, g3.summary, t1.summary, t2.summary].some((summary) =>
+      validity: [g2.summary, g3.summary, t1.summary, t2.summary, ...scores.flatMap(score => score.trialSummary ? [score.trialSummary] : [])].some((summary) =>
         aggregateValidity(summary.attempts) === "CONSTRAINED") ? "CONSTRAINED" : "VALID",
       gates: {
         g2: {
@@ -560,7 +560,7 @@ export async function runBudget(client: BenchmarkRuntimeClient, candidate: Brows
       },
       scores,
       ...(gatePass && completeEvidence && purpose === "qualification" && selectedCases.length === 8 ? { qualityScore: scores.reduce((sum, score) => sum + score.score, 0) } : {}),
-      qualityStatus: purpose === "discovery" ? "discovery-complete" : gatePass ? "complete" : "stopped-after-gates",
+      qualityStatus: purpose === "discovery" && completeEvidence ? "discovery-complete" : gatePass ? "complete" : "stopped-after-gates",
       ...(medianTtftMs === undefined ? {} : { medianTtftMs }),
       totalGeneratedTokens: observed.reduce((sum, generation) => sum + generation.metrics.generatedTokens, 0),
       rawOutputs,
@@ -809,6 +809,8 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
     advancedAgent: { g1, budgets },
   };
   const diagnostics = buildCandidateDiagnostics(diagnosticInput);
+  for (const [budget, result] of Object.entries(budgets)) if (result) budgets[budget as BudgetKey] = {...result,
+    diagnostics: buildCandidateDiagnostics({...diagnosticInput, advancedAgent: {g1, budgets: {[budget]: result}}})};
 
   return {
     ...(candidate.maxContextTokens ? { modelAdvertisedContextTokens: candidate.maxContextTokens } : {}),

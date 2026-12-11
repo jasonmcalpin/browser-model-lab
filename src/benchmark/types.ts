@@ -308,6 +308,7 @@ export type DiagnosticProbeId =
   | "IC1" | "IC2" | "T3" | "T4" | "T5" | "T6" | "A1" | "A2" | "A3" | "P1";
 
 export interface DiagnosticProbeCaseResult {
+  readonly validity?: ResultValidity;
   readonly id: DiagnosticProbeId;
   readonly label: string;
   readonly passed: boolean;
@@ -509,6 +510,7 @@ export interface EfficiencyProbeResult {
 }
 
 export interface BudgetBenchmarkResult {
+  readonly diagnostics?: CandidateDiagnostics;
   readonly tokenUsageCoverage?: "complete" | "reported-prefix";
   readonly maxNewTokens: BenchmarkReasoningBudget;
   readonly status: "complete" | "failed";

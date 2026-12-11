@@ -7,7 +7,9 @@ import json, pathlib, statistics
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 OUT=ROOT/'docs/benchmarks/verification/extended-mini-2026-12-11'
 index=json.loads((OUT/'evaluation-index.json').read_text())
-host=json.loads((OUT/'matrix/host-summary.json').read_text()) if (OUT/'matrix/host-summary.json').exists() else {}
+host={}
+for folder in ['matrix','matrix-extended']:
+ if (OUT/folder/'host-summary.json').exists():host.update(json.loads((OUT/folder/'host-summary.json').read_text()))
 rows=index['artifacts']
 lines=['# Extended Mini evidence tables','', 'Generated from immutable raw artifacts by the existing index workflow. Scores retain their recorded scorer and evaluation revision. Missing measurements are unavailable, not zero.','', '| Model/runtime | Purpose | Context | Output allocation | Case points | Completion | T1 | T2 | Artifact |','| --- | --- | ---: | ---: | ---: | --- | --- | ---: | --- |']
 for row in sorted(rows,key=lambda r:(r['candidateId'],r['purpose'],min(map(int,r['advanced'])))):

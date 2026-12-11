@@ -14,7 +14,7 @@ const positive = (value: unknown) => typeof value === "number" && Number.isSafeI
 
 /** Finite policy contract; prompt data never supplies executable scorers or expressions. */
 export function validateEvaluationPolicy(value: typeof policy): void {
-  if (value.schemaVersion !== 1 || !value.id || !value.revision) fail("identity and revision required");
+  if (value.schemaVersion !== 1 || !value.id || !value.revision || !value.scorerRevision) fail("identity and revision required");
   for (const key of ["requiredContextTokens", "toolMaxTurns", "compactTokenLimit", "productionTextLimit", "warmReadinessTrials"] as const)
     if (!positive(value[key])) fail(key);
   if (value.toolMaxTurns > 64 || value.warmReadinessTrials > 20

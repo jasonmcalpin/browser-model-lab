@@ -4,7 +4,7 @@ import evaluationPolicy, { evaluationDefinition } from "./evaluationPolicy";
 import packageMetadata from "../../package.json";
 import type { BenchmarkReasoningBudget, EvalCaseDescriptor, EvalManifest } from "./types";
 
-export const BROWSER_AI_SCORER_REVISION = "browser-ai-scorers-v3";
+export const BROWSER_AI_SCORER_REVISION = evaluationPolicy.scorerRevision;
 export const BROWSER_AI_COMPATIBILITY_SPEC = "docs/reference/BROWSER-AI-MODEL-COMPATIBILITY-SPECS.md";
 
 export const BROWSER_AI_CASES = caseFixture as readonly EvalCaseDescriptor[];
@@ -31,6 +31,6 @@ export function buildEvalManifest(input: {
     selectedTests: input.selectedTests,
     reasoningBudgets: input.reasoningBudgets,
     trialPolicy: evaluationPolicy.trialPolicy as import("./types").EvalManifest["trialPolicy"],
-    cases: BROWSER_AI_CASES.map(entry => ({ ...entry, fixtureRevision: (evaluationPolicy.cases as Record<string, { revision: number }>)[entry.id]?.revision ?? (entry.id === "B2" ? 2 : 1) })),
+    cases: BROWSER_AI_CASES.map(entry => ({ ...entry, fixtureRevision: (evaluationPolicy.cases as Record<string, { revision: number }>)[entry.id]?.revision ?? entry.fixtureRevision ?? 1 })),
   };
 }
