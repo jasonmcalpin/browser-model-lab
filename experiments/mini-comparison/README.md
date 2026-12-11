@@ -71,3 +71,47 @@ node scripts/export-model-capability-catalog.mjs --additional-cards-dir experime
 reasoning deltas and split usage at its owning boundary. It performs no model
 inference. This measurement limit does not change baseline visible-answer
 scoring; no dependency or scorer correction is applied.
+
+The initial Qwen3 argv/profile mismatch and replacement procedure are documented
+in [operator-correction.md](../../docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md).
+Use `--evidence-directory <fresh-repository-relative-directory>` for another
+execution, and `--configurations` to select/order only the configurations needed.
+The default still expands the same 20 planned jobs. The initial eight mismatched
+observations remain immutable and excluded; corrected Qwen3 profiles are v2.
+
+Post-processing uses stored evidence only:
+
+```sh
+python3 experiments/mini-comparison/index-evidence.py
+python3 experiments/mini-comparison/summarize-host.py
+python3 experiments/mini-comparison/summarize-host.py docs/benchmarks/verification/mini-comparison-2026-12-11/rerun-qwen3
+```
+
+The index reads the established exclusion document and distinguishes reference
+jobs from superseded attempts. Its arithmetic summarizes stored scores without
+re-running or changing any scorer. Host summaries of initial Qwen3 launches are
+superseded; the reference comparison uses the corrected rerun's host summary.
+
+`wire-check.ts` is an unscored response observer over BML's existing warm-up,
+G1, T1 and pinned T2 paths. Build it with the same Vite SSR invocation as
+`integrity.ts`, substituting `wire-check.ts` and `.artifacts/wire-check`. With the
+matching isolated thinking service active, invoke:
+
+```sh
+node .artifacts/wire-check/check.mjs experiments/mini-comparison/qwen4-thinking/model.json experiments/mini-comparison/runtime-qwen4-thinking.json <new-wire-evidence.json>
+```
+
+Use the same temporary thinking selection/restoration procedure as `operate.py`;
+stop the experimental service afterward. The captured launch manifest under
+`wire-diagnostic-launch/` records exact arguments. This diagnostic preserves raw
+SSE alongside normalized BML results, catches the existing one-call adapter
+failure, and exercises another READY request. It never supplies a replacement
+score. The archived `wire-operations.json` verifies restoration, and
+`wire-analysis.json` records native receipt IDs, the repeated-search batch and
+reasoning-counter limitations.
+
+The report's reference host projection copies Qwen4 entries from the root host
+summary and Qwen3 entries from `rerun-qwen3/host-summary.json`. Their `sources`
+arrays retain the underlying files; no measurements or scores are manually
+adjusted. Existing Qwen4 startup telemetry is preserved losslessly as gzip,
+separately from the post-matrix wire diagnostic.
