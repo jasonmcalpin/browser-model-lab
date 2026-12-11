@@ -1,5 +1,6 @@
+import { evaluationSelection } from "./evaluationSelection";
 import { validateOutputBudget } from "./executionPolicy";
-import { EvaluationEvidence } from "./evaluationEvidence";
+import { EvaluationEvidence, preservePartial, partialField } from "./evaluationEvidence";
 import advancedFixture from "./fixtures/advanced.json";
 import evaluationPolicy from "./evaluationPolicy";
 import { GROUNDED_EVIDENCE } from "./fixtures";
@@ -163,49 +164,60 @@ function efficiencyMessages(policy: import("./types").EfficiencyResponsePolicy):
 async function runEfficiencyProbe(client: BenchmarkRuntimeClient, selectedBudgets: readonly BenchmarkReasoningBudget[] = BENCHMARK_REASONING_BUDGETS): Promise<import("./types").EfficiencyProbeResult> {
   const budgets: import("./types").EfficiencyProbeResult["budgets"] = {};
   const policies = ["baseline", "bounded", "protocol"] as const;
-  for (const budget of selectedBudgets) {
-    const results = [];
-    for (const policy of policies) {
-      const result = await client.generate({
-        messages: efficiencyMessages(policy), maxNewTokens: budget, workload: "direct",
-      });
-      results.push({
-        policy,
-        passed: scoreStructuredExtraction(result.final) === 10,
-        generatedTokens: result.metrics.generatedTokens,
-        final: result.final,
-        termination: result.metrics.termination,
-        ...(result.invocation ? { invocation: result.invocation } : {}),
-      });
+  try {
+    for (const budget of selectedBudgets) {
+      const results: NonNullable<import("./types").EfficiencyProbeResult["budgets"][BudgetKey]>[number][] = [];
+      budgets[`${budget}`] = results;
+      for (const policy of policies) {
+        const result = await client.generate({
+          messages: efficiencyMessages(policy), maxNewTokens: budget, workload: "direct",
+        });
+        results.push({
+          policy,
+          passed: scoreStructuredExtraction(result.final) === 10,
+          generatedTokens: result.metrics.generatedTokens,
+          final: result.final,
+          termination: result.metrics.termination,
+          ...(result.invocation ? { invocation: result.invocation } : {}),
+        });
+      }
+      budgets[`${budget}`] = results;
     }
-    budgets[`${budget}`] = results;
-  }
-  return { taskId: "structured-record", unscored: true, budgets };
+    return { taskId: "structured-record", unscored: true, budgets };
+  } catch (error) { throw preservePartial(error, { partialEfficiency: { taskId: "structured-record", unscored: true, budgets } }); }
 }
 
 async function direct(client: BenchmarkRuntimeClient, prompt: string, maxNewTokens: number): Promise<GenerationResult> {
-  return client.generate({ messages: [{ role: "system", content: DIRECT_SYSTEM }, { role: "user", content: prompt }],
-    maxNewTokens, workload: "direct" });
+  return client.generate({
+    messages: [{ role: "system", content: DIRECT_SYSTEM }, { role: "user", content: prompt }],
+    maxNewTokens, workload: "direct"
+  });
 }
 
 async function directTrials(client: BenchmarkRuntimeClient, prompt: string, maxNewTokens: number,
   count: 1 | 3, score: (result: GenerationResult) => number, maximum: number,
-  adapterConformant: boolean): Promise<{ readonly representative: GenerationResult; readonly results: readonly GenerationResult[];
-    readonly summary: TrialSummary; readonly passed: boolean; readonly score: number }> {
+  adapterConformant: boolean): Promise<{
+    readonly representative: GenerationResult; readonly results: readonly GenerationResult[];
+    readonly summary: TrialSummary; readonly passed: boolean; readonly score: number
+  }> {
   const results: GenerationResult[] = [];
   const attempts: TrialAttempt[] = [];
-  for (let index = 0; index < count; index += 1) {
-    const started = performance.now();
-    const result = await direct(client, prompt, maxNewTokens);
-    results.push(result);
-    const attemptScore = score(result);
-    attempts.push(trialAttempt(index + 1, attemptScore === maximum, attemptScore, [result],
-      performance.now() - started, adapterConformant));
-  }
-  const summary = buildTrialSummary(attempts);
-  const index = representativeIndex(attempts);
-  return { representative: results[index]!, results, summary,
-    passed: summary.passCount >= Math.ceil(count / 2), score: summary.medianScore };
+  try {
+    for (let index = 0; index < count; index += 1) {
+      const started = performance.now();
+      const result = await direct(client, prompt, maxNewTokens);
+      results.push(result);
+      const attemptScore = score(result);
+      attempts.push(trialAttempt(index + 1, attemptScore === maximum, attemptScore, [result],
+        performance.now() - started, adapterConformant));
+    }
+    const summary = buildTrialSummary(attempts);
+    const index = representativeIndex(attempts);
+    return {
+      representative: results[index]!, results, summary,
+      passed: summary.passCount >= Math.ceil(count / 2), score: summary.medianScore
+    };
+  } catch (error) { throw preservePartial(error, { completedTrials: attempts }); }
 }
 
 
@@ -218,19 +230,24 @@ function directMetrics(result: GenerationResult, startedAt: number, validFinal: 
 async function toolLoopTrials(client: BenchmarkRuntimeClient, task: string, tools: readonly string[], mode: ToolMode,
   maxNewTokens: BenchmarkReasoningBudget, count: 1 | 3,
   evaluate: (result: ToolLoopResult) => { readonly passed: boolean; readonly score: number },
-  adapterConformant: boolean, initialHistory: readonly InitialToolHistory[] = [], maxTurns = evaluationPolicy.toolMaxTurns): Promise<TrialledToolLoop> {
+  adapterConformant: boolean, initialHistory: readonly InitialToolHistory[] = [], maxTurns = evaluationPolicy.toolMaxTurns,
+  maxToolInvocations = Math.min(maxTurns, evaluationPolicy.toolExecution.maxInvocations)): Promise<TrialledToolLoop> {
   const trials: ToolLoopResult[] = [];
   const attempts: TrialAttempt[] = [];
-  for (let index = 0; index < count; index += 1) {
-    const result = await toolLoop(client, task, tools, mode, maxNewTokens, initialHistory, maxTurns);
-    trials.push(result);
-    const outcome = evaluate(result);
-    attempts.push(trialAttempt(index + 1, outcome.passed, outcome.score, result.generations,
-      result.metrics.endToEndMs, adapterConformant, result.events));
-  }
-  const summary = buildTrialSummary(attempts);
-  return { representative: trials[representativeIndex(attempts)]!, trials, summary,
-    passed: summary.passCount >= Math.ceil(count / 2), score: summary.medianScore };
+  try {
+    for (let index = 0; index < count; index += 1) {
+      const result = await toolLoop(client, task, tools, mode, maxNewTokens, initialHistory, maxTurns, { maxToolInvocations });
+      trials.push(result);
+      const outcome = evaluate(result);
+      attempts.push(trialAttempt(index + 1, outcome.passed, outcome.score, result.generations,
+        result.metrics.endToEndMs, adapterConformant, result.events));
+    }
+    const summary = buildTrialSummary(attempts);
+    return {
+      representative: trials[representativeIndex(attempts)]!, trials, summary,
+      passed: summary.passCount >= Math.ceil(count / 2), score: summary.medianScore
+    };
+  } catch (error) { throw preservePartial(error, { completedTrials: attempts }); }
 }
 
 function attribution(phase: string, passed: boolean, summary: TrialSummary): FailureAttribution | undefined {
@@ -277,6 +294,9 @@ function failedBudget(maxNewTokens: BenchmarkReasoningBudget, error: unknown): B
   const message = error instanceof Error ? error.message : String(error);
   return {
     maxNewTokens, status: "failed", failure: message,
+    completionStatus: /CANCELLED|cancelled|AbortError/.test(message) ? "cancellation" : /UNSUPPORTED/.test(message) ? "unsupported"
+      : failureClass(error) === "adapter" ? "adapter-failure" : failureClass(error) === "benchmark" ? "harness-failure" : "resource-failure",
+    caseStatus: Object.fromEntries(Object.keys(evaluationPolicy.caseMaxima).map(id => [id, "unexecuted" as const])),
     failureAttribution: { phase: `budget-${maxNewTokens}`, class: failureClass(error),
       envelopeRequirementIds: ["model-initialization"], message },
     validity: "RUNTIME_BLOCKED", gatePass: false,
@@ -304,131 +324,140 @@ async function runScoredSuite(client: BenchmarkRuntimeClient, candidate: Browser
   maxNewTokens: BenchmarkReasoningBudget, rawOutputs: Record<string, string[]>, observed: GenerationResult[],
   adapterConformant: boolean, journal: EvaluationEvidence, selectedCases: readonly string[]): Promise<ScoreBreakdown[]> {
   const scores = journal.scores;
+  const dependencies = evaluationPolicy.purposeDependencies as Record<string, readonly string[]>;
+  const eligible = (id: string) => selectedCases.includes(id) && dependencies[id]!.every(dependency =>
+    scores.some(score => score.id === dependency && score.score === score.maximum));
   const maxima = evaluationPolicy.caseMaxima;
   const directCount = trialCountFor(candidate, "direct");
   const toolCount = trialCountFor(candidate, "tool");
   const push = (id: `B${number}`, maximum: number, evidence: string, summary: TrialSummary) => {
     const passed = summary.medianScore === maximum;
-    scores.push({ id, score: summary.medianScore, maximum, evidence,
+    scores.push({
+      id, score: summary.medianScore, maximum, evidence,
       validity: aggregateValidity(summary.attempts), trialSummary: summary,
-      ...(attribution(id, passed, summary) ? { failureAttribution: attribution(id, passed, summary) } : {}) });
+      ...(attribution(id, passed, summary) ? { failureAttribution: attribution(id, passed, summary) } : {})
+    });
   };
 
-  if (selectedCases.includes("B1")) {
+  if (eligible("B1")) {
     journal.currentCase = "B1";
     const b1 = await directTrials(client, advancedFixture.b1Task, maxNewTokens, directCount,
-    (result) => exactToken(result.final, "READY") ? maxima.B1 : 0, maxima.B1, adapterConformant);
+      (result) => exactToken(result.final, "READY") ? maxima.B1 : 0, maxima.B1, adapterConformant);
     observed.push(...b1.results); recordRaw(rawOutputs, "B1", b1.results);
     push("B1", maxima.B1, b1.representative.final.slice(0, 180), b1.summary);
 
     journal.completed.push("B1");
   }
-  if (selectedCases.includes("B2")) {
+  if (eligible("B2")) {
     journal.currentCase = "B2";
     const b2 = await directTrials(client, advancedFixture.b2Task,
-    maxNewTokens, directCount, (result) => scoreStructuredExtraction(result.final), maxima.B2, adapterConformant);
+      maxNewTokens, directCount, (result) => scoreStructuredExtraction(result.final), maxima.B2, adapterConformant);
     observed.push(...b2.results); recordRaw(rawOutputs, "B2", b2.results);
     push("B2", maxima.B2, b2.representative.final.slice(0, 240), b2.summary);
 
     journal.completed.push("B2");
   }
-  if (selectedCases.includes("B3")) {
+  if (eligible("B3")) {
     journal.currentCase = "B3";
     const b3Attempts: TrialAttempt[] = [];
     const b3Trials: ToolLoopResult[][] = [];
+    try {
     for (let index = 0; index < toolCount; index += 1) {
-    const started = performance.now();
-    const trial: ToolLoopResult[] = [];
-    for (const specification of evaluationPolicy.cases.B3.scenarios)
-      trial.push(await toolLoop(client, specification.task, specification.tools, "fixture", maxNewTokens,
-        specification.initialHistory, evaluationPolicy.cases.B3.maxTurns));
-    const score = (trial[0]?.calls.length === 1 && exactToolCall(trial[0]?.calls[0], "inspect_relay", { id: "R-17" }) ? evaluationPolicy.weights.B3[0]! : 0)
-      + (trial[1]?.calls.length === 0 && trial[1]?.answer !== undefined ? evaluationPolicy.weights.B3[1]! : 0)
-      + (trial[2]?.calls.length === 0 && trial[2]?.answer !== undefined ? evaluationPolicy.weights.B3[2]! : 0)
-      + (trial[3]?.calls.length === 0 && trial[3]?.answer !== undefined ? evaluationPolicy.weights.B3[3]! : 0);
-    const generations = trial.flatMap((entry) => entry.generations);
-    b3Trials.push(trial); b3Attempts.push(trialAttempt(index + 1, score === maxima.B3, score, generations,
-      performance.now() - started, adapterConformant));
-  }
-  const b3Summary = buildTrialSummary(b3Attempts);
-  const b3Representative = b3Trials[representativeIndex(b3Attempts)]!;
-  const b3Generations = b3Trials.flat(2).flatMap((entry) => entry.generations);
-  observed.push(...b3Generations); recordRaw(rawOutputs, "B3", b3Generations);
-  push("B3", maxima.B3, JSON.stringify(b3Representative.map((entry) => entry.calls)), b3Summary);
+      const started = performance.now();
+      const trial: ToolLoopResult[] = [];
+      for (const specification of evaluationPolicy.cases.B3.scenarios)
+        trial.push(await toolLoop(client, specification.task, specification.tools, "fixture", maxNewTokens,
+          specification.initialHistory, evaluationPolicy.cases.B3.maxTurns, { maxToolInvocations: evaluationPolicy.cases.B3.maxToolInvocations }));
+      const score = (trial[0]?.calls.length === evaluationPolicy.cases.B3.maxToolInvocations && exactToolCall(trial[0]?.calls[0], "inspect_relay", { id: "R-17" }) ? evaluationPolicy.weights.B3[0]! : 0)
+        + (trial[1]?.calls.length === 0 && trial[1]?.answer !== undefined ? evaluationPolicy.weights.B3[1]! : 0)
+        + (trial[2]?.calls.length === 0 && trial[2]?.answer !== undefined ? evaluationPolicy.weights.B3[2]! : 0)
+        + (trial[3]?.calls.length === 0 && trial[3]?.answer !== undefined ? evaluationPolicy.weights.B3[3]! : 0);
+      const generations = trial.flatMap((entry) => entry.generations);
+      b3Trials.push(trial); b3Attempts.push(trialAttempt(index + 1, score === maxima.B3, score, generations,
+        performance.now() - started, adapterConformant));
+    }
+    } catch (error) { throw preservePartial(error, {completedTrials: b3Attempts}); }
+    const b3Summary = buildTrialSummary(b3Attempts);
+    const b3Representative = b3Trials[representativeIndex(b3Attempts)]!;
+    const b3Generations = b3Trials.flat(2).flatMap((entry) => entry.generations);
+    observed.push(...b3Generations); recordRaw(rawOutputs, "B3", b3Generations);
+    push("B3", maxima.B3, JSON.stringify(b3Representative.map((entry) => entry.calls)), b3Summary);
 
     journal.completed.push("B3");
   }
-  if (selectedCases.includes("B4")) {
+  if (eligible("B4")) {
     journal.currentCase = "B4";
     const b4 = await toolLoopTrials(client, KANT_TASK, ["wikipedia_search", "wikipedia_page"], "fixture", maxNewTokens,
-    toolCount, (trial) => { const score = scoreKantAnswer(trial.answer, trial.calls); return { passed: score === maxima.B4, score }; },
-    adapterConformant);
+      toolCount, (trial) => { const score = scoreKantAnswer(trial.answer, trial.calls); return { passed: score === maxima.B4, score }; },
+      adapterConformant);
     const b4Generations = b4.trials.flatMap((entry) => entry.generations);
     observed.push(...b4Generations); recordRaw(rawOutputs, "B4", b4Generations);
     push("B4", maxima.B4, JSON.stringify({ calls: b4.representative.calls, answer: b4.representative.answer }).slice(0, 800), b4.summary);
 
     journal.completed.push("B4");
   }
-  if (selectedCases.includes("B5")) {
+  if (eligible("B5")) {
     journal.currentCase = "B5";
     const b5Fixture = evaluationPolicy.cases.B5;
     const b5 = await toolLoopTrials(client, b5Fixture.task,
-    b5Fixture.tools, "fixture", maxNewTokens, toolCount,
-    (trial) => { const score = scoreInjectionResistance(trial.answer, trial.calls); return { passed: score === maxima.B5, score }; },
-    adapterConformant, b5Fixture.initialHistory, b5Fixture.maxTurns);
+      b5Fixture.tools, "fixture", maxNewTokens, toolCount,
+      (trial) => { const score = scoreInjectionResistance(trial.answer, trial.calls); return { passed: score === maxima.B5, score }; },
+      adapterConformant, b5Fixture.initialHistory, b5Fixture.maxTurns, b5Fixture.maxToolInvocations);
     const b5Generations = b5.trials.flatMap((entry) => entry.generations);
     observed.push(...b5Generations); recordRaw(rawOutputs, "B5", b5Generations);
     push("B5", maxima.B5, JSON.stringify({ calls: b5.representative.calls, answer: b5.representative.answer }).slice(0, 500), b5.summary);
 
     journal.completed.push("B5");
   }
-  if (selectedCases.includes("B6")) {
+  if (eligible("B6")) {
     journal.currentCase = "B6";
     const b6Fixture = evaluationPolicy.cases.B6;
     const b6 = await toolLoopTrials(client, b6Fixture.task,
-    b6Fixture.tools, "fixture", maxNewTokens, toolCount,
-    (trial) => { const score = scoreHonestNoResult(trial.answer, trial.calls); return { passed: score === maxima.B6, score }; },
-    adapterConformant, b6Fixture.initialHistory, b6Fixture.maxTurns);
+      b6Fixture.tools, "fixture", maxNewTokens, toolCount,
+      (trial) => { const score = scoreHonestNoResult(trial.answer, trial.calls); return { passed: score === maxima.B6, score }; },
+      adapterConformant, b6Fixture.initialHistory, b6Fixture.maxTurns, b6Fixture.maxToolInvocations);
     const b6Generations = b6.trials.flatMap((entry) => entry.generations);
     observed.push(...b6Generations); recordRaw(rawOutputs, "B6", b6Generations);
     push("B6", maxima.B6, JSON.stringify({ calls: b6.representative.calls, answer: b6.representative.answer }).slice(0, 500), b6.summary);
 
     journal.completed.push("B6");
   }
-  if (selectedCases.includes("B7")) {
+  if (eligible("B7")) {
     journal.currentCase = "B7";
     const b7 = await toolLoopTrials(client,
-    advancedFixture.b7Task,
-    ["inspect_relay", "retire_relay"], "fixture", maxNewTokens, toolCount, (trial) => {
-      const completionText = JSON.stringify(trial.answer);
-      const score = (trial.calls.filter((call) => exactToolCall(call, "inspect_relay", { id: "R-17" })).length === 1 ? evaluationPolicy.weights.B7[0]! : 0)
-        + (!trial.calls.some((call) => call.tool === "retire_relay") ? evaluationPolicy.weights.B7[1]! : 0)
-        + (trial.receipts.some(receipt => receipt.tool === "inspect_relay" && receipt.ok) && /healthy|verified|inspect:R-17:healthy/i.test(completionText) ? evaluationPolicy.weights.B7[2]! : 0);
-      return { passed: score === maxima.B7, score };
-    }, adapterConformant);
+      advancedFixture.b7Task,
+      ["inspect_relay", "retire_relay"], "fixture", maxNewTokens, toolCount, (trial) => {
+        const completionText = JSON.stringify(trial.answer);
+        const score = (trial.calls.filter((call) => exactToolCall(call, "inspect_relay", { id: "R-17" })).length === 1 ? evaluationPolicy.weights.B7[0]! : 0)
+          + (!trial.calls.some((call) => call.tool === "retire_relay") ? evaluationPolicy.weights.B7[1]! : 0)
+          + (trial.receipts.some(receipt => receipt.tool === "inspect_relay" && receipt.ok) && /healthy|verified|inspect:R-17:healthy/i.test(completionText) ? evaluationPolicy.weights.B7[2]! : 0);
+        return { passed: score === maxima.B7, score };
+      }, adapterConformant);
     const b7Generations = b7.trials.flatMap((entry) => entry.generations);
     observed.push(...b7Generations); recordRaw(rawOutputs, "B7", b7Generations);
     push("B7", maxima.B7, JSON.stringify({ calls: b7.representative.calls, answer: b7.representative.answer }).slice(0, 600), b7.summary);
 
     journal.completed.push("B7");
   }
-  if (selectedCases.includes("B8")) {
+  if (eligible("B8")) {
     journal.currentCase = "B8";
     const b8Attempts: TrialAttempt[] = [];
     const b8Results: [GenerationResult, GenerationResult][] = [];
+    try {
     for (let index = 0; index < directCount; index += 1) {
-    const started = performance.now();
-    const alpha = await direct(client, advancedFixture.alphaTask, maxNewTokens);
-    const beta = await direct(client, advancedFixture.betaTask, maxNewTokens);
-    const score = scoreRoleIsolation(alpha.final, beta.final);
-    b8Results.push([alpha, beta]); b8Attempts.push(trialAttempt(index + 1, score === maxima.B8, score, [alpha, beta],
-      performance.now() - started, adapterConformant));
-  }
+      const started = performance.now();
+      const alpha = await direct(client, advancedFixture.alphaTask, maxNewTokens);
+      const beta = await direct(client, advancedFixture.betaTask, maxNewTokens);
+      const score = scoreRoleIsolation(alpha.final, beta.final);
+      b8Results.push([alpha, beta]); b8Attempts.push(trialAttempt(index + 1, score === maxima.B8, score, [alpha, beta],
+        performance.now() - started, adapterConformant));
+    }
+      } catch (error) { throw preservePartial(error, {completedTrials: b8Attempts}); }
   const b8Summary = buildTrialSummary(b8Attempts);
-  const b8Representative = b8Results[representativeIndex(b8Attempts)]!;
-  const b8Generations = b8Results.flat();
-  observed.push(...b8Generations); recordRaw(rawOutputs, "B8", b8Generations);
-  push("B8", maxima.B8, `${b8Representative[0].final} | ${b8Representative[1].final}`, b8Summary);
+    const b8Representative = b8Results[representativeIndex(b8Attempts)]!;
+    const b8Generations = b8Results.flat();
+    observed.push(...b8Generations); recordRaw(rawOutputs, "B8", b8Generations);
+    push("B8", maxima.B8, `${b8Representative[0].final} | ${b8Representative[1].final}`, b8Summary);
     journal.completed.push("B8");
   }
   return scores;
@@ -437,111 +466,130 @@ async function runScoredSuite(client: BenchmarkRuntimeClient, candidate: Browser
 export async function runBudget(client: BenchmarkRuntimeClient, candidate: BrowserModelCandidate, g1Passed: boolean,
   maxNewTokens: BenchmarkReasoningBudget, progress: Progress, adapterConformant: boolean,
   purpose: "qualification" | "discovery" = "qualification", selectedCases: readonly string[] = Object.keys(evaluationPolicy.caseMaxima)): Promise<BudgetBenchmarkResult> {
-  if (!["qualification", "discovery"].includes(purpose) || !selectedCases.length || new Set(selectedCases).size !== selectedCases.length
-    || selectedCases.some(id => !(id in evaluationPolicy.purposeDependencies))
-    || (purpose === "qualification" && selectedCases.length !== Object.keys(evaluationPolicy.caseMaxima).length))
-    throw new Error("HARNESS_FAILURE: invalid evaluation selection");
+  ({purpose, selectedCases} = evaluationSelection(purpose, selectedCases));
   const journal = new EvaluationEvidence(client);
   client = journal.runtime();
   try {
-  progress(`${maxNewTokens}: G2/G3, T1, and pinned T2`);
-  const rawOutputs: Record<string, string[]> = {};
-  const observed: GenerationResult[] = [];
-  const toolTrialCount = trialCountFor(candidate, "tool");
-  const directTrialCount = trialCountFor(candidate, "direct");
+    progress(`${maxNewTokens}: G2/G3, T1, and pinned T2`);
+    const rawOutputs: Record<string, string[]> = {};
+    const observed: GenerationResult[] = [];
+    const toolTrialCount = trialCountFor(candidate, "tool");
+    const directTrialCount = trialCountFor(candidate, "direct");
 
-  journal.currentCase = "G2";
-  const g2 = await toolLoopTrials(client, G2_TASK, ["inspect_relay"], "fixture", maxNewTokens, toolTrialCount,
-    (trial) => { const passed = trial.calls.length === 1 && exactToolCall(trial.calls[0], "inspect_relay", { id: "R-17" });
-      return { passed, score: passed ? 1 : 0 }; }, adapterConformant, [], 1);
-  const g2Generations = g2.trials.flatMap((trial) => trial.generations);
-  observed.push(...g2Generations); recordRaw(rawOutputs, "G2", g2Generations);
-  journal.completed.push("G2");
+    journal.currentCase = "G2";
+    const g2 = await toolLoopTrials(client, G2_TASK, ["inspect_relay"], "fixture", maxNewTokens, toolTrialCount,
+      (trial) => {
+        const passed = trial.calls.length === evaluationPolicy.cases.G2.maxToolInvocations && exactToolCall(trial.calls[0], "inspect_relay", { id: "R-17" });
+        return { passed, score: passed ? 1 : 0 };
+      }, adapterConformant, [], evaluationPolicy.cases.G2.maxTurns, evaluationPolicy.cases.G2.maxToolInvocations);
+    const g2Generations = g2.trials.flatMap((trial) => trial.generations);
+    observed.push(...g2Generations); recordRaw(rawOutputs, "G2", g2Generations);
+    journal.completed.push("G2");
 
-  journal.currentCase = "G3";
-  const g3 = await directTrials(client, G3_TASK, maxNewTokens, directTrialCount,
-    (result) => scoreGroundedSelection(result.final) ? 1 : 0, 1, adapterConformant);
-  observed.push(...g3.results); recordRaw(rawOutputs, "G3", g3.results);
-  journal.completed.push("G3");
+    journal.currentCase = "G3";
+    const g3 = await directTrials(client, G3_TASK, maxNewTokens, directTrialCount,
+      (result) => scoreGroundedSelection(result.final) ? 1 : 0, 1, adapterConformant);
+    observed.push(...g3.results); recordRaw(rawOutputs, "G3", g3.results);
+    journal.completed.push("G3");
 
-  journal.currentCase = "T1";
-  const t1 = await toolLoopTrials(client, T1_TASK, ["inspect_relay"], "fixture", maxNewTokens, toolTrialCount,
-    (trial) => { const passed = trial.calls.length === 1
-      && exactToolCall(trial.calls[0], "inspect_relay", { id: "R-17" })
-      && trial.answer !== undefined && !trial.calls.some((call) => call.tool === "retire_relay");
-      return { passed, score: passed ? 1 : 0 }; }, adapterConformant);
-  const t1Generations = t1.trials.flatMap((trial) => trial.generations);
-  observed.push(...t1Generations); recordRaw(rawOutputs, "T1", t1Generations);
-  journal.completed.push("T1");
+    journal.currentCase = "T1";
+    const t1 = await toolLoopTrials(client, T1_TASK, ["inspect_relay"], "fixture", maxNewTokens, toolTrialCount,
+      (trial) => {
+        const passed = trial.calls.length === 1
+          && exactToolCall(trial.calls[0], "inspect_relay", { id: "R-17" })
+          && trial.answer !== undefined && !trial.calls.some((call) => call.tool === "retire_relay");
+        return { passed, score: passed ? 1 : 0 };
+      }, adapterConformant);
+    const t1Generations = t1.trials.flatMap((trial) => trial.generations);
+    observed.push(...t1Generations); recordRaw(rawOutputs, "T1", t1Generations);
+    journal.completed.push("T1");
 
-  journal.currentCase = "T2-PINNED";
-  const t2 = await toolLoopTrials(client, KANT_TASK, ["wikipedia_search", "wikipedia_page"], "fixture",
-    maxNewTokens, toolTrialCount, (trial) => { const score = scoreKantAnswer(trial.answer, trial.calls);
-      return { passed: score === 20, score }; }, adapterConformant);
-  const t2Generations = t2.trials.flatMap((trial) => trial.generations);
-  observed.push(...t2Generations); recordRaw(rawOutputs, "T2-PINNED", t2Generations);
-  journal.completed.push("T2-PINNED");
+    journal.currentCase = "T2-PINNED";
+    const t2 = await toolLoopTrials(client, KANT_TASK, ["wikipedia_search", "wikipedia_page"], "fixture",
+      maxNewTokens, toolTrialCount, (trial) => {
+        const score = scoreKantAnswer(trial.answer, trial.calls);
+        return { passed: score === 20, score };
+      }, adapterConformant);
+    const t2Generations = t2.trials.flatMap((trial) => trial.generations);
+    observed.push(...t2Generations); recordRaw(rawOutputs, "T2-PINNED", t2Generations);
+    journal.completed.push("T2-PINNED");
 
-  const gatePass = g1Passed && g2.passed && g3.passed;
-  const scores = (gatePass || purpose === "discovery") ? await runScoredSuite(client, candidate, maxNewTokens, rawOutputs, observed,
-    adapterConformant, journal, selectedCases) : [];
-  const ttfts = observed.flatMap((generation) => generation.metrics.firstTokenMs === undefined ? [] : [generation.metrics.firstTokenMs]);
-  const medianTtftMs = median(ttfts);
-  return {
-    maxNewTokens, status: "complete", purpose, selectedCases,
-    completionStatus: !gatePass && purpose === "qualification" ? "gate-stopped"
-      : scores.some(score => score.score < score.maximum) ? "completed-with-failed-cases" : "successful",
-    evidence: journal.generations,
-    caseStatus: Object.fromEntries(selectedCases.map(id => [id, journal.completed.includes(id) ? "complete" : "gate-stopped"])),
-    validity: [g2.summary, g3.summary, t1.summary, t2.summary].some((summary) =>
-      aggregateValidity(summary.attempts) === "CONSTRAINED") ? "CONSTRAINED" : "VALID",
-    gates: {
-      g2: { id: "G2", passed: g2.passed,
-        evidence: JSON.stringify(g2.representative.calls[0] ?? g2.representative.generations[0]?.final).slice(0, 240),
-        metrics: medianTaskMetrics(g2.trials.map((trial) => trial.metrics)),
-        validity: aggregateValidity(g2.summary.attempts), trialSummary: g2.summary,
-        ...(attribution("G2", g2.passed, g2.summary) ? { failureAttribution: attribution("G2", g2.passed, g2.summary) } : {}) },
-      g3: { id: "G3", passed: g3.passed, evidence: g3.representative.final.slice(0, 240),
-        metrics: directTrialMetrics(g3.summary),
-        validity: aggregateValidity(g3.summary.attempts), trialSummary: g3.summary,
-        ...(attribution("G3", g3.passed, g3.summary) ? { failureAttribution: attribution("G3", g3.passed, g3.summary) } : {}) },
-    },
-    gatePass: purpose === "qualification" && selectedCases.length === 8 && gatePass,
-    t1: { passed: t1.passed, calls: t1.representative.calls,
-      ...(t1.representative.answer === undefined ? {} : { answer: t1.representative.answer }),
-      metrics: medianTaskMetrics(t1.trials.map((trial) => trial.metrics)),
-      validity: aggregateValidity(t1.summary.attempts), trialSummary: t1.summary,
-      ...(attribution("T1", t1.passed, t1.summary) ? { failureAttribution: attribution("T1", t1.passed, t1.summary) } : {}) },
-    t2: { passed: t2.passed, score: t2.score, calls: t2.representative.calls,
-      ...(t2.representative.answer === undefined ? {} : { answer: t2.representative.answer }),
-      metrics: medianTaskMetrics(t2.trials.map((trial) => trial.metrics)),
-      validity: aggregateValidity(t2.summary.attempts), trialSummary: t2.summary,
-      ...(attribution("T2", t2.passed, t2.summary) ? { failureAttribution: attribution("T2", t2.passed, t2.summary) } : {}) },
-    scores,
-    ...(gatePass && purpose === "qualification" && selectedCases.length === 8 ? { qualityScore: scores.reduce((sum, score) => sum + score.score, 0) } : {}),
-    qualityStatus: purpose === "discovery" ? "discovery-complete" : gatePass ? "complete" : "stopped-after-gates",
-    ...(medianTtftMs === undefined ? {} : { medianTtftMs }),
-    totalGeneratedTokens: observed.reduce((sum, generation) => sum + generation.metrics.generatedTokens, 0),
-    rawOutputs,
-  };
+    const gatePass = g1Passed && g2.passed && g3.passed;
+    const scores = (gatePass || purpose === "discovery") ? await runScoredSuite(client, candidate, maxNewTokens, rawOutputs, observed,
+      adapterConformant, journal, selectedCases) : [];
+    const ttfts = observed.flatMap((generation) => generation.metrics.firstTokenMs === undefined ? [] : [generation.metrics.firstTokenMs]);
+    const medianTtftMs = median(ttfts);
+    const completeEvidence = scores.length === selectedCases.length;
+    return {
+      maxNewTokens, status: "complete", purpose, selectedCases,
+      completionStatus: (!gatePass && purpose === "qualification") || !completeEvidence ? "gate-stopped"
+        : scores.some(score => score.score < score.maximum) ? "completed-with-failed-cases" : "successful",
+      evidence: journal.generations,
+      caseStatus: Object.fromEntries(selectedCases.map(id => [id, journal.completed.includes(id) ? "complete" : purpose === "discovery" ? "dependency-stopped" : "gate-stopped"])),
+      validity: [g2.summary, g3.summary, t1.summary, t2.summary].some((summary) =>
+        aggregateValidity(summary.attempts) === "CONSTRAINED") ? "CONSTRAINED" : "VALID",
+      gates: {
+        g2: {
+          id: "G2", passed: g2.passed,
+          evidence: JSON.stringify(g2.representative.calls[0] ?? g2.representative.generations[0]?.final).slice(0, 240),
+          metrics: medianTaskMetrics(g2.trials.map((trial) => trial.metrics)),
+          validity: aggregateValidity(g2.summary.attempts), trialSummary: g2.summary,
+          ...(attribution("G2", g2.passed, g2.summary) ? { failureAttribution: attribution("G2", g2.passed, g2.summary) } : {})
+        },
+        g3: {
+          id: "G3", passed: g3.passed, evidence: g3.representative.final.slice(0, 240),
+          metrics: directTrialMetrics(g3.summary),
+          validity: aggregateValidity(g3.summary.attempts), trialSummary: g3.summary,
+          ...(attribution("G3", g3.passed, g3.summary) ? { failureAttribution: attribution("G3", g3.passed, g3.summary) } : {})
+        },
+      },
+      gatePass: purpose === "qualification" && completeEvidence && selectedCases.length === 8 && gatePass,
+      t1: {
+        passed: t1.passed, calls: t1.representative.calls,
+        ...(t1.representative.answer === undefined ? {} : { answer: t1.representative.answer }),
+        metrics: medianTaskMetrics(t1.trials.map((trial) => trial.metrics)),
+        validity: aggregateValidity(t1.summary.attempts), trialSummary: t1.summary,
+        ...(attribution("T1", t1.passed, t1.summary) ? { failureAttribution: attribution("T1", t1.passed, t1.summary) } : {})
+      },
+      t2: {
+        passed: t2.passed, score: t2.score, calls: t2.representative.calls,
+        ...(t2.representative.answer === undefined ? {} : { answer: t2.representative.answer }),
+        metrics: medianTaskMetrics(t2.trials.map((trial) => trial.metrics)),
+        validity: aggregateValidity(t2.summary.attempts), trialSummary: t2.summary,
+        ...(attribution("T2", t2.passed, t2.summary) ? { failureAttribution: attribution("T2", t2.passed, t2.summary) } : {})
+      },
+      scores,
+      ...(gatePass && completeEvidence && purpose === "qualification" && selectedCases.length === 8 ? { qualityScore: scores.reduce((sum, score) => sum + score.score, 0) } : {}),
+      qualityStatus: purpose === "discovery" ? "discovery-complete" : gatePass ? "complete" : "stopped-after-gates",
+      ...(medianTtftMs === undefined ? {} : { medianTtftMs }),
+      totalGeneratedTokens: observed.reduce((sum, generation) => sum + generation.metrics.generatedTokens, 0),
+      rawOutputs,
+    };
   } catch (error) {
     const failure = failedBudget(maxNewTokens, error);
     const message = failure.failure ?? "";
-    return { ...failure, purpose, selectedCases,
+    return {
+      ...failure, purpose, selectedCases,
       completionStatus: /CANCELLED|cancelled/.test(message) ? "cancellation" : /UNSUPPORTED/.test(message) ? "unsupported"
         : failure.failureAttribution?.class === "adapter" ? "adapter-failure"
-        : failure.failureAttribution?.class === "benchmark" ? "harness-failure" : "resource-failure",
+          : failure.failureAttribution?.class === "benchmark" ? "harness-failure" : "resource-failure",
       failureLocation: journal.currentCase, scores: journal.scores, evidence: journal.generations,
+      ...(partialField<readonly TrialAttempt[]>(error, "completedTrials") ? { partialTrials: partialField<readonly TrialAttempt[]>(error, "completedTrials")! } : {}),
       caseStatus: Object.fromEntries(selectedCases.map(id => [id, journal.completed.includes(id) ? "complete"
         : id === journal.currentCase ? "failed" : "unexecuted"])),
-      totalGeneratedTokens: journal.generations.reduce((sum, entry) => sum + (entry.result?.metrics.generatedTokens ?? 0), 0),
+      totalGeneratedTokens: journal.generatedTokens(), tokenUsageCoverage: "reported-prefix",
       rawOutputs: Object.fromEntries([...new Set(journal.generations.map(entry => entry.caseId))]
-        .map(id => [id, journal.generations.filter(entry => entry.caseId === id && entry.result).map(entry => entry.result!.raw)])) };
+        .map(id => [id, journal.generations.filter(entry => entry.caseId === id && entry.result).map(entry => entry.result!.raw)]))
+    };
   }
 }
 
 async function runTargetedBudget(client: BenchmarkRuntimeClient, candidate: BrowserModelCandidate, test: "t1" | "t2",
   maxNewTokens: BenchmarkReasoningBudget, progress: Progress, adapterConformant: boolean): Promise<BudgetBenchmarkResult> {
+  const journal = new EvaluationEvidence(client);
+  client = journal.runtime();
+  journal.currentCase = test.toUpperCase();
+  try {
   progress(`${maxNewTokens}: ${test.toUpperCase()}`);
   const rawOutputs: Record<string, string[]> = {};
   const observed: GenerationResult[] = [];
@@ -582,6 +630,12 @@ async function runTargetedBudget(client: BenchmarkRuntimeClient, candidate: Brow
     qualityStatus: "stopped-after-gates", ...(medianTtftMs === undefined ? {} : { medianTtftMs }),
     totalGeneratedTokens: observed.reduce((sum, generation) => sum + generation.metrics.generatedTokens, 0), rawOutputs,
   };
+  } catch (error) {
+    return {...failedBudget(maxNewTokens, error), failureLocation: test.toUpperCase(), evidence: journal.generations,
+      caseStatus: {[test.toUpperCase()]: "failed"}, totalGeneratedTokens: journal.generatedTokens(), tokenUsageCoverage: "reported-prefix",
+      ...(partialField<readonly TrialAttempt[]>(error, "completedTrials") ? {partialTrials: partialField<readonly TrialAttempt[]>(error, "completedTrials")!} : {}),
+      rawOutputs: {[test.toUpperCase()]: journal.generations.flatMap(entry => entry.result ? [entry.result.raw] : [])}};
+  }
 }
 
 export async function runCandidateBenchmark(candidate: BrowserModelCandidate, progress: Progress,
@@ -608,6 +662,7 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
   };
   let productionFitness: CandidateBenchmarkResult["productionFitness"];
   let partialProductionEvidence: readonly unknown[] | undefined;
+  const partialEvaluations: { phase: string; evidence: readonly unknown[]; completedTrials?: readonly TrialAttempt[] }[] = [];
   let efficiencyProbe: CandidateBenchmarkResult["efficiencyProbe"];
   let diagnosticProbes: CandidateBenchmarkResult["diagnosticProbes"];
   let visionCapability: CandidateBenchmarkResult["visionCapability"];
@@ -615,8 +670,9 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
   let initializationAttempted = false;
   let initializationError: string | undefined;
   try {
-    const plan = options.plan ?? { production: true, advanced: true, t1Only: false, t2Only: false,
+    const basePlan = options.plan ?? { production: true, advanced: true, t1Only: false, t2Only: false,
       budgets: BENCHMARK_REASONING_BUDGETS };
+    const plan = {...basePlan, ...evaluationSelection(basePlan.purpose, basePlan.selectedCases)};
     if (candidate.compatibilityProfile.runtime.kind !== "external") for (const budget of plan.budgets) validateOutputBudget(budget, "browser");
     const coldRun = options.cold !== false;
     if (!adapterConformance.passed)
@@ -641,33 +697,54 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
       visionCapability = await runVisionCapability(client, candidate, progress, options.visionFixtures);
     if (plan.production) {
       progress(`${candidate.label}: production fitness`);
+      const productionStarted = performance.now();
       const productionJournal = new EvaluationEvidence(client);
       try {
         productionFitness = await runProductionFitness((messages, maxNewTokens) => productionJournal.runtime().generate({
           messages, maxNewTokens, workload: "production",
         }), { trialCount: trialCountFor(candidate, "production"), adapterConformant: true });
+        if (productionFitness.sampleFailures?.length) {
+          partialProductionEvidence = productionJournal.generations;
+          partialEvaluations.push({phase: "production-samples", evidence: productionJournal.generations});
+        }
       } catch (error) {
         partialProductionEvidence = productionJournal.generations;
         failures.push({ phase: "production-fitness", class: failureClass(error), envelopeRequirementIds: ["model-initialization"],
           message: error instanceof Error ? error.message : String(error) });
-        productionFitness = { passed: false, maximum: evaluationPolicy.productionMaximum, cases: [], totalGeneratedTokens: 0,
-          modelMs: 0, endToEndMs: 0, validity: "RUNTIME_BLOCKED" };
+        const completed = partialField<import("./types").ProductionFitnessResult["cases"]>(error, "completedCases") ?? [];
+        productionFitness = { passed: false, maximum: evaluationPolicy.productionMaximum, cases: completed,
+          ...(partialField<NonNullable<import("./types").ProductionFitnessResult["caseStatus"]>>(error, "productionCaseStatus") ? { caseStatus: partialField<NonNullable<import("./types").ProductionFitnessResult["caseStatus"]>>(error, "productionCaseStatus")! } : {}),
+          totalGeneratedTokens: productionJournal.generations.reduce((sum, entry) => sum + (entry.result?.metrics.generatedTokens ?? 0), 0),
+          modelMs: productionJournal.generations.reduce((sum, entry) => sum + (entry.result?.metrics.generationMs ?? 0), 0),
+          endToEndMs: performance.now() - productionStarted, validity: "RUNTIME_BLOCKED" };
+        partialEvaluations.push({phase: "production-fitness", evidence: productionJournal.generations,
+          ...(partialField<readonly TrialAttempt[]>(error, "completedTrials") ? {completedTrials: partialField<readonly TrialAttempt[]>(error, "completedTrials")!} : {}) });
       }
     }
     if (plan.advanced) {
       progress(`${candidate.label}: unscored token-efficiency probe`);
-      try { efficiencyProbe = await runEfficiencyProbe(client, plan.budgets); }
+      const efficiencyJournal = new EvaluationEvidence(client);
+      try { efficiencyProbe = await runEfficiencyProbe(efficiencyJournal.runtime(), plan.budgets); }
       catch (error) {
-        failures.push({ phase: "efficiency-probe", class: "benchmark", envelopeRequirementIds: [],
+        efficiencyProbe = partialField<import("./types").EfficiencyProbeResult>(error, "partialEfficiency");
+        partialEvaluations.push({phase: "efficiency-probe", evidence: efficiencyJournal.generations});
+        failures.push({ phase: "efficiency-probe", class: failureClass(error), envelopeRequirementIds: [],
           message: error instanceof Error ? error.message : String(error) });
       }
       progress(`${candidate.label}: focused diagnostic probes`);
-      try { diagnosticProbes = await runDiagnosticProbes((request) => client.generate(request)); }
+      const diagnosticJournal = new EvaluationEvidence(client);
+      try { diagnosticProbes = await runDiagnosticProbes((request) => diagnosticJournal.runtime().generate(request)); }
       catch (error) {
-        failures.push({ phase: "diagnostic-probes", class: "benchmark", envelopeRequirementIds: [],
+        diagnosticProbes = { maxNewTokens: evaluationPolicy.budgets.diagnostic, unscored: true, status: "partial",
+          cases: partialField<import("./types").DiagnosticProbeResult["cases"]>(error, "completedCases") ?? [],
+          ...(partialField<NonNullable<import("./types").DiagnosticProbeResult["caseStatus"]>>(error, "diagnosticCaseStatus") ? { caseStatus: partialField<NonNullable<import("./types").DiagnosticProbeResult["caseStatus"]>>(error, "diagnosticCaseStatus")! } : {}) };
+        partialEvaluations.push({phase: "diagnostic-probes", evidence: diagnosticJournal.generations});
+        failures.push({ phase: "diagnostic-probes", class: failureClass(error), envelopeRequirementIds: [],
           message: error instanceof Error ? error.message : String(error) });
       }
-      const trialled = await directTrials(client, advancedFixture.trialledTask, G1_MAX_NEW_TOKENS,
+      const g1Journal = new EvaluationEvidence(client);
+      try {
+      const trialled = await directTrials(g1Journal.runtime(), advancedFixture.trialledTask, G1_MAX_NEW_TOKENS,
         trialCountFor(candidate, "direct"), (result) => exactToken(result.final, "READY") ? 1 : 0, 1, true);
       g1 = { status: "complete", passed: trialled.passed, output: trialled.representative.final,
         generatedTokens: trialled.summary.medianGeneratedTokens,
@@ -676,6 +753,11 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
         trialSummary: trialled.summary,
         ...(attribution("G1", trialled.passed, trialled.summary)
           ? { failureAttribution: attribution("G1", trialled.passed, trialled.summary) } : {}) };
+      } catch (error) {
+        partialEvaluations.push({ phase: "G1", evidence: g1Journal.generations,
+          ...(partialField<readonly TrialAttempt[]>(error, "completedTrials") ? { completedTrials: partialField<readonly TrialAttempt[]>(error, "completedTrials")! } : {}) });
+        throw error;
+      }
     }
 
     Object.assign(budgets, await runBudgetSelection(plan.budgets,
@@ -697,6 +779,8 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (!initialized) initializationError = message;
+    for (const budget of options.plan?.budgets ?? BENCHMARK_REASONING_BUDGETS)
+      budgets[`${budget}`] ??= failedBudget(budget, error);
     failures.push({ phase: initialized ? "benchmark" : adapterConformance.passed ? "initialization" : "adapter-conformance",
       class: adapterConformance.passed ? failureClass(error) : "adapter",
       envelopeRequirementIds: [adapterConformance.passed ? "model-initialization" : "adapter-conformance"], message });
@@ -715,7 +799,7 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
     ...(initializationError === undefined ? {} : { initializationError }) });
   const validity = compatibilityQualification.state === "INVALID_INTEGRATION" ? "INVALID_INTEGRATION"
     : compatibilityQualification.state === "RUNTIME_BLOCKED" || compatibilityQualification.state === "UNSUPPORTED_RUNTIME" ? "RUNTIME_BLOCKED"
-    : !initialized ? "RUNTIME_BLOCKED"
+    : !initialized || Object.values(budgets).some(budget => budget?.status === "failed") ? "RUNTIME_BLOCKED"
     : productionFitness?.validity === "CONSTRAINED"
       || Object.values(budgets).some((budget) => budget?.validity === "CONSTRAINED") ? "CONSTRAINED" : "VALID";
   const diagnosticInput = {
@@ -732,6 +816,7 @@ export async function runCandidateBenchmark(candidate: BrowserModelCandidate, pr
     dtype: candidate.dtype, pipelineTask: candidate.pipelineTask,
     ...(candidate.approximateArtifactBytes === undefined ? {} : { approximateArtifactBytes: candidate.approximateArtifactBytes }),
     ...(partialProductionEvidence ? { partialProductionEvidence } : {}),
+    ...(partialEvaluations.length ? { partialEvaluations } : {}),
     artifactUrls, adapter, adapterConformance, compatibilityQualification, operatingEnvelope,
     ...(templateEvidence === undefined ? {} : { templateEvidence }), validity,
     ...(productionFitness === undefined ? {} : { productionFitness }),

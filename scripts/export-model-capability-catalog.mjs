@@ -57,7 +57,7 @@ export function executionProfileIdentity(artifact, candidate) {
       settings: artifact.settings, protocol: protocolSnapshotFromCandidate(candidate),
       executionDependency: artifact.manifest.executionDependency,
       scorerRevision: artifact.manifest.scorerRevision, purpose: artifact.manifest.purpose,
-      selectedCases: artifact.manifest.selectedCases, executionPolicy: artifact.manifest.executionPolicy,
+      selectedCases: artifact.manifest.selectedCases, selectedTests: artifact.manifest.selectedTests, executionPolicy: artifact.manifest.executionPolicy,
       measurementRevision: artifact.manifest.measurementRevision,
     }))).digest("hex").slice(0, 16)] : []),
   ].join("--");
@@ -165,7 +165,7 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     historicalRoles,
     affectedCases: affected,
     discoveryOnly: artifact.manifest?.purpose === "discovery",
-    partial: Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
+    partial: candidate.productionFitness?.validity === "RUNTIME_BLOCKED" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
     budgets: Object.fromEntries(Object.entries(candidate.advancedAgent?.budgets ?? {}).map(([budget, result]) => [budget, {
       status: result.status, completionStatus: result.completionStatus, purpose: result.purpose ?? "qualification",
       gatePass: result.gatePass, qualityScore: result.qualityScore ?? null, caseStatus: result.caseStatus,
@@ -219,7 +219,10 @@ function summarizeCurrent(observations, declaredProtocol) {
     };
   }
   return {
-    status: current.length && !qualificationEvidence.length ? "provenance-limited" : current.length ? "current" : staleConfigurationEvidence.length ? "stale-config" : "unqualified",
+    status: current.some(entry => entry.provenanceLimited) && !qualificationEvidence.length ? "provenance-limited"
+      : current.every(entry => entry.discoveryOnly) && current.length ? "discovery-only"
+      : current.some(entry => entry.partial) && !qualificationEvidence.length ? "partial"
+      : current.length ? "current" : staleConfigurationEvidence.length ? "stale-config" : "unqualified",
     scorerRevision,
     comparability: current.every(entry => entry.definitionSnapshotPresent) ? "definition-and-execution-snapshot" : "legacy-recorded-fields",
     staleConfigurationEvidence,
@@ -385,7 +388,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   const sourceRevision = arg(args, "--source-revision", null);
   try {
     const catalog = buildModelRuntimeCatalog({
-      cards: [...loadCards(root, cardsDir), ...loadCards(root, arg(args, "--additional-cards-dir", ".artifacts/no-additional-cards"))],
+      cards: [...loadCards(root, cardsDir), ...args.flatMap((item, index) => item === "--additional-cards-dir" ? loadCards(root, args[index + 1]) : [])],
       artifacts: loadArtifacts(root, runsDir),
       sourceRevision,
       evidenceExclusions: loadEvidenceExclusions(root),

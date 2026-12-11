@@ -210,7 +210,10 @@ test("new evaluation conditions never aggregate and external declarations remain
     r => r.manifest.executionDependency = "new-plugin-revision",
     r => r.manifest.evaluationRevision = "different-gauntlet-revision",
     r => r.manifest.evaluationDefinition = { scoring: "different" },
-    r => r.settings.reasoningBudgets = [512]]) {
+    r => r.settings.reasoningBudgets = [512],
+    r => r.manifest.purpose = "discovery", r => r.manifest.selectedCases = ["B6"],
+    r => r.manifest.measurementRevision = "different-timing", r => r.manifest.scorerRevision = "new-scorer",
+    r => r.manifest.executionPolicy = { toolInvocations: 1 }]) {
     const changed = structuredClone(run); change(changed);
     assert.notEqual(executionProfileIdentity(changed, changed.candidates[0]).id, base);
   }
@@ -220,4 +223,13 @@ test("new evaluation conditions never aggregate and external declarations remain
   assert.equal(catalog.profiles[0].currentQualification.production, null);
   assert.equal(catalog.profiles[0].evidence[0].productionScore, 80);
   assert.deepEqual(catalog, buildModelRuntimeCatalog({ artifacts: [{ ref: "runs/external.json", artifact: run }] }));
+});
+
+test("discovery and incomplete evidence never acquire aggregate qualification",()=>{
+ const run=artifact({generatedAt:"2026-12-11T00:00:00Z"});run.manifest.purpose="discovery";
+ let profile=buildModelRuntimeCatalog({artifacts:[{ref:"discovery.json",artifact:run}]}).profiles[0];
+ assert.equal(profile.currentQualification.status,"discovery-only");assert.equal(profile.currentQualification.sampleSize,0);assert.equal(profile.currentQualification.production,null);
+ run.manifest.purpose="qualification";run.candidates[0].advancedAgent.budgets={1024:{status:"failed",scores:[]}};
+ profile=buildModelRuntimeCatalog({artifacts:[{ref:"partial.json",artifact:run}]}).profiles[0];
+ assert.equal(profile.currentQualification.status,"partial");assert.equal(profile.currentQualification.sampleSize,0);
 });

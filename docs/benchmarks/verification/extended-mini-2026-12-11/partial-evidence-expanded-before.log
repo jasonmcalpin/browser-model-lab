@@ -1,0 +1,99 @@
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ❯ src/benchmark/partialEvidence.test.ts (4 tests | 4 failed) 38ms
+   × retains completed diagnostic cases when a later diagnostic generation fails 16ms
+     → expected undefined to deeply equal [ 'IC1' ]
+   × retains completed production cases when the next case fails 3ms
+     → expected undefined to deeply equal [ 'PF1' ]
+   × retains completed trials inside a failing advanced case without assigning a case score 11ms
+     → expected undefined to deeply equal [ 5 ]
+   × keeps completed production scoring when an unscored character sample fails 6ms
+     → RESOURCE_FAILURE: unscored sample
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/benchmark/partialEvidence.test.ts > retains completed diagnostic cases when a later diagnostic generation fails
+AssertionError: expected undefined to deeply equal [ 'IC1' ]
+
+- Expected: 
+[
+  "IC1",
+]
+
++ Received: 
+undefined
+
+ ❯ src/benchmark/partialEvidence.test.ts:15:104
+     13|   if(request.messages.at(-1)?.content===diagnostic.prompts.ic2aTask)th…
+     14|   return generated(JSON.stringify(diagnostic.expected.ic1));
+     15|  });throw Error('expected failure');}catch(error:any){expect(error.com…
+       |                                                                                                        ^
+     16| });
+     17| it('retains completed production cases when the next case fails',async…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/benchmark/partialEvidence.test.ts > retains completed production cases when the next case fails
+AssertionError: expected undefined to deeply equal [ 'PF1' ]
+
+- Expected: 
+[
+  "PF1",
+]
+
++ Received: 
+undefined
+
+ ❯ src/benchmark/partialEvidence.test.ts:19:68
+     17| it('retains completed production cases when the next case fails',async…
+     18|  let n=0;try{await runProductionFitness(async()=>{if(n++)throw Error('…
+     19|  catch(error:any){expect(error.completedCases?.map((c:any)=>c.id)).toE…
+       |                                                                    ^
+     20| });
+     21| it('retains completed trials inside a failing advanced case without as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/benchmark/partialEvidence.test.ts > retains completed trials inside a failing advanced case without assigning a case score
+AssertionError: expected undefined to deeply equal [ 5 ]
+
+- Expected: 
+[
+  5,
+]
+
++ Received: 
+undefined
+
+ ❯ src/benchmark/partialEvidence.test.ts:31:100
+     29|  }};
+     30|  const result=await runBudget(client,candidate,false,256,()=>{},true,'…
+     31|  expect(result.status).toBe('failed');expect((result as any).partialTr…
+       |                                                                                                    ^
+     32| });
+     33| it('keeps completed production scoring when an unscored character samp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/benchmark/partialEvidence.test.ts > keeps completed production scoring when an unscored character sample fails
+Error: RESOURCE_FAILURE: unscored sample
+ ❯ src/benchmark/partialEvidence.test.ts:36:77
+     34|  const {PRODUCTION_FITNESS_CASES}=await import('./productionFitness');
+     35|  const count=PRODUCTION_FITNESS_CASES.reduce((sum,c)=>sum+c.turns.leng…
+     36|  const result=await runProductionFitness(async()=>{if(calls++===count)…
+       |                                                                             ^
+     37|  expect(result.cases).toHaveLength(12);expect((result as any).sampleFa…
+     38| });
+ ❯ runCharacterRoleplaySample src/benchmark/productionFitness.ts:138:26
+ ❯ runProductionFitness src/benchmark/productionFitness.ts:209:32
+ ❯ src/benchmark/partialEvidence.test.ts:36:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  14:06:26
+   Duration  1.34s (transform 307ms, setup 0ms, collect 433ms, tests 38ms, environment 0ms, prepare 102ms)
+

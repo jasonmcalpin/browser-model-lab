@@ -83,3 +83,23 @@ it("cancellation before a tool loop prevents provider execution and supports rec
  await expect(toolLoop(client,"Done",[],"fixture",256,[],3,{signal:controller.signal})).rejects.toThrow();expect(invoked).toBe(false);
  expect((await toolLoop(client,"Done",[],"fixture",256)).answer).toBe("done");
 });
+it("records execution separately from denied proposals and unsuccessful receipts",async()=>{
+ let n=0;const client=runtime(async()=>n++?{...output('READY'),turn:{type:'final',answer:'READY'}}:{...output(''),toolHistoryCalls:[{id:'ok',name:'inspect_relay',arguments:{id:'R-17'}},{id:'missing',name:'inspect_relay',arguments:{id:'missing'}}]});
+ const result=await toolLoop(client,'Inspect',['inspect_relay'],'fixture',256);
+ expect(result.counts).toMatchObject({assistantTurns:2,toolBatches:1,attemptedInvocations:2,executedInvocations:2,successfulReceipts:1,deniedOrFailedReceipts:1});
+ expect(result.events.some(e=>e.type==='tool-result' && (e.data as any).classification==='TOOL_FAILURE')).toBe(true);
+});
+it("cancels generation when the loop signal aborts, retains the batch prefix and recovers",async()=>{
+ const controller=new AbortController();let n=0,cancelled=false;
+ const client=runtime(async()=>{if(n++)return {...output('READY'),turn:{type:'final',answer:'READY'}};controller.abort();return {...output(''),toolHistoryCalls:[{id:'proposal',name:'inspect_relay',arguments:{id:'R-17'}}]};});
+ client.cancel=()=>{cancelled=true;};
+ try{await toolLoop(client,'Inspect',['inspect_relay'],'fixture',256,[],3,{signal:controller.signal});throw Error('expected abort');}catch(error:any){expect(error.partialToolLoop.generations).toHaveLength(1);expect(error.partialToolLoop.receipts).toHaveLength(0);}
+ expect(cancelled).toBe(true);expect((await toolLoop(client,'Done',[],'fixture',256)).answer).toBe('READY');
+});
+it("requires declared dependencies and does not execute a case after its prerequisite fails",async()=>{
+ const dependencies=policy.purposeDependencies as Record<string,string[]>;const original=dependencies.B2!;dependencies.B2=['B1'];
+ try{const client=runtime(async()=>({...output('NO'),turn:{type:'final',answer:'NO'}}));
+  await expect(runBudget(client,BROWSER_AI_BENCHMARK_CANDIDATES[0]!,false,256,()=>{},true,'discovery',['B2'])).rejects.toThrow('prerequisites');
+  const result=await runBudget(client,BROWSER_AI_BENCHMARK_CANDIDATES[0]!,false,256,()=>{},true,'discovery',['B1','B2']);expect(result.caseStatus?.B2).toBe('dependency-stopped');expect(result.scores.map(s=>s.id)).toEqual(['B1']);expect(result.qualityScore).toBeUndefined();
+ }finally{dependencies.B2=original;}
+});

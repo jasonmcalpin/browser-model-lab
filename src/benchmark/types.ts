@@ -294,7 +294,8 @@ export type FailureReason =
   | "trajectory-completion"
   | "multi-step-continuation"
   | "recovery"
-  | "token-exhaustion";
+  | "token-exhaustion"
+  | "output-compactness";
 
 export interface FailureDiagnosis {
   readonly caseId: string;
@@ -317,6 +318,8 @@ export interface DiagnosticProbeCaseResult {
 }
 
 export interface DiagnosticProbeResult {
+  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted">>;
+  readonly status?: "complete" | "partial";
   readonly maxNewTokens: number;
   readonly unscored: true;
   readonly cases: readonly DiagnosticProbeCaseResult[];
@@ -454,6 +457,8 @@ export interface CharacterRoleplaySample {
   readonly humanReviewOnly: true;
 }
 export interface ProductionFitnessResult {
+  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted">>;
+  readonly sampleFailures?: readonly { readonly id: string; readonly failure: string; readonly completedTurns: readonly unknown[]; readonly evidence?: unknown }[];
   readonly passed: boolean;
   readonly score?: number;
   readonly maximum: number;
@@ -504,14 +509,16 @@ export interface EfficiencyProbeResult {
 }
 
 export interface BudgetBenchmarkResult {
+  readonly tokenUsageCoverage?: "complete" | "reported-prefix";
   readonly maxNewTokens: BenchmarkReasoningBudget;
   readonly status: "complete" | "failed";
   readonly purpose?: "qualification" | "discovery";
   readonly selectedCases?: readonly string[];
   readonly completionStatus?: "successful" | "completed-with-failed-cases" | "partial" | "gate-stopped" | "adapter-failure" | "resource-failure" | "harness-failure" | "cancellation" | "unsupported";
-  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted" | "gate-stopped">>;
+  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted" | "gate-stopped" | "dependency-stopped">>;
   readonly evidence?: readonly unknown[];
   readonly failureLocation?: string;
+  readonly partialTrials?: readonly TrialAttempt[];
   readonly failure?: string;
   readonly failureAttribution?: FailureAttribution;
   readonly validity: ResultValidity;
@@ -529,6 +536,7 @@ export interface BudgetBenchmarkResult {
 
 export interface BenchmarkFailure extends FailureAttribution {}
 export interface CandidateBenchmarkResult {
+  readonly partialEvaluations?: readonly { readonly phase: string; readonly evidence: readonly unknown[]; readonly completedTrials?: readonly TrialAttempt[] }[];
   readonly modelAdvertisedContextTokens?: number;
   readonly partialProductionEvidence?: readonly unknown[];
   readonly candidateId: string;

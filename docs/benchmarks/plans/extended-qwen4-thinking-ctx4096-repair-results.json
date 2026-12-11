@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "planId": "extended-qwen4-thinking-ctx4096-repair",
+  "planDigest": "688b1d17da45651f6d42b81c60e8f932a1abb5c682455d634e579192aa0c683a",
+  "startedAt": "2026-12-11T18:48:57.396Z",
+  "updatedAt": "2026-12-11T19:08:54.809Z",
+  "machine": "mini-k8-plus",
+  "sourceRevision": "1bda1e428b3ee25e4b1fc810bd234eb11046332a",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b-thinking",
+      "runtime": "node",
+      "suite": "advanced",
+      "parameters": {
+        "maxNewTokens": 256
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "qualification",
+      "id": "368282049a212f5b"
+    },
+    {
+      "model": "qwen4-35b-a3b-thinking",
+      "runtime": "node",
+      "suite": "advanced",
+      "parameters": {
+        "maxNewTokens": 512
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "qualification",
+      "id": "34f83a4701861832"
+    },
+    {
+      "model": "qwen4-35b-a3b-thinking",
+      "runtime": "node",
+      "suite": "advanced",
+      "parameters": {
+        "maxNewTokens": 768
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "qualification",
+      "id": "ea39e1451520b18b"
+    }
+  ],
+  "results": [
+    {
+      "id": "368282049a212f5b",
+      "exitCode": 0,
+      "durationMs": 431994
+    },
+    {
+      "id": "34f83a4701861832",
+      "exitCode": 0,
+      "durationMs": 386439
+    },
+    {
+      "id": "ea39e1451520b18b",
+      "exitCode": 0,
+      "durationMs": 378975
+    }
+  ],
+  "status": "complete"
+}

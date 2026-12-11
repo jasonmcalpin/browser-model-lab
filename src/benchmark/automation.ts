@@ -1,3 +1,4 @@
+import { evaluationSelection } from "./evaluationSelection";
 import { BROWSER_AI_BENCHMARK_CANDIDATES, DEFAULT_BROWSER_AI_CANDIDATE_ID } from "./candidates";
 import { parseBrowserModelCard } from "./modelCards";
 import { BENCHMARK_REASONING_BUDGETS } from "./benchmarkRunner";
@@ -73,6 +74,9 @@ export function parseBrowserAiAutomationQuery(search: string,
   if (liveWikipedia && selectedCandidateIds.length !== 1)
     throw new Error("Live Wikipedia smoke requires exactly one candidate.");
 
+  if (parameters.has("purpose") || parameters.has("cases")) evaluationSelection(
+    oneOf(parameters.get("purpose") ?? "qualification", new Set(["qualification", "discovery"] as const), "purpose"),
+    parameters.has("cases") ? parameters.get("cases")!.split(",") : undefined);
   return {
     autorun: parameters.get("autorun") === "1",
     ...(candidateOverride ? { candidateOverride } : {}),

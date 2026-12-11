@@ -199,7 +199,7 @@ it("completes a native batch through provider normalization, authorization and a
  expect(result.generations[0]?.metrics.reasoningTokens).toBeUndefined();
  expect(result.generations[0]?.metrics.providerTimings?.outputGenerationMs).toBe(2);
  expect(result.generations[0]?.metrics.preflightMs).toBeGreaterThanOrEqual(0);
- expect(result.generations[0]?.metrics.requestInclusiveMs).toBeGreaterThanOrEqual(2);
+ expect(result.generations[0]?.metrics.requestInclusiveMs).toBeGreaterThanOrEqual(result.generations[0]!.metrics.preflightMs!);
  behavior="success";expect((await client.generate(request)).final).toBe("READY");await client.disposeModel();
 });
 it("retains failed provider response and invocation evidence and enforces runtime output capacity",async()=>{

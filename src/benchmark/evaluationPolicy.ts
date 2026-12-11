@@ -21,8 +21,12 @@ export function validateEvaluationPolicy(value: typeof policy): void {
     || Object.values(value.budgets).flat().some(entry => !positive(entry))) fail("trusted execution limits");
   if (!positive(value.toolExecution.maxInvocations) || value.toolExecution.maxInvocations > 64
     || !positive(value.toolExecution.maxCallsPerBatch) || value.toolExecution.maxCallsPerBatch > 128) fail("tool execution policy");
+  const dependencies = value.purposeDependencies as Record<string, readonly string[]>;
+  for (const [id, required] of Object.entries(dependencies))
+    if (!(id in value.caseMaxima) || !Array.isArray(required) || new Set(required).size !== required.length
+      || required.some(dependency => !(dependency in value.caseMaxima) || dependency >= id)) fail("invalid case dependency order");
   for (const [key, fixture] of Object.entries(value.cases)) {
-    if (!positive(fixture.revision) || !positive(fixture.maxTurns) || fixture.maxTurns > 64) fail(`${key} revision or turns`);
+    if (!positive(fixture.revision) || !positive(fixture.maxToolInvocations) || fixture.maxToolInvocations > value.toolExecution.maxInvocations || !positive(fixture.maxTurns) || fixture.maxTurns > 64) fail(`${key} revision or turns`);
   }
   for (const id of ["B3", "B7"] as const)
     if (value.weights[id].reduce((sum, weight) => sum + weight, 0) !== value.caseMaxima[id]) fail(`${id} weights`);

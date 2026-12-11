@@ -50,7 +50,7 @@ export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
     if (!Number.isSafeInteger(timeout) || timeout <= 0 || timeout > 86400000)
       throw new Error("ADAPTER_FAILURE: invalid runtime timeout");
   if (value.capacity && (!Number.isSafeInteger(value.capacity.maxOutputTokens)
-    || value.capacity.maxOutputTokens < 1 || value.capacity.maxOutputTokens > executionPolicy.runtimes.external.scoredOutputTokens
+    || value.capacity.maxOutputTokens < 1 || value.capacity.maxOutputTokens >= value.context || value.capacity.maxOutputTokens > executionPolicy.runtimes.external.scoredOutputTokens
     || !Number.isFinite(value.capacity.minimumTokensPerSecond) || value.capacity.minimumTokensPerSecond <= 0
     || !Number.isSafeInteger(value.capacity.requestAllowanceMs) || value.capacity.requestAllowanceMs < 1))
     throw new Error("ADAPTER_FAILURE: invalid runtime capacity");

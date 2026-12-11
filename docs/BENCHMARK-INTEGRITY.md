@@ -105,3 +105,21 @@ The [live smoke evidence](verification/2026-12-11-integrity-smoke.json) records 
 Remaining limitations: browser/WebGPU and ordinary Node model-loading paths were verified by build and adapter/runtime tests, not a new hardware-backed browser or Node model-download evaluation. Live runtime verification was limited to the installed experimental llama.cpp profile. Independent process/artifact attestation is deliberately unimplemented: operator evidence links are declarations, not proof. Providers exposing only standard inventory lack exact token preflight and cannot silently qualify through estimates. New providers and remote endpoint authorization remain future, explicitly registered capabilities. Historical results with absent revision/digest/provenance cannot be made exactly reproducible retroactively. These limitations are visible in evidence and catalog projections rather than hidden by compatibility fallbacks.
 
 The remaining architectural decision is the trusted deployment-attestation source and verification policy for promoting external observations to a fully verified deployment qualification. It belongs at the reusable runtime/deployment boundary; BML should consume verified evidence rather than infer process identity from HTTP reachability. No speculative attestation service was added to this correction.
+
+## Extended qualification successor
+
+`batch-evidence-v4` and `browser-ai-scorers-v3` extend the corrected receipt-history
+contract with native batches, per-call grants/schema validation/action accounting,
+partial evidence and independent capability discovery. The B2 supported-record
+predicate is explicit (fixture revision 2); B6 accepts demonstrably equivalent
+honest absence wording, with unsupported date claims rejected. Production remains
+at its intrinsic 256-token contract. Extended budgets are selected by plans within
+trusted runtime policy and actual deployment/context capacity.
+
+See [extended qualification contracts](EXTENDED-QUALIFICATION.md) for ownership,
+measurement definitions, failure lifecycle and historical comparison boundaries.
+Schema 17 adds evidence/status fields; historical raw artifacts remain unchanged.
+The generated catalog distinguishes purpose, fixture selection, context, output
+budget, execution/scorer revisions and measurement method. Partial or discovery
+observations cannot grant complete qualifications. Observed endpoint metadata and
+operator command-line checks do not become independent deployment attestation.

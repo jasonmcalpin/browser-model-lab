@@ -16,6 +16,7 @@ options = parser.parse_args()
 OUT = ROOT/options.evidence_directory
 OUT.mkdir(parents=True, exist_ok=True)
 UNIT = 'bml-mini-eval'
+child = None
 record = {'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'configurations':[]}
 launch = EXP/'launch.py'; hybrid = ROOT/'experiments/qwen4-mini/runtime-hybrid.json'; selected=EXP/'selected-profile'
 original = {p:p.read_bytes() for p in [launch,hybrid,selected]}
@@ -70,6 +71,7 @@ try:
             started=time.monotonic()
             shared_server_log=EXP/'logs/server.log'
             log_offset=shared_server_log.stat().st_size if shared_server_log.exists() else 0
+            entry['serverLogOffset']=log_offset
             if key.startswith('qwen3'):
                 config=ROOT/group.get('profile',f'experiments/mini-comparison/runtime-{key}.json');c=json.loads(config.read_text());card=ROOT/group.get('card',f'experiments/mini-comparison/{key}/model.json')
                 candidate=json.loads(card.read_text())['candidate']
@@ -128,9 +130,15 @@ try:
                     while child.poll() is None:
                         mem=sample(pid,label);low=low+1 if mem<2*1024**3 else 0
                         if any(t >= 95000 for t in sample.last['thermal'].values()):
-                            stop();child.terminate();raise RuntimeError('RESOURCE_FAILURE: 95 C thermal guard')
+                            entry['resourceGuard']='95 C thermal guard';save();stop()
+                            try: child.wait(timeout=60)
+                            except subprocess.TimeoutExpired: child.terminate()
+                            raise RuntimeError('RESOURCE_FAILURE: 95 C thermal guard')
                         if low>=3:
-                            stop();child.terminate();raise RuntimeError('RESOURCE_FAILURE: low memory guard')
+                            entry['resourceGuard']='low memory guard';save();stop()
+                            try: child.wait(timeout=60)
+                            except subprocess.TimeoutExpired: child.terminate()
+                            raise RuntimeError('RESOURCE_FAILURE: low memory guard')
                         time.sleep(2)
                     entry['plans'].append({'plan':plan,'exit':child.returncode,'wallSeconds':time.monotonic()-begun});save()
             stop()
@@ -141,10 +149,17 @@ try:
             for p,data in original.items():p.write_bytes(data)
         except RuntimeError as error:
             entry['failure']=str(error);save();stop()
+            if key.startswith('qwen4') and shared_server_log.exists():
+                with shared_server_log.open('rb') as source:
+                    source.seek(log_offset)
+                    (OUT/f'server-{label}.log').write_bytes(source.read())
             for p,data in original.items():p.write_bytes(data)
             if not str(error).startswith('RESOURCE_FAILURE:'):raise
 
 finally:
     stop()
+    if child is not None and child.poll() is None:
+        try: child.wait(timeout=60)
+        except subprocess.TimeoutExpired: child.terminate()
     for p,data in original.items():p.write_bytes(data)
     record['finishedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()

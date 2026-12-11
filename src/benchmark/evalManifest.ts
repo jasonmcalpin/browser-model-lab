@@ -19,7 +19,7 @@ export function buildEvalManifest(input: {
 }): EvalManifest {
   return {
     manifestVersion: 1, purpose: input.purpose ?? "qualification",
-    selectedCases: input.selectedCases ?? Object.keys(evaluationPolicy.caseMaxima),
+    selectedCases: input.selectedCases ?? (input.selectedTests.some(test => test === "advanced" || test === "all") ? Object.keys(evaluationPolicy.caseMaxima) : []),
     executionPolicy, measurementRevision: "separate-preflight-events-provider-v1",
     evaluationRevision: evaluationPolicy.revision,
     evaluationDefinition,

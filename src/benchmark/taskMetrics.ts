@@ -15,4 +15,3 @@ export function summarizeTaskMetrics(generations: readonly GenerationResult[], t
     endToEndMs,
   };
 }
-

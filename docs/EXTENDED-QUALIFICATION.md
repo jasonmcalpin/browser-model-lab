@@ -151,3 +151,40 @@ operator provisioned and are verified before requests. Missing runtime capabilit
 context or resource capacity fails visibly. No routing or production configuration
 change is required. Detailed live results and residual qualification limits belong
 in the consolidated evaluation report.
+
+## Failure-boundary closure before the extended conditions
+
+The three repaired thinking baseline jobs completed at `1bda1e4` without adapter
+or runtime errors (61/61/71 points at 256/512/768). They remain immutable. A
+controlled operator stop after their final artifact prevented extended conditions
+from starting while additional failure-prefix regressions were corrected.
+
+Four additional regression sentinels failed before correction: completed diagnostic
+cases, completed production cases, completed trials inside a failing case, and an
+unscored character sample interrupting completed production scoring. The corrected
+boundaries retain those observations, readiness prefixes, failed provider evidence
+and explicit unexecuted case states. Unscored sample failures remain diagnostics;
+they cannot discard completed scored production observations. Reported partial
+usage is distinguished from complete token coverage.
+
+Per-case turn and invocation limits are separately declared and validated. G2's
+existing single-invocation constraint is now explicit in the definition snapshot;
+its nominal scoring meaning is unchanged. Actual fixture execution counts are
+separate from proposals and denials, without adding instrumentation to the tool
+receipt content seen by models. Invalid native protocol/ambiguous identifiers fail
+closed with partial evidence; valid JSON with schema-invalid arguments receives an
+individual denied receipt. Tool execution failures receive unsuccessful receipts
+and remain distinct from adapter failures. Cancellation retains the tool-loop
+prefix and allows subsequent generation.
+
+Discovery selections validate their declared prerequisites before execution and
+stop dependent cases if a prerequisite fails; no qualification follows incomplete
+or discovery-only evidence. IC1 still requires its original aggregate compactness
+budget, but exceeding that budget with correct JSON is now diagnosed as output
+compactness rather than a schema failure. This changes diagnostic attribution,
+not scores. Completed baseline observations do not need regeneration for these
+failure-path and diagnostic-label corrections.
+
+Resource guards stop the experimental service first and give the runner a bounded
+window to publish its partial evidence before terminating a stuck runner. The
+remaining campaign resumes with the original three repair jobs omitted.

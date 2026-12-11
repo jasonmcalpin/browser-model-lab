@@ -22,8 +22,9 @@ function formatMs(value?: number): string { return value === undefined ? "—" :
 function formatBytes(value?: number): string { return value === undefined ? "unobserved" : `${(value / 1024 / 1024).toFixed(1)} MiB`; }
 function budgetSummary(budget: BudgetBenchmarkResult | undefined) {
   if (!budget) return <p>Not run.</p>;
-  if (budget.status === "failed") return <p role="alert">Run failed: {budget.failure}</p>;
-  return <dl>
+  return <>{budget.status === "failed" && <p role="alert">Run failed: {budget.failure}. Completed evidence remains below.</p>}<dl>
+    <div><dt>Purpose / completion</dt><dd>{budget.purpose ?? "qualification"} / {budget.completionStatus ?? budget.status}</dd></div>
+    <div><dt>Recorded cases</dt><dd>{budget.scores.map(score => `${score.id}: ${score.score}/${score.maximum}`).join(" · ") || "unmeasured"}</dd></div>
     <div><dt>Gates</dt><dd>{budget.gates
       ? `G2:${budget.gates.g2.passed ? "PASS" : "FAIL"} · G3:${budget.gates.g3.passed ? "PASS" : "FAIL"}`
       : "not run"}</dd></div>
@@ -35,7 +36,7 @@ function budgetSummary(budget: BudgetBenchmarkResult | undefined) {
     <div><dt>Total generated</dt><dd>{budget.totalGeneratedTokens} tokens</dd></div>
     <div><dt>Median TTFT</dt><dd>{formatMs(budget.medianTtftMs)}</dd></div>
     <div><dt>T2 model/tool/total</dt><dd>{formatMs(budget.t2?.metrics.modelMs)} / {formatMs(budget.t2?.metrics.toolMs)} / {formatMs(budget.t2?.metrics.endToEndMs)}</dd></div>
-  </dl>;
+  </dl></>;
 }
 
 function diagnosticsSummary(result: CandidateBenchmarkResult) {
