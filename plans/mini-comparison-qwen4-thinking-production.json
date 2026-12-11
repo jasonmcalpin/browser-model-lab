@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "mini-comparison-qwen4-thinking-production",
+  "cardsDir": "experiments/mini-comparison/qwen4-thinking",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 10,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/mini-comparison/runtime-qwen4-thinking.json"
+  },
+  "suites": [
+    "production"
+  ],
+  "matrix": {
+    "maxNewTokens": [
+      256
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}
