@@ -1,0 +1,67 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "receipt-history-v3",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "mini-comparison-qwen4-thinking",
+    "model": "qwen4-35b-a3b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 4096,
+    "inference": {
+      "gpuLayers": 8,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": true,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "mini-comparison-qwen4-thinking-advanced",
+  "digest": "e30e24afa3073aa6264a87193c2b6cb22c91030d5651a70873de3f9f94fe57d9",
+  "jobs": 3,
+  "runnable": 3,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      256,
+      512,
+      768
+    ]
+  },
+  "suites": [
+    "advanced"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+989bc1616b099377 qwen4-35b-a3b node advanced {"maxNewTokens":256} trial=1
+73553f806e9ce7aa qwen4-35b-a3b node advanced {"maxNewTokens":512} trial=1
+6a962eaec45b6c6a qwen4-35b-a3b node advanced {"maxNewTokens":768} trial=1
+DRY RUN — no models loaded. Remove --dry-run to execute this plan.

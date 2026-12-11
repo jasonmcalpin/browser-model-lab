@@ -1,0 +1,16 @@
+{
+  "binary": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+  "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+  "version": "",
+  "sourceRevision": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+  "serviceUnit": "[Unit]\nDescription=Experimental Qwen4 Mini llama.cpp (manual start only)\nAfter=network.target\n\n[Service]\nType=simple\nWorkingDirectory=/home/jasonmcalpin/ai/experiments/qwen4-mini\nExecStart=/usr/bin/python3 /home/jasonmcalpin/ai/experiments/qwen4-mini/launch.py\nRestart=no\nTimeoutStopSec=30\nKillMode=control-group\nNice=5\nMemoryAccounting=yes\nMemoryHigh=21G\nMemoryMax=23G\nMemorySwapMax=512M\nNoNewPrivileges=yes\nUMask=0077\nStandardOutput=append:/home/jasonmcalpin/ai/experiments/qwen4-mini/logs/server.log\nStandardError=append:/home/jasonmcalpin/ai/experiments/qwen4-mini/logs/server.log\n",
+  "originalLauncherSha256": "4b83969fe4628b6f68ea0359f5f16bf9ff9c023c958aa14a02e2f3e8b6eb64c8",
+  "originalHybridProfileSha256": "5efbfc43f68a0b2e8f426b21d20c87631f98e1038a8d617819096ef097f55235",
+  "selectedProfile": "hybrid\n",
+  "sensorLabels": {
+    "/sys/class/hwmon/hwmon2/temp1_label": "edge\n",
+    "/sys/class/hwmon/hwmon3/temp1_label": "Tctl\n",
+    "/sys/class/hwmon/hwmon1/temp1_label": "Composite\n",
+    "/sys/class/hwmon/hwmon1/temp2_label": "Sensor 1\n"
+  }
+}

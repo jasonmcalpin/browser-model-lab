@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "runOrder": 10,
+  "candidate": {
+    "id": "qwen3-8b",
+    "label": "Qwen3-8B Q4_K_M isolated Mini",
+    "modelId": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "backend": "hybrid",
+    "dtype": "Q4_K_M",
+    "pipelineTask": "text-generation",
+    "family": "qwen3",
+    "adapterId": "declarative-v1",
+    "approximateArtifactBytes": 5027783488,
+    "compatibilityProfileId": "qwen3-nonthinking-native-v1",
+    "template": {
+      "kind": "qwen3",
+      "enableThinking": false
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "qwen3-nonthinking-native-v1",
+      "family": "qwen3",
+      "runtime": {
+        "kind": "external",
+        "dtype": "Q4_K_M"
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": true,
+        "defaultMode": "thinking",
+        "control": "enable_thinking",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/7c41481f57cb95916b40956ab2f0b139b296d974"
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "receipt-history-v3",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "mini-comparison-qwen4-thinking",
+    "model": "qwen4-35b-a3b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 4096,
+    "inference": {
+      "gpuLayers": 8,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": true,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "mini-comparison-qwen4-thinking-advanced",
+  "digest": "e30e24afa3073aa6264a87193c2b6cb22c91030d5651a70873de3f9f94fe57d9",
+  "jobs": 3,
+  "runnable": 3,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      256,
+      512,
+      768
+    ]
+  },
+  "suites": [
+    "advanced"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 3 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/3] 98ea4cb35b15c618 qwen4-35b-a3b-thinking node advanced
+  Running qwen4-35b-a3b-thinking headlessly (advanced, budget 256, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS thinking: cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS thinking: unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS thinking: focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS thinking: 256: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 3/3
+Result: qwen4-35b-a3b-thinking | VALID | 1 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T151344Z_8c44.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T151344Z_8c44.md
+
+[2/3] 748f6c4db3960bf3 qwen4-35b-a3b-thinking node advanced
+  Running qwen4-35b-a3b-thinking headlessly (advanced, budget 512, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS thinking: cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS thinking: unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS thinking: focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS thinking: 512: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 3/3
+Result: qwen4-35b-a3b-thinking | VALID | 1 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T151727Z_8c44.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T151727Z_8c44.md
+
+[3/3] bf5f9c976698b98b qwen4-35b-a3b-thinking node advanced
+  Running qwen4-35b-a3b-thinking headlessly (advanced, budget 768, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS thinking: cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS thinking: unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS thinking: focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS thinking: 768: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 3/3
+Result: qwen4-35b-a3b-thinking | VALID | 1 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T152101Z_8c44.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T152101Z_8c44.md
+Wrote catalog/model-runtime-catalog.json with 35 execution profiles.
+Plan complete: 3/3 successful jobs.
