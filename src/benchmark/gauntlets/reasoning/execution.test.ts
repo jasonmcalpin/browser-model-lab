@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { runReasoningFixture, prompt } from "./execution";
-import { generateFixture } from "./fixtures";
+import { generateFixture, referenceCases, definition } from "./fixtures";
 import { referenceAnswer } from "./validators";
 import { selectReasoning } from "./selection";
 import {
@@ -12,6 +12,69 @@ import { reasoningQualification } from "./artifact";
 import type { BenchmarkRuntimeClient } from "../../runtimeClient";
 import type { GenerationResult } from "../../types";
 import type { Assignment } from "./domain";
+import type { ReasoningObservation } from "./execution";
+
+it("requires complete declared coverage and each case threshold even when category averages pass", async () => {
+  const observations: ReasoningObservation[] = [];
+  for (const c of referenceCases)
+    for (const variant of definition.qualification.requiredVariants) {
+      const fixture = generateFixture(c.id, variant);
+      let previous: Assignment[] | undefined;
+      observations.push(
+        await runReasoningFixture(
+          runtime(async (request) => {
+            const stage =
+              JSON.parse(request.messages.at(-1)!.content).problem.stage ?? 0;
+            const answer = referenceAnswer(fixture, stage, previous);
+            previous = Array.isArray(answer.assignments)
+              ? (answer.assignments as Assignment[])
+              : undefined;
+            return output(JSON.stringify(answer));
+          }),
+          fixture,
+          512,
+          1,
+        ),
+      );
+    }
+  expect(observations).toHaveLength(64);
+  expect(reasoningQualification(observations, "qualification").status).toBe(
+    "qualified-observation",
+  );
+  expect(
+    reasoningQualification(observations, "discovery").categories.every(
+      (c) => !c.qualified,
+    ),
+  ).toBe(true);
+  const bad = await runReasoningFixture(
+    runtime(async () => output("{}")),
+    observations[0]!.fixture,
+    512,
+    1,
+  );
+  const failed = reasoningQualification(
+    [bad, ...observations.slice(1)],
+    "qualification",
+  );
+  expect(failed.categories[0]!.averageScore).toBe(87.5);
+  expect(failed.status).toBe("not-qualified");
+  expect(failed.categories.slice(1).every((c) => c.qualified)).toBe(true);
+  const partial = await runReasoningFixture(
+    runtime(async () => {
+      throw Error("RESOURCE_FAILURE: test");
+    }),
+    observations[0]!.fixture,
+    512,
+    1,
+  );
+  const incomplete = reasoningQualification(
+    [partial, ...observations.slice(1)],
+    "qualification",
+  );
+  expect(incomplete.status).toBe("insufficient-coverage");
+  expect(incomplete.categories[0]!.averageScore).toBe(100);
+  expect(incomplete.categories[0]!.completed).toBe(7);
+});
 const output = (text: string): GenerationResult => ({
   raw: text,
   final: text,
