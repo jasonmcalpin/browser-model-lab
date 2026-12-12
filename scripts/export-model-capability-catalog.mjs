@@ -50,7 +50,7 @@ export function executionProfileIdentity(artifact, candidate) {
   // Schema 18 introduces reasoning observations. Keep durable legacy identities
   // unchanged while distinguishing the new contract's operational conditions.
   const operationalConditions = external && artifact.schemaVersion >= 18
-    ? { capacity: external.capacity, timeouts: external.timeouts } : {};
+    ? { capacity: external.capacity, timeouts: external.timeouts, declaredHardware: external.hardware } : {};
   const externalConditions = external ? { context: external.context, inference: external.inference,
     ...(artifact.manifest?.evaluationRevision ? { plugin: external.plugin, model: external.model,
       expectedObserved: external.expectedObserved } : {}),

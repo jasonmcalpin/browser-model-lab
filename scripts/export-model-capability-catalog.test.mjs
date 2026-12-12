@@ -287,15 +287,16 @@ test('reasoning identity includes operational capacity and deadlines without cha
  const run=artifact({generatedAt:'2026-12-12T00:00:00Z'});
  run.schemaVersion=18;run.manifest.evaluationRevision='reasoning-v1';
  run.environment.externalRuntime={engine:'llama-cpp',engineVersion:'runtime-revision',configurationId:'controlled',context:32768,
-  inference:{thinking:true},capacity:{maxOutputTokens:12288,minimumInputTokensPerSecond:30},timeouts:{idleMs:1200000}};
+  inference:{thinking:true},capacity:{maxOutputTokens:12288,minimumInputTokensPerSecond:30},timeouts:{idleMs:1200000},hardware:{osVisibleMemoryBytes:30280863744}};
  const identity=executionProfileIdentity(run,run.candidates[0]);
- for(const change of [r=>r.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20,r=>r.environment.externalRuntime.timeouts.idleMs=900000]){
+ for(const change of [r=>r.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20,r=>r.environment.externalRuntime.timeouts.idleMs=900000,r=>r.environment.externalRuntime.hardware.osVisibleMemoryBytes=16000000000]){
   const changed=structuredClone(run);change(changed);assert.notEqual(executionProfileIdentity(changed,changed.candidates[0]).id,identity.id);
  }
  assert.deepEqual(identity.execution.capacity,run.environment.externalRuntime.capacity);
  assert.deepEqual(identity.execution.timeouts,run.environment.externalRuntime.timeouts);
+ assert.deepEqual(identity.execution.declaredHardware,run.environment.externalRuntime.hardware);
  run.schemaVersion=17;const historical=executionProfileIdentity(run,run.candidates[0]).id;
- run.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20;run.environment.externalRuntime.timeouts.idleMs=900000;
+ run.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20;run.environment.externalRuntime.timeouts.idleMs=900000;run.environment.externalRuntime.hardware.osVisibleMemoryBytes=16000000000;
  assert.equal(executionProfileIdentity(run,run.candidates[0]).id,historical);
 });
 
