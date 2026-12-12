@@ -1,0 +1,10 @@
+# advanced-reasoning — mini-k8-plus
+
+Revision: reasoning-v1; scorer: reasoning-scorers-v2; purpose: discovery.
+
+| Model | Case | Variant | Level | Budget | Score | Completion |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| qwen4-35b-a3b | AR-2-4 | alternate | 4 | 4096 | 0 | completed-with-failed-cases |
+| qwen4-35b-a3b | AR-5-4 | alternate | 4 | 4096 | 100 | correct-completion |
+
+Scores are independent case observations. Discovery and incomplete coverage never grant an overall qualification.

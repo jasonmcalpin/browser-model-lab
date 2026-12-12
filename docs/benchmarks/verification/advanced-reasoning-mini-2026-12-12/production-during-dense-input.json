@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-12T19:17:07.806471+00:00",
+  "scope": "Read-only production health during Qwen4 24K prompt processing; no inference traffic generated.",
+  "processes": {
+    "1272": {
+      "present": true,
+      "argv": [
+        "/usr/local/bin/llama-server",
+        "-hf",
+        "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+        "-ngl",
+        "99",
+        "-c",
+        "16384",
+        "--alias",
+        "local-fast",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8080"
+      ]
+    },
+    "1395": {
+      "present": true,
+      "argv": [
+        "/usr/local/bin/ollama",
+        "serve"
+      ]
+    }
+  },
+  "localFastHealth": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "ollamaLoadedModels": {
+    "status": 200,
+    "body": {
+      "models": []
+    }
+  }
+}

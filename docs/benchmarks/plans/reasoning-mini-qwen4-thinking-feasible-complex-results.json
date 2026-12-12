@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "planId": "reasoning-mini-qwen4-thinking-feasible-complex",
+  "planDigest": "255c8d7b195f60126d96c2721e0d4ccdd33e10f9acd8a32edc5b332c635742f8",
+  "startedAt": "2026-12-12T22:36:53.447Z",
+  "updatedAt": "2026-12-12T22:53:07.686Z",
+  "machine": "mini-k8-plus",
+  "sourceRevision": "457c0e0e7abad1e0bdedbfd4adeccb4997bef1cf",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b-thinking",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 4096
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "2329b4e0df6ed00f"
+    },
+    {
+      "model": "qwen4-35b-a3b-thinking",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "1a9c330619a2af8c"
+    },
+    {
+      "model": "qwen4-35b-a3b-thinking",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 12288
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "ed738e8b757230d2"
+    }
+  ],
+  "results": [
+    {
+      "id": "2329b4e0df6ed00f",
+      "exitCode": 0,
+      "durationMs": 330850
+    },
+    {
+      "id": "1a9c330619a2af8c",
+      "exitCode": 0,
+      "durationMs": 322101
+    },
+    {
+      "id": "ed738e8b757230d2",
+      "exitCode": 0,
+      "durationMs": 321282
+    }
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ❯ src/benchmark/gauntlets/reasoning/answer.test.ts (6 tests | 1 failed) 12ms
+   ✓ preserves mean trajectory credit, all-stage passing and critical-failure precedence 4ms
+   ✓ does not score a proposal that is present only in raw or reasoning output 1ms
+   ✓ scores a complete verified proposal independently of a surrounding explanation 1ms
+   ✓ records format adherence separately and preserves JSON string escaping 1ms
+   ✓ does not select one convenient answer from ambiguous or incomplete proposals 0ms
+   × ignores non-JSON set notation in prose without choosing among JSON proposals 5ms
+     → expected +0 to be 100 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/benchmark/gauntlets/reasoning/answer.test.ts > ignores non-JSON set notation in prose without choosing among JSON proposals
+AssertionError: expected +0 to be 100 // Object.is equality
+
+- Expected
++ Received
+
+- 100
++ 0
+
+ ❯ src/benchmark/gauntlets/reasoning/answer.test.ts:126:130
+    124|   const fixture = generateFixture("AR-2-1");
+    125|   const proposal = JSON.stringify(referenceAnswer(fixture));
+    126|   expect(scoreReasoning(fixture, "```json\n" + proposal + "\n```\nDepe…
+       |                                                                                                                                  ^
+    127|   expect(scoreReasoning(fixture, proposal + '\n{"status": }').classifi…
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  18:32:58
+   Duration  480ms (transform 84ms, setup 0ms, collect 97ms, tests 12ms, environment 0ms, prepare 48ms)
+

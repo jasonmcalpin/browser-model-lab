@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "planId": "reasoning-mini-qwen4-hybrid-feasible-complex",
+  "planDigest": "31d168694023a80559ea2df53756e5f68ff09ed7045825edc36570c10f2d5730",
+  "startedAt": "2026-12-12T18:35:45.091Z",
+  "updatedAt": "2026-12-12T18:43:15.117Z",
+  "machine": "mini-k8-plus",
+  "sourceRevision": "457c0e0e7abad1e0bdedbfd4adeccb4997bef1cf",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 4096
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "7f9ed827da250112"
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "19a0e01b9be8d0e2"
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 12288
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "9a33f0aef046d820"
+    }
+  ],
+  "results": [
+    {
+      "id": "7f9ed827da250112",
+      "exitCode": 0,
+      "durationMs": 182078
+    },
+    {
+      "id": "19a0e01b9be8d0e2",
+      "exitCode": 0,
+      "durationMs": 134215
+    },
+    {
+      "id": "9a33f0aef046d820",
+      "exitCode": 0,
+      "durationMs": 133726
+    }
+  ],
+  "status": "complete"
+}
