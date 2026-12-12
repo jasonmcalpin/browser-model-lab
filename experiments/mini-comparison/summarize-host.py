@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Project retained operator samples and llama.cpp timing logs; never score models."""
-import json,pathlib,re,statistics,sys,gzip,os
+import json,pathlib,re,statistics,sys,gzip,os,datetime
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 OUT=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'docs/benchmarks/verification/mini-comparison-2026-12-11')
 result={}
 def fields(s):return {m[0]:int(m[1]) for m in re.findall(r'^([^ :]+):\s+(\d+)',s,re.M)}
+def instant(value):return datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
 def resource_window(rows):
     """Sampled windows, not process-lifetime high-water marks or exclusive GPU ownership."""
     maxima={};minima={};temperatures={};rss=[];available=[];swaps=[];cgroup_memory=[];cgroup_swap=[];cpu=[]
@@ -75,7 +76,7 @@ for p in sorted(OUT.glob('telemetry-*.jsonl')):
             event_key=(event.get('candidateId'),event.get('fixtureId'),event.get('budget'))
             if event.get('event')=='case-start':starts[event_key]=event['recordedAt']
             elif event.get('event')=='case-complete' and event_key in starts:
-                window=[r for r in rows if starts[event_key]<=r['time']<=event['recordedAt']]
+                window=[r for r in rows if instant(starts[event_key])<=instant(r['time'])<=instant(event['recordedAt'])]
                 if window:case_windows.append({'journal':str(journal.relative_to(ROOT)),'deployment':key,'candidateId':event_key[0],'fixtureId':event_key[1],'budget':event_key[2],'caseStart':starts[event_key],'caseEnd':event['recordedAt'],**resource_window(window)})
 (OUT/'host-summary.json').write_text(json.dumps(result,indent=2)+'\n')
 (OUT/'case-resource-summary.json').write_text(json.dumps(case_windows,indent=2)+'\n')

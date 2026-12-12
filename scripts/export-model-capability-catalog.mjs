@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v6";
+const GENERATOR_VERSION = "model-runtime-catalog-v7";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));

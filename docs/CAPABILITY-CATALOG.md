@@ -137,9 +137,10 @@ or advanced scores. Multi-budget artifacts remain separated by budget. Discovery
 partial evidence and external provenance limitations retain their qualification
 restrictions. `currentQualification.gauntlets` labels observed coverage alongside
 deployment status; it does not grant autonomous authority.
-# Reasoning operational identity
 
-Schema 18 reasoning profiles include runtime `capacity` and `timeouts` in their
+## Reasoning operational identity
+
+Catalog generator v7 includes runtime `capacity` and `timeouts` in schema 18 reasoning profiles'
 execution identity and expose those conditions in the generated projection.
 Changing an input-processing floor or idle deadline cannot silently combine two
 reasoning conditions even when an operator reuses a configuration ID. Schema 17
