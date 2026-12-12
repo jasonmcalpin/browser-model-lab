@@ -51,6 +51,8 @@ function planArguments(job, p, machine, visionCases, sourceRevision) {
   if (job.runtime === "browser" && p.execution.mode === "headful") options.push("--headful");
   if (job.suite !== "production" && job.suite !== "vision") options.push("--budget", String(job.parameters.maxNewTokens ?? 256));
   if (job.suite === "vision") options.push("--vision-cases", JSON.stringify(visionCases));
+  if (p.purpose) options.push("--purpose", p.purpose);
+  if (p.cases) options.push("--cases", p.cases.join(","));
   if (p.execution.runtimeConfig) options.push("--runtime-config", p.execution.runtimeConfig);
   if (p.output.directory) options.push("--output-dir", p.output.directory);
   if (job.runtime === "browser") {

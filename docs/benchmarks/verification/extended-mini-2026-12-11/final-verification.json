@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "manifest": "historical-hashes.json",
+      "files": 95,
+      "unchanged": true
+    },
+    {
+      "manifest": "inference-artifact-hashes.json",
+      "files": 23,
+      "unchanged": true
+    }
+  ],
+  "automated": {
+    "bmlNodeTests": 47,
+    "bmlVitestTests": 105,
+    "typecheck": "passed",
+    "build": "passed",
+    "frozenInstall": "passed",
+    "viteHttpSmoke": 200,
+    "arcanaiTests": 81,
+    "arcanaiDependency": "adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1"
+  },
+  "live": {
+    "smoke": "smoke-final/live-thinking-smoke.json",
+    "nativeBatch": true,
+    "associatedReceipts": true,
+    "reasoning": true,
+    "subsequentGeneration": true,
+    "completedJobs": 23,
+    "extendedConditions": 15,
+    "failedOrUnsupportedJobs": 0
+  },
+  "qualificationLimits": {
+    "externalIdentity": "observed, not independently verified",
+    "discovery": "no aggregate qualification",
+    "partial": "no aggregate qualification",
+    "production": "historical 256-token contract retained"
+  },
+  "evidenceTests": [
+    "src/benchmark/extendedQualification.test.ts",
+    "src/benchmark/partialEvidence.test.ts",
+    "src/benchmark/productionFitness.test.ts",
+    "src/benchmark/diagnosticProbes.test.ts",
+    "src/benchmark/diagnosticBatchHistory.test.ts",
+    "src/benchmark/externalRuntimeClient.test.ts",
+    "src/benchmark/budgetContract.test.ts",
+    "src/benchmark/advancedRescore.test.ts",
+    "scripts/export-model-capability-catalog.test.mjs"
+  ],
+  "retainedLogWhitespace": "Runtime/server logs are verbatim raw evidence; trailing whitespace is intentionally preserved."
+}

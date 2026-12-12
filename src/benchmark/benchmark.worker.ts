@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { validateOutputBudget } from "./executionPolicy";
 import type { BenchmarkWorkerRequest, BenchmarkWorkerResponse, BrowserModelCandidate, CacheEntryMetric,
   GenerationMetrics, ModelInvocation, ModelTemplateEvidence } from "./types";
 import { createModelRuntime, type ModelRuntime } from "./modelRuntime";
@@ -113,7 +114,8 @@ async function generate(request: Extract<BenchmarkWorkerRequest, { type: "GENERA
   if (!generator || !candidate || !stoppingCriteria || !arcanai) throw new Error("Benchmark model is not ready.");
   if (activeRequestId) throw new Error("A generation is already active.");
   const { invocation } = request;
-  if (!invocation.messages.length || invocation.settings.maxNewTokens < 1 || invocation.settings.maxNewTokens > 1536)
+  validateOutputBudget(invocation.settings.maxNewTokens, "browser", "character");
+  if (!invocation.messages.length)
     throw new Error("Invalid generation request.");
 
   const controller = new AbortController();
@@ -163,7 +165,8 @@ async function generateVision(request: Extract<BenchmarkWorkerRequest, { type: "
   if (!generator.generateVision) throw new Error("Candidate runtime does not support image input.");
   if (activeRequestId) throw new Error("A generation is already active.");
   const { invocation } = request;
-  if (invocation.settings.maxNewTokens < 1 || invocation.settings.maxNewTokens > 768)
+  validateOutputBudget(invocation.settings.maxNewTokens, "browser");
+  if (invocation.settings.maxNewTokens < 1)
     throw new Error("Invalid vision generation request.");
   const controller = new AbortController();
   executionAbort = controller;

@@ -22,8 +22,9 @@ function formatMs(value?: number): string { return value === undefined ? "—" :
 function formatBytes(value?: number): string { return value === undefined ? "unobserved" : `${(value / 1024 / 1024).toFixed(1)} MiB`; }
 function budgetSummary(budget: BudgetBenchmarkResult | undefined) {
   if (!budget) return <p>Not run.</p>;
-  if (budget.status === "failed") return <p role="alert">Run failed: {budget.failure}</p>;
-  return <dl>
+  return <>{budget.status === "failed" && <p role="alert">Run failed: {budget.failure}. Completed evidence remains below.</p>}<dl>
+    <div><dt>Purpose / completion</dt><dd>{budget.purpose ?? "qualification"} / {budget.completionStatus ?? budget.status}</dd></div>
+    <div><dt>Recorded cases</dt><dd>{budget.scores.map(score => `${score.id}: ${score.score}/${score.maximum}`).join(" · ") || "unmeasured"}</dd></div>
     <div><dt>Gates</dt><dd>{budget.gates
       ? `G2:${budget.gates.g2.passed ? "PASS" : "FAIL"} · G3:${budget.gates.g3.passed ? "PASS" : "FAIL"}`
       : "not run"}</dd></div>
@@ -35,7 +36,7 @@ function budgetSummary(budget: BudgetBenchmarkResult | undefined) {
     <div><dt>Total generated</dt><dd>{budget.totalGeneratedTokens} tokens</dd></div>
     <div><dt>Median TTFT</dt><dd>{formatMs(budget.medianTtftMs)}</dd></div>
     <div><dt>T2 model/tool/total</dt><dd>{formatMs(budget.t2?.metrics.modelMs)} / {formatMs(budget.t2?.metrics.toolMs)} / {formatMs(budget.t2?.metrics.endToEndMs)}</dd></div>
-  </dl>;
+  </dl></>;
 }
 
 function diagnosticsSummary(result: CandidateBenchmarkResult) {
@@ -141,6 +142,8 @@ export function BrowserAiBenchmark() {
       },
       buildArtifact: (candidateResults, capabilities, smoke) =>
         buildBrowserAiBenchmarkArtifact(candidateResults, capabilities, smoke, parsed.config.budgets, {
+          ...(parsed.config.purpose ? {purpose: parsed.config.purpose} : {}),
+          ...(parsed.config.selectedCases ? {selectedCases: parsed.config.selectedCases} : {}),
           machine: parsed.config.machine, benchmarkRevision: parsed.config.benchmarkRevision, selectedTests: [parsed.config.test],
         }),
     }).finally(() => setRunning(false));
@@ -184,7 +187,7 @@ export function BrowserAiBenchmark() {
   return <main className="browser-ai-benchmark">
     <header className="browser-ai-benchmark__header">
       <div><p className="eyebrow">DEVELOPMENT ONLY / WEBGPU</p><h1>Browser AI Benchmark V2</h1>
-        <p>Calibrated production fitness plus 256/512/768-token advanced-agent runs, focused diagnostics, role projections, and isolated runtime measurements.</p></div>
+        <p>Calibrated production fitness plus declarative output-budget advanced-agent runs, focused diagnostics, role projections, and isolated runtime measurements.</p></div>
       <strong className={running ? "benchmark-status benchmark-status--running" : "benchmark-status"}>{status}</strong>
     </header>
 
@@ -262,9 +265,9 @@ export function BrowserAiBenchmark() {
           </details>}
           <section className="benchmark-axis benchmark-axis--advanced">
             <div className="benchmark-axis-heading"><h3>Advanced agent capability</h3>
-              <strong>{Object.values(result.advancedAgent.budgets).some((budget) => budget?.gatePass) ? "QUALIFIED" : "NOT QUALIFIED"}</strong></div>
+              <strong>{Object.values(result.advancedAgent.budgets).some((budget) => budget?.gatePass && budget?.purpose !== "discovery" && budget?.status === "complete") ? "QUALIFIED" : "NOT QUALIFIED"}</strong></div>
             <div className="benchmark-budget-grid">
-            {BENCHMARK_REASONING_BUDGETS.map((budget) => <section key={budget} className="benchmark-budget" data-budget={budget}>
+            {Object.keys(result.advancedAgent.budgets).map(Number).sort((a,b) => a-b).map((budget) => <section key={budget} className="benchmark-budget" data-budget={budget}>
               <h4>{budget} max new tokens</h4>{budgetSummary(result.advancedAgent.budgets[`${budget}`])}
             </section>)}
             </div>

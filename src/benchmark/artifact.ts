@@ -9,7 +9,7 @@ import type { BenchmarkReasoningBudget, BrowserAiBenchmarkArtifact, CandidateBen
 export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBenchmarkResult[],
   webGpuCapabilities?: WebGpuCapabilities, liveWikipediaSmoke?: LiveWikipediaSmokeResult,
   reasoningBudgets: readonly BenchmarkReasoningBudget[] = BENCHMARK_REASONING_BUDGETS,
-  metadata: { readonly machine: string; readonly benchmarkRevision: string; readonly selectedTests?: readonly string[];
+  metadata: { readonly purpose?: "qualification" | "discovery"; readonly selectedCases?: readonly string[]; readonly machine: string; readonly benchmarkRevision: string; readonly selectedTests?: readonly string[];
     readonly runtimeProvenance?: readonly import("./types").RuntimeProvenance[];
     readonly externalRuntime?: import("./types").ExternalRuntimeConfig;
     readonly environment?: { readonly userAgent: string; readonly webgpu: boolean; readonly executor?: "native" | "arcanai" } } = {
@@ -21,8 +21,10 @@ export function buildBrowserAiBenchmarkArtifact(results: readonly CandidateBench
   };
   for (const result of results) if (result.visionCapability) assertCompactVisionEvidence(result.visionCapability);
   return {
-    schemaVersion: 16,
+    schemaVersion: 17,
     manifest: buildEvalManifest({
+      ...(metadata.purpose ? { purpose: metadata.purpose } : {}),
+      ...(metadata.selectedCases ? { selectedCases: metadata.selectedCases } : {}),
       benchmarkRevision: metadata.benchmarkRevision,
       candidateIds: results.map((result) => result.candidateId),
       selectedTests: metadata.selectedTests ?? ["all"],

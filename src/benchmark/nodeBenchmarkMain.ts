@@ -1,16 +1,19 @@
+import { validateOutputBudget } from "./executionPolicy";
 import { buildBrowserAiBenchmarkArtifact } from "./artifact";
 import { runCandidateBenchmark, runLiveWikipediaSmoke, BENCHMARK_REASONING_BUDGETS } from "./benchmarkRunner";
-import { ExternalBenchmarkRuntimeClient } from "./externalRuntimeClient";
+import { ExternalBenchmarkRuntimeClient, validateExternalRuntime } from "./externalRuntimeClient";
 import { NodeBenchmarkRuntimeClient } from "./nodeRuntimeClient";
 import { parseBrowserModelCard } from "./modelCards";
 import type { BenchmarkReasoningBudget, BrowserAiBenchmarkArtifact, BrowserAiBenchmarkTest,
   BrowserModelCandidate, CandidateBenchmarkResult, LiveWikipediaSmokeResult } from "./types";
 
 export interface NodeBenchmarkRunOptions {
+  readonly purpose?: "qualification" | "discovery";
+  readonly selectedCases?: readonly string[];
   readonly cards: readonly unknown[];
   readonly candidate: string;
   readonly test: BrowserAiBenchmarkTest;
-  readonly budget: "256" | "512" | "768" | "all";
+  readonly budget: string;
   readonly machine: string;
   readonly benchmarkRevision: string;
   readonly liveWikipedia: boolean;
@@ -50,8 +53,12 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
     throw new Error("Live Wikipedia smoke requires exactly one candidate.");
 
   if (options.test === "vision") throw new Error("Vision qualification currently requires the browser runtime.");
+  if (options.externalRuntime) validateExternalRuntime(options.externalRuntime);
   const selectedBudgets = budgets(options.budget);
-  const executionPlan = plan(options.test, selectedBudgets);
+  if (options.externalRuntime && selectedBudgets.some(budget => budget >= options.externalRuntime!.context || budget > (options.externalRuntime!.capacity?.maxOutputTokens ?? Infinity)))
+    throw new Error("UNSUPPORTED_EVALUATION: output allocation exceeds selected deployment capacity");
+  for (const budget of selectedBudgets) validateOutputBudget(budget, options.externalRuntime ? "external" : "node");
+  const executionPlan = { ...plan(options.test, selectedBudgets), purpose: options.purpose ?? "qualification", ...(options.selectedCases ? { selectedCases: options.selectedCases } : {}) };
   const results: CandidateBenchmarkResult[] = [];
   const externalClients: ExternalBenchmarkRuntimeClient[] = [];
   const clientFactory = (onProgress: (phase: string, detail?: string) => void) => {
@@ -78,6 +85,8 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
     liveWikipediaSmoke = await runLiveWikipediaSmoke(selected[0]!, progress, clientFactory);
 
   return buildBrowserAiBenchmarkArtifact(results, undefined, liveWikipediaSmoke, selectedBudgets, {
+    ...(options.purpose ? { purpose: options.purpose } : {}),
+    ...(options.selectedCases ? { selectedCases: options.selectedCases } : {}),
     runtimeProvenance: externalClients.flatMap(client => client.getProvenanceHistory()),
     machine: options.machine,
     benchmarkRevision: options.benchmarkRevision,

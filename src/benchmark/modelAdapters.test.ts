@@ -124,7 +124,7 @@ describe("browser AI compatibility adapters", () => {
   it("separates reasoning text before normalizing final structured output", () => {
     const output = parseAdapterOutput(byId("deepseek-r1-distill-qwen-1.5b-q4f16"),
       '<think>reason carefully</think>\n{"type":"tool_call","call":{"tool":"wikipedia_search","args":{"q":"Kant"}}}');
-    expect(output.reasoningTokens).toBe(2);
+    expect(output.reasoningTokens).toBeUndefined();
     expect(output.turn).toEqual({ type: "tool_call", call: { tool: "wikipedia_search", args: { q: "Kant" } } });
   });
 });

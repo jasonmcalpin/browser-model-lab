@@ -1,3 +1,4 @@
+import { validateOutputBudget } from "../executionPolicy";
 import characterFixture from "../fixtures/character-lab.json";
 import mara from "../fixtures/mara-character.json";
 import type { ModelMessage } from "../types";
@@ -46,8 +47,8 @@ export function validateCharacterSettings(settings: CharacterLabSettings): void 
   if (!["model-default","on","off"].includes(settings.thinking)) throw new Error("Invalid thinking mode.");
   if (!["sample","greedy"].includes(settings.sampling) || !["rolling","full","recent","none"].includes(settings.memoryStrategy)
     || !["automatic","manual"].includes(settings.compressionMode)) throw new Error("Invalid memory strategy.");
-  if (!Number.isInteger(settings.maxNewTokens) || settings.maxNewTokens < 64 || settings.maxNewTokens > 1536)
-    throw new Error("Response budget must be between 64 and 1536.");
+  validateOutputBudget(settings.maxNewTokens, "browser", "character");
+  if (settings.maxNewTokens < 64) throw new Error("Response budget must be at least 64.");
   if (!Number.isFinite(settings.temperature) || settings.temperature < 0 || settings.temperature > 2)
     throw new Error("Temperature must be between 0 and 2.");
   if (!Number.isInteger(settings.recentPairs) || settings.recentPairs < 0 || settings.recentPairs > 12)

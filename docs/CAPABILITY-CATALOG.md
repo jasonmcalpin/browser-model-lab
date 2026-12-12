@@ -103,3 +103,24 @@ Add a catalog export command after the schema and runtime adapter contract are v
 ## Invalid integration evidence
 
 Catalog generator v2 reads optional schema-v1 `catalog/evidence-exclusions.json` annotations. Each exclusion names an exact raw artifact, an infrastructure/adapter/harness failure classification, and a concrete reason. Matched exclusions appear in `excludedEvidence` and do not contribute to qualifications. Raw files stay unchanged. Corrected integration runs provide replacement evidence under the existing scorers. Exclusions must not be used to hide model-quality failures.
+
+
+### Extended qualification identity (catalog v5)
+
+New `batch-evidence-v4` profiles also distinguish evaluation/scorer revisions,
+purpose, selected fixtures/tests, output allocation, runtime allocated context,
+reasoning/offload settings, dependency, action policy and measurement revision.
+Schema-17 multi-budget evidence materializes one budget view per profile; role
+projections must be recorded for that budget, otherwise they remain unqualified.
+Discovery and partial observations never grant complete qualification. External
+metadata remains provenance-limited, including when locally inspected successfully.
+
+Advanced rescoring uses `pnpm benchmark:browser-ai:rescore -- --advanced <original>`.
+It preserves originals and publishes digest-linked derived artifacts; `--verify`
+replays them without inference. Catalog generation verifies the parent digest and
+original manifest before marking its scoring superseded. Historical qualification
+is labeled with its recorded contract and is not upgraded to the active scorer.
+Actual case points and retained evidence remain inspectable in both observations.
+Repeated `--additional-cards-dir` selects existing declarative experimental cards
+without changing the active `testing` inventory. The extended Mini report and
+campaign README record exact materialization/reproduction commands and source SHA.

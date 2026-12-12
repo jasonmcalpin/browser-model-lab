@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "extended-qwen4-hybrid-ctx4096-targeted-repair",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/extended-mini/runtime-qwen4-hybrid-ctx4096.json"
+  },
+  "suites": [
+    "advanced"
+  ],
+  "matrix": {
+    "maxNewTokens": [
+      256
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  },
+  "cases": [
+    "B2",
+    "B6"
+  ]
+}

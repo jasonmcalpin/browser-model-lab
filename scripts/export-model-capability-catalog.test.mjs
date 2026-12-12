@@ -210,7 +210,10 @@ test("new evaluation conditions never aggregate and external declarations remain
     r => r.manifest.executionDependency = "new-plugin-revision",
     r => r.manifest.evaluationRevision = "different-gauntlet-revision",
     r => r.manifest.evaluationDefinition = { scoring: "different" },
-    r => r.settings.reasoningBudgets = [512]]) {
+    r => r.settings.reasoningBudgets = [512],
+    r => r.manifest.purpose = "discovery", r => r.manifest.selectedCases = ["B6"],
+    r => r.manifest.measurementRevision = "different-timing", r => r.manifest.scorerRevision = "new-scorer",
+    r => r.manifest.executionPolicy = { toolInvocations: 1 }]) {
     const changed = structuredClone(run); change(changed);
     assert.notEqual(executionProfileIdentity(changed, changed.candidates[0]).id, base);
   }
@@ -220,4 +223,53 @@ test("new evaluation conditions never aggregate and external declarations remain
   assert.equal(catalog.profiles[0].currentQualification.production, null);
   assert.equal(catalog.profiles[0].evidence[0].productionScore, 80);
   assert.deepEqual(catalog, buildModelRuntimeCatalog({ artifacts: [{ ref: "runs/external.json", artifact: run }] }));
+});
+
+test("discovery and incomplete evidence never acquire aggregate qualification",()=>{
+ const run=artifact({generatedAt:"2026-12-11T00:00:00Z"});run.manifest.purpose="discovery";
+ let profile=buildModelRuntimeCatalog({artifacts:[{ref:"discovery.json",artifact:run}]}).profiles[0];
+ assert.equal(profile.currentQualification.status,"discovery-only");assert.equal(profile.currentQualification.sampleSize,0);assert.equal(profile.currentQualification.production,null);
+ run.manifest.purpose="qualification";run.candidates[0].advancedAgent.budgets={1024:{status:"failed",scores:[]}};
+ profile=buildModelRuntimeCatalog({artifacts:[{ref:"partial.json",artifact:run}]}).profiles[0];
+ assert.equal(profile.currentQualification.status,"partial");assert.equal(profile.currentQualification.sampleSize,0);
+});
+
+
+test("digest-linked rescoring supersedes qualification while preserving original evidence", () => {
+ const original=artifact({generatedAt:"2026-12-11T01:00:00Z",scorerRevision:"browser-ai-scorers-v3"});
+ original.manifest.evaluationRevision="batch-evidence-v4";
+ const derived=structuredClone(original);derived.manifest.scorerRevision="browser-ai-scorers-v4";
+ derived.originalManifest=structuredClone(original.manifest);
+ derived.rescoreEvidence={inferenceReused:true,sourceArtifact:"runs/original.json",sourceSha256:"verified-file-digest"};
+ const inputs=[{ref:"runs/original.json",sha256:"verified-file-digest",artifact:original},{ref:"runs/derived.json",artifact:derived}];
+ const before=JSON.stringify(inputs),catalog=buildModelRuntimeCatalog({artifacts:inputs});
+ const old=catalog.profiles.find(p=>p.evidence[0].artifact==="runs/original.json");
+ const current=catalog.profiles.find(p=>p.evidence[0].artifact==="runs/derived.json");
+ assert.equal(old.currentQualification.sampleSize,0);
+ assert.deepEqual(old.evidence[0].scoringSupersededBy,["runs/derived.json"]);
+ assert.equal(current.currentQualification.sampleSize,1);
+ assert.equal(current.currentQualification.contractStatus,"current-scorer");
+ assert.equal(current.evidence[0].inferenceArtifact,"runs/original.json");
+ assert.equal(JSON.stringify(inputs),before);
+ inputs[0].sha256="different-bytes";
+ assert.throws(()=>buildModelRuntimeCatalog({artifacts:inputs}),/digest mismatch/);
+});
+
+test("schema17 multi-budget evidence keeps role qualification specific to each budget", () => {
+ const run=artifact({generatedAt:"2026-12-11T01:00:00Z"});run.schemaVersion=17;run.manifest.evaluationRevision="batch-evidence-v4";
+ run.settings.reasoningBudgets=[1024,2048];
+ const budget=(rating)=>({status:"complete",qualityScore:rating==="STRONG"?100:40,scores:[],
+  diagnostics:{roles:[{id:"bounded-worker",rating,score:rating==="STRONG"?1:0.4,maximum:1}]}});
+ run.candidates[0].advancedAgent.budgets={1024:budget("WEAK"),2048:budget("STRONG")};
+ const before=JSON.stringify(run),catalog=buildModelRuntimeCatalog({artifacts:[{ref:"runs/two.json",artifact:run}]});
+ assert.equal(catalog.profiles.length,2);
+ for(const profile of catalog.profiles){
+  const selected=Object.keys(profile.evidence[0].budgets);assert.equal(selected.length,1);
+  assert.equal(profile.currentQualification.capabilities["bounded-worker"].latestRating,selected[0]==="1024"?"WEAK":"STRONG");
+  assert.deepEqual(profile.evidence[0].sourceBudgetSelection,[1024,2048]);
+ }
+ assert.equal(JSON.stringify(run),before);
+ delete run.candidates[0].advancedAgent.budgets[1024].diagnostics;
+ const missing=buildModelRuntimeCatalog({artifacts:[{ref:"runs/two.json",artifact:run}]}).profiles.find(p=>p.evidence[0].budgets[1024]);
+ assert.deepEqual(missing.currentQualification.capabilities,{});
 });

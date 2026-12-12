@@ -1,3 +1,4 @@
+import executionPolicy from "./executionPolicy";
 import defaultText from "../../fixtures/vision/table-text.json";
 import defaultReasoning from "../../fixtures/vision/table-reasoning.json";
 
@@ -42,7 +43,7 @@ export function parseVisionFixtures(value: unknown): readonly VisionFixture[] {
       || (v.semanticEquivalents !== undefined && (!Array.isArray(v.semanticEquivalents) || !v.semanticEquivalents.length || v.semanticEquivalents.some(x => typeof x !== "string" || !x.trim() || x.length > 120)))
       || (Array.isArray(v.scorers) && v.scorers.includes("semantic-equivalent") && !Array.isArray(v.semanticEquivalents))
       || !Number.isInteger(v.trials) || Number(v.trials) < 1 || Number(v.trials) > 10
-      || !Number.isInteger(v.maxNewTokens) || Number(v.maxNewTokens) < 16 || Number(v.maxNewTokens) > 768)
+      || !Number.isInteger(v.maxNewTokens) || Number(v.maxNewTokens) < 16 || Number(v.maxNewTokens) > executionPolicy.runtimes.browser.scoredOutputTokens)
       throw new Error("Invalid vision fixture definition.");
     if (ids.has(v.id)) throw new Error("Duplicate vision fixture ID: " + v.id);
     ids.add(v.id);

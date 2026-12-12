@@ -32,6 +32,6 @@ describe("Browser Model Lab architecture", () => {
 
   it("keeps the accepted 768-token ceiling in the isolated benchmark worker", () => {
     const worker = readFileSync(`${root}/benchmark.worker.ts`, "utf8");
-    expect(worker).toContain("invocation.settings.maxNewTokens > 768");
+    expect(worker).toContain('validateOutputBudget(invocation.settings.maxNewTokens, "browser")');
   });
 });
