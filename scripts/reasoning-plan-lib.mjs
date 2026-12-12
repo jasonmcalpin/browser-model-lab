@@ -1,3 +1,4 @@
+import {runtimeDeadline} from "../src/benchmark/runtimeDeadline.mjs";
 import { readFileSync } from "node:fs";
 export const reasoningDefinition = JSON.parse(
   readFileSync(
@@ -67,6 +68,8 @@ export function validateReasoningSelection(value = {}) {
     variants: value.variants ?? ["reference"],
   };
 }
+const executionPolicy=JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/execution-policy.json",import.meta.url),"utf8"));
+const runtimeDefaults=JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/external-runtime-defaults.json",import.meta.url),"utf8"));
 export function reasoningPreview(selection, profile, budget) {
   const selected = validateReasoningSelection(selection);
   const problems = [];
@@ -79,20 +82,13 @@ export function reasoningPreview(selection, profile, budget) {
     );
   if (budget > 0 && selected.cases.some((c) => budget < c.minimumOutputTokens))
     problems.push("output allocation below selected case requirement");
-  if (
-    profile?.capacity &&
-    budget > 0 &&
-    profile.capacity.requestAllowanceMs +
-      (1000 * budget) / profile.capacity.minimumTokensPerSecond >
-      profile.timeouts.totalMs
-  )
-    problems.push("request deadline exceeds runtime policy");
   if (profile) {
     for (const c of selected.cases) {
       const input =
         c.category === "long-context"
           ? (selection?.inputTokens ?? c.parameters.targetInputTokens)
           : null;
+      if(budget>0){try{runtimeDeadline(profile.capacity,input??0,budget,profile.timeouts??runtimeDefaults.timeouts,executionPolicy.runtimes.external.maxRequestMs);}catch(error){problems.push(error.message);}}
       if (budget > (profile.capacity?.maxOutputTokens ?? Infinity))
         problems.push("output exceeds profile capacity");
       if (input !== null && input + budget > profile.context)

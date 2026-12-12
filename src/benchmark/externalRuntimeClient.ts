@@ -1,3 +1,4 @@
+import {runtimeDeadline} from "./runtimeDeadline.mjs";
 import { createArcanAI, type GenerateResult, type Message } from "arcanai";
 import executionPolicy, { validateOutputBudget } from "./executionPolicy";
 import defaults from "./fixtures/external-runtime-defaults.json";
@@ -52,6 +53,7 @@ export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
   if (value.capacity && (!Number.isSafeInteger(value.capacity.maxOutputTokens)
     || value.capacity.maxOutputTokens < 1 || value.capacity.maxOutputTokens >= value.context || value.capacity.maxOutputTokens > executionPolicy.runtimes.external.scoredOutputTokens
     || !Number.isFinite(value.capacity.minimumTokensPerSecond) || value.capacity.minimumTokensPerSecond <= 0
+    || (value.capacity.minimumInputTokensPerSecond !== undefined && (!Number.isFinite(value.capacity.minimumInputTokensPerSecond) || value.capacity.minimumInputTokensPerSecond <= 0))
     || !Number.isSafeInteger(value.capacity.requestAllowanceMs) || value.capacity.requestAllowanceMs < 1))
     throw new Error("ADAPTER_FAILURE: invalid runtime capacity");
   return url;
@@ -177,12 +179,10 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       if (inputTokens === undefined) throw new Error("ADAPTER_FAILURE: provider cannot establish input budget before execution");
       preflightMs = performance.now() - started;
       const capacity = this.config.capacity;
-      const totalMs = capacity ? Math.ceil(capacity.requestAllowanceMs + 1000 * settings.maxNewTokens / capacity.minimumTokensPerSecond) : this.timeouts.totalMs;
-      if (totalMs > Math.min(this.timeouts.totalMs, executionPolicy.runtimes.external.maxRequestMs))
-        throw new Error("UNSUPPORTED_EVALUATION: required request deadline exceeds execution policy");
+      const executionDeadline=runtimeDeadline(capacity,inputTokens,settings.maxNewTokens,this.timeouts,executionPolicy.runtimes.external.maxRequestMs);
       for await (const event of this.engine.stream({
         card, messages, signal: controller.signal, diagnostics: "off",
-        timers: { totalMs, idleMs: Math.min(this.timeouts.idleMs, totalMs) },
+        timers: { totalMs:executionDeadline.totalMs, idleMs:executionDeadline.idleMs },
       })) {
         if (event.type === "text-delta" || event.type === "reasoning-delta" || event.type === "tool-call" || event.type === "tool-call-delta")
           firstTokenAt ??= performance.now();
@@ -217,7 +217,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
           call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn }
           : request.workload === "tool" && result.finishReason === "stop" && parsed.final.trim()
             ? { turn: { type: "final" as const, answer: parsed.final } } : {}),
-        metrics: { generationMs: result.timings?.provider?.outputGenerationMs ?? elapsed - preflightMs,
+        metrics: { executionDeadline, generationMs: result.timings?.provider?.outputGenerationMs ?? elapsed - preflightMs,
           generatedTokens: count, tokensPerSecond: result.timings?.provider?.outputTokensPerSecond ?? count / ((elapsed - preflightMs) / 1000),
           requestPreparationMs: preparationMs, preflightMs, inputTokens,
           requestInclusiveMs: performance.now() - requestStarted,

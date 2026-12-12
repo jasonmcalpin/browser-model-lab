@@ -213,6 +213,7 @@ export interface InitializationMetrics {
   readonly bytesObserved?: number;
 }
 export interface GenerationMetrics {
+  readonly executionDeadline?: {readonly totalMs:number;readonly idleMs:number;readonly preparedInputAllowanceMs:number;readonly generationAllowanceMs:number;readonly requestAllowanceMs:number};
   readonly requestPreparationMs?: number;
   readonly preflightMs?: number;
   readonly requestInclusiveMs?: number;
@@ -653,7 +654,7 @@ export interface ExternalRuntimeConfig {
   readonly engine: string;
   readonly plugin?: string;
   readonly inspection?: "inventory" | "llama-cpp";
-  readonly capacity?: { readonly maxOutputTokens: number; readonly minimumTokensPerSecond: number; readonly requestAllowanceMs: number };
+  readonly capacity?: { readonly maxOutputTokens: number; readonly minimumTokensPerSecond: number; readonly minimumInputTokensPerSecond?: number; readonly requestAllowanceMs: number };
   readonly timeouts?: { readonly discoveryMs: number; readonly totalMs: number; readonly idleMs: number };
   readonly engineVersion: string;
   readonly accelerator: "cpu" | "vulkan" | "hybrid";

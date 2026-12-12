@@ -5,7 +5,7 @@
   "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
   "accelerator": "hybrid",
   "context": 32768,
-  "configurationId": "reasoning-mini-qwen3-8b-ctx32768",
+  "configurationId": "reasoning-mini-qwen3-8b-ctx32768-input-aware",
   "inference": {
     "gpuLayers": 99,
     "lazyMode": "on",
@@ -43,11 +43,12 @@
   "capacity": {
     "maxOutputTokens": 31744,
     "minimumTokensPerSecond": 4,
-    "requestAllowanceMs": 300000
+    "requestAllowanceMs": 120000,
+    "minimumInputTokensPerSecond": 30
   },
   "timeouts": {
     "discoveryMs": 30000,
     "totalMs": 3600000,
-    "idleMs": 300000
+    "idleMs": 1200000
   }
 }

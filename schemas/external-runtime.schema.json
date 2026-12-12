@@ -136,6 +136,33 @@
           }
         }
       }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxOutputTokens",
+        "minimumTokensPerSecond",
+        "requestAllowanceMs"
+      ],
+      "properties": {
+        "maxOutputTokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimumTokensPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimumInputTokensPerSecond": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "requestAllowanceMs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   }
 }
