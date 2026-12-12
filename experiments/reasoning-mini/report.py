@@ -9,14 +9,15 @@ manifest=json.loads((ROOT/'experiments/reasoning-mini/reference-manifest.json').
 source=json.loads((OUT/'reference-source.json').read_text())
 source_records=json.loads((OUT/'reference-source-revisions.json').read_text()) if (OUT/'reference-source-revisions.json').exists() else {'sources':[source]}
 allowed_sources={entry['benchmarkRevision'] for entry in source_records['sources']}
+active_scorer=json.loads((ROOT/'gauntlets/advanced-reasoning/definition.json').read_text())['scorerRevision']
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'))
 planned={}
 for plan in manifest['plans']:
-    model=json.loads((ROOT/f"experiments/extended-mini/{plan['model']}/model.json").read_text())['candidate']['id']
+    card=json.loads((ROOT/f"experiments/extended-mini/{plan['model']}/model.json").read_text())['candidate'];model=card['id']
     plan_data=json.loads((ROOT/f"plans/{plan['plan']}.json").read_text());profile=json.loads((ROOT/plan_data['execution']['runtimeConfig']).read_text())
     for budget in plan['budgets']:
         key=(model,profile['configurationId'],budget,canonical(plan['selection']))
-        planned[key]={'model':model,'modelKey':plan['model'],'configuration':profile['configurationId'],'budget':budget,'selection':plan['selection'],'plan':plan['plan'],'phase':plan['phase'],'context':plan['context']}
+        planned[key]={'model':model,'modelKey':plan['model'],'declaredModelRevision':card['revision'],'declaredQuantization':card['dtype'],'configuration':profile['configurationId'],'budget':budget,'selection':plan['selection'],'plan':plan['plan'],'phase':plan['phase'],'context':plan['context']}
 rows=[];attempts=[];matched=collections.defaultdict(list);diagnostics=[]
 descriptors=json.loads((ROOT/'gauntlets/advanced-reasoning/cases.json').read_text())
 recovery=json.loads((OUT/'connection-recovery.json').read_text()) if (OUT/'connection-recovery.json').exists() else None
@@ -29,15 +30,31 @@ def distribution(values):
     return {'count':len(values),'minimum':min(values),'median':statistics.median(values),'maximum':max(values),'sum':sum(values)} if values else None
 def measurements(turns):
     results=[t['result'] for t in turns if t.get('result')]
-    return {'requests':len(results),'inputTokens':sum(r.get('contextUsage',{}).get('inputTokens',0) for r in results),'outputTokens':sum(r['metrics'].get('generatedTokens',0) for r in results),
+    formats=[t['score']['answerFormat'] for t in turns if t.get('score',{}).get('answerFormat')]
+    return {'invocationAttempts':len(turns),'completedGenerations':len(results),'failedOrUnavailableInvocations':sum(not t.get('result') for t in turns),'requests':len(results),'inputTokens':sum(r.get('contextUsage',{}).get('inputTokens',0) for r in results) if results else None,'outputTokens':sum(r['metrics'].get('generatedTokens',0) for r in results) if results else None,'usageScope':'Completed generation results only; additional failed invocation usage remains in failure evidence when exposed.',
+        'answerFormats':dict(collections.Counter(f['selection'] for f in formats)) if formats else None,'strictJsonGenerations':sum(f['strictJson'] for f in formats) if formats else None,
+        'firstGeneratedEventFromRequestMs':distribution([r['metrics']['firstTokenMs']+r['metrics']['requestPreparationMs'] for r in results if r['metrics'].get('firstTokenMs') is not None and r['metrics'].get('requestPreparationMs') is not None]),
         'reasoningTokenUsage':distribution([r['metrics'].get('reasoningTokens') for r in results]),'visibleTokenUsage':distribution([r['metrics'].get('visibleOutputTokens') for r in results]),
         'tokenLimits':sum(r['metrics']['termination']=='TOKEN_LIMIT' for r in results),'noVisibleAnswers':sum(not r['final'].strip() for r in results),
         'reasoningEventsObserved':sum((r['metrics'].get('firstReasoningMs') is not None or bool(r.get('providerResponse',{}).get('reasoning'))) for r in results),
-        'preparedInput':distribution([r.get('contextUsage',{}).get('inputTokens') for r in results]),'promptProcessingMs':distribution([r['metrics'].get('providerTimings',{}).get('inputProcessingMs') for r in results]),'cachedInputTokens':distribution([r.get('providerResponse',{}).get('usage',{}).get('cachedInputTokens') for r in results]),'effectiveRequestDeadlineMs':distribution([r['metrics'].get('executionDeadline',{}).get('totalMs') for r in results]),
+        'preparedInput':distribution([r.get('contextUsage',{}).get('inputTokens') for r in results]),'generatedOutput':distribution([r['metrics'].get('generatedTokens') for r in results]),'promptProcessingMs':distribution([r['metrics'].get('providerTimings',{}).get('inputProcessingMs') for r in results]),'cachedInputTokens':distribution([r.get('providerResponse',{}).get('usage',{}).get('cachedInputTokens') for r in results]),'effectiveRequestDeadlineMs':distribution([r['metrics'].get('executionDeadline',{}).get('totalMs') for r in results]),
         'metrics':{key:distribution([r['metrics'].get(key) for r in results]) for key in ['generationMs','tokensPerSecond','preflightMs','requestPreparationMs','requestInclusiveMs','requestInclusiveTokensPerSecond','firstTokenMs','firstReasoningMs','firstVisibleMs','firstToolCallMs']}}
+documents={}
 for path in sorted((ROOT/'docs/benchmarks/runs').glob('*.json')):
-    artifact=json.loads(path.read_text())
-    if artifact.get('suite')!='advanced-reasoning':continue
+    content=path.read_bytes();artifact=json.loads(content)
+    if artifact.get('suite')=='advanced-reasoning':documents[str(path.relative_to(ROOT))]={'path':path,'artifact':artifact,'sha256':hashlib.sha256(content).hexdigest()}
+superseded={}
+for ref,entry in documents.items():
+    artifact=entry['artifact'];evidence=artifact.get('rescoreEvidence',{})
+    if evidence.get('inferenceReused') and artifact['manifest']['scorerRevision']==active_scorer:
+        original=documents.get(evidence['sourceArtifact'])
+        if not original or original['sha256']!=evidence['sourceSha256'] or original['artifact']['manifest']!=artifact.get('originalManifest'):raise ValueError('Derived reasoning evidence lacks its immutable source: '+ref)
+        superseded[evidence['sourceArtifact']]=ref
+historical=[]
+for ref,entry in documents.items():
+    path=entry['path'];artifact=entry['artifact']
+    if ref in superseded or artifact['manifest']['scorerRevision']!=active_scorer:
+        historical.append({'artifact':ref,'sha256':entry['sha256'],'scorerRevision':artifact['manifest']['scorerRevision'],'supersededBy':superseded.get(ref)});continue
     if artifact.get('manifest',{}).get('benchmarkRevision') not in allowed_sources:
         diagnostics.append({'artifact':str(path.relative_to(ROOT)),'benchmarkRevision':artifact.get('benchmarkRevision'),'purpose':artifact.get('manifest',{}).get('purpose'),'selection':artifact.get('manifest',{}).get('reasoningSelection')});continue
     selection=artifact['manifest']['reasoningSelection'];profile=artifact['environment'].get('externalRuntime',{})
@@ -56,14 +73,32 @@ for path in sorted((ROOT/'docs/benchmarks/runs').glob('*.json')):
                 original_key=(candidate['candidateId'],profile.get('configurationId'),budget,canonical(original))
                 if original_key not in planned or not selected_ids(selection)<=selected_ids(original):continue
                 key=original_key
+            if candidate.get('revision')!=planned[key]['declaredModelRevision'] or candidate.get('dtype')!=planned[key]['declaredQuantization']:
+                diagnostics.append({'artifact':ref,'reason':'Candidate revision or quantization differs from reference declaration'});continue
             observations=[o for o in candidate['reasoningGauntlet']['observations'] if o['budget']==budget]
             complete=all(o['completionStatus'] in ['correct-completion','completed-with-failed-cases'] for o in observations) and {o['fixture']['caseId'] for o in observations}==selected_ids(planned[key]['selection'])
             attempt={'artifact':str(path.relative_to(ROOT)),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'model':candidate['candidateId'],'configuration':profile.get('configurationId'),'context':profile.get('context'),'budget':budget,'plan':planned[key]['plan'],'phase':planned[key]['phase'],'complete':complete,'observations':len(observations),'qualification':candidate['reasoningGauntlet']['qualifications'].get(str(budget)),'measurements':measurements([t for o in observations for t in o['turns']])}
+            attempt['scorerRevision']=artifact['manifest']['scorerRevision'];attempt['inferenceArtifact']=artifact.get('rescoreEvidence',{}).get('sourceArtifact',ref)
+            attempt['declaredModelRevision']=candidate.get('revision');attempt['declaredQuantization']=candidate.get('dtype')
+            attempt['executionSourceRevision']=artifact['manifest']['benchmarkRevision'];attempt['scoringSourceRevision']=artifact.get('rescoreEvidence',{}).get('scoringSourceRevision',artifact['manifest']['benchmarkRevision'])
             attempts.append(attempt);matched[key].append(attempt)
             for o in observations:
                 trial=o.get('trialSummary');passed=bool(trial and trial['passCount']>=((trial['attemptCount']+1)//2) and o['completionStatus'] in ['correct-completion','completed-with-failed-cases'])
                 rows.append({'artifact':str(path.relative_to(ROOT)),'model':candidate['candidateId'],'configuration':profile.get('configurationId'),'context':profile.get('context'),'plan':planned[key]['plan'],'phase':planned[key]['phase'],'category':o['fixture']['category'],'difficulty':o['fixture']['difficulty'],'caseId':o['fixture']['caseId'],'fixtureId':o['fixture']['id'],'variant':o['fixture']['variant'],'partition':o['fixture']['partition'],'generatorRevision':o['fixture']['generatorRevision'],'seed':o['fixture']['seed'],'materialization':o['fixture'].get('materialization'),'complexity':o['fixture']['characteristics'],'budget':budget,'inputTarget':o.get('inputTarget'),'completionStatus':o['completionStatus'],'complete':o['completionStatus'] in ['correct-completion','completed-with-failed-cases'],'passed':passed,'score':trial['medianScore'] if trial else None,'failure':o.get('failure'),'wallMs':o.get('wallMs'),'calibrationMs':sum(x['durationMs'] for x in o.get('calibration',[])),'trialAttemptCount':trial['attemptCount'] if trial else 0,'measurements':measurements(o['turns']),'turns':[{'trial':t['trial'],'stage':t['stage'],'classification':t.get('score',{}).get('classification'),'score':t.get('score',{}).get('score'),'passed':t.get('score',{}).get('passed'),'components':t.get('score',{}).get('components'),'critical':t.get('score',{}).get('critical'),'executionConditions':t.get('executionConditions',[]),'failure':t.get('failure')} for t in o['turns']]})
                 rows[-1]['evidenceJournal']=artifact.get('evidenceJournal',{}).get('path')
+                rows[-1]['wallMeasurement']='UTC journal boundaries; reconstructed, original monotonic case wall unavailable' if artifact.get('recoveryEvidence') else 'runtime monotonic case duration' if o.get('wallMs') is not None else 'unavailable'
+                rows[-1]['scorerRevision']=artifact['manifest']['scorerRevision'];rows[-1]['inferenceArtifact']=attempt['inferenceArtifact']
+                rows[-1]['declaredModelRevision']=candidate.get('revision');rows[-1]['declaredQuantization']=candidate.get('dtype')
+                rows[-1]['executionSourceRevision']=attempt['executionSourceRevision'];rows[-1]['scoringSourceRevision']=attempt['scoringSourceRevision']
+                for projected,turn in zip(rows[-1]['turns'],o['turns']):projected['answerFormat']=(turn.get('score') or {}).get('answerFormat')
+                if artifact.get('rescoreEvidence',{}).get('inferenceReused'):
+                    prior_candidate=next(c for c in documents[attempt['inferenceArtifact']]['artifact']['candidates'] if c['candidateId']==candidate['candidateId'])
+                    prior=next(x for x in prior_candidate['reasoningGauntlet']['observations'] if x['fixture']['id']==o['fixture']['id'] and x['budget']==o['budget'])
+                    rows[-1]['historicalScore']=(prior.get('trialSummary') or {}).get('medianScore')
+                    rows[-1]['historicalScorerRevision']=artifact['originalManifest']['scorerRevision']
+                    for projected,turn in zip(rows[-1]['turns'],o['turns']):
+                        old=next(t for t in prior['turns'] if t['trial']==turn['trial'] and t['stage']==turn['stage'])
+                        projected['historicalClassification']=(old.get('score') or {}).get('classification');projected['historicalScore']=(old.get('score') or {}).get('score')
 resource_windows=[]
 for path in sorted(OUT.glob('*/case-resource-summary.json')):
     resource_windows.extend({**window,'source':str(path.relative_to(ROOT))} for window in json.loads(path.read_text()))
@@ -84,11 +119,11 @@ for path in sorted(OUT.glob('*/operations.json')):
 unexecuted=[]
 for key,condition in planned.items():
     if not matched[key]:unexecuted.append({**condition,'operationalEvidence':[f for f in operational_failures if f['modelKey']==condition['modelKey'] and f['context']==condition['context']]})
-index={'plannedJobs':len(planned),'plannedCaseConditions':manifest['plannedCaseConditions'],'recordedAttempts':len(attempts),'completedJobs':completed_jobs,'completedCases':sum(r['complete'] for r in rows),'successfulCases':sum(r['passed'] for r in rows),'unexecutedJobs':unexecuted,'operationalFailures':operational_failures,'diagnosticOrOtherSourceArtifacts':diagnostics,'attempts':attempts,'observations':rows}
+index={'activeScorerRevision':active_scorer,'plannedJobs':len(planned),'plannedCaseConditions':manifest['plannedCaseConditions'],'recordedAttempts':len(attempts),'completedJobs':completed_jobs,'completedCases':sum(r['complete'] for r in rows),'successfulCases':sum(r['passed'] for r in rows),'unexecutedJobs':unexecuted,'operationalFailures':operational_failures,'historicalScoringArtifacts':historical,'diagnosticOrOtherSourceArtifacts':diagnostics,'attempts':attempts,'observations':rows}
 (OUT/'evaluation-index.json').write_text(json.dumps(index,indent=2)+'\n')
-lines=['# Advanced Reasoning Mini evidence tables','',f"Planned {len(planned)} jobs / {manifest['plannedCaseConditions']} selected case conditions. Recorded {len(attempts)} job artifacts; {completed_jobs} complete reference conditions, including explicit recovered-prefix/continuation coverage. These are discovery observations, not an overall qualification.",'','## Capability by difficulty and output allocation','','| Model | Configuration | Category | Level | Context | Input target | Budget | Completed / measured | Successful | Mean recorded points |','| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |']
+lines=['# Advanced Reasoning Mini evidence tables','',f"Scorer `{active_scorer}`. Planned {len(planned)} jobs / {manifest['plannedCaseConditions']} selected case conditions. Recorded {len(attempts)} scoring artifacts; {completed_jobs} complete reference conditions, including explicit recovered-prefix/continuation coverage. These are discovery observations, not an overall qualification. Historical/superseded scoring artifacts are listed separately in the evidence index and never duplicate inference measurements here.",'','## Capability by difficulty and output allocation','','| Model | Configuration | Category | Level | Case / variant | Context | Input target | Budget | Completed / measured | Successful | Mean recorded points |','| --- | --- | --- | ---: | --- | ---: | ---: | ---: | --- | ---: | ---: |']
 groups=collections.defaultdict(list)
-for r in rows:groups[r['model'],r['configuration'],r['category'],r['difficulty'],r['context'],r['inputTarget'] or 0,r['budget']].append(r)
+for r in rows:groups[r['model'],r['configuration'],r['category'],r['difficulty'],r['caseId']+'/'+r['variant'],r['context'],r['inputTarget'] or 0,r['budget']].append(r)
 for key,values in sorted(groups.items()):
     measured=[r['score'] for r in values if r['complete'] and r['score'] is not None]
     lines.append('| '+' | '.join(map(str,key))+f" | {sum(r['complete'] for r in values)}/{len(values)} | {sum(r['passed'] for r in values)} | {statistics.mean(measured):.2f} |" if measured else '| '+' | '.join(map(str,key))+f" | {sum(r['complete'] for r in values)}/{len(values)} | unmeasured | unmeasured |")
@@ -102,7 +137,7 @@ lines+=['','## Operational measurements by job','','Generation throughput is pro
 def median(data,key):
     value=data['metrics'].get(key);return f"{value['median']:.2f}" if value else 'unavailable'
 for a in attempts:
-    m=a['measurements'];prepared=m['preparedInput']['maximum'] if m['preparedInput'] else 'unavailable';lines.append(f"| {a['model']} | {a['phase']} | {a['budget']} | {m['requests']} | {m['outputTokens']} | {m['tokenLimits']} | {prepared} | {median(m,'tokensPerSecond')} | {median(m,'requestInclusiveMs')} |")
+    m=a['measurements'];prepared=m['preparedInput']['maximum'] if m['preparedInput'] else 'unavailable';lines.append(f"| {a['model']} | {a['phase']} | {a['budget']} | {m['requests']} | {m['outputTokens'] if m['outputTokens'] is not None else 'unavailable'} | {m['tokenLimits']} | {prepared} | {median(m,'tokensPerSecond')} | {median(m,'requestInclusiveMs')} |")
 lines+=['','## Failure distinctions','','Incorrect or partial solutions are case observations. Token exhaustion is an execution constraint; unavailable responses are not zero scores.','','| Kind | Recorded turns |','| --- | ---: |']
 kinds=collections.Counter(t['classification'] or (t.get('failure') or {}).get('classification','unmeasured') for r in rows for t in r['turns'])
 for kind,count in sorted(kinds.items()):lines.append(f'| {kind} | {count} |')
