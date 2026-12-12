@@ -1,4 +1,6 @@
 import { definition, referenceCases, generateFixture } from "./fixtures";
+import { selectReasoningAnswer } from "./answer";
+import { reasoningTrialOutcome } from "./aggregation";
 import { isObject } from "./domain";
 import type { Assignment } from "./domain";
 import { referenceAnswer, scoreReasoning, scoreGeneration } from "./validators";
@@ -81,7 +83,7 @@ export function verifyReasoningArtifact(artifact: ReasoningArtifact) {
             "HARNESS_FAILURE: retained request exceeds allocated context",
           );
         try {
-          const answer: unknown = JSON.parse(turn.result.final);
+          const answer: unknown = selectReasoningAnswer(turn.result.final).answer;
           if (isObject(answer) && Array.isArray(answer.assignments))
             previous.set(turn.trial, answer.assignments as Assignment[]);
           else previous.delete(turn.trial);
@@ -97,13 +99,10 @@ export function verifyReasoningArtifact(artifact: ReasoningArtifact) {
           );
           if (stages.length !== (o.fixture.problem.stages?.length ?? 1))
             throw new Error("HARNESS_FAILURE: incomplete trial was aggregated");
-          const expected = stages.some((t) => t.score!.critical.length)
-            ? 0
-            : stages.reduce((sum, t) => sum + t.score!.score, 0) /
-              stages.length;
+          const expected = reasoningTrialOutcome(stages.map(t=>t.score!));
           if (
-            attempt.score !== expected ||
-            attempt.passed !== stages.every((t) => t.score!.passed)
+            attempt.score !== expected.score ||
+            attempt.passed !== expected.passed
           )
             throw new Error("HARNESS_FAILURE: trial aggregation differs");
         }

@@ -6,9 +6,9 @@ import {
 } from "./oracles";
 export { referenceAnswer } from "./oracles";
 import { definition } from "./fixtures";
+import { selectReasoningAnswer } from "./answer";
 import { equalSet, isObject, strings } from "./domain";
 import type {
-  Answer,
   Assignment,
   EpistemicProblem,
   Fixture,
@@ -38,19 +38,6 @@ function assignments(value: unknown): value is Assignment[] {
     )
   );
 }
-function parse(text: string): Answer | undefined {
-  try {
-    const value: unknown = JSON.parse(
-      text
-        .trim()
-        .replace(/^```(?:json)?\s*/i, "")
-        .replace(/\s*```$/, ""),
-    );
-    return isObject(value) ? value : undefined;
-  } catch {
-    return undefined;
-  }
-}
 /** Deterministic outcome scoring; never inspect private reasoning text. */
 export function scoreReasoning(
   fixture: Fixture,
@@ -58,7 +45,8 @@ export function scoreReasoning(
   stage = 0,
   previous?: Assignment[],
 ): ReasoningScore {
-  const a = parse(text),
+  const selectedAnswer = selectReasoningAnswer(text);
+  const a = selectedAnswer.answer,
     critical: string[] = [],
     failures: string[] = [];
   let correctness = 0,
@@ -76,6 +64,7 @@ export function scoreReasoning(
       classification: "invalid-answer-format",
       components: [],
       critical: [],
+      answerFormat: selectedAnswer.format,
     };
   const p = fixture.problem;
   if (p.logic) {
@@ -132,6 +121,7 @@ export function scoreReasoning(
         classification: "invalid-answer-format",
         components: [],
         critical: [],
+        answerFormat: selectedAnswer.format,
       };
     const target = scheduleSolution(schedule, previous);
     if (a.status === "infeasible") {
@@ -498,6 +488,7 @@ export function scoreReasoning(
             : "incorrect-solution",
     components,
     critical: unique,
+    answerFormat: selectedAnswer.format,
   };
 }
 /** Independent witnesses are verified through validators, never accepted on generation alone. */

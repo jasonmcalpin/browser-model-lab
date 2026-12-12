@@ -275,11 +275,18 @@ test("schema17 multi-budget evidence keeps role qualification specific to each b
 });
 
 test('reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery',()=>{
- const run=artifact({generatedAt:'2026-12-12T00:00:00Z',scorerRevision:'reasoning-scorers-v1'});run.schemaVersion=18;run.suite='advanced-reasoning';run.manifest.evaluationRevision='reasoning-v1';run.manifest.purpose='discovery';run.manifest.reasoningSelection={variants:['heldout'],levels:[2],inputTokens:4096};run.settings.reasoningBudgets=[512,1024];
+ const run=artifact({generatedAt:'2026-12-12T00:00:00Z',scorerRevision:'reasoning-scorers-v2'});run.schemaVersion=18;run.suite='advanced-reasoning';run.manifest.evaluationRevision='reasoning-v1';run.manifest.purpose='discovery';run.manifest.reasoningSelection={variants:['heldout'],levels:[2],inputTokens:4096};run.settings.reasoningBudgets=[512,1024];
  const c=run.candidates[0];delete c.productionFitness;delete c.advancedAgent;delete c.diagnostics;
  c.reasoningGauntlet={observations:[512,1024].map(budget=>({fixture:{id:'AR-1-2.r1.heldout.123',caseId:'AR-1-2',caseRevision:1,category:'deduction',difficulty:2,variant:'heldout',partition:'held-out',seed:123,generatorRevision:'reasoning-generators-v1',characteristics:{}},budget,inputTarget:null,completionStatus:'correct-completion',turns:[],trialSummary:{medianScore:100,attemptCount:1,passCount:1}})),qualifications:{512:{status:'discovery-only'},1024:{status:'discovery-only'}}};
- const catalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/reasoning.json',artifact:run}]});assert.equal(catalog.profiles.length,2);assert.equal(catalog.activeScorerRevisions['advanced-reasoning'],'reasoning-scorers-v1');
+ const catalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/reasoning.json',artifact:run}]});assert.equal(catalog.profiles.length,2);assert.equal(catalog.activeScorerRevisions['advanced-reasoning'],'reasoning-scorers-v2');
  for(const p of catalog.profiles){assert.equal(p.currentQualification.status,'discovery-only');assert.equal(p.currentQualification.contractStatus,'current-scorer');assert.equal(p.currentQualification.sampleSize,0);assert.equal(p.evidence[0].reasoning.observations.length,1);assert.equal(p.evidence[0].scoringContractStatus,'current-scorer');}
+ const unavailable=structuredClone(run);
+ for(const observation of unavailable.candidates[0].reasoningGauntlet.observations){observation.completionStatus='partial';delete observation.trialSummary;observation.turns=[{failure:{classification:'resource-failure'}}];}
+ const unavailableCatalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/unavailable.json',artifact:unavailable}]});
+ for(const profile of unavailableCatalog.profiles){const observation=profile.evidence[0].reasoning.observations[0];assert.equal(observation.score,null);assert.equal(observation.outputTokens,null);}
+ const recovered=structuredClone(run);recovered.recoveryEvidence={status:'partial evaluation',sourceJournal:'runs/journal.jsonl',completedCaseIds:['AR-1-2'],originalSelection:{cases:['AR-1-1','AR-1-2']}};
+ const recoveryCatalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/recovered.json',artifact:recovered}]});
+ for(const profile of recoveryCatalog.profiles){assert.equal(profile.evidence[0].reasoning.completionStatus,'partial-recovered-prefix');assert.deepEqual(profile.evidence[0].reasoning.recoveryEvidence,recovered.recoveryEvidence);assert.equal(profile.currentQualification.sampleSize,0);}
  const identity=executionProfileIdentity(run,c).id;run.manifest.reasoningSelection.variants=['alternate'];assert.notEqual(executionProfileIdentity(run,c).id,identity);
 });
 
@@ -287,14 +294,29 @@ test('reasoning identity includes operational capacity and deadlines without cha
  const run=artifact({generatedAt:'2026-12-12T00:00:00Z'});
  run.schemaVersion=18;run.manifest.evaluationRevision='reasoning-v1';
  run.environment.externalRuntime={engine:'llama-cpp',engineVersion:'runtime-revision',configurationId:'controlled',context:32768,
-  inference:{thinking:true},capacity:{maxOutputTokens:12288,minimumInputTokensPerSecond:30},timeouts:{idleMs:1200000}};
+  inference:{thinking:true},capacity:{maxOutputTokens:12288,minimumInputTokensPerSecond:30},timeouts:{idleMs:1200000},hardware:{osVisibleMemoryBytes:30280863744}};
  const identity=executionProfileIdentity(run,run.candidates[0]);
- for(const change of [r=>r.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20,r=>r.environment.externalRuntime.timeouts.idleMs=900000]){
+ for(const change of [r=>r.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20,r=>r.environment.externalRuntime.timeouts.idleMs=900000,r=>r.environment.externalRuntime.hardware.osVisibleMemoryBytes=16000000000]){
   const changed=structuredClone(run);change(changed);assert.notEqual(executionProfileIdentity(changed,changed.candidates[0]).id,identity.id);
  }
  assert.deepEqual(identity.execution.capacity,run.environment.externalRuntime.capacity);
  assert.deepEqual(identity.execution.timeouts,run.environment.externalRuntime.timeouts);
+ assert.deepEqual(identity.execution.declaredHardware,run.environment.externalRuntime.hardware);
  run.schemaVersion=17;const historical=executionProfileIdentity(run,run.candidates[0]).id;
- run.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20;run.environment.externalRuntime.timeouts.idleMs=900000;
+ run.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20;run.environment.externalRuntime.timeouts.idleMs=900000;run.environment.externalRuntime.hardware.osVisibleMemoryBytes=16000000000;
  assert.equal(executionProfileIdentity(run,run.candidates[0]).id,historical);
+});
+
+test('digest-linked reasoning rescoring preserves historical observations and keeps discovery unqualified',()=>{
+ const original=artifact({generatedAt:'2026-12-12T00:00:00Z',scorerRevision:'reasoning-scorers-v1'});
+ original.schemaVersion=18;original.suite='advanced-reasoning';original.manifest.evaluationRevision='reasoning-v1';original.manifest.purpose='discovery';original.settings.reasoningBudgets=[512];
+ const candidate=original.candidates[0];delete candidate.productionFitness;delete candidate.advancedAgent;delete candidate.diagnostics;
+ candidate.reasoningGauntlet={observations:[{fixture:{id:'AR-2-1.r1.diagnostic.1',caseId:'AR-2-1',caseRevision:1,category:'constraints',difficulty:1,variant:'diagnostic',partition:'diagnostic',seed:1,generatorRevision:'reasoning-generators-v1',characteristics:{}},budget:512,inputTarget:null,completionStatus:'completed-with-failed-cases',turns:[],trialSummary:{medianScore:0,attemptCount:1,passCount:0}}],qualifications:{512:{status:'discovery-only'}}};
+ const corrected=structuredClone(original);corrected.manifest.scorerRevision='reasoning-scorers-v2';corrected.originalManifest=structuredClone(original.manifest);
+ corrected.rescoreEvidence={inferenceReused:true,sourceArtifact:'runs/original.json',sourceSha256:'verified-digest'};
+ corrected.candidates[0].reasoningGauntlet.observations[0].trialSummary={medianScore:100,attemptCount:1,passCount:1};
+ const catalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/original.json',sha256:'verified-digest',artifact:original},{ref:'runs/corrected.json',artifact:corrected}]});
+ const old=catalog.profiles.find(p=>p.evidence[0].artifact==='runs/original.json'),current=catalog.profiles.find(p=>p.evidence[0].artifact==='runs/corrected.json');
+ assert.equal(old.currentQualification.contractStatus,'historical-scorer');assert.deepEqual(old.evidence[0].scoringSupersededBy,['runs/corrected.json']);assert.equal(old.evidence[0].reasoning.observations[0].score,0);
+ assert.equal(current.currentQualification.contractStatus,'current-scorer');assert.equal(current.currentQualification.status,'discovery-only');assert.equal(current.currentQualification.sampleSize,0);assert.equal(current.evidence[0].inferenceArtifact,'runs/original.json');
 });
