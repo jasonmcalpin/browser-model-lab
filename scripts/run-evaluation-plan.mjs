@@ -12,7 +12,7 @@ import { expandEvaluationPlan, readEvaluationPlan } from "./evaluation-plan-lib.
 import { loadVisionFixtures } from "./vision-fixture-lib.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const usage = "Usage: pnpm benchmark:plan -- --plan plans/example.json [--dry-run]\\nExecution options live in the plan; --dry-run previews the workload without loading models.";
+const usage = "Usage: pnpm benchmark:plan -- --plan plans/example.json [--dry-run]\n       pnpm benchmark:plan -- --list | --validate-fixtures\nExecution options live in the plan; --dry-run previews the workload without loading models.";
 function args(argv) {
   const options = { dryRun: false };
   for (let i = 0; i < argv.length; i++) {

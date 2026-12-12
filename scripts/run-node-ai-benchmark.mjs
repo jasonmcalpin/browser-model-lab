@@ -91,7 +91,7 @@ async function main() {
   let journalPath;
   if(options.test==="reasoning") {
     mkdirSync(journalDirectory,{recursive:true});
-    journalPath=uniqueArtifactPath(journalDirectory,"reasoning-journal-"+Date.now()+"-"+process.pid,p=>existsSync(p.replace(/\.json$/,".jsonl"))).replace(/\.json$/,".jsonl");
+    journalPath=uniqueArtifactPath(journalDirectory,"reasoning-journal-"+Date.now()+"-"+process.pid+".jsonl",existsSync);
     journal=openSync(journalPath,"wx");
     writeSync(journal,JSON.stringify({event:"run-start",benchmarkRevision:commit,machine:options.machine,candidate:options.candidate,cardsDir,runtimeProfileDigest:externalRuntime?createHash("sha256").update(JSON.stringify(externalRuntime)).digest("hex"):null,reasoningSelection:options.reasoningSelection??{},purpose:options.purpose??"discovery",budget:options.budget})+"\n");fsyncSync(journal);
     process.on("SIGTERM",cancel);process.on("SIGINT",cancel);

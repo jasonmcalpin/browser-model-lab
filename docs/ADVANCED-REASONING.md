@@ -147,3 +147,14 @@ Output allocation is per generation, following existing BML semantics; adaptive
 cases may consume multiple allocations. Their case score is the mean stage score,
 any critical stage zeroes the case, and successful trials require every stage to
 pass. Total trajectory consumption and all constituent requests remain visible.
+
+
+## Live integration publication correction
+
+The first diagnostic run retained its append-only journal under a filename without
+the intended `.jsonl` suffix. The existing `uniqueArtifactPath` helper preserves
+the supplied basename; it does not append an extension. The caller now supplies
+`.jsonl` explicitly. The original journal and artifact pointer remain unchanged.
+This is a publication naming correction, not a task, scorer or generator change.
+A pre-inference unsupported-budget check verifies the corrected durable failure
+journal path before reference execution.
