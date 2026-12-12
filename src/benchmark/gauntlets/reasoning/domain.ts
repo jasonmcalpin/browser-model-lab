@@ -191,6 +191,7 @@ export interface ReasoningScore {
 export interface ReasoningAnswerFormat {
   selection: 'bare-object'|'single-fenced-object'|'single-embedded-object'|'unavailable';
   strictJson: boolean;
+  wrapperComplete?: boolean;
   rejection?: string;
 }
 export type Answer = Record<string, unknown>;

@@ -20,26 +20,6 @@ export function selectReasoningAnswer(text: string): {
   } catch {
     /* A wrapper is allowed only around a unique complete object. */
   }
-  const fences = [...value.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)];
-  if (fences.length || value.includes("```")) {
-    if (fences.length !== 1) return rejected("ambiguous-or-incomplete-fence");
-    const block = fences[0]!;
-    const outside =
-      value.slice(0, block.index) + value.slice(block.index! + block[0].length);
-    if (/[{}]/.test(outside) || outside.includes("```"))
-      return rejected("additional-or-incomplete-proposal");
-    try {
-      const parsed: unknown = JSON.parse(block[1]!);
-      return isObject(parsed)
-        ? {
-            answer: parsed,
-            format: { selection: "single-fenced-object", strictJson: false },
-          }
-        : rejected("answer-is-not-an-object");
-    } catch {
-      return rejected("invalid-json");
-    }
-  }
   const spans: Array<{ start: number; end: number }> = [];
   let start = -1,
     depth = 0,
@@ -79,12 +59,24 @@ export function selectReasoningAnswer(text: string): {
     return rejected("object-is-an-array-element");
   try {
     const parsed: unknown = JSON.parse(value.slice(span.start, span.end));
-    return isObject(parsed)
-      ? {
-          answer: parsed,
-          format: { selection: "single-embedded-object", strictJson: false },
-        }
-      : rejected("answer-is-not-an-object");
+    if (!isObject(parsed)) return rejected("answer-is-not-an-object");
+    // Markup outside the selected bytes is diagnostic, never repaired into JSON.
+    const beforeFences = (value.slice(0, span.start).match(/```/g) ?? [])
+      .length;
+    const afterFences = (value.slice(span.end).match(/```/g) ?? []).length;
+    return {
+      answer: parsed,
+      format: {
+        selection:
+          beforeFences || afterFences
+            ? "single-fenced-object"
+            : "single-embedded-object",
+        strictJson: false,
+        ...(beforeFences || afterFences
+          ? { wrapperComplete: beforeFences === 1 && afterFences === 1 }
+          : {}),
+      },
+    };
   } catch {
     return rejected("invalid-json");
   }

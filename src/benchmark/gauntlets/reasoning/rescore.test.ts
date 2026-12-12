@@ -134,6 +134,12 @@ it("derives corrected scores without regenerating outputs, losing timing, changi
   expect(() => rescoreReasoningArtifact(invalid, evidence)).toThrow(
     /threshold/,
   );
+  const blocked = structuredClone(source);
+  blocked.candidates[0]!.reasoningGauntlet.observations[0]!.trialSummary!.attempts[0]!.validity =
+    "INVALID_INTEGRATION";
+  expect(() => rescoreReasoningArtifact(blocked, evidence)).toThrow(
+    /integration-blocked/,
+  );
 });
 it("retains partial failures and completed turns without inventing an aggregate trial or zero for unmeasured stages", async () => {
   const { source, calls } = await legacySource(true);

@@ -53,6 +53,7 @@ it("scores a complete verified proposal independently of a surrounding explanati
         "\n```\nThe time intervals [0,1) and [1,3) satisfy the dependencies.",
     ).score,
   ).toBe(100);
+  expect(scoreReasoning(fixture, "```json\n" + proposal).score).toBe(100);
   expect(
     scoreReasoning(
       fixture,
@@ -65,7 +66,7 @@ it("scores a complete verified proposal independently of a surrounding explanati
 
 it("records format adherence separately and preserves JSON string escaping", () => {
   const proposal = {
-    note: 'A brace } and an escaped "quote"',
+    note: 'A brace }, an escaped "quote" and literal ``` markers',
     nested: { values: [1, 2] },
   };
   const text = JSON.stringify(proposal);
@@ -79,14 +80,25 @@ it("records format adherence separately and preserves JSON string escaping", () 
   });
   expect(
     selectReasoningAnswer("```json\n" + text + "\n```\nNotes.").format,
-  ).toEqual({ selection: "single-fenced-object", strictJson: false });
+  ).toEqual({
+    selection: "single-fenced-object",
+    strictJson: false,
+    wrapperComplete: true,
+  });
+  expect(selectReasoningAnswer("```json\n" + text)).toEqual({
+    answer: proposal,
+    format: {
+      selection: "single-fenced-object",
+      strictJson: false,
+      wrapperComplete: false,
+    },
+  });
   for (const invalid of [
     "[]",
     "null",
     '"string"',
     "",
     "Prefix [" + text + "]",
-    "```python\n" + text + "\n```",
     "```json\n" + text + "\n```\n" + text,
   ])
     expect(selectReasoningAnswer(invalid).answer, invalid).toBeUndefined();
@@ -100,7 +112,7 @@ it("does not select one convenient answer from ambiguous or incomplete proposals
     "```json\n" + proposal + "\n```\n```json\n" + proposal + "\n```",
     proposal + '\n{"status":',
     '[{ "status": "infeasible" }]',
-    "```json\n" + proposal,
+    "```json\n" + proposal.slice(0, -1),
   ]) {
     expect(scoreReasoning(fixture, text).classification, text).toBe(
       "invalid-answer-format",

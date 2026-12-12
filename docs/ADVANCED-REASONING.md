@@ -200,13 +200,14 @@ answer selection. A complete, optimal schedule in one JSON block received zero
 because explanatory text followed the block. The deterministic constraint checker
 accepted the same proposal in isolation. No case intentionally tests JSON-only
 formatting as a reasoning capability; structured output is the means of checking
-the proposed solution. The original selector also accepted a missing closing
-fence, making its format restriction inconsistent.
+the proposed solution. Its existing tolerance for a complete object in an
+unclosed Markdown fence is retained rather than turning a wrapper defect into
+an incorrect reasoning outcome.
 
 `reasoning-scorers-v2` selects one complete visible JSON object: bare, in one
-complete JSON fence, or embedded unambiguously in prose. It records the selection
-and strict JSON adherence separately in `answerFormat`. It rejects multiple
-proposals, incomplete fences/objects, arrays and invalid JSON; it never repairs
+JSON fence, or embedded unambiguously in prose. It records the selection,
+wrapper completeness and strict JSON adherence separately in `answerFormat`. It rejects multiple
+proposals, incomplete JSON objects, arrays and invalid JSON; it never repairs
 content or selects a convenient answer from competing objects. Every accepted
 proposal still passes the unchanged domain validators, evidence rules, critical
 failure policies and thresholds. Surrounding prose is not semantically scored;

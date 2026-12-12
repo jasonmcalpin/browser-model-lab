@@ -97,6 +97,8 @@ export function rescoreReasoningArtifact(
       }
       if (observation.trialSummary) {
         const attempts = observation.trialSummary.attempts.map((attempt) => {
+          if (!["VALID", "CONSTRAINED"].includes(attempt.validity))
+            unsupported("source trial is integration-blocked or unmeasured");
           const stages = observation.turns.filter(
             (t) => t.trial === attempt.index && t.score && t.result,
           );
