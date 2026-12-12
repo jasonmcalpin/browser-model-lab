@@ -280,6 +280,9 @@ test('reasoning evidence remains budget specific, uses its own active scorer and
  c.reasoningGauntlet={observations:[512,1024].map(budget=>({fixture:{id:'AR-1-2.r1.heldout.123',caseId:'AR-1-2',caseRevision:1,category:'deduction',difficulty:2,variant:'heldout',partition:'held-out',seed:123,generatorRevision:'reasoning-generators-v1',characteristics:{}},budget,inputTarget:null,completionStatus:'correct-completion',turns:[],trialSummary:{medianScore:100,attemptCount:1,passCount:1}})),qualifications:{512:{status:'discovery-only'},1024:{status:'discovery-only'}}};
  const catalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/reasoning.json',artifact:run}]});assert.equal(catalog.profiles.length,2);assert.equal(catalog.activeScorerRevisions['advanced-reasoning'],'reasoning-scorers-v2');
  for(const p of catalog.profiles){assert.equal(p.currentQualification.status,'discovery-only');assert.equal(p.currentQualification.contractStatus,'current-scorer');assert.equal(p.currentQualification.sampleSize,0);assert.equal(p.evidence[0].reasoning.observations.length,1);assert.equal(p.evidence[0].scoringContractStatus,'current-scorer');}
+ const recovered=structuredClone(run);recovered.recoveryEvidence={status:'partial evaluation',sourceJournal:'runs/journal.jsonl',completedCaseIds:['AR-1-2'],originalSelection:{cases:['AR-1-1','AR-1-2']}};
+ const recoveryCatalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/recovered.json',artifact:recovered}]});
+ for(const profile of recoveryCatalog.profiles){assert.equal(profile.evidence[0].reasoning.completionStatus,'partial-recovered-prefix');assert.deepEqual(profile.evidence[0].reasoning.recoveryEvidence,recovered.recoveryEvidence);assert.equal(profile.currentQualification.sampleSize,0);}
  const identity=executionProfileIdentity(run,c).id;run.manifest.reasoningSelection.variants=['alternate'];assert.notEqual(executionProfileIdentity(run,c).id,identity);
 });
 
