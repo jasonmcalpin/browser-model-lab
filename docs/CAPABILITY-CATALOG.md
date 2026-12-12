@@ -124,3 +124,16 @@ Actual case points and retained evidence remain inspectable in both observations
 Repeated `--additional-cards-dir` selects existing declarative experimental cards
 without changing the active `testing` inventory. The extended Mini report and
 campaign README record exact materialization/reproduction commands and source SHA.
+
+
+### Independent reasoning evidence (catalog v6)
+
+Schema-18 `advanced-reasoning` observations use their own active scorer, generator,
+fixture/variant/partition and capability/difficulty dimensions. The legacy
+`activeScorerRevision` remains supported; `activeScorerRevisions` records the active
+contract per gauntlet. New evidence exposes case outcomes, prepared input counts,
+output usage and observed qualification coverage without inventing old production
+or advanced scores. Multi-budget artifacts remain separated by budget. Discovery,
+partial evidence and external provenance limitations retain their qualification
+restrictions. `currentQualification.gauntlets` labels observed coverage alongside
+deployment status; it does not grant autonomous authority.

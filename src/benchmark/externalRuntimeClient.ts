@@ -123,11 +123,9 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       requestedUrls: [new URL("models", this.config.endpoint).href] };
   }
 
-  async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+  private prepareRequest(request: CanonicalGenerationRequest) {
     if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
-    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external generation");
-    const requestStarted = performance.now();
-    const candidate = this.candidate;
+    const candidate = this.candidate!;
     const invocation = structuredClone(buildModelInvocation(candidate, request));
     const settings = invocation.settings;
     validateOutputBudget(settings.maxNewTokens, "external");
@@ -138,6 +136,32 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     const card = this.registration.prepare(this.config, candidate, invocation, request);
     // ArcanAI owns native tool serialization/parsing; BML supplies canonical history.
     const messages: Message[] = arcanaiMessages(invocation.messages);
+    return {candidate, invocation, settings, card, messages};
+  }
+  private async countPrepared(prepared: ReturnType<ExternalBenchmarkRuntimeClient['prepareRequest']>, signal: AbortSignal) {
+    return this.registration.countInputTokens
+      ? this.registration.countInputTokens(this.config, this.transport, {
+        model: prepared.card.execution.model, messages: prepared.messages,
+        options: prepared.card.execution.options ?? {}, providerOptions: prepared.card.execution.providerOptions ?? {},
+      }, signal) : undefined;
+  }
+  async countPreparedInput(request: CanonicalGenerationRequest) {
+    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external token counting");
+    const started=performance.now(), controller=new AbortController();this.active=controller;
+    try {
+      const prepared=this.prepareRequest(request);
+      const tokens=await this.countPrepared(prepared,AbortSignal.any([controller.signal,AbortSignal.timeout(this.timeouts.discoveryMs)]));
+      if(tokens===undefined)throw new Error("UNSUPPORTED_EVALUATION: exact prepared-input counting unavailable");
+      return {tokens,counting:"server-tokenizer",durationMs:performance.now()-started};
+    } finally {if(this.active===controller)this.active=undefined;}
+  }
+
+  async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
+    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external generation");
+    const requestStarted = performance.now();
+    const prepared = this.prepareRequest(request);
+    const {candidate, invocation, settings, card, messages} = prepared;
     const controller = new AbortController();
     this.active = controller;
     const started = performance.now();
@@ -147,11 +171,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     let preflightMs: number | undefined;
     const preparationMs = started - requestStarted;
     try {
-      inputTokens = this.registration.countInputTokens
-        ? await this.registration.countInputTokens(this.config, this.transport, {
-          model: card.execution.model, messages, options: card.execution.options ?? {},
-          providerOptions: card.execution.providerOptions ?? {},
-        }, AbortSignal.any([controller.signal, AbortSignal.timeout(this.timeouts.discoveryMs)])) : undefined;
+      inputTokens = await this.countPrepared(prepared, AbortSignal.any([controller.signal, AbortSignal.timeout(this.timeouts.discoveryMs)]));
       if (inputTokens !== undefined && inputTokens + settings.maxNewTokens > this.config.context)
         throw new Error("ADAPTER_FAILURE: input tokens plus output allocation exceed deployment context");
       if (inputTokens === undefined) throw new Error("ADAPTER_FAILURE: provider cannot establish input budget before execution");

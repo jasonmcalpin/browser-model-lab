@@ -9,10 +9,17 @@ import { buildNodeRunner } from "./node-runner-build.mjs";
 import { formatBrowserAiSummary } from "./browser-ai-benchmark-cli-lib.mjs";
 
 const args = process.argv.slice(2).filter(arg => arg !== "--");
+const reasoning = args.includes("--reasoning");
 const advanced = args.includes("--advanced"), verify = args.includes("--verify");
-const sources = args.filter(arg => !["--advanced", "--verify"].includes(arg));
+const sources = args.filter(arg => !["--advanced", "--verify", "--reasoning"].includes(arg));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 async function main() {
+  if(reasoning){
+    if(!verify||advanced||!sources.length)throw new Error("Use --reasoning --verify <artifact.json> to replay the recorded current reasoning contract without inference");
+    const bundle=await buildNodeRunner(root,"testing",path.join(root,".artifacts/reasoning-replay"),"src/benchmark/gauntlets/reasoning/replay.ts");
+    const {verifyReasoningArtifact}=await import(pathToFileURL(bundle).href);
+    for(const source of sources){const artifact=JSON.parse(readFileSync(path.resolve(source),"utf8"));process.stdout.write(JSON.stringify({artifact:source,...verifyReasoningArtifact(artifact)})+"\n");}return;
+  }
   if (!sources.length || (!advanced && verify)) throw new Error("Usage: pnpm benchmark:browser-ai:rescore -- [--advanced [--verify]] <artifact.json> [artifact.json ...]");
   let rescoreAdvancedArtifact;
   if (advanced) {

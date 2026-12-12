@@ -273,3 +273,12 @@ test("schema17 multi-budget evidence keeps role qualification specific to each b
  const missing=buildModelRuntimeCatalog({artifacts:[{ref:"runs/two.json",artifact:run}]}).profiles.find(p=>p.evidence[0].budgets[1024]);
  assert.deepEqual(missing.currentQualification.capabilities,{});
 });
+
+test('reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery',()=>{
+ const run=artifact({generatedAt:'2026-12-12T00:00:00Z',scorerRevision:'reasoning-scorers-v1'});run.schemaVersion=18;run.suite='advanced-reasoning';run.manifest.evaluationRevision='reasoning-v1';run.manifest.purpose='discovery';run.manifest.reasoningSelection={variants:['heldout'],levels:[2],inputTokens:4096};run.settings.reasoningBudgets=[512,1024];
+ const c=run.candidates[0];delete c.productionFitness;delete c.advancedAgent;delete c.diagnostics;
+ c.reasoningGauntlet={observations:[512,1024].map(budget=>({fixture:{id:'AR-1-2.r1.heldout.123',caseId:'AR-1-2',caseRevision:1,category:'deduction',difficulty:2,variant:'heldout',partition:'held-out',seed:123,generatorRevision:'reasoning-generators-v1',characteristics:{}},budget,inputTarget:null,completionStatus:'correct-completion',turns:[],trialSummary:{medianScore:100,attemptCount:1,passCount:1}})),qualifications:{512:{status:'discovery-only'},1024:{status:'discovery-only'}}};
+ const catalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/reasoning.json',artifact:run}]});assert.equal(catalog.profiles.length,2);assert.equal(catalog.activeScorerRevisions['advanced-reasoning'],'reasoning-scorers-v1');
+ for(const p of catalog.profiles){assert.equal(p.currentQualification.status,'discovery-only');assert.equal(p.currentQualification.contractStatus,'current-scorer');assert.equal(p.currentQualification.sampleSize,0);assert.equal(p.evidence[0].reasoning.observations.length,1);assert.equal(p.evidence[0].scoringContractStatus,'current-scorer');}
+ const identity=executionProfileIdentity(run,c).id;run.manifest.reasoningSelection.variants=['alternate'];assert.notEqual(executionProfileIdentity(run,c).id,identity);
+});

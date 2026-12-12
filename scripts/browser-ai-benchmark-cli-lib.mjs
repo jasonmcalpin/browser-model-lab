@@ -1,8 +1,10 @@
+import {validateReasoningSelection} from "./reasoning-plan-lib.mjs";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
-const TESTS = new Set(["production", "advanced", "t1", "t2", "vision", "all"]);
+const registry = JSON.parse(readFileSync(new URL("../gauntlets/index.json", import.meta.url), "utf8"));
+const TESTS = new Set([...registry.suites.filter(suite => suite.cli).map(suite => suite.id), "all"]);
 const BUDGETS = new Set([...evaluationPolicy.budgets.reasoning.map(String), "all"]);
 
 function valueAfter(args, index, name) {
@@ -47,9 +49,10 @@ export function parseBrowserAiCliArgs(args, defaults = {}, inventory = {}) {
     const argument = args[index];
     if (argument === "--") continue;
     if (["--machine", "--candidate", "--cards-dir", "--test", "--budget", "--timeout-ms", "--output-dir",
-      "--profile-dir", "--port", "--vision-cases", "--revision", "--purpose", "--cases"].includes(argument)) {
+      "--profile-dir", "--port", "--vision-cases", "--revision", "--purpose", "--cases", "--reasoning-selection"].includes(argument)) {
       const value = valueAfter(args, index, argument);
       index += 1;
+      if (argument === "--reasoning-selection") result.reasoningSelection = JSON.parse(value);
       if (argument === "--purpose") result.purpose = value;
       if (argument === "--cases") result.selectedCases = value.split(",");
       if (argument === "--machine") result.machine = value;
@@ -84,6 +87,8 @@ export function parseBrowserAiCliArgs(args, defaults = {}, inventory = {}) {
   if (!BUDGETS.has(result.budget) && !(/^[1-9][0-9]*$/.test(result.budget) && Number.isSafeInteger(Number(result.budget)))) throw new Error(`Unknown budget: ${result.budget}`);
   if (result.purpose !== undefined && !["qualification", "discovery"].includes(result.purpose)) throw new Error("Invalid evaluation purpose");
   if (result.selectedCases && (result.purpose !== "discovery" || result.selectedCases.some(id => !/^B[1-8]$/.test(id)) || new Set(result.selectedCases).size !== result.selectedCases.length)) throw new Error("Independent case selections require discovery and unique B1-B8 IDs");
+  if (result.test === "reasoning") validateReasoningSelection(result.reasoningSelection);
+  if (result.reasoningSelection && result.test !== "reasoning") throw new Error("Reasoning selection requires the reasoning gauntlet");
   if (result.liveWikipedia && result.candidate === "all") throw new Error("--live-wikipedia requires one candidate.");
   if (!Number.isInteger(result.timeoutMs) || result.timeoutMs <= 0) throw new Error("--timeout-ms must be a positive integer.");
   if (!Number.isInteger(result.port) || result.port < 0 || result.port > 65535) throw new Error("--port must be 0 or a valid TCP port.");
@@ -178,6 +183,7 @@ export function formatVisionQualification(vision) {
 }
 
 export function formatBrowserAiSummary(artifact, metadata = {}) {
+  if (artifact.suite === "advanced-reasoning") return formatReasoningSummary(artifact);
   const budgets = [...new Set(artifact.candidates.flatMap(candidate => Object.keys(candidate.advancedAgent?.budgets ?? {})))].sort((a,b) => Number(a)-Number(b));
   const lines = [
     "# Browser AI Benchmark V2 Run Summary",
@@ -243,4 +249,12 @@ export function formatBrowserAiSummary(artifact, metadata = {}) {
   if (artifact.liveWikipediaSmoke)
     lines.push("", `Live Wikipedia: ${result(artifact.liveWikipediaSmoke.passed)}`);
   return `${lines.join("\n")}\n`;
+}
+
+
+function formatReasoningSummary(artifact) {
+ const lines=[`# ${artifact.suite} — ${artifact.machine}`, '', `Revision: ${artifact.manifest.evaluationRevision}; scorer: ${artifact.manifest.scorerRevision}; purpose: ${artifact.manifest.purpose}.`, '', '| Model | Case | Variant | Level | Budget | Score | Completion |', '| --- | --- | --- | ---: | ---: | ---: | --- |'];
+ for(const candidate of artifact.candidates)for(const o of candidate.reasoningGauntlet.observations)lines.push(`| ${candidate.candidateId} | ${o.fixture.caseId} | ${o.fixture.variant} | ${o.fixture.difficulty} | ${o.budget} | ${o.trialSummary?.medianScore ?? 'unmeasured'} | ${o.completionStatus} |`);
+ lines.push('', 'Scores are independent case observations. Discovery and incomplete coverage never grant an overall qualification.');
+ return lines.join('\n')+'\n';
 }

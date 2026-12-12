@@ -1,0 +1,149 @@
+# Advanced Reasoning Gauntlet
+
+## Destination and preservation contract
+
+PR34 merged at `0f2dfdd963ec9803f4d2003d8efe977c4285ec61`; PR verification and
+merged-main verify job 150527503605 passed. The earlier receipt/configuration and
+extended qualification contracts remain authoritative for their existing suites.
+
+This additive gauntlet measures eight independent categories at four difficulty
+levels. It shares BML's canonical runtime clients, execution policies, plan runner,
+exclusive raw artifact publication and capability catalog. ArcanAI remains the
+only provider/protocol implementation. No production inventory/routing changes or
+new model installations are needed. No new ArcanAI dependency is anticipated.
+
+The structural pressure is concrete: CLI/plan case selection currently assumes
+B1–B8 and the existing candidate result requires production/advanced-specific
+fields. A reasoning result must not masquerade as a historical advanced score.
+Extend suite selection and artifact dispatch at existing boundaries; give the new
+gauntlet cohesive fixture/generator/validator ownership. Preserve legacy readers,
+manifest identities, scoring and runtime behavior. No arbitrary fixture code or
+expression language is permitted.
+
+## Data and algorithms
+
+`gauntlets/advanced-reasoning` owns definition, difficulty, reference cases,
+variants, qualification coverage and answer contracts. Reviewed finite algorithms
+own logical model enumeration, scheduling/resource feasibility, graph/dependency
+validation, supported knowledge changes, revision/authority reconciliation,
+adaptive-state consistency, architectural invariant checking and distributed-record
+reasoning. Fixtures contain constraints and scenario content, never executable
+callbacks. Every generator records revision, seed, partition and parameters.
+
+Each category has four reference cases with measurable progression. Development
+variants and held-out variants use distinct recorded seeds and identifiers; the
+reference campaign selects held-out cases before any model scores are inspected.
+Alternative feasible schedules and topological plans receive credit. Feasibility
+and optimality are separate components. Underdetermined/infeasible conditions have
+explicit expected classifications. Concise evidence IDs are requested; private
+chain-of-thought is never a scoring requirement.
+
+## Qualification and evidence
+
+Case discovery has no unrelated category gates. Declared real prerequisites must
+be present. Qualification requires the definition's complete coverage, partition,
+thresholds and critical-failure policy; discovery or partial coverage never grants
+an overall reasoning qualification. Dimensions include case/category/difficulty,
+variant/seed, actual prepared input, context, output allocation, reasoning mode and
+runtime/dependency/scorer revisions. Unexecuted conditions are not zero scores.
+
+Keep each completed trial and each adaptive generation when later execution fails.
+Record solution validity separately from token exhaustion, context/resource,
+adapter, harness, tool and cancellation failures. Repeated scoring and catalog
+materialization operate only on authoritative retained inputs and responses.
+
+## Reference campaign design (before observing scores)
+
+1. All four Mini configurations: all categories at Levels 1–2 with common 1024
+   output allocation. A selected 512-token condition measures constrained behavior.
+2. All four: all categories at Levels 3–4 with 4096 output where safe. Qwen3-8B
+   and both Qwen4 modes additionally run these levels at 8192 and 12288.
+3. Selected long-context cases separate retrieval from cross-record reasoning at
+   approximately 4K/8K/16K/24K actual input, reserving output within context.
+   Avoid multiplying every category by every context/budget.
+4. Adaptive cases at all four levels retain original decisions, successive changes
+   and invariant checks. Additional investigations are diagnostic, labeled apart
+   from this declared reference campaign.
+
+The campaign must be materialized as plans before its first scored model call.
+Heavy configurations run sequentially through the existing Mini operator, preserving
+its service restoration and guards. Dense inputs require fresh memory/KV/deadline
+checks; allocation success from PR34 is not dense-input verification.
+
+## Acceptance and operational prerequisites
+
+Verified prerequisite: merged PR34 and green CI. Existing installed GGUF artifacts,
+llama.cpp, user-service management and model-specific profiles are operator-owned;
+missing capacity fails visibly. Dependency installation is pinned/reproducible.
+No new credentials, environment flags or external provisioning are required.
+
+Before live evaluation, verify fixture schema/coverage, deterministic generation,
+independent solvability/classification, positive and deliberately invalid answers
+for every validator, alternative valid solutions, evidence references, adaptive
+invariants, exact context accounting, budgets, partial failures and qualification
+separation. Run comprehensive tests/typecheck/build at the integration boundary.
+Then verify limited live integration before the reference campaign. Preserve all
+historical raw hashes, regenerate summaries/catalog twice and compare bytes.
+Report real observations, unmeasured conditions, resource limitations and service
+restoration. Final PR remains unmerged.
+
+## Implemented selection and evidence contracts
+
+Use `pnpm benchmark:plan -- --list` to discover suites and resources, and
+`--validate-fixtures` to validate all 32 cases / 160 partitioned instances with
+independently checked witnesses. `--plan ... --dry-run` previews selected cases,
+variants, nominal input targets, deployment context, budgets and known blocking
+conditions without a model load. Node is the initial executable host; browser
+reasoning execution is explicitly unsupported. Existing browser gauntlets remain
+available under their own contracts. Ordinary Node pipelines can run non-long-
+context selections within their original runtime ceilings; exact long-context
+targets require the inspected external tokenizer capability.
+
+`reasoning` is the plan/CLI selector; stable gauntlet identity is
+`advanced-reasoning`, revision `reasoning-v1`, scorer `reasoning-scorers-v1`,
+generator `reasoning-generators-v1`, artifact schema 18. Existing suites retain
+schema 13–17 identities and scoring. The new artifact has no invented production,
+G1 or B1–B8 scores. Catalog v6 reads active scorers by gauntlet and distinguishes
+selection, purpose, context, budgets and dependencies in profile identity. Its
+existing schema now documents the already-present v4/v5 metadata as well as v6.
+
+Fixtures include necessary/sufficient and underdetermined deductions; alternative
+resource schedules and infeasible dependency cycles; revision-preserving knowledge
+proposals with multi-step grounded derivations and blocked unsupported rules;
+competing authoritative observations, interpretations and unknown conclusions;
+parallel dependency plans; committed-state adaptive trajectories; ownership,
+interface/recovery/capacity design checks; and distributed current-revision path
+reasoning with independent anchor retrieval and obsolete attractive shortcuts.
+Level/size characteristics are recorded rather than equated with output length.
+
+Critical policies are case-owned. Unknown evidence, invented claims, unjustified
+certainty, contradictory feasibility or mandatory invariant violations cannot be
+hidden by unrelated correct components. Empty partial plans earn no credit.
+Feasible nonoptimal solutions keep feasibility credit and are labeled distinctly.
+Malformed structured answers are distinguished from incorrect reasoning. Each
+adaptive stage is scored; case success requires all stages to pass. Explicit
+committed environment facts remain authoritative after an invalid prior proposal,
+so later correction is measurable without inventing impossible state.
+
+Long-context materialization records a reproducible fixture-instance ID, seed and
+actual distractor count. Exact prepared-input calibration targets an eight-percent
+band (or 128 tokens for small targets) without dropping required material. Retained
+input counts, calibration overhead, allocated context and output reservation are
+separate measurements. Inputs plus output are validated before inference. Actual
+semantic accuracy at large context requires live evidence, not allocation alone.
+
+See [the fixed Mini campaign](../experiments/reasoning-mini/README.md) for the
+44-job / 228-case reference selection and diagnostic separation. Future changes to
+material task/scorer/generator meaning require new revisions; historical fixtures
+and raw artifacts are never relabeled or rewritten.
+
+
+Fixed reference inputs are materialized declarative data in
+`gauntlets/advanced-reasoning/reference-fixtures.json`; reference selection reads
+those immutable revisioned snapshots. Development, held-out, alternate and
+diagnostic variants use the reviewed finite generators and recorded seeds. A
+long-context instance additionally identifies its materialized distractor count.
+Output allocation is per generation, following existing BML semantics; adaptive
+cases may consume multiple allocations. Their case score is the mean stage score,
+any critical stage zeroes the case, and successful trials require every stage to
+pass. Total trajectory consumption and all constituent requests remain visible.

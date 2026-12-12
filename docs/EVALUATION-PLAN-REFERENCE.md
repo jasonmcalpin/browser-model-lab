@@ -35,8 +35,8 @@ Paths are relative to the repository root. Every valid model card in `cardsDir` 
 | `execution.profileDir` | string | Nonempty, repository-relative, no `..` | No | Chrome profile path, browser only |
 | `execution.runtimeConfig` | string | Repository-relative JSON file; Node-only plan | No | Explicit loopback llama.cpp deployment profile; see [external execution](EXTERNAL-LLAMA-CPP.md) |
 | `execution.port` | integer | 0–65535 | No | Browser Vite port; `0` chooses an available port |
-| `suites` | string array | `production`, `advanced`, `character`, `vision`, `t1`, `t2` | Yes | All distinct; see support table |
-| `matrix.maxNewTokens` | integer array | Unique values, each 64–1536 | Optional axis | Supported technical-suite budgets currently restricted to 256/512/768; production uses 256 |
+| `suites` | string array | `production`, `advanced`, `reasoning`, `character`, `vision`, `t1`, `t2` | Yes | All distinct; see support table |
+| `matrix.maxNewTokens` | integer array | Unique positive safe integers | Optional axis | Runtime policy, deployment capacity and case requirements enforce limits; production remains 256 |
 | `matrix.temperature` | number array | Unique finite values, each 0–2 | Optional axis | Reserved for future suite-aware sampling overrides; currently blocked |
 | `matrix.memoryStrategy` | string array | Unique: `rolling`, `full`, `recent`, `none` | Optional axis | Reserved for character suite; currently blocked |
 | `vision.fixtures` | string array | Unique repository-relative JSON paths, no `..`; default table fixtures | Optional | Requires `vision` suite; see [vision guide](VISION-EVALUATION-PLANS.md) |
@@ -116,3 +116,22 @@ The intended architecture is to register supported suite-specific dimensions wit
 ## Evidence and catalog
 
 Complete transcripts, failures and invocation traces belong in immutable run JSON files in `output.directory`. `catalog/model-runtime-catalog.json` is derived and summarizes qualifications, performance and evidence references; it must not duplicate every dialogue turn. These outputs are governed by existing BML catalog and artifact formats. A plan's `publishCatalog` and `retainTranscripts` are currently assertions about the underlying runner's fixed behavior, not independently configurable toggles.
+
+
+## Independent Advanced Reasoning selection
+
+`reasoning` selects the independently versioned `advanced-reasoning` gauntlet.
+When `reasoning` is present, `reasoning` selection data may contain `categories`,
+`levels`, `cases`, `variants` (nonempty unique arrays of discovered identifiers)
+and `inputTokens` (positive controlled long-context target, at least 256). A
+reasoning selection requires `suites: ["reasoning"]`. `purpose` is `discovery` or
+`qualification`; its coverage policy decides qualification, never selected-case
+success alone. Historical `cases` at the plan root remains the B1–B8 advanced
+selection and is not reinterpreted.
+
+The initial reasoning runtime is Node. External deployment/context/capacity is
+selected by `execution.runtimeConfig`; long-context targets require exact prepared
+input accounting. `--list` discovers definitions and resource paths;
+`--validate-fixtures` validates deterministic fixtures without model loading.
+See [Advanced Reasoning](ADVANCED-REASONING.md) and the campaign README for complete
+contracts, examples and reproduction commands.

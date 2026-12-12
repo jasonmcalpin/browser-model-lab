@@ -1,3 +1,5 @@
+import {runReasoningGauntlet,type ReasoningArtifact} from "./gauntlets/reasoning/artifact";
+import type {ReasoningSelection} from "./gauntlets/reasoning/selection";
 import { validateOutputBudget } from "./executionPolicy";
 import { buildBrowserAiBenchmarkArtifact } from "./artifact";
 import { runCandidateBenchmark, runLiveWikipediaSmoke, BENCHMARK_REASONING_BUDGETS } from "./benchmarkRunner";
@@ -12,7 +14,10 @@ export interface NodeBenchmarkRunOptions {
   readonly selectedCases?: readonly string[];
   readonly cards: readonly unknown[];
   readonly candidate: string;
-  readonly test: BrowserAiBenchmarkTest;
+  readonly test: BrowserAiBenchmarkTest | "reasoning";
+  readonly reasoningSelection?: ReasoningSelection;
+  readonly onEvidence?: (entry: unknown) => void;
+  readonly signal?: AbortSignal;
   readonly budget: string;
   readonly machine: string;
   readonly benchmarkRevision: string;
@@ -37,7 +42,7 @@ function plan(test: BrowserAiBenchmarkTest, selectedBudgets: readonly BenchmarkR
   };
 }
 
-export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promise<BrowserAiBenchmarkArtifact> {
+export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promise<BrowserAiBenchmarkArtifact | ReasoningArtifact> {
   const progress = options.progress ?? (() => undefined);
   const candidates: readonly BrowserModelCandidate[] = options.cards
     .map((card, index) => parseBrowserModelCard(card, `headless card ${index + 1}`).candidate);
@@ -58,6 +63,15 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
   if (options.externalRuntime && selectedBudgets.some(budget => budget >= options.externalRuntime!.context || budget > (options.externalRuntime!.capacity?.maxOutputTokens ?? Infinity)))
     throw new Error("UNSUPPORTED_EVALUATION: output allocation exceeds selected deployment capacity");
   for (const budget of selectedBudgets) validateOutputBudget(budget, options.externalRuntime ? "external" : "node");
+  if(options.test === "reasoning" && options.liveWikipedia)throw new Error("UNSUPPORTED_EVALUATION: live Wikipedia does not belong to the closed reasoning gauntlet");
+  if(options.test === "reasoning") return runReasoningGauntlet({
+    ...(options.reasoningSelection ? {selection: options.reasoningSelection} : {}), purpose: options.purpose ?? "discovery",
+    budgets: selectedBudgets, candidates: selected, executor:options.executor??"arcanai", machine: options.machine, benchmarkRevision: options.benchmarkRevision, progress,
+    ...(options.externalRuntime ? {externalRuntime: options.externalRuntime} : {}),
+    ...(options.onEvidence ? {onEvidence: options.onEvidence} : {}), ...(options.signal ? {signal: options.signal} : {}),
+    clientFactory: () => options.externalRuntime ? new ExternalBenchmarkRuntimeClient(options.externalRuntime)
+      : new NodeBenchmarkRuntimeClient((_phase, detail) => progress(detail ?? _phase), options.executor ?? "arcanai"),
+  });
   const executionPlan = { ...plan(options.test, selectedBudgets), purpose: options.purpose ?? "qualification", ...(options.selectedCases ? { selectedCases: options.selectedCases } : {}) };
   const results: CandidateBenchmarkResult[] = [];
   const externalClients: ExternalBenchmarkRuntimeClient[] = [];

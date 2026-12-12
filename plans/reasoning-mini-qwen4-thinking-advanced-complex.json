@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning-mini-qwen4-thinking-advanced-complex",
+  "cardsDir": "experiments/extended-mini/qwen4-thinking",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen4-thinking-ctx32768.json"
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "reasoning": {
+    "levels": [
+      3,
+      4
+    ],
+    "variants": [
+      "heldout"
+    ]
+  },
+  "matrix": {
+    "maxNewTokens": [
+      4096
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

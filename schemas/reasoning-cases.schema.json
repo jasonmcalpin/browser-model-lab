@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Advanced Reasoning reference case inventory",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "revision",
+      "category",
+      "difficulty",
+      "validator",
+      "dependencies",
+      "purpose",
+      "minimumOutputTokens",
+      "requiredContextTokens",
+      "permittedTools",
+      "parameters",
+      "requiredEvidence",
+      "inputConditions",
+      "outputConstraints",
+      "criticalFailures"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^AR-[A-Za-z0-9._-]{1,76}$"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "category": {
+        "enum": [
+          "deduction",
+          "constraints",
+          "synthesis",
+          "epistemic",
+          "planning",
+          "adaptive",
+          "systems",
+          "long-context"
+        ]
+      },
+      "difficulty": {
+        "enum": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "validator": {
+        "enum": [
+          "logical-models",
+          "schedule",
+          "knowledge-changes",
+          "authority-revisions",
+          "dependency-plan",
+          "adaptive-schedule",
+          "system-invariants",
+          "distributed-records"
+        ]
+      },
+      "dependencies": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "purpose": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "discovery",
+            "qualification"
+          ]
+        }
+      },
+      "minimumOutputTokens": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "requiredContextTokens": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "permittedTools": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "criticalFailures": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        }
+      },
+      "requiredEvidence": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      },
+      "inputConditions": {
+        "type": "object"
+      },
+      "outputConstraints": {
+        "type": "object"
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "width",
+          "depth",
+          "changes",
+          "hypotheses",
+          "distractorRecords",
+          "intentionallyImpossible",
+          "underdetermined",
+          "targetInputTokens",
+          "impossibleVariants"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "changes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "hypotheses": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "distractorRecords": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "intentionallyImpossible": {
+            "type": "boolean"
+          },
+          "underdetermined": {
+            "type": "boolean"
+          },
+          "targetInputTokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 256
+          },
+          "impossibleVariants": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
