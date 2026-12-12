@@ -135,8 +135,15 @@ it("derives corrected scores without regenerating outputs, losing timing, changi
     /threshold/,
   );
   const blocked = structuredClone(source);
-  blocked.candidates[0]!.reasoningGauntlet.observations[0]!.trialSummary!.attempts[0]!.validity =
-    "INVALID_INTEGRATION";
+  const blockedObservation =
+    blocked.candidates[0]!.reasoningGauntlet.observations[0]!;
+  blockedObservation.trialSummary = buildTrialSummary(
+    blockedObservation.trialSummary!.attempts.map((attempt, index) =>
+      index === 0
+        ? { ...attempt, validity: "INVALID_INTEGRATION" as const }
+        : attempt,
+    ),
+  );
   expect(() => rescoreReasoningArtifact(blocked, evidence)).toThrow(
     /integration-blocked/,
   );
