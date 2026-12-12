@@ -3,6 +3,22 @@ import { generateFixture } from "./fixtures";
 import { scoreReasoning, scoreGeneration, referenceAnswer } from "./validators";
 import { selectReasoningAnswer } from "./answer";
 import type { GenerationResult } from "../../types";
+import { reasoningTrialOutcome } from "./aggregation";
+
+it("preserves mean trajectory credit, all-stage passing and critical-failure precedence", () => {
+  const fixture = generateFixture("AR-2-1");
+  const full = scoreReasoning(
+    fixture,
+    JSON.stringify(referenceAnswer(fixture)),
+  );
+  expect(
+    reasoningTrialOutcome([full, { ...full, score: 60, passed: false }]),
+  ).toEqual({ score: 80, passed: false });
+  expect(
+    reasoningTrialOutcome([full, { ...full, critical: ["invariant"] }]),
+  ).toEqual({ score: 0, passed: false });
+  expect(() => reasoningTrialOutcome([])).toThrow(/unmeasured/);
+});
 
 it("does not score a proposal that is present only in raw or reasoning output", () => {
   const fixture = generateFixture("AR-2-1");

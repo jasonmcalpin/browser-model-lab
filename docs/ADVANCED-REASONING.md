@@ -234,3 +234,7 @@ marks them historical/superseded without discarding their observations. Discover
 remains unqualified. The generator, task revision and model-facing prompts do not
 change. Adaptive proposal tracking and scoring replay use the same visible-answer
 selector so their interpretations agree.
+Trajectory aggregation is shared across execution, replay and derived scoring;
+its mean-stage credit, all-stage pass rule and critical-failure precedence are
+unchanged. This behavior-preserving extraction is separate from the intentional
+answer-selection correction.

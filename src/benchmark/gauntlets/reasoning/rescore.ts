@@ -1,6 +1,7 @@
 import { definition, referenceCases } from "./fixtures";
 import { isObject, type Assignment } from "./domain";
 import { selectReasoningAnswer } from "./answer";
+import { reasoningTrialOutcome } from "./aggregation";
 import { scoreGeneration } from "./validators";
 import { reproduceFixture, validateFixture } from "./validation";
 import { reasoningQualification, type ReasoningArtifact } from "./artifact";
@@ -103,12 +104,9 @@ export function rescoreReasoningArtifact(
             stages.length !== (observation.fixture.problem.stages?.length ?? 1)
           )
             unsupported("incomplete trial was aggregated");
-          const critical = stages.some((t) => t.score!.critical.length);
-          const passed = !critical && stages.every((t) => t.score!.passed);
-          const score = critical
-            ? 0
-            : stages.reduce((sum, t) => sum + t.score!.score, 0) /
-              stages.length;
+          const { passed, score } = reasoningTrialOutcome(
+            stages.map((t) => t.score!),
+          );
           return {
             ...attempt,
             passed,
