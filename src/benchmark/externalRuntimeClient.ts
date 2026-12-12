@@ -1,3 +1,4 @@
+import {runtimeDeadline} from "./runtimeDeadline.mjs";
 import { createArcanAI, type GenerateResult, type Message } from "arcanai";
 import executionPolicy, { validateOutputBudget } from "./executionPolicy";
 import defaults from "./fixtures/external-runtime-defaults.json";
@@ -52,6 +53,7 @@ export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
   if (value.capacity && (!Number.isSafeInteger(value.capacity.maxOutputTokens)
     || value.capacity.maxOutputTokens < 1 || value.capacity.maxOutputTokens >= value.context || value.capacity.maxOutputTokens > executionPolicy.runtimes.external.scoredOutputTokens
     || !Number.isFinite(value.capacity.minimumTokensPerSecond) || value.capacity.minimumTokensPerSecond <= 0
+    || (value.capacity.minimumInputTokensPerSecond !== undefined && (!Number.isFinite(value.capacity.minimumInputTokensPerSecond) || value.capacity.minimumInputTokensPerSecond <= 0))
     || !Number.isSafeInteger(value.capacity.requestAllowanceMs) || value.capacity.requestAllowanceMs < 1))
     throw new Error("ADAPTER_FAILURE: invalid runtime capacity");
   return url;
@@ -123,11 +125,9 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       requestedUrls: [new URL("models", this.config.endpoint).href] };
   }
 
-  async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+  private prepareRequest(request: CanonicalGenerationRequest) {
     if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
-    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external generation");
-    const requestStarted = performance.now();
-    const candidate = this.candidate;
+    const candidate = this.candidate!;
     const invocation = structuredClone(buildModelInvocation(candidate, request));
     const settings = invocation.settings;
     validateOutputBudget(settings.maxNewTokens, "external");
@@ -138,6 +138,32 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     const card = this.registration.prepare(this.config, candidate, invocation, request);
     // ArcanAI owns native tool serialization/parsing; BML supplies canonical history.
     const messages: Message[] = arcanaiMessages(invocation.messages);
+    return {candidate, invocation, settings, card, messages};
+  }
+  private async countPrepared(prepared: ReturnType<ExternalBenchmarkRuntimeClient['prepareRequest']>, signal: AbortSignal) {
+    return this.registration.countInputTokens
+      ? this.registration.countInputTokens(this.config, this.transport, {
+        model: prepared.card.execution.model, messages: prepared.messages,
+        options: prepared.card.execution.options ?? {}, providerOptions: prepared.card.execution.providerOptions ?? {},
+      }, signal) : undefined;
+  }
+  async countPreparedInput(request: CanonicalGenerationRequest) {
+    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external token counting");
+    const started=performance.now(), controller=new AbortController();this.active=controller;
+    try {
+      const prepared=this.prepareRequest(request);
+      const tokens=await this.countPrepared(prepared,AbortSignal.any([controller.signal,AbortSignal.timeout(this.timeouts.discoveryMs)]));
+      if(tokens===undefined)throw new Error("UNSUPPORTED_EVALUATION: exact prepared-input counting unavailable");
+      return {tokens,counting:"server-tokenizer",durationMs:performance.now()-started};
+    } finally {if(this.active===controller)this.active=undefined;}
+  }
+
+  async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
+    if (this.active) throw new Error("ADAPTER_FAILURE: concurrent external generation");
+    const requestStarted = performance.now();
+    const prepared = this.prepareRequest(request);
+    const {candidate, invocation, settings, card, messages} = prepared;
     const controller = new AbortController();
     this.active = controller;
     const started = performance.now();
@@ -147,22 +173,16 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     let preflightMs: number | undefined;
     const preparationMs = started - requestStarted;
     try {
-      inputTokens = this.registration.countInputTokens
-        ? await this.registration.countInputTokens(this.config, this.transport, {
-          model: card.execution.model, messages, options: card.execution.options ?? {},
-          providerOptions: card.execution.providerOptions ?? {},
-        }, AbortSignal.any([controller.signal, AbortSignal.timeout(this.timeouts.discoveryMs)])) : undefined;
+      inputTokens = await this.countPrepared(prepared, AbortSignal.any([controller.signal, AbortSignal.timeout(this.timeouts.discoveryMs)]));
       if (inputTokens !== undefined && inputTokens + settings.maxNewTokens > this.config.context)
         throw new Error("ADAPTER_FAILURE: input tokens plus output allocation exceed deployment context");
       if (inputTokens === undefined) throw new Error("ADAPTER_FAILURE: provider cannot establish input budget before execution");
       preflightMs = performance.now() - started;
       const capacity = this.config.capacity;
-      const totalMs = capacity ? Math.ceil(capacity.requestAllowanceMs + 1000 * settings.maxNewTokens / capacity.minimumTokensPerSecond) : this.timeouts.totalMs;
-      if (totalMs > Math.min(this.timeouts.totalMs, executionPolicy.runtimes.external.maxRequestMs))
-        throw new Error("UNSUPPORTED_EVALUATION: required request deadline exceeds execution policy");
+      const executionDeadline=runtimeDeadline(capacity,inputTokens,settings.maxNewTokens,this.timeouts,executionPolicy.runtimes.external.maxRequestMs);
       for await (const event of this.engine.stream({
         card, messages, signal: controller.signal, diagnostics: "off",
-        timers: { totalMs, idleMs: Math.min(this.timeouts.idleMs, totalMs) },
+        timers: { totalMs:executionDeadline.totalMs, idleMs:executionDeadline.idleMs },
       })) {
         if (event.type === "text-delta" || event.type === "reasoning-delta" || event.type === "tool-call" || event.type === "tool-call-delta")
           firstTokenAt ??= performance.now();
@@ -197,7 +217,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
           call: { tool: call.name, args: call.arguments } } } : parsed.turn ? { turn: parsed.turn }
           : request.workload === "tool" && result.finishReason === "stop" && parsed.final.trim()
             ? { turn: { type: "final" as const, answer: parsed.final } } : {}),
-        metrics: { generationMs: result.timings?.provider?.outputGenerationMs ?? elapsed - preflightMs,
+        metrics: { executionDeadline, generationMs: result.timings?.provider?.outputGenerationMs ?? elapsed - preflightMs,
           generatedTokens: count, tokensPerSecond: result.timings?.provider?.outputTokensPerSecond ?? count / ((elapsed - preflightMs) / 1000),
           requestPreparationMs: preparationMs, preflightMs, inputTokens,
           requestInclusiveMs: performance.now() - requestStarted,

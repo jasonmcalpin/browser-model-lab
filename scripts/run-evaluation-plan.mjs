@@ -1,6 +1,9 @@
 #!/usr/bin/env node
+import {buildNodeRunner} from "./node-runner-build.mjs";
+import {pathToFileURL} from "node:url";
+import {reasoningDefinition,reasoningPreview} from "./reasoning-plan-lib.mjs";
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,12 +12,14 @@ import { expandEvaluationPlan, readEvaluationPlan } from "./evaluation-plan-lib.
 import { loadVisionFixtures } from "./vision-fixture-lib.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const usage = "Usage: pnpm benchmark:plan -- --plan plans/example.json [--dry-run]\\nExecution options live in the plan; --dry-run previews the workload without loading models.";
+const usage = "Usage: pnpm benchmark:plan -- --plan plans/example.json [--dry-run]\n       pnpm benchmark:plan -- --list | --validate-fixtures\nExecution options live in the plan; --dry-run previews the workload without loading models.";
 function args(argv) {
   const options = { dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     const item = argv[i];
     if (item === "--") continue;
+    if (item === "--validate-fixtures") { options.validateFixtures = true; continue; }
+    if (item === "--list") { options.list = true; continue; }
     if (item === "--dry-run") { options.dryRun = true; continue; }
     if (item === "--help" || item === "-h") { options.help = true; continue; }
     if (item === "--plan") {
@@ -25,7 +30,7 @@ function args(argv) {
     }
     throw new Error("Unknown argument: " + item + ". Supply run settings inside the plan.");
   }
-  if (!options.help && !options.plan) throw new Error("--plan is required.");
+  if (!options.help && !options.list && !options.validateFixtures && !options.plan) throw new Error("--plan is required.");
   return options;
 }
 function runProcess(command, commandArgs) {
@@ -52,6 +57,7 @@ function planArguments(job, p, machine, visionCases, sourceRevision) {
   if (job.suite !== "production" && job.suite !== "vision") options.push("--budget", String(job.parameters.maxNewTokens ?? 256));
   if (job.suite === "vision") options.push("--vision-cases", JSON.stringify(visionCases));
   if (p.purpose) options.push("--purpose", p.purpose);
+  if (p.reasoning) options.push("--reasoning-selection", JSON.stringify(p.reasoning));
   if (p.cases) options.push("--cases", p.cases.join(","));
   if (p.execution.runtimeConfig) options.push("--runtime-config", p.execution.runtimeConfig);
   if (p.output.directory) options.push("--output-dir", p.output.directory);
@@ -64,6 +70,8 @@ function planArguments(job, p, machine, visionCases, sourceRevision) {
 }
 async function main() {
   const options = args(process.argv.slice(2));
+  if(options.validateFixtures){const bundle=await buildNodeRunner(repo,"testing",path.join(repo,".artifacts/reasoning-validation"),"src/benchmark/gauntlets/reasoning/replay.ts");const module=await import(pathToFileURL(bundle).href);process.stdout.write(JSON.stringify(module.verifyFixtureInventory(),null,2)+"\n");return;}
+  if (options.list) { process.stdout.write(JSON.stringify({gauntlets: JSON.parse(readFileSync(path.join(repo,"gauntlets/index.json"),"utf8")), reasoning:reasoningDefinition, resources:{plans:readdirSync(path.join(repo,"plans")).filter(n=>n.endsWith(".json")).sort(), runtimeProfiles:readdirSync(path.join(repo,"experiments"),{recursive:true}).filter(n=>/runtime[^/]*\.json$/.test(n)).sort()}},null,2)+"\n"); return; }
   if (options.help) { process.stdout.write(usage + "\n"); return; }
   const plan = readEvaluationPlan(repo, options.plan);
   const machine = plan.execution.machine ?? os.hostname().split(".")[0];
@@ -72,7 +80,7 @@ async function main() {
   const sourceRevision = git.stdout.trim();
   const inventory = loadModelCardInventory(repo, plan.cardsDir);
   const expanded = expandEvaluationPlan(plan, inventory.candidateIds);
-  const definition = JSON.parse(readFileSync(path.join(repo, "src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
+  const definition = plan.suites.includes("reasoning") ? reasoningDefinition : JSON.parse(readFileSync(path.join(repo, "src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
   const runtimeProfile = plan.execution.runtimeConfig
     ? JSON.parse(readFileSync(path.join(repo, plan.execution.runtimeConfig), "utf8")) : null;
   if (runtimeProfile) {
@@ -82,16 +90,23 @@ async function main() {
     if (!Number.isSafeInteger(runtimeProfile.context) || runtimeProfile.context < definition.requiredContextTokens)
       throw new Error(`Runtime context must be at least ${definition.requiredContextTokens} for ${definition.id}.`);
   }
+  if (plan.suites.includes("reasoning")) {
+    for (const job of expanded.jobs) for (const problem of reasoningPreview(plan.reasoning, runtimeProfile, job.parameters.maxNewTokens).knownIncompatibilities) job.blocked.push(problem);
+    expanded.blocked=expanded.jobs.filter(job=>job.blocked.length).length;expanded.runnable=expanded.count-expanded.blocked;
+  }
   const visionCases = plan.suites.includes("vision") ? loadVisionFixtures(repo, expanded.visionFixtures) : [];
   process.stdout.write(JSON.stringify({
     evaluation: { id: definition.id, revision: definition.revision, requiredContextTokens: definition.requiredContextTokens,
-      budgets: definition.budgets },
+      budgets: definition.budgets, scorerRevision:definition.scorerRevision, generatorRevision:definition.generatorRevision },
     ...(runtimeProfile ? { runtimeProfile: { configurationId: runtimeProfile.configurationId,
       model: runtimeProfile.model, plugin: runtimeProfile.plugin, inspection: runtimeProfile.inspection,
-      context: runtimeProfile.context, inference: runtimeProfile.inference,
+      context: runtimeProfile.context, inference: runtimeProfile.inference,capacity:runtimeProfile.capacity??null,timeouts:runtimeProfile.timeouts??null,
       provenance: "Declared profile; endpoint observations are collected during execution." } } : {}),
+    ...(plan.suites.includes("reasoning") ? {reasoning:reasoningPreview(plan.reasoning,runtimeProfile,0)} : {}),
     id: expanded.planId, digest: expanded.digest, jobs: expanded.count,
     runnable: expanded.runnable, blocked: expanded.blocked,
+    purpose:plan.purpose??(plan.suites.includes("reasoning")?"discovery":"qualification"),
+    models:inventory.cards.map(card=>({candidateId:card.candidate.id,modelId:card.candidate.modelId,revision:card.candidate.revision,dtype:card.candidate.dtype,maxContextTokens:card.candidate.maxContextTokens??null})),
     machine, matrix: plan.matrix, suites: plan.suites, runtimes: plan.execution.runtime,
   }, null, 2) + "\n");
   if (!options.dryRun) process.stdout.write(`Starting ${expanded.count} evaluations on ${machine}. Details retained in benchmark artifacts.\n`);

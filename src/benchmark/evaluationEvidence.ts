@@ -7,7 +7,7 @@ export class EvaluationEvidence {
   readonly generations: Array<{ caseId: string; request: CanonicalGenerationRequest; result?: GenerationResult; failure?: unknown }> = [];
   readonly scores: ScoreBreakdown[] = [];
   readonly completed: string[] = [];
-  constructor(private readonly client: BenchmarkRuntimeClient) {}
+  constructor(private readonly client: BenchmarkRuntimeClient, private readonly onEvidence?: (entry: unknown) => void) {}
   generatedTokens(): number {
     return this.generations.reduce((sum, entry) => {
       const failure = entry.failure as { evidence?: { providerResponse?: import("arcanai").GenerateResult } } | undefined;
@@ -19,10 +19,12 @@ export class EvaluationEvidence {
       ? async (request: CanonicalGenerationRequest): Promise<GenerationResult> => {
         const entry: EvaluationEvidence["generations"][number] = { caseId: this.currentCase, request: structuredClone(request) };
         this.generations.push(entry);
-        try { const result = await target.generate(request); entry.result = structuredClone(result); return result; }
+        this.onEvidence?.({event: "invocation-start", caseId: this.currentCase, request: structuredClone(request)});
+        try { const result = await target.generate(request); entry.result = structuredClone(result); this.onEvidence?.({event: "generation-complete", ...structuredClone(entry)}); return result; }
         catch (error) {
           entry.failure = { message: error instanceof Error ? error.message : String(error),
             ...((error && typeof error === "object" && "evidence" in error) ? { evidence: structuredClone(error.evidence) } : {}) };
+          this.onEvidence?.({event: "generation-failed", ...structuredClone(entry)});
           throw error;
         }
       } : typeof Reflect.get(target, key) === "function" ? Reflect.get(target, key).bind(target) : Reflect.get(target, key) });

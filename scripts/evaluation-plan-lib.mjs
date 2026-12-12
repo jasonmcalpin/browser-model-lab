@@ -1,3 +1,4 @@
+import {validateReasoningSelection} from "./reasoning-plan-lib.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -6,7 +7,8 @@ const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtu
 const executionPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/execution-policy.json", import.meta.url), "utf8"));
 const LIMIT = 500;
 const DEFAULT_MATRIX = { maxNewTokens: [evaluationPolicy.budgets.reasoning[0]] };
-const SUITES = new Set(["production", "advanced", "character", "t1", "t2", "vision"]);
+const registry = JSON.parse(readFileSync(new URL("../gauntlets/index.json", import.meta.url), "utf8"));
+const SUITES = new Set(registry.suites.map(suite => suite.id));
 const RUNTIMES = new Set(["browser", "node"]);
 const MODES = new Set(["headless", "headful"]);
 const MEMORY = new Set(["rolling", "full", "recent", "none"]);
@@ -45,7 +47,7 @@ function matrixValues(matrix, name, allowed) {
 }
 export function validateEvaluationPlan(value) {
   const p = object(value, "root");
-  onlyKeys(p, ["schemaVersion", "id", "cardsDir", "execution", "suites", "matrix", "vision", "output", "purpose", "cases"], "root");
+  onlyKeys(p, ["schemaVersion", "id", "cardsDir", "execution", "suites", "matrix", "vision", "output", "purpose", "cases", "reasoning"], "root");
   if (p.schemaVersion !== 1 || !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(p.id ?? ""))
     fail("schemaVersion must be 1 and id must be a safe stable identifier.");
   if (typeof p.cardsDir !== "string" || !p.cardsDir.trim() || path.isAbsolute(p.cardsDir)
@@ -54,6 +56,10 @@ export function validateEvaluationPlan(value) {
   if (p.cases !== undefined) {
     uniqueStrings(p.cases, "cases", new Set(Object.keys(evaluationPolicy.caseMaxima)));
     if (p.purpose !== "discovery" || p.suites.some(suite => suite !== "advanced")) fail("case selections require advanced discovery");
+  }
+  if (p.reasoning !== undefined) {
+    if (!p.suites.includes("reasoning") || p.suites.length !== 1) fail("reasoning selection requires only the reasoning suite");
+    validateReasoningSelection(p.reasoning);
   }
   const exec = object(p.execution, "execution");
   onlyKeys(exec, ["runtime", "mode", "cache", "trials", "maxJobs", "machine", "timeoutMs", "profileDir", "port", "runtimeConfig"], "execution");
@@ -116,6 +122,7 @@ export function expandEvaluationPlan(plan, candidateIds) {
     for (const suite of p.suites) for (const parameters of configs)
       for (let trial = 1; trial <= p.execution.trials; trial++) {
         const unsupported = [];
+        if (suite === "reasoning" && runtime !== "node") unsupported.push("reasoning currently requires Node execution");
         if (suite === "character") unsupported.push("dedicated character runner not yet implemented");
         if (suite === "vision" && runtime === "node") unsupported.push("node vision qualification is currently unsupported");
         if (suite === "vision" && "maxNewTokens" in parameters && parameters.maxNewTokens !== evaluationPolicy.budgets.production)
@@ -132,7 +139,7 @@ export function expandEvaluationPlan(plan, candidateIds) {
           && parameters.maxNewTokens > executionPolicy.runtimes[p.execution.runtimeConfig ? "external" : runtime].scoredOutputTokens)
           unsupported.push("output allocation exceeds selected runtime execution policy");
         const job = { model, runtime, suite, parameters, trial, blocked: unsupported,
-          ...(p.purpose ? { purpose: p.purpose } : {}), ...(p.cases ? { cases: p.cases } : {}) };
+          ...(p.purpose ? { purpose: p.purpose } : {}), ...(p.cases ? { cases: p.cases } : {}), ...(p.reasoning ? {reasoning: p.reasoning} : {}) };
         jobs.push({ ...job, id: createHash("sha256").update(JSON.stringify(job)).digest("hex").slice(0, 16) });
       }
   return {

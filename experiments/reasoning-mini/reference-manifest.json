@@ -1,0 +1,713 @@
+{
+  "id": "advanced-reasoning-mini-reference-v1",
+  "declaredBeforeModelScores": true,
+  "plannedJobs": 44,
+  "plannedCaseConditions": 228,
+  "plans": [
+    {
+      "plan": "reasoning-mini-qwen3-4b-foundations",
+      "model": "qwen3-4b",
+      "phase": "foundations",
+      "context": 8192,
+      "selection": {
+        "levels": [
+          1,
+          2
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        1024
+      ],
+      "planSha256": "ff239faa5b0d2a1ddc2fb5c3e92cc809d3060be3ade56633f584ff96b040ee43"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-constrained",
+      "model": "qwen3-4b",
+      "phase": "constrained",
+      "context": 8192,
+      "selection": {
+        "cases": [
+          "AR-3-2",
+          "AR-4-2",
+          "AR-5-2",
+          "AR-6-2"
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        512
+      ],
+      "planSha256": "3e4ff18da2a72b8fca44e3ff975aa8836a950f4020753afbd39baaf82b400844"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-foundations",
+      "model": "qwen3-8b",
+      "phase": "foundations",
+      "context": 8192,
+      "selection": {
+        "levels": [
+          1,
+          2
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        1024
+      ],
+      "planSha256": "b9e7ab83f969410262050002472be5e5d7031ae29787bd45f9c320dffa1cf95b"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-constrained",
+      "model": "qwen3-8b",
+      "phase": "constrained",
+      "context": 8192,
+      "selection": {
+        "cases": [
+          "AR-3-2",
+          "AR-4-2",
+          "AR-5-2",
+          "AR-6-2"
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        512
+      ],
+      "planSha256": "914d624c08026fa99c712e5889fac7c450a2f13e4ad363c8adad91b1b6b2e297"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-foundations",
+      "model": "qwen4-hybrid",
+      "phase": "foundations",
+      "context": 8192,
+      "selection": {
+        "levels": [
+          1,
+          2
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        1024
+      ],
+      "planSha256": "0522117463b8cf15a0b86ee8863cded9527d1e8a18a089f0a1580ae578914553"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-constrained",
+      "model": "qwen4-hybrid",
+      "phase": "constrained",
+      "context": 8192,
+      "selection": {
+        "cases": [
+          "AR-3-2",
+          "AR-4-2",
+          "AR-5-2",
+          "AR-6-2"
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        512
+      ],
+      "planSha256": "fc905fe6a950a3e2fad7acbaf14be2086cd5c3001916a7203bd8ad269e7da27d"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-foundations",
+      "model": "qwen4-thinking",
+      "phase": "foundations",
+      "context": 8192,
+      "selection": {
+        "levels": [
+          1,
+          2
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        1024
+      ],
+      "planSha256": "37b89c754d2b7463df414bda576c7be13ff7edcad2816320560e2696b9dd3dc1"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-constrained",
+      "model": "qwen4-thinking",
+      "phase": "constrained",
+      "context": 8192,
+      "selection": {
+        "cases": [
+          "AR-3-2",
+          "AR-4-2",
+          "AR-5-2",
+          "AR-6-2"
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        512
+      ],
+      "planSha256": "557cb12a4fa31bc9692eb6a91c33715c99f0ea2e3b25c5698b842c2092db9f76"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-advanced-complex",
+      "model": "qwen3-4b",
+      "phase": "advanced-complex",
+      "context": 32768,
+      "selection": {
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        4096
+      ],
+      "planSha256": "59a0a391bd68a1dfe25ee8f16c8dfc74855da104c9bb91854f9f5fd97c47330d"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-feasible-complex",
+      "model": "qwen3-4b",
+      "phase": "feasible-complex",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "budgets": [
+        4096
+      ],
+      "planSha256": "8fcda1fed66a42601feb9f7823852438b38b64e7af9a31508e7a36468e105db4"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-context-4096",
+      "model": "qwen3-4b",
+      "phase": "context-4096",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 4096
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "29d73b3ef1f2bf1bc62f35fc14c580960996ddd52c8536cdd7b54502442ec932"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-context-8192",
+      "model": "qwen3-4b",
+      "phase": "context-8192",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 8192
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "33d9e435a95dc8892ed9429534917a507ca813c8a934b2d15c101f7f5f0f4ab2"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-context-16384",
+      "model": "qwen3-4b",
+      "phase": "context-16384",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 16384
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "42642da8fa4b110048110897757b8672172dfa021825293bac63a3a5c0947bd7"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-4b-context-24576",
+      "model": "qwen3-4b",
+      "phase": "context-24576",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 24576
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "adb64339f1a2b2818741f66956e381137f7b411299dc02716e16632eabce329b"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-advanced-complex",
+      "model": "qwen3-8b",
+      "phase": "advanced-complex",
+      "context": 32768,
+      "selection": {
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        4096
+      ],
+      "planSha256": "990a772b4a47a6cdcb81eb2b043fbdc9545748eb39dad8fc4bf84fd3506c465d"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-higher-budgets",
+      "model": "qwen3-8b",
+      "phase": "higher-budgets",
+      "context": 32768,
+      "selection": {
+        "categories": [
+          "constraints",
+          "synthesis",
+          "planning",
+          "adaptive"
+        ],
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        8192,
+        12288
+      ],
+      "planSha256": "85daccd4cf524cbcfdd47947b7df9f6253e17ab4e045872dd830554ad649f7fb"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-feasible-complex",
+      "model": "qwen3-8b",
+      "phase": "feasible-complex",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "budgets": [
+        4096,
+        8192,
+        12288
+      ],
+      "planSha256": "bdbcf87a1d4a51db7b026be1424a4100412acad8bacbb7cdbbfea70ee3666456"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-context-4096",
+      "model": "qwen3-8b",
+      "phase": "context-4096",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 4096
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "7e8255120455fcdb22cc2b755f51ba0ca51a0c2723bad5f3acd135952397b54a"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-context-8192",
+      "model": "qwen3-8b",
+      "phase": "context-8192",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 8192
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "24dabefd6d9b8d035b9a3f2afa91af3d9fcf73760c3c43fcd76dbeaf69d7e42a"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-context-16384",
+      "model": "qwen3-8b",
+      "phase": "context-16384",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 16384
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "46abebd8a8bf7b723566ce35dd27cfedb782e1da270a69e543627705a9407625"
+    },
+    {
+      "plan": "reasoning-mini-qwen3-8b-context-24576",
+      "model": "qwen3-8b",
+      "phase": "context-24576",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 24576
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "78892a702b750bd67d75df6e53831b3d5bb26191ea71f2ce0479a920b1cfc4d3"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-advanced-complex",
+      "model": "qwen4-hybrid",
+      "phase": "advanced-complex",
+      "context": 32768,
+      "selection": {
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        4096
+      ],
+      "planSha256": "d8fa0cfd9c45cbdd86cbbd6232d87b1cfe12a9b1390ca9c0523efb24992918a0"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-higher-budgets",
+      "model": "qwen4-hybrid",
+      "phase": "higher-budgets",
+      "context": 32768,
+      "selection": {
+        "categories": [
+          "constraints",
+          "synthesis",
+          "planning",
+          "adaptive"
+        ],
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        8192,
+        12288
+      ],
+      "planSha256": "90b8ad62ffa6eddda0896d2c92dfa90fee86fc9fd68084c715fd2edba963627b"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-feasible-complex",
+      "model": "qwen4-hybrid",
+      "phase": "feasible-complex",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "budgets": [
+        4096,
+        8192,
+        12288
+      ],
+      "planSha256": "bf20a3b70e19772a683c1500562ef1e47aeaf727948b07467f0920aad37ef921"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-context-4096",
+      "model": "qwen4-hybrid",
+      "phase": "context-4096",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 4096
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "e50da76ae4f9a161277bb0b63e38b26d62eb64ea2a89d70383382b456096f6bf"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-context-8192",
+      "model": "qwen4-hybrid",
+      "phase": "context-8192",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 8192
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "d8eb4e5e563e1f6427957e7b5147ce5142f5ebc4e24200812c6226c5b1c8c3f6"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-context-16384",
+      "model": "qwen4-hybrid",
+      "phase": "context-16384",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 16384
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "b5616257a48d2b521a7c7cc077b97dee962c19f8585b44b625cd119f55dd3386"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-hybrid-context-24576",
+      "model": "qwen4-hybrid",
+      "phase": "context-24576",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 24576
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "0e293a6600db28ab2966eb9d0698f5af47f8e9f1ecda36ad73ac627ec5ee8a37"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-advanced-complex",
+      "model": "qwen4-thinking",
+      "phase": "advanced-complex",
+      "context": 32768,
+      "selection": {
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        4096
+      ],
+      "planSha256": "2fd774400e9736746986c411ce111552c173845b0b2acdbf2aaec4c57e1e4823"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-higher-budgets",
+      "model": "qwen4-thinking",
+      "phase": "higher-budgets",
+      "context": 32768,
+      "selection": {
+        "categories": [
+          "constraints",
+          "synthesis",
+          "planning",
+          "adaptive"
+        ],
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "budgets": [
+        8192,
+        12288
+      ],
+      "planSha256": "5c17d6a1bc00df502996dc6fb0ae45737d079372aace4893fb3faa7d6988130b"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-feasible-complex",
+      "model": "qwen4-thinking",
+      "phase": "feasible-complex",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "budgets": [
+        4096,
+        8192,
+        12288
+      ],
+      "planSha256": "2e50b999c79e0af6b29f4e2553785f656123f2ea935784547e81872c193bb1aa"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-context-4096",
+      "model": "qwen4-thinking",
+      "phase": "context-4096",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 4096
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "f675d78b74184e3b4a9d78a5715b7d365b015d8417d69c87462031a5a3b2b300"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-context-8192",
+      "model": "qwen4-thinking",
+      "phase": "context-8192",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 8192
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "ee8d99b75fa97ed7943cea5d485e353339d0647d10788e4b47a2a775c882668f"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-context-16384",
+      "model": "qwen4-thinking",
+      "phase": "context-16384",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 16384
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "8fc91432afef206c2ad85735c9f18c875de3424c8026faac9714050f2aafca89"
+    },
+    {
+      "plan": "reasoning-mini-qwen4-thinking-context-24576",
+      "model": "qwen4-thinking",
+      "phase": "context-24576",
+      "context": 32768,
+      "selection": {
+        "cases": [
+          "AR-8-4"
+        ],
+        "variants": [
+          "alternate"
+        ],
+        "inputTokens": 24576
+      },
+      "budgets": [
+        2048
+      ],
+      "planSha256": "dd0203d7cfa5bec7ac080c0c773d18141304f220fbe9e3fa74195b4eeee7d87f"
+    }
+  ],
+  "higherBudgetSelectionReason": "Coupled constraints, knowledge derivations, dependency planning and adaptive updates are selected a priori for the 8K/12K comparison. All eight categories run at 4K on Levels 3/4.",
+  "longContextReason": "The same complex alternate fixture and output allocation run across all four input targets, separating retrieval and multi-record path reasoning.",
+  "diagnosticPlans": [
+    "reasoning-mini-qwen4-thinking-integration-diagnostic"
+  ]
+}

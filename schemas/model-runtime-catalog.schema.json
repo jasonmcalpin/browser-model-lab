@@ -3,49 +3,161 @@
   "title": "Browser Model Lab model runtime catalog",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "generatedAt", "generatorVersion", "profiles", "declaredModelsWithoutEvidence"],
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generatorVersion",
+    "profiles",
+    "declaredModelsWithoutEvidence"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "generatedAt": { "type": ["string", "null"] },
-    "generatorVersion": { "enum": ["model-runtime-catalog-v1", "model-runtime-catalog-v2", "model-runtime-catalog-v3"] },
-    "sourceRevision": { "type": ["string", "null"] },
-    "excludedEvidence": { "type": "array", "items": { "type": "object" } },
+    "schemaVersion": {
+      "const": 1
+    },
+    "generatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generatorVersion": {
+      "enum": [
+        "model-runtime-catalog-v1",
+        "model-runtime-catalog-v2",
+        "model-runtime-catalog-v3",
+        "model-runtime-catalog-v4",
+        "model-runtime-catalog-v5",
+        "model-runtime-catalog-v6"
+      ]
+    },
+    "sourceRevision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "excludedEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "profiles": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "model", "execution", "protocol", "currentQualification", "observationSummary", "evidence"],
+        "required": [
+          "id",
+          "model",
+          "execution",
+          "protocol",
+          "currentQualification",
+          "observationSummary",
+          "evidence"
+        ],
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "model": {
             "type": "object",
-            "required": ["modelId", "revision", "family"],
+            "required": [
+              "modelId",
+              "revision",
+              "family"
+            ],
             "properties": {
-              "modelId": { "type": "string" },
-              "revision": { "type": "string" },
-              "family": { "type": ["string", "null"] }
+              "modelId": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "family": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           },
           "execution": {
             "type": "object",
-            "required": ["engine", "engineVersion", "host", "accelerator", "dtype", "pipelineTask"],
+            "required": [
+              "engine",
+              "engineVersion",
+              "host",
+              "accelerator",
+              "dtype",
+              "pipelineTask"
+            ],
             "properties": {
-              "engine": { "type": "string" },
-              "engineVersion": { "type": ["string", "null"] },
-              "host": { "type": "string", "minLength": 1 },
-              "accelerator": { "type": "string" },
-              "dtype": { "type": "string" },
-              "pipelineTask": { "type": ["string", "null"] }
+              "engine": {
+                "type": "string"
+              },
+              "engineVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "host": {
+                "type": "string",
+                "minLength": 1
+              },
+              "accelerator": {
+                "type": "string"
+              },
+              "dtype": {
+                "type": "string"
+              },
+              "pipelineTask": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           },
-          "protocol": { "type": "object" },
-          "declaration": { "type": ["object", "null"] },
-          "currentQualification": { "type": "object" },
-          "observationSummary": { "type": "object" },
-          "evidence": { "type": "array", "items": { "type": "object" } }
+          "protocol": {
+            "type": "object"
+          },
+          "declaration": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "currentQualification": {
+            "type": "object"
+          },
+          "observationSummary": {
+            "type": "object"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       }
     },
-    "declaredModelsWithoutEvidence": { "type": "array", "items": { "type": "object" } }
+    "declaredModelsWithoutEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "activeScorerRevision": {
+      "type": "string"
+    },
+    "activeScorerRevisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
   }
 }

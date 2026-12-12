@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+import {createHash} from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync, readFileSync, openSync, writeSync, fsyncSync, closeSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -18,7 +19,8 @@ const usage = `Usage: pnpm benchmark:node-ai -- [options]
   --machine <label>       Artifact machine label (default: hostname)
   --cards-dir <path>      Model-card folder (default: testing)
   --candidate <id|all>    Candidate selector within folder (default: all)
-  --test <name>           production|advanced|t1|t2|all
+  --test <name>           production|advanced|reasoning|t1|t2|all
+  --reasoning-selection <json>  Prefer declarative reasoning selection in plans
   --budget <value>        positive integer|all (constrained defaults)
   --cached                Reuse the Transformers.js/native cache (default)
   --runtime-config <file> Operator-selected loopback llama.cpp profile (Node only)
@@ -82,11 +84,26 @@ async function main() {
   const commit = options.revision ?? gitCommit();
   const bundle = await buildNodeRunner(root, cardsDir);
   const { runNodeBenchmark } = await import(`${pathToFileURL(bundle).href}?v=${Date.now()}`);
-  const artifact = await runNodeBenchmark({
+  const abort=new AbortController();
+  const cancel=()=>abort.abort();
+  let journal;
+  const journalDirectory=path.resolve(root,options.outputDir);
+  let journalPath;
+  if(options.test==="reasoning") {
+    mkdirSync(journalDirectory,{recursive:true});
+    journalPath=uniqueArtifactPath(journalDirectory,"reasoning-journal-"+Date.now()+"-"+process.pid+".jsonl",existsSync);
+    journal=openSync(journalPath,"wx");
+    writeSync(journal,JSON.stringify({event:"run-start",benchmarkRevision:commit,machine:options.machine,candidate:options.candidate,cardsDir,runtimeProfileDigest:externalRuntime?createHash("sha256").update(JSON.stringify(externalRuntime)).digest("hex"):null,reasoningSelection:options.reasoningSelection??{},purpose:options.purpose??"discovery",budget:options.budget})+"\n");fsyncSync(journal);
+    process.on("SIGTERM",cancel);process.on("SIGINT",cancel);
+  }
+  let artifact;
+  try { artifact = await runNodeBenchmark({
     cards: inventory.cards,
     ...(externalRuntime ? { externalRuntime } : {}),
     executor,
     purpose: options.purpose, selectedCases: options.selectedCases,
+    reasoningSelection:options.reasoningSelection,signal:abort.signal,
+    ...(journal===undefined?{}:{onEvidence:(entry)=>{writeSync(journal,JSON.stringify(entry)+"\n");fsyncSync(journal);}}),
     candidate: options.candidate,
     test: options.test,
     budget: options.budget,
@@ -94,7 +111,10 @@ async function main() {
     benchmarkRevision: commit,
     liveWikipedia: options.liveWikipedia,
     progress: (message) => process.stdout.write(`  ${message}\n`),
-  });
+  }); } catch(error) {
+    if(journal!==undefined){writeSync(journal,JSON.stringify({event:"run-failed",message:error instanceof Error?error.message:String(error)})+"\n");fsyncSync(journal);}throw error;
+  } finally {if(journal!==undefined)closeSync(journal);process.off("SIGTERM",cancel);process.off("SIGINT",cancel);}
+  if(journalPath)artifact.evidenceJournal={path:path.relative(root,journalPath),publication:"append-only durable invocation/generation prefix"};
 
   const outputDir = path.resolve(root, options.outputDir);
   mkdirSync(outputDir, { recursive: true });
@@ -108,10 +128,10 @@ async function main() {
     if (!options.skipCatalog) refreshModelRuntimeCatalog(commit, externalRuntime ? cardsDir : undefined);
   if (options.quiet) {
     for (const candidate of artifact.candidates)
-      process.stdout.write(`Result: ${candidate.candidateId} | ${candidate.validity} | ${candidate.failures.length} failures\n`);
+      process.stdout.write(`Result: ${candidate.candidateId} | ${candidate.validity ?? (candidate.reasoningGauntlet ? "reasoning evidence" : "unavailable")} | ${candidate.failures.length} failures\n`);
     process.stdout.write(`Artifact: ${path.relative(root, artifactPath)}\nSummary: ${path.relative(root, summaryPath)}\n`);
   } else process.stdout.write(`\n${summary}\nArtifact: ${path.relative(root, artifactPath)}\nSummary: ${path.relative(root, summaryPath)}\n`);
-  if (artifact.candidates.some(candidate => candidate.validity === "RUNTIME_BLOCKED" || candidate.validity === "INVALID_INTEGRATION" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"))) process.exitCode = 1;
+  if (artifact.candidates.some(candidate => candidate.reasoningGauntlet?.observations.some(o => o.failure || o.completionStatus.startsWith("unexecuted")) || candidate.validity === "RUNTIME_BLOCKED" || candidate.validity === "INVALID_INTEGRATION" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"))) process.exitCode = 1;
 }
 
 main().catch((error) => {

@@ -117,6 +117,7 @@ async function main() {
     profileDir: ".artifacts/browser-ai-benchmark-profile",
     cardsDir,
   }, inventory);
+  if (options.test === "reasoning") throw new Error("Advanced Reasoning currently uses the Node runner; select node in the plan.");
   if (options.help) { process.stdout.write(usage); return; }
 
   const port = options.port || await freePort();

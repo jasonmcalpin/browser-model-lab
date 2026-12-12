@@ -39,13 +39,26 @@ def sample(pid,key):
     row={'time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':pid}
     for name in ['meminfo','vmstat','diskstats']:
         row[name]=pathlib.Path('/proc',name).read_text()
-    for name in ['status','io','smaps_rollup']:
+    for name in ['status','stat','io','smaps_rollup']:
         try: row[name]=pathlib.Path(f'/proc/{pid}/{name}').read_text()
         except (OSError,ProcessLookupError):pass
     row['thermal']={}
     for p in pathlib.Path('/sys/class/hwmon').glob('hwmon*/temp*_input'):
         try:row['thermal'][str(p)]=int(p.read_text())
         except OSError:pass
+    row['gpuGlobal']={}
+    for device in pathlib.Path('/sys/class/drm').glob('card[0-9]*/device'):
+        for name in ['gpu_busy_percent','mem_info_vram_used','mem_info_gtt_used','mem_info_vram_total','mem_info_gtt_total']:
+            try:row['gpuGlobal'][str(device/name)]=int((device/name).read_text())
+            except (OSError,ValueError):pass
+    row['cgroup']={}
+    try:
+        relative=next(line.split(':',2)[2] for line in pathlib.Path(f'/proc/{pid}/cgroup').read_text().splitlines() if line.startswith('0::'))
+        base=pathlib.Path('/sys/fs/cgroup')/relative.lstrip('/')
+        for name in ['memory.current','memory.peak','memory.swap.current','memory.events','cpu.stat','io.stat']:
+            try:row['cgroup'][name]=(base/name).read_text().strip()
+            except OSError:pass
+    except (OSError,StopIteration):pass
     sample.last=row
     with (OUT/f'telemetry-{key}.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
     mem=int(next(x.split()[1] for x in row['meminfo'].splitlines() if x.startswith('MemAvailable:')))*1024
@@ -97,7 +110,19 @@ try:
             if group.get('plans') is not None: plans=group['plans']
             if entry['startExit']:
                 entry['failure']='RESOURCE_FAILURE: service startup failed';save();stop();continue
+            loading_low=0
             for _ in range(180):
+                current=subprocess.run(['systemctl','--user','show',unit,'-p','MainPID','--value'],capture_output=True,text=True)
+                loading_pid=int(current.stdout.strip() or '0') if current.returncode==0 else 0
+                if key.startswith('qwen4') and loading_pid:
+                    try:
+                        children=pathlib.Path(f'/proc/{loading_pid}/task/{loading_pid}/children').read_text().split()
+                        if children:loading_pid=int(children[0])
+                    except OSError:pass
+                available=sample(loading_pid,label);loading_low=loading_low+1 if available<2*1024**3 else 0
+                if loading_low>=3 or any(t>=95000 for t in sample.last['thermal'].values()):
+                    entry['resourceGuard']='loading memory/thermal guard';save();stop()
+                    raise RuntimeError('RESOURCE_FAILURE: loading memory/thermal guard')
                 try:health(port);break
                 except Exception:time.sleep(1)
             else:raise RuntimeError('RESOURCE_FAILURE: readiness timeout')
@@ -128,6 +153,11 @@ try:
                     child=subprocess.Popen(command,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT)
                     low=0
                     while child.poll() is None:
+                        if not pathlib.Path(f'/proc/{pid}').exists():
+                            entry['resourceGuard']='runtime process exited';save()
+                            try: child.wait(timeout=60)
+                            except subprocess.TimeoutExpired: child.terminate()
+                            raise RuntimeError('RESOURCE_FAILURE: runtime process exited during evaluation')
                         mem=sample(pid,label);low=low+1 if mem<2*1024**3 else 0
                         if any(t >= 95000 for t in sample.last['thermal'].values()):
                             entry['resourceGuard']='95 C thermal guard';save();stop()

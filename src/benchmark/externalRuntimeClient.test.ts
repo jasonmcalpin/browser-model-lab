@@ -208,3 +208,11 @@ it("retains failed provider response and invocation evidence and enforces runtim
  behavior="malformed-sse";try{await client.generate(request);throw Error("expected failure");}catch(error:any){expect(error.evidence.invocation).toBeDefined();expect(error.evidence.providerResponse.status).toBe("error");}
  behavior="success";expect((await client.generate(request)).final).toBe("READY");await client.disposeModel();
 });
+
+it('measures exact prepared input without inference and preserves generation availability afterward',async()=>{
+ behavior='success';serverContext=config.context;tokenCount=9;
+ const client=new ExternalBenchmarkRuntimeClient({...config,endpoint});await client.initialize(candidate);
+ const before=lastBody;const measured=await client.countPreparedInput(request);expect(measured).toMatchObject({tokens:9,counting:'server-tokenizer'});expect(lastBody).toBe(before);
+ tokenCount=config.context;expect((await client.countPreparedInput(request)).tokens).toBe(config.context);await expect(client.generate(request)).rejects.toThrow('exceed deployment context');
+ tokenCount=9;expect((await client.generate(request)).final).toBe('READY');await client.disposeModel();
+});
