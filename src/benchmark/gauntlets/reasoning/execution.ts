@@ -11,6 +11,7 @@ import { definition, addDistractors } from "./fixtures";
 import { isObject } from "./domain";
 import type { Assignment, Fixture, ReasoningScore } from "./domain";
 import { scoreGeneration } from "./validators";
+import { selectReasoningAnswer } from "./answer";
 export interface ReasoningTurn {
   trial: number;
   stage: number;
@@ -209,7 +210,7 @@ export async function runReasoningFixture(
           scores.push(score);
           messages.push({ role: "assistant", content: result.final });
           try {
-            const value: unknown = JSON.parse(result.final);
+            const value: unknown = selectReasoningAnswer(result.final).answer;
             if (isObject(value) && Array.isArray(value.assignments))
               previous = value.assignments as Assignment[];
             else previous = undefined;

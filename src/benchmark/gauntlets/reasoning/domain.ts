@@ -186,6 +186,12 @@ export interface ReasoningScore {
   classification: string;
   components: Component[];
   critical: string[];
+  answerFormat?: ReasoningAnswerFormat;
+}
+export interface ReasoningAnswerFormat {
+  selection: 'bare-object'|'single-fenced-object'|'single-embedded-object'|'unavailable';
+  strictJson: boolean;
+  rejection?: string;
 }
 export type Answer = Record<string, unknown>;
 export function isObject(value: unknown): value is Answer {

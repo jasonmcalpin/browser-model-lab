@@ -15,10 +15,34 @@ const sources = args.filter(arg => !["--advanced", "--verify", "--reasoning"].in
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 async function main() {
   if(reasoning){
-    if(!verify||advanced||!sources.length)throw new Error("Use --reasoning --verify <artifact.json> to replay the recorded current reasoning contract without inference");
-    const bundle=await buildNodeRunner(root,"testing",path.join(root,".artifacts/reasoning-replay"),"src/benchmark/gauntlets/reasoning/replay.ts");
-    const {verifyReasoningArtifact}=await import(pathToFileURL(bundle).href);
-    for(const source of sources){const artifact=JSON.parse(readFileSync(path.resolve(source),"utf8"));process.stdout.write(JSON.stringify({artifact:source,...verifyReasoningArtifact(artifact)})+"\n");}return;
+    if(advanced||!sources.length)throw new Error("Use --reasoning [--verify] <artifact.json> to derive or verify retained reasoning evidence without inference");
+    const bundle=await buildNodeRunner(root,"testing",path.join(root,".artifacts/reasoning-replay"),verify?"src/benchmark/gauntlets/reasoning/replay.ts":"src/benchmark/gauntlets/reasoning/rescore.ts");
+    const module=await import(pathToFileURL(bundle).href);
+    const revision=spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'});
+    if(revision.status!==0)throw new Error('Unable to establish scoring source revision');
+    const contract=JSON.parse(readFileSync(path.join(root,'gauntlets/advanced-reasoning/definition.json'),'utf8'));
+    for(const source of sources){
+      const sourcePath=path.resolve(source),bytes=readFileSync(sourcePath),artifact=JSON.parse(bytes.toString('utf8'));
+      if(verify){
+        if(artifact.rescoreEvidence?.inferenceReused){
+          const original=path.resolve(root,artifact.rescoreEvidence.sourceArtifact);
+          if(!original.startsWith(root+path.sep))throw new Error('Reasoning source evidence must be inside the repository');
+          const retained=readFileSync(original);
+          if(createHash('sha256').update(retained).digest('hex')!==artifact.rescoreEvidence.sourceSha256||JSON.stringify(JSON.parse(retained.toString('utf8')).manifest)!==JSON.stringify(artifact.originalManifest))throw new Error('Reasoning source digest or original manifest differs');
+        }
+        process.stdout.write(JSON.stringify({artifact:source,...module.verifyReasoningArtifact(artifact)})+'\n');continue;
+      }
+      const parsed=path.parse(sourcePath),destination=path.join(parsed.dir,`${parsed.name}.reasoning-rescored-${contract.scorerRevision}.json`);
+      const digest=createHash('sha256').update(bytes).digest('hex');
+      const existing=existsSync(destination)?JSON.parse(readFileSync(destination,'utf8')):undefined;
+      if(existing&&(existing.rescoreEvidence?.sourceSha256!==digest||existing.rescoreRevision!==contract.scorerRevision))throw new Error('Existing reasoning projection has different source bytes or scorer contract');
+      const evidence={sourceArtifact:path.relative(root,sourcePath).replaceAll(path.sep,'/'),sourceSha256:digest,
+        scoringSourceRevision:existing?.rescoreEvidence.scoringSourceRevision??revision.stdout.trim(),rescoredAt:existing?.rescoredAt??new Date().toISOString()};
+      const derived=module.rescoreReasoningArtifact(artifact,evidence),serialized=JSON.stringify(derived,null,2)+'\n';
+      if(existing){if(serialized!==readFileSync(destination,'utf8'))throw new Error('Retained reasoning projection differs from deterministic replay');}
+      else{writeFileSync(destination,serialized,{flag:'wx'});writeFileSync(destination.replace(/\.json$/,'.md'),formatBrowserAiSummary(derived,{machine:derived.machine,commit:derived.benchmarkRevision}),{flag:'wx'});}
+      process.stdout.write(JSON.stringify({artifact:source,derived:path.relative(root,destination),inferenceReused:true,corrections:derived.rescoreEvidence.corrections.length})+'\n');
+    }return;
   }
   if (!sources.length || (!advanced && verify)) throw new Error("Usage: pnpm benchmark:browser-ai:rescore -- [--advanced [--verify]] <artifact.json> [artifact.json ...]");
   let rescoreAdvancedArtifact;

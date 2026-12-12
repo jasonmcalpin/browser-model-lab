@@ -1,4 +1,5 @@
 import { definition, referenceCases, generateFixture } from "./fixtures";
+import { selectReasoningAnswer } from "./answer";
 import { isObject } from "./domain";
 import type { Assignment } from "./domain";
 import { referenceAnswer, scoreReasoning, scoreGeneration } from "./validators";
@@ -81,7 +82,7 @@ export function verifyReasoningArtifact(artifact: ReasoningArtifact) {
             "HARNESS_FAILURE: retained request exceeds allocated context",
           );
         try {
-          const answer: unknown = JSON.parse(turn.result.final);
+          const answer: unknown = selectReasoningAnswer(turn.result.final).answer;
           if (isObject(answer) && Array.isArray(answer.assignments))
             previous.set(turn.trial, answer.assignments as Assignment[]);
           else previous.delete(turn.trial);

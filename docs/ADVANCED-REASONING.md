@@ -192,3 +192,45 @@ shape; their resources are reported at deployment-group granularity rather than
 inventing precise per-case peaks. Timestamped cases can be correlated with sampled
 RSS, cgroup memory, available host memory, paging, temperatures and global GPU
 counters. Shared counters still include production traffic.
+
+## Structured proposal correction: scorer v2
+
+The first campaign exposed a discrepancy between reasoning-outcome scoring and
+answer selection. A complete, optimal schedule in one JSON block received zero
+because explanatory text followed the block. The deterministic constraint checker
+accepted the same proposal in isolation. No case intentionally tests JSON-only
+formatting as a reasoning capability; structured output is the means of checking
+the proposed solution. The original selector also accepted a missing closing
+fence, making its format restriction inconsistent.
+
+`reasoning-scorers-v2` selects one complete visible JSON object: bare, in one
+complete JSON fence, or embedded unambiguously in prose. It records the selection
+and strict JSON adherence separately in `answerFormat`. It rejects multiple
+proposals, incomplete fences/objects, arrays and invalid JSON; it never repairs
+content or selects a convenient answer from competing objects. Every accepted
+proposal still passes the unchanged domain validators, evidence rules, critical
+failure policies and thresholds. Surrounding prose is not semantically scored;
+contradictions or claims occurring only in that prose are unmeasured. This is a
+structured-proposal assessment, not validation of every statement in a response.
+Reasoning telemetry or raw output without a visible answer cannot receive credit.
+
+The original reference campaign remains captured under scorer v1, with its
+fixtures, requests, budgets and responses unchanged. The correction is implemented
+and verified separately, then applied to retained evidence through the existing
+rescore command without inference:
+
+```sh
+node scripts/rescore-browser-ai-benchmark.mjs --reasoning ORIGINAL.json
+node scripts/rescore-browser-ai-benchmark.mjs --reasoning --verify DERIVED.json
+```
+
+Derived artifacts name their scorer, scoring-source revision, source SHA-256,
+original manifest and changed scores. Repeating derivation verifies identical
+bytes instead of overwriting a result. Verification checks the original digest
+and manifest as well as scoring/qualification replay. Per-request results,
+invocations, token usage, timings and failures survive; incomplete trials do not
+become aggregate scores. Source artifacts remain immutable, and the catalog
+marks them historical/superseded without discarding their observations. Discovery
+remains unqualified. The generator, task revision and model-facing prompts do not
+change. Adaptive proposal tracking and scoring replay use the same visible-answer
+selector so their interpretations agree.
