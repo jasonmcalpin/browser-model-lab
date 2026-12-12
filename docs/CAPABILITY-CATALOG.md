@@ -141,10 +141,14 @@ deployment status; it does not grant autonomous authority.
 ## Reasoning operational identity
 
 Catalog generator v7 includes runtime `capacity`, `timeouts` and declared hardware in schema 18 reasoning profiles'
-execution identity and expose those conditions in the generated projection.
+execution identity and exposes those conditions in the generated projection.
 Changing an input-processing floor or idle deadline cannot silently combine two
 reasoning conditions even when an operator reuses a configuration ID. Schema 17
 and earlier identities retain their original construction. Hardware declarations
 remain declarations, not independent deployment attestation. This is a catalog
 projection correction; it changes no fixtures, scorer results or raw artifacts.
 
+
+A reasoning observation without a completed generation reports `outputTokens: null`,
+not a measured zero. When completed generations precede a failure, their retained
+output usage remains available alongside the partial completion status.

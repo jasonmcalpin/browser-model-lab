@@ -103,9 +103,11 @@ targets require the inspected external tokenizer capability.
 `advanced-reasoning`, revision `reasoning-v1`, scorer `reasoning-scorers-v1`,
 generator `reasoning-generators-v1`, artifact schema 18. Existing suites retain
 schema 13–17 identities and scoring. The new artifact has no invented production,
-G1 or B1–B8 scores. Catalog v6 reads active scorers by gauntlet and distinguishes
-selection, purpose, context, budgets and dependencies in profile identity. Its
-existing schema now documents the already-present v4/v5 metadata as well as v6.
+G1 or B1–B8 scores. Catalog v7 reads active scorers by gauntlet and distinguishes
+selection, purpose, context, budgets, dependencies and schema-18 operational
+capacity/timeouts/declared hardware in profile identity. Existing historical
+identities retain their original construction; hardware remains declared metadata.
+The existing catalog schema documents these versioned projections.
 
 Fixtures include necessary/sufficient and underdetermined deductions; alternative
 resource schedules and infeasible dependency cycles; revision-preserving knowledge
