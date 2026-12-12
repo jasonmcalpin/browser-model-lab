@@ -47,9 +47,14 @@ export function executionProfileIdentity(artifact, candidate) {
   const revision = candidate.revision ?? "unknown";
   const dtype = candidate.dtype ?? "unknown";
   const external = artifact.environment?.externalRuntime;
+  // Schema 18 introduces reasoning observations. Keep durable legacy identities
+  // unchanged while distinguishing the new contract's operational conditions.
+  const operationalConditions = external && artifact.schemaVersion >= 18
+    ? { capacity: external.capacity, timeouts: external.timeouts } : {};
   const externalConditions = external ? { context: external.context, inference: external.inference,
     ...(artifact.manifest?.evaluationRevision ? { plugin: external.plugin, model: external.model,
       expectedObserved: external.expectedObserved } : {}),
+    ...operationalConditions,
   } : null;
   const id = [
     slug(modelId), slug(revision), slug(engine.name), slug(engine.version ?? "unknown"),
@@ -71,6 +76,7 @@ export function executionProfileIdentity(artifact, candidate) {
       engine: engine.name,
       engineVersion: engine.version,
       ...(external ? { configurationId: external.configurationId, context: external.context, inference: external.inference } : {}),
+      ...operationalConditions,
       host,
       accelerator,
       dtype,

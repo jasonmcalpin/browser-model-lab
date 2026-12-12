@@ -282,3 +282,19 @@ test('reasoning evidence remains budget specific, uses its own active scorer and
  for(const p of catalog.profiles){assert.equal(p.currentQualification.status,'discovery-only');assert.equal(p.currentQualification.contractStatus,'current-scorer');assert.equal(p.currentQualification.sampleSize,0);assert.equal(p.evidence[0].reasoning.observations.length,1);assert.equal(p.evidence[0].scoringContractStatus,'current-scorer');}
  const identity=executionProfileIdentity(run,c).id;run.manifest.reasoningSelection.variants=['alternate'];assert.notEqual(executionProfileIdentity(run,c).id,identity);
 });
+
+test('reasoning identity includes operational capacity and deadlines without changing historical identities',()=>{
+ const run=artifact({generatedAt:'2026-12-12T00:00:00Z'});
+ run.schemaVersion=18;run.manifest.evaluationRevision='reasoning-v1';
+ run.environment.externalRuntime={engine:'llama-cpp',engineVersion:'runtime-revision',configurationId:'controlled',context:32768,
+  inference:{thinking:true},capacity:{maxOutputTokens:12288,minimumInputTokensPerSecond:30},timeouts:{idleMs:1200000}};
+ const identity=executionProfileIdentity(run,run.candidates[0]);
+ for(const change of [r=>r.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20,r=>r.environment.externalRuntime.timeouts.idleMs=900000]){
+  const changed=structuredClone(run);change(changed);assert.notEqual(executionProfileIdentity(changed,changed.candidates[0]).id,identity.id);
+ }
+ assert.deepEqual(identity.execution.capacity,run.environment.externalRuntime.capacity);
+ assert.deepEqual(identity.execution.timeouts,run.environment.externalRuntime.timeouts);
+ run.schemaVersion=17;const historical=executionProfileIdentity(run,run.candidates[0]).id;
+ run.environment.externalRuntime.capacity.minimumInputTokensPerSecond=20;run.environment.externalRuntime.timeouts.idleMs=900000;
+ assert.equal(executionProfileIdentity(run,run.candidates[0]).id,historical);
+});
