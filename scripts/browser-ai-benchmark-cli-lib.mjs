@@ -254,6 +254,7 @@ export function formatBrowserAiSummary(artifact, metadata = {}) {
 
 function formatReasoningSummary(artifact) {
  const lines=[`# ${artifact.suite} — ${artifact.machine}`, '', `Revision: ${artifact.manifest.evaluationRevision}; scorer: ${artifact.manifest.scorerRevision}; purpose: ${artifact.manifest.purpose}.`, '', '| Model | Case | Variant | Level | Budget | Score | Completion |', '| --- | --- | --- | ---: | ---: | ---: | --- |'];
+ if(artifact.recoveryEvidence)lines.splice(4,0,'Evaluation status: recovered partial prefix; the raw recoveryEvidence identifies the original selection and interrupted cases.','');
  for(const candidate of artifact.candidates)for(const o of candidate.reasoningGauntlet.observations)lines.push(`| ${candidate.candidateId} | ${o.fixture.caseId} | ${o.fixture.variant} | ${o.fixture.difficulty} | ${o.budget} | ${o.trialSummary?.medianScore ?? 'unmeasured'} | ${o.completionStatus} |`);
  lines.push('', 'Scores are independent case observations. Discovery and incomplete coverage never grant an overall qualification.');
  return lines.join('\n')+'\n';
