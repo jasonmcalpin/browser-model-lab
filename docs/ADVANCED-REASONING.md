@@ -158,3 +158,37 @@ the supplied basename; it does not append an extension. The caller now supplies
 This is a publication naming correction, not a task, scorer or generator change.
 A pre-inference unsupported-budget check verifies the corrected durable failure
 journal path before reference execution.
+
+
+## Input-aware operational deadline amendment
+
+The live Qwen4 diagnostic measured 39.58–49.62 uncached prompt tokens/s. At that
+rate, 24K prepared input can take 8–10 minutes before generation, beyond the initial
+five-minute idle allowance. Before any 32K allocation group, the runtime boundary
+was extended with optional `minimumInputTokensPerSecond` capacity and one shared
+deadline algorithm used by preview and execution. Profiles without that field
+retain the prior output-only deadline exactly.
+
+The 32K profiles now reserve input at 30 tokens/s, output at 4 tokens/s and 120
+seconds overhead; idle is bounded to 20 minutes and total remains within the
+trusted one-hour ceiling. For 24576 input and 2048 output this reserves 1451.2
+seconds; a 24576/12288 condition explicitly exceeds the ceiling and is unsupported.
+Effective per-request deadlines are retained alongside measured timings. These
+are execution allowances, not invented timing measurements. Configuration IDs
+change to `-input-aware`; native model settings, contexts, output allocations,
+fixtures, generators and scorers do not change. Completed observations remain
+valid under their recorded conditions. The amendment's evidence and source-tree
+comparison are retained with the campaign verification records.
+
+The runtime schema now also declares the already-supported capacity fields,
+including the new optional input floor. The reusable ArcanAI provider protocol and
+normalization are unchanged; BML still consumes its exact prepared-input count.
+
+
+Per-case journal lifecycle timestamps were added before the advanced/context groups
+to align cases with the existing host sampler. This is evidence instrumentation,
+not prompt/scoring behavior. Earlier foundational journals retain their original
+shape; their resources are reported at deployment-group granularity rather than
+inventing precise per-case peaks. Timestamped cases can be correlated with sampled
+RSS, cgroup memory, available host memory, paging, temperatures and global GPU
+counters. Shared counters still include production traffic.

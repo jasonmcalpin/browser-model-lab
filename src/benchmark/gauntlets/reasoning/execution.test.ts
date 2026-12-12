@@ -272,3 +272,9 @@ it("an invalid prior proposal does not turn a feasible updated scenario into an 
   expect(result.turns[1]!.score?.classification).toBe("correct-completion");
   expect(result.trialSummary?.passCount).toBe(0);
 });
+
+it('emits case lifecycle checkpoints around the retained generation sequence',async()=>{
+ const {runReasoningGauntlet}=await import('./artifact');const {BROWSER_AI_BENCHMARK_CANDIDATES}=await import('../../candidates');const f=generateFixture('AR-1-1','heldout');const checkpoints:unknown[]=[];
+ await runReasoningGauntlet({selection:{cases:[f.caseId],variants:['heldout']},purpose:'discovery',budgets:[512],candidates:[BROWSER_AI_BENCHMARK_CANDIDATES[0]!],clientFactory:()=>runtime(async()=>output(JSON.stringify(referenceAnswer(f)))),machine:'test',benchmarkRevision:'test',progress:()=>{},onEvidence:e=>checkpoints.push(e)});
+ const values=checkpoints.filter((x):x is Record<string,unknown>=>Boolean(x)&&typeof x==='object');const first=values.findIndex(x=>x.event==='case-start'),last=values.findIndex(x=>x.event==='case-complete');expect(first).toBeGreaterThanOrEqual(0);expect(last).toBeGreaterThan(first);expect(values[first]).toMatchObject({caseId:f.caseId,budget:512,variant:'heldout'});
+});

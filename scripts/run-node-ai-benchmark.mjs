@@ -93,7 +93,7 @@ async function main() {
     mkdirSync(journalDirectory,{recursive:true});
     journalPath=uniqueArtifactPath(journalDirectory,"reasoning-journal-"+Date.now()+"-"+process.pid+".jsonl",existsSync);
     journal=openSync(journalPath,"wx");
-    writeSync(journal,JSON.stringify({event:"run-start",benchmarkRevision:commit,machine:options.machine,candidate:options.candidate,cardsDir,runtimeProfileDigest:externalRuntime?createHash("sha256").update(JSON.stringify(externalRuntime)).digest("hex"):null,reasoningSelection:options.reasoningSelection??{},purpose:options.purpose??"discovery",budget:options.budget})+"\n");fsyncSync(journal);
+    writeSync(journal,JSON.stringify({recordedAt:new Date().toISOString(),event:"run-start",benchmarkRevision:commit,machine:options.machine,candidate:options.candidate,cardsDir,runtimeProfileDigest:externalRuntime?createHash("sha256").update(JSON.stringify(externalRuntime)).digest("hex"):null,reasoningSelection:options.reasoningSelection??{},purpose:options.purpose??"discovery",budget:options.budget})+"\n");fsyncSync(journal);
     process.on("SIGTERM",cancel);process.on("SIGINT",cancel);
   }
   let artifact;
@@ -103,7 +103,7 @@ async function main() {
     executor,
     purpose: options.purpose, selectedCases: options.selectedCases,
     reasoningSelection:options.reasoningSelection,signal:abort.signal,
-    ...(journal===undefined?{}:{onEvidence:(entry)=>{writeSync(journal,JSON.stringify(entry)+"\n");fsyncSync(journal);}}),
+    ...(journal===undefined?{}:{onEvidence:(entry)=>{writeSync(journal,JSON.stringify({recordedAt:new Date().toISOString(),...entry})+"\n");fsyncSync(journal);}}),
     candidate: options.candidate,
     test: options.test,
     budget: options.budget,
@@ -112,7 +112,7 @@ async function main() {
     liveWikipedia: options.liveWikipedia,
     progress: (message) => process.stdout.write(`  ${message}\n`),
   }); } catch(error) {
-    if(journal!==undefined){writeSync(journal,JSON.stringify({event:"run-failed",message:error instanceof Error?error.message:String(error)})+"\n");fsyncSync(journal);}throw error;
+    if(journal!==undefined){writeSync(journal,JSON.stringify({recordedAt:new Date().toISOString(),event:"run-failed",message:error instanceof Error?error.message:String(error)})+"\n");fsyncSync(journal);}throw error;
   } finally {if(journal!==undefined)closeSync(journal);process.off("SIGTERM",cancel);process.off("SIGINT",cancel);}
   if(journalPath)artifact.evidenceJournal={path:path.relative(root,journalPath),publication:"append-only durable invocation/generation prefix"};
 
