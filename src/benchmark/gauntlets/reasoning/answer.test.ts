@@ -119,3 +119,10 @@ it("does not select one convenient answer from ambiguous or incomplete proposals
     );
   }
 });
+
+it("ignores non-JSON set notation in prose without choosing among JSON proposals", () => {
+  const fixture = generateFixture("AR-2-1");
+  const proposal = JSON.stringify(referenceAnswer(fixture));
+  expect(scoreReasoning(fixture, "```json\n" + proposal + "\n```\nDependencies T1≻{T2,T3} and T4≻{T5,T6} are satisfied.").score).toBe(100);
+  expect(scoreReasoning(fixture, proposal + '\n{"status": }').classification).toBe("invalid-answer-format");
+});

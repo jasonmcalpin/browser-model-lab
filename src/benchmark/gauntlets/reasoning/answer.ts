@@ -49,9 +49,21 @@ export function selectReasoningAnswer(text: string): {
     }
   }
   if (start >= 0) return rejected("incomplete-object");
-  if (spans.length !== 1)
-    return rejected(spans.length ? "ambiguous-objects" : "missing-object");
-  const span = spans[0]!;
+  const proposals: typeof spans = [];
+  for (const span of spans) {
+    const candidate = value.slice(span.start, span.end);
+    try {
+      if (isObject(JSON.parse(candidate))) proposals.push(span);
+    } catch {
+      // Mathematical sets in prose are not JSON proposals. A malformed
+      // JSON-shaped proposal still prevents selecting a convenient valid one.
+      if (/^\{\s*(?:"|[A-Za-z_$][\w$-]*\s*:)/.test(candidate))
+        return rejected("invalid-json");
+    }
+  }
+  if (proposals.length !== 1)
+    return rejected(proposals.length ? "ambiguous-objects" : "missing-object");
+  const span = proposals[0]!;
   if (
     value.slice(0, span.start).trimEnd().endsWith("[") ||
     value.slice(span.end).trimStart().startsWith("]")

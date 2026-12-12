@@ -109,7 +109,7 @@ test("reasoning summaries label missing observations rather than inventing zero 
     machine: "test",
     manifest: {
       evaluationRevision: "reasoning-v1",
-      scorerRevision: "reasoning-scorers-v2",
+      scorerRevision: "reasoning-scorers-v3",
       purpose: "discovery",
     },
     candidates: [

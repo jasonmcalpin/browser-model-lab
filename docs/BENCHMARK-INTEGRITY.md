@@ -151,3 +151,9 @@ and incomplete evidence never grant full reasoning qualification. See
 [the reasoning contract](ADVANCED-REASONING.md#structured-proposal-correction-scorer-v2)
 for deterministic selection, replay and publication requirements.
 
+
+Scorer v3 additionally corrects v2's false detection of non-JSON mathematical sets
+as competing JSON proposals. Complete JSON proposals are counted; malformed
+JSON-shaped proposals are not silently ignored. Original v1 and derived v2 bytes
+remain immutable, and current v3 projections derive directly from v1 without
+inference. See the reasoning contract's set-notation correction.

@@ -241,3 +241,22 @@ Trajectory aggregation is shared across execution, replay and derived scoring;
 its mean-stage credit, all-stage pass rule and critical-failure precedence are
 unchanged. This behavior-preserving extraction is separate from the intentional
 answer-selection correction.
+
+## Set-notation correction: scorer v3
+
+Final retained-response verification exposed a remaining selector defect in v2:
+`T1≻{T2,T3}` in explanatory prose was counted as another JSON proposal. The
+response actually contained one complete JSON proposal. A positive regression
+fails against v2 and passes under `reasoning-scorers-v3`.
+
+V3 counts complete JSON objects as proposals, ignoring balanced non-JSON set
+notation in surrounding prose. Multiple JSON proposals remain ambiguous and are
+rejected; malformed JSON-shaped or incomplete proposals remain invalid. No JSON
+repair, domain validation, evidence policy, threshold, fixture, prompt, budget or
+inference measurement changes. Surrounding prose remains semantically unmeasured.
+
+Both v1 capture and v2 derived artifacts are preserved exactly. V3 derives from
+the original v1 evidence through the same existing rescore command, retaining its
+source digest and original manifest. Current replay uses v3; reproduce historical
+v2 with its recorded scoring-source revision. This is offline correction, not
+another model evaluation. Catalog and reports keep inactive scorers historical.
