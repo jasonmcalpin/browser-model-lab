@@ -146,4 +146,13 @@ complexity=['# Reference fixture complexity','','These are declared measurable c
 for fixture in json.loads((ROOT/'gauntlets/advanced-reasoning/reference-fixtures.json').read_text()):
     complexity.append('| '+fixture['caseId']+' | '+fixture['category']+' | '+str(fixture['difficulty'])+' | '+', '.join(k+'='+str(v) for k,v in fixture['characteristics'].items())+' |')
 (OUT/'fixture-complexity.md').write_text('\n'.join(complexity)+'\n')
+operational=['# Per-case operational evidence','','Each row retains its category, difficulty, variant, budget and context condition. Request seconds sum the measured generation requests within that case; calibration and other harness overhead are separate in the evidence index. RSS and temperatures are sampled case windows, not exclusive resource ownership. Earlier untimestamped cases remain unavailable here and retain deployment-group measurements.','','| Model | Category / level | Case / variant | Budget | Context | Input target | Prepared maximum | Generated total | Request seconds | Sampled RSS GiB | CPU °C | GPU °C |','| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+def shown(value,divisor=1):return 'unavailable' if value is None else f'{value/divisor:.2f}'
+for row in sorted(rows,key=lambda r:(r['model'],r['category'],r['difficulty'],r['variant'],r['budget'],r['inputTarget'] or 0)):
+    metrics=row['measurements'];windows=row['sampledResources']
+    peak=lambda key:max((w[key] for w in windows if w.get(key) is not None),default=None)
+    temperature=lambda device:max((w.get('peakTemperatureCelsiusByDevice',{}).get(device) for w in windows if w.get('peakTemperatureCelsiusByDevice',{}).get(device) is not None),default=None)
+    values=[row['model'],f"{row['category']} / {row['difficulty']}",f"{row['caseId']} / {row['variant']}",row['budget'],row['context'],row['inputTarget'] or 'default',metrics['preparedInput']['maximum'] if metrics['preparedInput'] else 'unavailable',metrics['outputTokens'] if metrics['outputTokens'] is not None else 'unavailable',shown((metrics['metrics'].get('requestInclusiveMs') or {}).get('sum'),1000),shown(peak('peakSampledRssBytes'),2**30),shown(temperature('k10temp')),shown(temperature('amdgpu'))]
+    operational.append('| '+' | '.join(map(str,values))+' |')
+(OUT/'case-operational-tables.md').write_text('\n'.join(operational)+'\n')
 print(json.dumps({key:index[key] for key in ['plannedJobs','plannedCaseConditions','recordedAttempts','completedJobs','completedCases','successfulCases']}))
