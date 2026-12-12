@@ -43,9 +43,13 @@ python3 experiments/mini-comparison/operate.py \
   --evidence-directory docs/benchmarks/verification/NEW-UNIQUE-REFERENCE
 ```
 
-Profiles keep fixed deployment/offload/sampling/speculation settings. Larger-context
-profiles reserve 300 seconds for prompt preparation/processing and retain a five-
-minute idle limit and one-hour trusted request ceiling. Cancellation and host/unit
+Profiles keep fixed deployment/offload/sampling/speculation settings. Before any
+32K group started, live diagnostic prompt timing justified the recorded input-aware
+operational amendment: reserve prepared input at a conservative 30 tokens/s,
+output at 4 tokens/s, and 120 seconds fixed overhead, with a bounded 20-minute
+idle limit and the unchanged one-hour trusted request ceiling. The revised profiles
+have distinct `-input-aware` configuration identities. The original profile
+revision remains in repository history; the case/variant/budget selection is fixed. Cancellation and host/unit
 resource guards remain active. The operator records memory, process/cgroup/GPU,
 paging, SSD and thermal observations during loading and evaluation, verifies actual
 arguments/context, restores temporary files and stops experimental services.

@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Project retained Advanced Reasoning evidence; never execute or rescore models."""
+import argparse,collections,hashlib,json,pathlib,statistics
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--evidence-directory',default='docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12')
+args=parser.parse_args();OUT=ROOT/args.evidence_directory
+manifest=json.loads((ROOT/'experiments/reasoning-mini/reference-manifest.json').read_text())
+source=json.loads((OUT/'reference-source.json').read_text())
+source_records=json.loads((OUT/'reference-source-revisions.json').read_text()) if (OUT/'reference-source-revisions.json').exists() else {'sources':[source]}
+allowed_sources={entry['benchmarkRevision'] for entry in source_records['sources']}
+def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'))
+planned={}
+for plan in manifest['plans']:
+    model=json.loads((ROOT/f"experiments/extended-mini/{plan['model']}/model.json").read_text())['candidate']['id']
+    plan_data=json.loads((ROOT/f"plans/{plan['plan']}.json").read_text());profile=json.loads((ROOT/plan_data['execution']['runtimeConfig']).read_text())
+    for budget in plan['budgets']:
+        key=(model,profile['configurationId'],budget,canonical(plan['selection']))
+        planned[key]={'model':model,'configuration':profile['configurationId'],'budget':budget,'selection':plan['selection'],'plan':plan['plan'],'phase':plan['phase'],'context':plan['context']}
+rows=[];attempts=[];matched=collections.defaultdict(list);diagnostics=[]
+descriptors=json.loads((ROOT/'gauntlets/advanced-reasoning/cases.json').read_text())
+def selected_ids(selection):
+    return {c['id'] for c in descriptors if (not selection.get('cases') or c['id'] in selection['cases']) and (not selection.get('levels') or c['difficulty'] in selection['levels']) and (not selection.get('categories') or c['category'] in selection['categories'])}
+def distribution(values):
+    values=[v for v in values if isinstance(v,(int,float))]
+    return {'count':len(values),'minimum':min(values),'median':statistics.median(values),'maximum':max(values),'sum':sum(values)} if values else None
+def measurements(turns):
+    results=[t['result'] for t in turns if t.get('result')]
+    return {'requests':len(results),'inputTokens':sum(r.get('contextUsage',{}).get('inputTokens',0) for r in results),'outputTokens':sum(r['metrics'].get('generatedTokens',0) for r in results),
+        'reasoningTokenUsage':distribution([r['metrics'].get('reasoningTokens') for r in results]),'visibleTokenUsage':distribution([r['metrics'].get('visibleOutputTokens') for r in results]),
+        'tokenLimits':sum(r['metrics']['termination']=='TOKEN_LIMIT' for r in results),'noVisibleAnswers':sum(not r['final'].strip() for r in results),
+        'reasoningEventsObserved':sum((r['metrics'].get('firstReasoningMs') is not None or bool(r.get('providerResponse',{}).get('reasoning'))) for r in results),
+        'preparedInput':distribution([r.get('contextUsage',{}).get('inputTokens') for r in results]),'promptProcessingMs':distribution([r['metrics'].get('providerTimings',{}).get('inputProcessingMs') for r in results]),'cachedInputTokens':distribution([r.get('providerResponse',{}).get('usage',{}).get('cachedInputTokens') for r in results]),'effectiveRequestDeadlineMs':distribution([r['metrics'].get('executionDeadline',{}).get('totalMs') for r in results]),
+        'metrics':{key:distribution([r['metrics'].get(key) for r in results]) for key in ['generationMs','tokensPerSecond','preflightMs','requestPreparationMs','requestInclusiveMs','requestInclusiveTokensPerSecond','firstReasoningMs','firstVisibleMs','firstToolCallMs']}}
+for path in sorted((ROOT/'docs/benchmarks/runs').glob('*.json')):
+    artifact=json.loads(path.read_text())
+    if artifact.get('suite')!='advanced-reasoning':continue
+    if artifact.get('manifest',{}).get('benchmarkRevision') not in allowed_sources:
+        diagnostics.append({'artifact':str(path.relative_to(ROOT)),'benchmarkRevision':artifact.get('benchmarkRevision'),'purpose':artifact.get('manifest',{}).get('purpose'),'selection':artifact.get('manifest',{}).get('reasoningSelection')});continue
+    selection=artifact['manifest']['reasoningSelection'];profile=artifact['environment'].get('externalRuntime',{})
+    for candidate in artifact['candidates']:
+        for budget in artifact['settings']['reasoningBudgets']:
+            key=(candidate['candidateId'],profile.get('configurationId'),budget,canonical(selection))
+            if key not in planned:
+                # Explicit crash recovery splits exactly one original job; preserve
+                # both artifacts and account for their union without rerunning cases.
+                recovered=artifact.get('recoveryEvidence')
+                original=artifact['manifest']['reasoningSelection'].copy()
+                if recovered:original=recovered['originalSelection']
+                elif candidate['candidateId']=='qwen3-4b' and selection.get('cases')==['AR-7-4','AR-8-3','AR-8-4']:
+                    original.pop('cases',None)
+                else:continue
+                original_key=(candidate['candidateId'],profile.get('configurationId'),budget,canonical(original))
+                if original_key not in planned or not selected_ids(selection)<=selected_ids(original):continue
+                key=original_key
+            observations=[o for o in candidate['reasoningGauntlet']['observations'] if o['budget']==budget]
+            complete=all(o['completionStatus'] in ['correct-completion','completed-with-failed-cases'] for o in observations) and {o['fixture']['caseId'] for o in observations}==selected_ids(planned[key]['selection'])
+            attempt={'artifact':str(path.relative_to(ROOT)),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'model':candidate['candidateId'],'configuration':profile.get('configurationId'),'context':profile.get('context'),'budget':budget,'plan':planned[key]['plan'],'phase':planned[key]['phase'],'complete':complete,'observations':len(observations),'qualification':candidate['reasoningGauntlet']['qualifications'].get(str(budget)),'measurements':measurements([t for o in observations for t in o['turns']])}
+            attempts.append(attempt);matched[key].append(attempt)
+            for o in observations:
+                trial=o.get('trialSummary');passed=bool(trial and trial['passCount']>=((trial['attemptCount']+1)//2) and o['completionStatus'] in ['correct-completion','completed-with-failed-cases'])
+                rows.append({'artifact':str(path.relative_to(ROOT)),'model':candidate['candidateId'],'configuration':profile.get('configurationId'),'context':profile.get('context'),'plan':planned[key]['plan'],'phase':planned[key]['phase'],'category':o['fixture']['category'],'difficulty':o['fixture']['difficulty'],'caseId':o['fixture']['caseId'],'fixtureId':o['fixture']['id'],'variant':o['fixture']['variant'],'partition':o['fixture']['partition'],'generatorRevision':o['fixture']['generatorRevision'],'seed':o['fixture']['seed'],'materialization':o['fixture'].get('materialization'),'complexity':o['fixture']['characteristics'],'budget':budget,'inputTarget':o.get('inputTarget'),'completionStatus':o['completionStatus'],'complete':o['completionStatus'] in ['correct-completion','completed-with-failed-cases'],'passed':passed,'score':trial['medianScore'] if trial else None,'failure':o.get('failure'),'wallMs':o.get('wallMs'),'calibrationMs':sum(x['durationMs'] for x in o.get('calibration',[])),'trialAttemptCount':trial['attemptCount'] if trial else 0,'measurements':measurements(o['turns']),'turns':[{'trial':t['trial'],'stage':t['stage'],'classification':t.get('score',{}).get('classification'),'score':t.get('score',{}).get('score'),'passed':t.get('score',{}).get('passed'),'components':t.get('score',{}).get('components'),'critical':t.get('score',{}).get('critical'),'executionConditions':t.get('executionConditions',[]),'failure':t.get('failure')} for t in o['turns']]})
+completed_jobs=0
+for key,condition in planned.items():
+    covered=[r for r in rows if r['model']==condition['model'] and r['configuration']==condition['configuration'] and r['budget']==condition['budget'] and r['plan']==condition['plan'] and r['complete']]
+    expected={(case,variant) for case in selected_ids(condition['selection']) for variant in condition['selection'].get('variants',['reference'])}
+    if {(r['caseId'],r['variant']) for r in covered}>=expected:completed_jobs+=1
+index={'plannedJobs':len(planned),'plannedCaseConditions':manifest['plannedCaseConditions'],'recordedAttempts':len(attempts),'completedJobs':completed_jobs,'completedCases':sum(r['complete'] for r in rows),'successfulCases':sum(r['passed'] for r in rows),'unexecutedJobs':[p for key,p in planned.items() if not matched[key]],'diagnosticOrOtherSourceArtifacts':diagnostics,'attempts':attempts,'observations':rows}
+(OUT/'evaluation-index.json').write_text(json.dumps(index,indent=2)+'\n')
+lines=['# Advanced Reasoning Mini evidence tables','',f"Planned {len(planned)} jobs / {manifest['plannedCaseConditions']} selected case conditions. Recorded {len(attempts)} job artifacts; {sum(a['complete'] for a in attempts)} complete jobs. These are discovery observations, not an overall qualification.",'','## Capability by difficulty and output allocation','','| Model | Configuration | Category | Level | Context | Input target | Budget | Completed / measured | Successful | Mean recorded points |','| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |']
+groups=collections.defaultdict(list)
+for r in rows:groups[r['model'],r['configuration'],r['category'],r['difficulty'],r['context'],r['inputTarget'] or 0,r['budget']].append(r)
+for key,values in sorted(groups.items()):
+    measured=[r['score'] for r in values if r['complete'] and r['score'] is not None]
+    lines.append('| '+' | '.join(map(str,key))+f" | {sum(r['complete'] for r in values)}/{len(values)} | {sum(r['passed'] for r in values)} | {statistics.mean(measured):.2f} |" if measured else '| '+' | '.join(map(str,key))+f" | {sum(r['complete'] for r in values)}/{len(values)} | unmeasured | unmeasured |")
+lines+=['','## Minimum observed successful output allocation','','Conditional on the recorded fixture/variant and context. A selected minimum is not an untested threshold or a responsibility qualification. Missing success remains unestablished.','','| Model | Configuration | Category | Level | Case / variant | Context | Input target | Minimum successful budget |','| --- | --- | --- | ---: | --- | ---: | ---: | ---: |']
+minimum={}
+for r in rows:
+    key=(r['model'],r['configuration'],r['category'],r['difficulty'],r['caseId']+'/'+r['variant'],r['context'],r['inputTarget'] or 0)
+    if r['passed'] and (key not in minimum or r['budget']<minimum[key]):minimum[key]=r['budget']
+for key,budget in sorted(minimum.items()):lines.append('| '+' | '.join(map(str,key))+f' | {budget} |')
+lines+=['','## Operational measurements by job','','Generation throughput is provider-reported where available. Request-inclusive timing, calibration and preflight remain distinct. Output is aggregate generation, not an inferred visible/reasoning token split.','','| Model | Phase | Budget | Requests | Aggregate output | Token limits | Prepared input maximum | Median generation tok/s | Median request ms |','| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+def median(data,key):
+    value=data['metrics'].get(key);return f"{value['median']:.2f}" if value else 'unavailable'
+for a in attempts:
+    m=a['measurements'];prepared=m['preparedInput']['maximum'] if m['preparedInput'] else 'unavailable';lines.append(f"| {a['model']} | {a['phase']} | {a['budget']} | {m['requests']} | {m['outputTokens']} | {m['tokenLimits']} | {prepared} | {median(m,'tokensPerSecond')} | {median(m,'requestInclusiveMs')} |")
+lines+=['','## Failure distinctions','','Incorrect or partial solutions are case observations. Token exhaustion is an execution constraint; unavailable responses are not zero scores.','','| Kind | Recorded turns |','| --- | ---: |']
+kinds=collections.Counter(t['classification'] or (t.get('failure') or {}).get('classification','unmeasured') for r in rows for t in r['turns'])
+for kind,count in sorted(kinds.items()):lines.append(f'| {kind} | {count} |')
+(OUT/'comparison-tables.md').write_text('\n'.join(lines)+'\n')
+print(json.dumps({key:index[key] for key in ['plannedJobs','plannedCaseConditions','recordedAttempts','completedJobs','completedCases','successfulCases']}))
