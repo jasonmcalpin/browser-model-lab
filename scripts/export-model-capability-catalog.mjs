@@ -162,7 +162,7 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     purpose: artifact.manifest?.purpose ?? "qualification", selectedCases: artifact.manifest?.selectedCases ?? null,
     evaluationRevision: artifact.manifest?.evaluationRevision ?? null, rescoreEvidence: artifact.rescoreEvidence ?? null,
     machine: artifact.machine,
-    environment: artifact.environment,
+    environment: candidate.testCollection ? {...artifact.environment,runtimeProvenance:candidate.runtimeProvenance??artifact.environment?.runtimeProvenance??null} : artifact.environment,
     protocol: protocolSnapshotFromCandidate(candidate),
     compatibility: candidate.compatibilityQualification?.state ?? null,
     validity: candidate.validity ?? null,

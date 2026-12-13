@@ -342,4 +342,8 @@ test("collection catalog projection recovers flattened protocol data from the im
     catalog.profiles[0].evidence[0].testCollection.observations[0].passed,
     true,
   );
+  assert.deepEqual(catalog.profiles[0].evidence[0].runtimeProvenance,read(file).candidates[0].runtimeProvenance);
+});
+test('specialized generator identity requirements are diagnosed by the authoring schema before execution',()=>{
+ const card=read('test-cards/collections/authoring-examples/AR-example-generated.json');card.id='invalid-reasoning-namespace';assert.match(validateCard(card).join(' '),/\/id must match pattern/);
 });

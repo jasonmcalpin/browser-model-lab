@@ -524,5 +524,39 @@
     "requirements"
   ],
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://browser-model-lab.local/schemas/test-card.schema.json"
+  "$id": "https://browser-model-lab.local/schemas/test-card.schema.json",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "legacy"
+              },
+              "family": {
+                "const": "reasoning"
+              }
+            },
+            "required": [
+              "kind",
+              "family"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AR-[A-Za-z0-9._-]{1,76}$"
+          }
+        }
+      }
+    }
+  ]
 }

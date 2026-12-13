@@ -24,4 +24,6 @@ pnpm tests:generate
 pnpm tests:check
 ```
 
+Repository collections under `test-cards/collections/` are included in documentation discovery without activating them. Additional operator-selected folders can be documented with `benchmark:tests docs --folder ... --output docs/NAME.generated.md`.
+
 CI checks both generated documentation and compatibility projections for staleness. Refer to [benchmark integrity](BENCHMARK-INTEGRITY.md), [advanced reasoning](ADVANCED-REASONING.md) and [the inventory architecture](TEST-CARDS.md) for specialized contracts and evidence limitations.

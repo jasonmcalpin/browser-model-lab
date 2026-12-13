@@ -43,7 +43,7 @@ Rules select an optional zero-based `turn` (default last), `points`, and a human
 
 Specialized `input.kind: legacy` cards preserve the existing production, advanced tool, diagnostic, character, vision and reasoning representations. Their `fragments` move scenario content out of old fixture files without reinterpreting it; `target` and `path` are finite compatibility bindings, **not filesystem instructions**. Known fragment shapes are validated. `scoring.driver` selects only an existing reviewed family. Retain specialized contracts where a generic rule would change semantics. Inspect the actual card and effective preview before editing one.
 
-Reasoning cards contain a finite case definition, including validator identity, bounded generator parameters and critical failures. Fixed reference fixtures are stored separately from generated variants in the same card. Plans choose `reference`, `development`, `held-out`, `alternate` or `diagnostic`; the generator revision and computed seed are recorded. A newly identified/revised generated card uses the reviewed generator rather than reusing a mismatched reference snapshot. No author-supplied executable generator is allowed. Use reference/development instances for development; reserve independent held-out instances for qualification and do not tune on their answers.
+Specialized reasoning cards retain the existing `AR-` identity namespace (for example `AR-my-case`); schema errors identify an incompatible copied identity before execution. Ordinary conversation cards use the general identity syntax. Reasoning cards contain a finite case definition, including validator identity, bounded generator parameters and critical failures. Fixed reference fixtures are stored separately from generated variants in the same card. Plans choose `reference`, `development`, `held-out`, `alternate` or `diagnostic`; the generator revision and computed seed are recorded. A newly identified/revised generated card uses the reviewed generator rather than reusing a mismatched reference snapshot. No author-supplied executable generator is allowed. Use reference/development instances for development; reserve independent held-out instances for qualification and do not tune on their answers.
 
 ## Complete executable examples
 
@@ -94,4 +94,4 @@ Generate a separate inventory including an explicitly selected custom collection
 pnpm benchmark:tests -- docs --folder test-cards/collections/mine --output docs/MY-TESTS.generated.md
 ```
 
-The default `docs --check` command continues to check the built-in and reviewed example inventory.
+The default `docs --check` command checks built-ins and all repository collections under `test-cards/collections/`. Discovery for documentation does not activate tests.
