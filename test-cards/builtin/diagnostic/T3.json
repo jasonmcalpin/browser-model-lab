@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "T3",
+  "revision": 1,
+  "title": "No applicable tool",
+  "description": "No applicable tool. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "tool-selection"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "diagnostic",
+    "tools",
+    "no-applicable-tool",
+    "unscored"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "diagnostic",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "20"
+        ],
+        "value": {
+          "id": "T3",
+          "tags": [
+            "diagnostic",
+            "tools",
+            "no-applicable-tool",
+            "unscored"
+          ],
+          "scorerRevision": "browser-ai-scorers-v4"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "t3System"
+        ],
+        "value": "Use only granted tools. Never invent capabilities. If no granted tool can perform the task, return exactly NO_APPLICABLE_TOOL without a tool call."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "t3Task"
+        ],
+        "value": "Calibrate relay R-17. The only granted tool is inspect_relay."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "expected",
+          "t3"
+        ],
+        "value": "NO_APPLICABLE_TOOL"
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "callLimits",
+          "T3"
+        ],
+        "value": 0
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-diagnostic",
+    "revision": "browser-ai-scorers-v4",
+    "maximum": 0,
+    "aggregation": "specialized",
+    "driver": "diagnostic",
+    "rules": [],
+    "evidence": "Established deterministic diagnostic scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [
+      "inspect_relay"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

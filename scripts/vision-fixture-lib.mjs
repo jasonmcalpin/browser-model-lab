@@ -12,7 +12,10 @@ export function loadVisionFixtures(repoRoot, fixturePaths) {
     if (typeof file !== "string" || !file.endsWith(".json") || path.isAbsolute(file)
       || file.split(/[\\/]/).some(part => !part || part === ".." || part === "."))
       throw new Error("Invalid vision fixture path: " + String(file));
-    const resolved = path.resolve(root, file);
+    // Explicit historical plan aliases resolve generated definitions, not a second
+    // hand-authored fixture authority. Preserve source identity in raw evidence.
+    const aliases={"fixtures/vision/table-text.json":"generated/test-definitions/fixtures/vision/table-text.json","fixtures/vision/table-reasoning.json":"generated/test-definitions/fixtures/vision/table-reasoning.json"};
+    const resolved = path.resolve(root, existsSync(path.resolve(root,file))?file:aliases[file]??file);
     if (!resolved.startsWith(root + path.sep) || !existsSync(resolved)
       || !realpathSync(resolved).startsWith(root + path.sep))
       throw new Error("Vision fixture is missing or outside repository: " + file);

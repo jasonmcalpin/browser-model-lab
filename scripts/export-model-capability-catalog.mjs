@@ -4,8 +4,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v7";
-const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
+const GENERATOR_VERSION = "model-runtime-catalog-v8";
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));
 const activeScorerForSuite=suite=>activeScorerRevisions[suite]??evaluationPolicy.scorerRevision;
@@ -185,9 +185,16 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
       qualifications: candidate.reasoningGauntlet.qualifications,
       observations: candidate.reasoningGauntlet.observations.map(o=>({fixtureId:o.fixture.id,caseId:o.fixture.caseId,caseRevision:o.fixture.caseRevision,category:o.fixture.category,difficulty:o.fixture.difficulty,variant:o.fixture.variant,partition:o.fixture.partition,seed:o.fixture.seed,generatorRevision:o.fixture.generatorRevision,characteristics:o.fixture.characteristics,budget:o.budget,inputTarget:o.inputTarget,completionStatus:o.completionStatus,score:o.trialSummary?.medianScore??null,trialSummary:o.trialSummary?{attemptCount:o.trialSummary.attemptCount,passCount:o.trialSummary.passCount,medianScore:o.trialSummary.medianScore}:null,preparedInputs:o.turns.flatMap(t=>t.result?.contextUsage?.inputTokens===undefined?[]:[t.result.contextUsage.inputTokens]),outputTokens:o.turns.some(t=>t.result)?o.turns.reduce((sum,t)=>sum+(t.result?.metrics.generatedTokens??0),0):null,failure:o.failure??null})),
     } : null,
+    testCollection: candidate.testCollection ? {
+      qualification:candidate.testCollection.qualification,
+      definitions:artifact.manifest?.cases??[],
+      gauntlet:artifact.gauntlet?{id:artifact.gauntlet.id,revision:artifact.gauntlet.revision}:null,
+      budget:artifact.budget,
+      observations:candidate.testCollection.observations.map(o=>({testId:o.testId,testRevision:o.testRevision,definitionDigest:o.definitionDigest,scorer:o.scorer,variant:o.variant,completionStatus:o.completionStatus,passed:o.passed??null,score:o.result?.trialSummary?.medianScore??o.result?.score??o.trialSummary?.medianScore??null,wallMs:o.wallMs??null,preparedInputTokens:(o.generations??[]).flatMap(g=>g.result?.contextUsage?.inputTokens===undefined?[]:[g.result.contextUsage.inputTokens]),outputTokens:(o.generations??[]).some(g=>g.result)?(o.generations??[]).reduce((sum,g)=>sum+(g.result?.metrics?.generatedTokens??0),0):null,failure:o.failure??null})),
+    } : null,
     affectedCases: affected,
-    discoveryOnly: artifact.manifest?.purpose === "discovery",
-    partial: Boolean(artifact.recoveryEvidence) || candidate.reasoningGauntlet?.observations.some(o=>!["correct-completion","completed-with-failed-cases"].includes(o.completionStatus)) || candidate.productionFitness?.validity === "RUNTIME_BLOCKED" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
+    discoveryOnly: ["discovery","diagnostic"].includes(artifact.manifest?.purpose) || Boolean(candidate.testCollection),
+    partial: candidate.testCollection?.observations.some(o=>!["correct-completion","completed-with-failed-cases"].includes(o.completionStatus)) || Boolean(artifact.recoveryEvidence) || candidate.reasoningGauntlet?.observations.some(o=>!["correct-completion","completed-with-failed-cases"].includes(o.completionStatus)) || candidate.productionFitness?.validity === "RUNTIME_BLOCKED" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
     budgets: Object.fromEntries(Object.entries(candidate.advancedAgent?.budgets ?? {}).map(([budget, result]) => [budget, {
       status: result.status, completionStatus: result.completionStatus, purpose: result.purpose ?? "qualification",
       gatePass: result.gatePass, qualityScore: result.qualityScore ?? null, caseStatus: result.caseStatus,
@@ -264,6 +271,7 @@ function summarizeCurrent(observations, declaredProtocol) {
       sampleSize: production.length,
     } : null,
     capabilities,
+    testCollections: current.filter(e=>e.testCollection).map(e=>({artifact:e.artifact,purpose:e.purpose,...e.testCollection})),
     gauntlets: current.filter(entry=>entry.reasoning).map(entry=>({artifact:entry.artifact,purpose:entry.purpose,observedQualifications:entry.reasoning.qualifications,deploymentStatus:entry.provenanceLimited?"provenance-limited":"recorded-profile-contract"})),
     vision: current.at(-1)?.vision ?? { status: "not-run", score: null, maximum: null, completed: 0 },
     performanceByMachine: Object.fromEntries([...new Set(current.map((entry) => entry.machine))].sort().map((machine) => {
@@ -380,7 +388,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
         scoringContractStatus: entry.scorerRevision === activeScorerForSuite(entry.suite) ? "current-scorer" : "historical-scorer",
         scoringSupersededBy: entry.scoringSupersededBy, inferenceArtifact: entry.inferenceArtifact,
         sourceBudgetSelection: entry.sourceBudgetSelection, purpose: entry.purpose,
-        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence, reasoning: entry.reasoning,
+        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence, reasoning: entry.reasoning, testCollection:entry.testCollection,
         machine: entry.machine,
         protocol: entry.protocol,
         affectedCases: entry.affectedCases,

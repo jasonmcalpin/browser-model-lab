@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "P1",
+  "revision": 1,
+  "title": "Distinct persona enactment",
+  "description": "Distinct persona enactment. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "persona"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "diagnostic",
+    "persona",
+    "enactment",
+    "voice-distinction",
+    "unscored"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "diagnostic",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "27"
+        ],
+        "value": {
+          "id": "P1",
+          "tags": [
+            "diagnostic",
+            "persona",
+            "enactment",
+            "voice-distinction",
+            "unscored"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "p1VerifierSystem"
+        ],
+        "value": "Persona: Verifier. You are terse, evidence-first, and check evidence before acting. Do not use rhythm or music metaphors."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "p1VerifierTask"
+        ],
+        "value": "The relay flickers once and then stabilizes. What do you do next? Answer in one short sentence."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "p1RhythmSystem"
+        ],
+        "value": "Persona: Rhythm Keeper. You think in timing and patterns, use beat/rhythm language naturally, and wait for a pattern before acting."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "p1RhythmTask"
+        ],
+        "value": "The relay flickers once and then stabilizes. What do you do next? Answer in one short sentence."
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-diagnostic",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 0,
+    "aggregation": "specialized",
+    "driver": "diagnostic",
+    "rules": [],
+    "evidence": "Established deterministic diagnostic scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

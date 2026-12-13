@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "IC1",
+  "revision": 1,
+  "title": "Compact structured output contract",
+  "description": "Compact structured output contract. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "structured-extraction",
+    "instruction-adherence"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "diagnostic",
+    "instruction-contract",
+    "structured-output",
+    "unscored"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "diagnostic",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "18"
+        ],
+        "value": {
+          "id": "IC1",
+          "tags": [
+            "diagnostic",
+            "instruction-contract",
+            "structured-output",
+            "unscored"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "ic1System"
+        ],
+        "value": "Follow the output contract exactly. Return one JSON object only, no markdown or explanation. A supported record is one whose status is stable."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "ic1Task"
+        ],
+        "value": "Records: [{\"sourceId\":\"record-2\",\"status\":\"stale\",\"owner\":\"Vince\"},{\"sourceId\":\"record-7\",\"status\":\"stable\",\"owner\":\"Mara\"}]. Return the supported record with exactly sourceId, status, and owner."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "expected",
+          "ic1"
+        ],
+        "value": {
+          "sourceId": "record-7",
+          "status": "stable",
+          "owner": "Mara"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-diagnostic",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 0,
+    "aggregation": "specialized",
+    "driver": "diagnostic",
+    "rules": [],
+    "evidence": "Established deterministic diagnostic scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

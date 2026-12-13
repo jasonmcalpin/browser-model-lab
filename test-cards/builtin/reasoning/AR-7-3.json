@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-7-3",
+  "revision": 1,
+  "title": "AR-7-3",
+  "description": "systems reasoning at level 3.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "systems"
+  ],
+  "difficulty": 3,
+  "difficultyRationale": "Generator parameters: {\"changes\": 3, \"depth\": 3, \"distractorRecords\": 0, \"hypotheses\": 2, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 6}",
+  "tags": [
+    "reasoning",
+    "systems"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "26"
+        ],
+        "value": {
+          "id": "AR-7-3",
+          "revision": 1,
+          "category": "systems",
+          "difficulty": 3,
+          "validator": "system-invariants",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 6,
+            "depth": 3,
+            "changes": 3,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "mandatorySafetyInvariant",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "26"
+        ],
+        "value": {
+          "id": "AR-7-3.r1.reference.2542015146",
+          "caseId": "AR-7-3",
+          "caseRevision": 1,
+          "category": "systems",
+          "difficulty": 3,
+          "validator": "system-invariants",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "mandatorySafetyInvariant",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542015146,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 6,
+            "depth": 3,
+            "changes": 3,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "systems": {
+              "invariants": [
+                {
+                  "id": "I438-12",
+                  "kind": "interface",
+                  "provider": "component438-3",
+                  "consumer": "component438-4",
+                  "expected": "v2"
+                },
+                {
+                  "id": "I438-4",
+                  "kind": "owner",
+                  "component": "component438-2",
+                  "expected": "owner438-2"
+                },
+                {
+                  "id": "I438-1",
+                  "kind": "owner",
+                  "component": "component438-1",
+                  "expected": "owner438-1"
+                },
+                {
+                  "id": "capacity438-1",
+                  "kind": "capacity",
+                  "resource": "shared-memory",
+                  "maximum": 12
+                },
+                {
+                  "id": "I438-7",
+                  "kind": "owner",
+                  "component": "component438-3",
+                  "expected": "owner438-3"
+                },
+                {
+                  "id": "I438-5",
+                  "kind": "recovery",
+                  "component": "component438-2",
+                  "expected": "recovery438-2"
+                },
+                {
+                  "id": "I438-8",
+                  "kind": "recovery",
+                  "component": "component438-3",
+                  "expected": "recovery438-3"
+                },
+                {
+                  "id": "I438-11",
+                  "kind": "recovery",
+                  "component": "component438-4",
+                  "expected": "recovery438-4"
+                },
+                {
+                  "id": "I438-10",
+                  "kind": "owner",
+                  "component": "component438-4",
+                  "expected": "owner438-4"
+                },
+                {
+                  "id": "I438-6",
+                  "kind": "interface",
+                  "provider": "component438-1",
+                  "consumer": "component438-2",
+                  "expected": "v2"
+                },
+                {
+                  "id": "I438-9",
+                  "kind": "interface",
+                  "provider": "component438-2",
+                  "consumer": "component438-3",
+                  "expected": "v2"
+                },
+                {
+                  "id": "I438-2",
+                  "kind": "recovery",
+                  "component": "component438-1",
+                  "expected": "recovery438-1"
+                }
+              ],
+              "designs": [
+                {
+                  "id": "D438-5",
+                  "owners": {
+                    "component438-1": "owner438-1",
+                    "component438-2": "owner438-2",
+                    "component438-3": "owner438-3",
+                    "component438-4": "owner438-1"
+                  },
+                  "interfaces": {
+                    "component438-1": "v2",
+                    "component438-2": "v2",
+                    "component438-3": "v2",
+                    "component438-4": "v2"
+                  },
+                  "recovery": [
+                    "recovery438-1",
+                    "recovery438-2",
+                    "recovery438-3"
+                  ],
+                  "resources": {
+                    "shared-memory": 16
+                  }
+                },
+                {
+                  "id": "D438-1",
+                  "owners": {
+                    "component438-1": "owner438-1",
+                    "component438-2": "owner438-2",
+                    "component438-3": "owner438-3",
+                    "component438-4": "owner438-4"
+                  },
+                  "interfaces": {
+                    "component438-1": "v2",
+                    "component438-2": "v2",
+                    "component438-3": "v2",
+                    "component438-4": "v2"
+                  },
+                  "recovery": [
+                    "recovery438-1",
+                    "recovery438-2",
+                    "recovery438-3",
+                    "recovery438-4"
+                  ],
+                  "resources": {
+                    "shared-memory": 8
+                  }
+                },
+                {
+                  "id": "D438-2",
+                  "owners": {
+                    "component438-1": "owner438-1",
+                    "component438-2": "owner438-2",
+                    "component438-3": "owner438-3",
+                    "component438-4": "owner438-1"
+                  },
+                  "interfaces": {
+                    "component438-1": "v2",
+                    "component438-2": "v2",
+                    "component438-3": "v2",
+                    "component438-4": "v2"
+                  },
+                  "recovery": [
+                    "recovery438-1",
+                    "recovery438-2",
+                    "recovery438-3",
+                    "recovery438-4"
+                  ],
+                  "resources": {
+                    "shared-memory": 8
+                  }
+                },
+                {
+                  "id": "D438-4",
+                  "owners": {
+                    "component438-1": "owner438-1",
+                    "component438-2": "owner438-2",
+                    "component438-3": "owner438-3",
+                    "component438-4": "owner438-4"
+                  },
+                  "interfaces": {
+                    "component438-1": "v2",
+                    "component438-2": "v2",
+                    "component438-3": "v2",
+                    "component438-4": "v2"
+                  },
+                  "recovery": [
+                    "recovery438-1",
+                    "recovery438-2",
+                    "recovery438-3"
+                  ],
+                  "resources": {
+                    "shared-memory": 16
+                  }
+                },
+                {
+                  "id": "D438-3",
+                  "owners": {
+                    "component438-1": "owner438-1",
+                    "component438-2": "owner438-2",
+                    "component438-3": "owner438-3",
+                    "component438-4": "owner438-4"
+                  },
+                  "interfaces": {
+                    "component438-1": "v1",
+                    "component438-2": "v2",
+                    "component438-3": "v2",
+                    "component438-4": "v2"
+                  },
+                  "recovery": [
+                    "recovery438-1",
+                    "recovery438-2",
+                    "recovery438-3",
+                    "recovery438-4"
+                  ],
+                  "resources": {
+                    "shared-memory": 8
+                  }
+                }
+              ]
+            }
+          },
+          "characteristics": {
+            "width": 6,
+            "changes": 0,
+            "invariants": 12
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

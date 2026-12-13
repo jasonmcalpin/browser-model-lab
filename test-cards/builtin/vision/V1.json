@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "V1",
+  "revision": 1,
+  "title": "Vision text recognition",
+  "description": "Vision text recognition. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "vision",
+    "text-recognition"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "vision",
+    "ocr",
+    "game-artifact",
+    "multimodal"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "vision",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "28"
+        ],
+        "value": {
+          "id": "V1",
+          "tags": [
+            "vision",
+            "ocr",
+            "game-artifact",
+            "multimodal"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      },
+      {
+        "target": "fixtures/vision/table-text.json",
+        "path": [],
+        "value": {
+          "schemaVersion": 1,
+          "id": "table-text",
+          "image": "/artifacts/testing/oracle-dispute-chart.svg",
+          "prompt": "Read the chart. Return only the exact all-caps sentence at the bottom. Do not add explanation.",
+          "expected": "NO SINGLE ORACLE OWNS THE RESULT",
+          "scorer": "normalized-exact",
+          "trials": 3,
+          "maxNewTokens": 96
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-vision",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 1,
+    "aggregation": "specialized",
+    "driver": "vision",
+    "rules": [],
+    "evidence": "Established deterministic vision scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

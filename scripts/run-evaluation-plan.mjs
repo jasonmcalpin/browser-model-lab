@@ -80,7 +80,7 @@ async function main() {
   const sourceRevision = git.stdout.trim();
   const inventory = loadModelCardInventory(repo, plan.cardsDir);
   const expanded = expandEvaluationPlan(plan, inventory.candidateIds);
-  const definition = plan.suites.includes("reasoning") ? reasoningDefinition : JSON.parse(readFileSync(path.join(repo, "src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
+  const definition = plan.suites.includes("reasoning") ? reasoningDefinition : JSON.parse(readFileSync(path.join(repo, "generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
   const runtimeProfile = plan.execution.runtimeConfig
     ? JSON.parse(readFileSync(path.join(repo, plan.execution.runtimeConfig), "utf8")) : null;
   if (runtimeProfile) {
@@ -89,6 +89,15 @@ async function main() {
       throw new Error("Runtime profile endpoint must not contain credentials, queries or fragments.");
     if (!Number.isSafeInteger(runtimeProfile.context) || runtimeProfile.context < definition.requiredContextTokens)
       throw new Error(`Runtime context must be at least ${definition.requiredContextTokens} for ${definition.id}.`);
+  }
+  if(plan.suites.includes("tests")) {
+    const {executeTestPlan}=await import("./run-test-card-evaluation.mjs");
+    for(const job of expanded.jobs) {
+      const preview=await executeTestPlan({plan:options.plan,candidate:job.model,budget:job.parameters.maxNewTokens,preview:true});
+      job.blocked.push(...preview.knownIncompatibilities);
+      process.stdout.write(JSON.stringify({testSelection:preview},null,2)+"\n");
+    }
+    expanded.blocked=expanded.jobs.filter(j=>j.blocked.length).length;expanded.runnable=expanded.count-expanded.blocked;
   }
   if (plan.suites.includes("reasoning")) {
     for (const job of expanded.jobs) for (const problem of reasoningPreview(plan.reasoning, runtimeProfile, job.parameters.maxNewTokens).knownIncompatibilities) job.blocked.push(problem);
@@ -124,8 +133,8 @@ async function main() {
   mkdirSync(reportDir, { recursive: true });
   for (const [index, job] of expanded.jobs.entries()) {
     process.stdout.write(`\n[${index + 1}/${expanded.count}] ${job.id} ${job.model} ${job.runtime} ${job.suite}\n`);
-    const command = planArguments(job, plan, machine, visionCases, sourceRevision);
-    const script = job.runtime === "node" ? "scripts/run-node-ai-benchmark.mjs" : "scripts/run-browser-ai-benchmark.mjs";
+    const command = job.suite==="tests"?["--plan",options.plan,"--candidate",job.model,"--budget",String(job.parameters.maxNewTokens??256)]:planArguments(job, plan, machine, visionCases, sourceRevision);
+    const script = job.suite==="tests"?"scripts/run-test-card-evaluation.mjs":job.runtime === "node" ? "scripts/run-node-ai-benchmark.mjs" : "scripts/run-browser-ai-benchmark.mjs";
     const begun = Date.now();
     let exitCode = 1;
     let error;
@@ -143,7 +152,7 @@ async function main() {
   const catalogArgs = ["scripts/export-model-capability-catalog.mjs", "--source-revision", sourceRevision,
     "--cards-dir", plan.execution.runtimeConfig ? "testing" : plan.cardsDir, "--runs-dir", plan.output.directory ?? "docs/benchmarks/runs"];
   if (plan.execution.runtimeConfig) catalogArgs.push("--additional-cards-dir", plan.cardsDir);
-  const catalogExit = await runProcess("node", catalogArgs);
+  const catalogExit = plan.output.publishCatalog ? await runProcess("node", catalogArgs) : 0;
   if (catalogExit !== 0 || results.some(result => result.exitCode !== 0)) process.exitCode = 1;
   process.stdout.write(`Plan complete: ${results.filter(x => x.exitCode === 0).length}/${results.length} successful jobs.\n`);
 }

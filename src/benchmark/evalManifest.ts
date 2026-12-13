@@ -1,5 +1,6 @@
+import testInventory from "../../generated/test-inventory.json";
 import executionPolicy from "./executionPolicy";
-import caseFixture from "./fixtures/cases.json";
+import caseFixture from "../../generated/test-definitions/src/benchmark/fixtures/cases.json";
 import evaluationPolicy, { evaluationDefinition } from "./evaluationPolicy";
 import packageMetadata from "../../package.json";
 import type { BenchmarkReasoningBudget, EvalCaseDescriptor, EvalManifest } from "./types";
@@ -18,6 +19,7 @@ export function buildEvalManifest(input: {
   readonly reasoningBudgets: readonly BenchmarkReasoningBudget[];
 }): EvalManifest {
   return {
+    testCards: testInventory.filter(({card,canonical})=>canonical&&card.input.family!=="reasoning" && (input.selectedTests.includes("all") || input.selectedTests.includes(card.input.family) || input.selectedTests.includes("advanced")&&card.input.family==="diagnostic")).map(entry=>({id:entry.card.id,revision:entry.card.revision,digest:entry.digest,definition:entry.card})),
     manifestVersion: 1, purpose: input.purpose ?? "qualification",
     selectedCases: input.selectedCases ?? (input.selectedTests.some(test => test === "advanced" || test === "all") ? Object.keys(evaluationPolicy.caseMaxima) : []),
     executionPolicy, measurementRevision: "separate-preflight-events-provider-v1",

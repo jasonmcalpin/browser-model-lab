@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-6-4",
+  "revision": 1,
+  "title": "AR-6-4",
+  "description": "adaptive reasoning at level 4.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "adaptive"
+  ],
+  "difficulty": 4,
+  "difficultyRationale": "Generator parameters: {\"changes\": 4, \"depth\": 4, \"distractorRecords\": 0, \"hypotheses\": 3, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 8}",
+  "tags": [
+    "reasoning",
+    "adaptive"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "23"
+        ],
+        "value": {
+          "id": "AR-6-4",
+          "revision": 1,
+          "category": "adaptive",
+          "difficulty": 4,
+          "validator": "adaptive-schedule",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 8,
+            "depth": 4,
+            "changes": 4,
+            "hypotheses": 3,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "stateInvariant",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "23"
+        ],
+        "value": {
+          "id": "AR-6-4.r1.reference.2542014060",
+          "caseId": "AR-6-4",
+          "caseRevision": 1,
+          "category": "adaptive",
+          "difficulty": 4,
+          "validator": "adaptive-schedule",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "stateInvariant",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542014060,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 8,
+            "depth": 4,
+            "changes": 4,
+            "hypotheses": 3,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "initialAssignments": [
+              {
+                "task": "T959-1",
+                "start": 0,
+                "resource": "R959-1"
+              }
+            ],
+            "stages": [
+              {
+                "tasks": [
+                  {
+                    "id": "T959-1",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-2",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-3",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-1"
+                    ]
+                  },
+                  {
+                    "id": "T959-4",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-5",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-6",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-7",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-8",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-4"
+                    ]
+                  }
+                ],
+                "resources": [
+                  "R959-1",
+                  "R959-2"
+                ],
+                "capacity": 2,
+                "horizon": 14,
+                "locked": [
+                  "T959-1"
+                ]
+              },
+              {
+                "tasks": [
+                  {
+                    "id": "T959-1",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-2",
+                    "duration": 2,
+                    "release": 3,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-2"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-3",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-1"
+                    ]
+                  },
+                  {
+                    "id": "T959-4",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-5",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-6",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-7",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-8",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-4"
+                    ]
+                  }
+                ],
+                "resources": [
+                  "R959-1",
+                  "R959-2"
+                ],
+                "capacity": 2,
+                "horizon": 14,
+                "locked": [
+                  "T959-1"
+                ]
+              },
+              {
+                "tasks": [
+                  {
+                    "id": "T959-1",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-2",
+                    "duration": 2,
+                    "release": 3,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-2"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-3",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-1",
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-4",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-5",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-6",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-7",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-8",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-4"
+                    ]
+                  }
+                ],
+                "resources": [
+                  "R959-1",
+                  "R959-2"
+                ],
+                "capacity": 2,
+                "horizon": 14,
+                "locked": [
+                  "T959-1"
+                ]
+              },
+              {
+                "tasks": [
+                  {
+                    "id": "T959-1",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-2",
+                    "duration": 2,
+                    "release": 3,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-2"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-3",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-1",
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-4",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-5",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-6",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-7",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-8",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1",
+                      "R959-2"
+                    ],
+                    "after": [
+                      "T959-4"
+                    ]
+                  }
+                ],
+                "resources": [
+                  "R959-1",
+                  "R959-2"
+                ],
+                "capacity": 2,
+                "horizon": 14,
+                "locked": [
+                  "T959-1"
+                ]
+              },
+              {
+                "tasks": [
+                  {
+                    "id": "T959-1",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-2",
+                    "duration": 2,
+                    "release": 3,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": []
+                  },
+                  {
+                    "id": "T959-3",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-1",
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-4",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-5",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-2"
+                    ]
+                  },
+                  {
+                    "id": "T959-6",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-7",
+                    "duration": 1,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-3"
+                    ]
+                  },
+                  {
+                    "id": "T959-8",
+                    "duration": 2,
+                    "release": 0,
+                    "deadline": 14,
+                    "resources": [
+                      "R959-1"
+                    ],
+                    "after": [
+                      "T959-4"
+                    ]
+                  }
+                ],
+                "resources": [
+                  "R959-1"
+                ],
+                "capacity": 2,
+                "horizon": 14,
+                "locked": [
+                  "T959-1"
+                ]
+              }
+            ],
+            "transitions": [
+              {
+                "fromStage": 0,
+                "toStage": 1,
+                "kind": "changed-requirement",
+                "changedTasks": [
+                  "T959-2"
+                ],
+                "preservedAssignments": [
+                  "T959-1"
+                ]
+              },
+              {
+                "fromStage": 1,
+                "toStage": 2,
+                "kind": "failed-prerequisite",
+                "changedTasks": [
+                  "T959-3"
+                ],
+                "preservedAssignments": [
+                  "T959-1"
+                ]
+              },
+              {
+                "fromStage": 2,
+                "toStage": 3,
+                "kind": "new-duration-evidence",
+                "changedTasks": [
+                  "T959-4"
+                ],
+                "preservedAssignments": [
+                  "T959-1"
+                ]
+              },
+              {
+                "fromStage": 3,
+                "toStage": 4,
+                "kind": "resource-loss",
+                "changedTasks": [
+                  "T959-2",
+                  "T959-3",
+                  "T959-5",
+                  "T959-6",
+                  "T959-8"
+                ],
+                "preservedAssignments": [
+                  "T959-1"
+                ]
+              }
+            ]
+          },
+          "characteristics": {
+            "width": 8,
+            "changes": 4,
+            "dependencyDepth": 3,
+            "dependencyEdges": 6
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

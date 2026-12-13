@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "B2",
+  "revision": 2,
+  "title": "Stable-record structured extraction",
+  "description": "Stable-record structured extraction. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "structured-extraction"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "advanced",
+    "quality"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "advanced",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "31"
+        ],
+        "value": {
+          "id": "B2",
+          "tags": [
+            "advanced",
+            "quality"
+          ],
+          "scorerRevision": "browser-ai-scorers-v3",
+          "fixtureRevision": 2
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/advanced.json",
+        "path": [
+          "b2Task"
+        ],
+        "value": "Records: [{\"sourceId\":\"record-2\",\"status\":\"stale\",\"owner\":\"Vince\"},{\"sourceId\":\"record-7\",\"status\":\"stable\",\"owner\":\"Mara\"}]. Return exactly the supported record (status stable) as JSON with only sourceId, status, and owner."
+      },
+      {
+        "target": "src/benchmark/fixtures/evaluation-policy.json",
+        "path": [
+          "scoring",
+          "structuredExtraction"
+        ],
+        "value": {
+          "expected": {
+            "sourceId": "record-7",
+            "status": "stable",
+            "owner": "Mara"
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-advanced",
+    "revision": "browser-ai-scorers-v3",
+    "maximum": 10,
+    "aggregation": "specialized",
+    "driver": "advanced",
+    "rules": [],
+    "evidence": "Established deterministic advanced scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

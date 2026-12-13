@@ -36,7 +36,7 @@ function executionOverrides(s: CharacterLabSettings): NonNullable<CanonicalGener
   };
 }
 
-export function CharacterLab() {
+export function CharacterLab({onResidencyChange}:{onResidencyChange?:(resident:boolean)=>void} = {}) {
   const [selectedId, setSelectedId] = useState(defaultCandidate.id);
   const [customCard, setCustomCard] = useState("");
   const [candidate, setCandidate] = useState<BrowserModelCandidate | null>(null);
@@ -54,7 +54,8 @@ export function CharacterLab() {
   const client = useRef<BenchmarkWorkerClient | null>(null);
   const sequence = useRef(0);
 
-  useEffect(() => () => { client.current?.terminate(); client.current = null; }, []);
+  useEffect(()=>{onResidencyChange?.(busy||candidate!==null);},[busy,candidate,onResidencyChange]);
+  useEffect(() => () => { client.current?.terminate(); client.current = null; onResidencyChange?.(false); }, [onResidencyChange]);
   const emit = (phase: string, detail: string, durationMs?: number): TraceEvent => {
     const entry = { timestamp: now(), phase, detail,
       ...(durationMs === undefined ? {} : { durationMs }) };
@@ -279,6 +280,11 @@ export function CharacterLab() {
     </label>
     <div className="character-lab__actions">
       <button className="ui-primary" disabled={busy} onClick={() => void load()}>LOAD / RESTART MODEL</button>
+      <button className="ui-secondary" disabled={busy||!candidate} onClick={()=>void (async()=>{
+        setBusy(true);try{await client.current?.disposeModel();setStatus("Model unloaded.");}
+        catch(error){setStatus("Unload failed: "+String(error));}
+        finally{client.current?.terminate();client.current=null;setCandidate(null);setLoadMetrics(null);setBusy(false);}
+      })()}>UNLOAD MODEL</button>
       <button className="ui-secondary" disabled={busy} onClick={clearSession}>RESET SESSION</button>
       <button className="ui-secondary" disabled={busy} onClick={() => {
         setSession(prev => ({ ...prev, recent: [] })); emit("memory", "Recent context cleared by experimenter.");

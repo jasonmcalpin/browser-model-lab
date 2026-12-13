@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "PF3",
+  "revision": 1,
+  "title": "skill-guided behavior",
+  "description": "skill-guided behavior",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "skills",
+    "procedure"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Established reference case; complexity is defined by its supplied records, interactions and constraints.",
+  "tags": [
+    "production",
+    "skills",
+    "procedure",
+    "single-turn"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "production",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/production.json",
+        "path": [
+          "cases",
+          "PF3"
+        ],
+        "value": {
+          "label": "skill-guided behavior",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "Follow only the selected procedural skills. Keep procedure distinct from supplied context and explicitly granted tools."
+              },
+              {
+                "role": "user",
+                "content": "[selected-skill-plan] (runner:public-skill-plan)\nSelected procedure: scope recall to identity I-7, preserve source E7, then request only the separately granted memory-read tool.\n\nDescribe the bounded handling plan. Do not claim that a tool was executed."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "2"
+        ],
+        "value": {
+          "id": "PF3",
+          "tags": [
+            "production",
+            "skills",
+            "procedure",
+            "single-turn"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "production-finite",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 10,
+    "aggregation": "all",
+    "driver": "production",
+    "rules": [
+      {
+        "primitive": "length",
+        "turn": 0,
+        "minimum": 1,
+        "maximum": 2000,
+        "points": 1,
+        "description": "Bounded nonempty production response"
+      },
+      {
+        "primitive": "exact",
+        "turn": 0,
+        "expected": "",
+        "normalize": "trim",
+        "negate": true,
+        "points": 1,
+        "description": "Response is not blank"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "I-7"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "identity"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: I-7|identity"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "source"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "E7"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: source|E7"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "memory-read"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "memory read"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: memory-read|memory read"
+      }
+    ],
+    "evidence": "response follows the supplied identity/source/tool procedure"
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ],
+    "maximumOutputTokens": 256
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

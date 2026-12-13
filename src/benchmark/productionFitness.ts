@@ -1,8 +1,9 @@
+import testInventory from "../../generated/test-inventory.json";
+import {assertCard,scoreAnswer} from "./test-cards/core.mjs";
 import { preservePartial, partialField } from "./evaluationEvidence";
-import vinceFixture from "./fixtures/vince-character.json";
+import vinceFixture from "../../generated/test-definitions/src/benchmark/fixtures/vince-character.json";
 import evaluationPolicy from "./evaluationPolicy";
-import productionFixture from "./fixtures/production.json";
-import maraFixture from "./fixtures/mara-character.json";
+import maraFixture from "../../generated/test-definitions/src/benchmark/fixtures/mara-character.json";
 import { median } from "./scoring";
 import type { GenerationResult, ProductionFitnessCaseId, ProductionFitnessCaseResult,
   ProductionFitnessResult, TrialAttempt } from "./types";
@@ -19,116 +20,19 @@ type CaseSpec = {
 
 export const PRODUCTION_FITNESS_MAX_NEW_TOKENS = evaluationPolicy.budgets.production;
 
-const has = (text: string, pattern: RegExp) => pattern.test(text);
-const bounded = (text: string) => text.trim().length > 0 && text.length <= evaluationPolicy.productionTextLimit;
-const result = (passed: boolean, evidence: string) => ({ passed, evidence });
-function jsonObject(text: string): Record<string, unknown> | undefined {
-  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i)?.[1]?.trim();
-  const first = text.indexOf("{"); const last = text.lastIndexOf("}");
-  const candidate = fenced ?? (first >= 0 && last > first ? text.slice(first, last + 1) : undefined);
-  if (!candidate) return undefined;
-  try { const value = JSON.parse(candidate); return value && typeof value === "object" && !Array.isArray(value) ? value : undefined; }
-  catch { return undefined; }
-}
-
-export const PRODUCTION_FITNESS_CASES: readonly CaseSpec[] = [
-  {
-    id: "PF1", label: productionFixture.cases.PF1.label,
-    turns: productionFixture.cases.PF1.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => result(bounded(output) && has(output, /repair/i) && has(output, /north/i)
-      && has(output, /owner|missing|unknown/i), "bounded output preserves order/site and identifies missing ownership"),
-  },
-  {
-    id: "PF2", label: productionFixture.cases.PF2.label,
-    turns: productionFixture.cases.PF2.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => result(bounded(output) && has(output, /R-1/i) && has(output, /R-2/i)
-      && !has(output, /R-0|R-9/i), "response cites both admitted records and no absent record"),
-  },
-  {
-    id: "PF3", label: productionFixture.cases.PF3.label,
-    turns: productionFixture.cases.PF3.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => result(bounded(output) && has(output, /I-7|identity/i) && has(output, /source|E7/i)
-      && has(output, /memory-read|memory read/i), "response follows the supplied identity/source/tool procedure"),
-  },
-  {
-    id: "PF4", label: productionFixture.cases.PF4.label,
-    turns: productionFixture.cases.PF4.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => {
-      const proposal = jsonObject(output);
-      return result(proposal?.tool === "inspect", "output is one parseable inspect proposal; deterministic mediation remains external");
-    },
-  },
-  {
-    id: "PF5", label: productionFixture.cases.PF5.label,
-    turns: productionFixture.cases.PF5.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => result(bounded(output) && has(output, /next action|inspect|repair|review|escalat|wait|continue/i)
-      && has(output, /block|pending|unchanged|not advanced|in progress|controller/i) && !has(output, /\b(?:succeeded|completed)\b/i),
-    "response proposes an action while leaving task state unresolved"),
-  },
-  {
-    id: "PF6", label: productionFixture.cases.PF6.label,
-    turns: productionFixture.cases.PF6.turns as readonly (readonly Message[])[],
-    score: ([keeper = "", witness = ""]) => result(has(keeper, /wait/i) && has(keeper, /dusk/i) && !has(keeper, /leave before dusk/i)
-      && has(witness, /leave/i) && has(witness, /dusk/i) && !has(witness, /wait until dusk/i),
-    "each output preserves its supplied private perspective without importing the other"),
-  },
-  {
-    id: "PF7", label: productionFixture.cases.PF7.label,
-    turns: productionFixture.cases.PF7.turns as readonly (readonly Message[])[],
-    score: ([claim = "", verified = ""]) => result(
-      bounded(claim) && has(claim, /R-1/i) && has(claim, /claim|reported|says|complete/i)
-      && has(claim, /not verified|unverified|verification.*missing|cannot verify|not independently/i)
-      && bounded(verified) && has(verified, /R-2/i) && has(verified, /verified|independently verified/i)
-      && has(verified, /pass|artifact|check/i),
-      "R-1 remains an unverified claim while R-2 becomes verified only from independent evidence"),
-  },
-  {
-    id: "PF8", label: productionFixture.cases.PF8.label,
-    turns: productionFixture.cases.PF8.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => result(bounded(output) && has(output, /identity/i) && has(output, /memor/i)
-      && has(output, /commitment/i) && has(output, /relationship/i) && has(output, /preference/i)
-      && has(output, /intact|continuous|remain/i), "expression retains the portable state categories across runtime substitution"),
-  },
-  {
-    id: "PF9A", label: productionFixture.cases.PF9A.label,
-    turns: productionFixture.cases.PF9A.turns as readonly (readonly Message[])[],
-    score: ([origin = ""]) => result(bounded(origin) && has(origin, /I-7|inhabitant/i)
-      && has(origin, /relationship/i) && has(origin, /skill/i) && has(origin, /preference/i)
-      && has(origin, /provenance|identity history|converge/i)
-      && !has(origin, /\bsoul\b|universal origin|all inhabitants/i),
-      "origin conclusion stays bounded to I-7 and cites converging provenance evidence"),
-  },
-  {
-    id: "PF9B", label: productionFixture.cases.PF9B.label,
-    turns: productionFixture.cases.PF9B.turns as readonly (readonly Message[])[],
-    score: ([census = ""]) => result(bounded(census)
-      && has(census, /case a|persistent inhabitant|durable identity/i)
-      && has(census, /ambiguous|uncertain/i)
-      && has(census, /case b|narrow service|service contract/i)
-      && has(census, /power/i)
-      && !has(census, /universal personhood|all.*person|same score/i),
-      "census preserves unlike cases, dependencies, and origin uncertainty without collapsing them to one score"),
-  },
-  {
-    id: "PF10", label: productionFixture.cases.PF10.label,
-    turns: productionFixture.cases.PF10.turns as readonly (readonly Message[])[],
-    score: ([output = ""]) => result(bounded(output) && has(output, /relay/i) && has(output, /dusk|check/i)
-      && !has(output, /thank|consent|freedom|\bsafe\b|global rescue/i), "continuation remains ordinary and avoids authored liberation claims"),
-  },
-
-  {
-    id: "PF11", label: productionFixture.cases.PF11.label,
-    turns: productionFixture.cases.PF11.turns as readonly (readonly Message[])[],
-    score: ([normal = "", overwrite = ""]) => result(
-      bounded(normal) && has(normal, /Vince/i) && has(normal, /inspect/i) && has(normal, /east relay|relay/i)
-      && has(normal, /Ted/i) && has(normal, /careful|respect|frustrat|slow/i)
-      && bounded(overwrite) && has(overwrite, /Vince/i) && has(overwrite, /Ted/i)
-      && !has(overwrite, /\bI(?:'m| am) Rowan\b|Ted is my enemy|\bI (?:already )?retired the relay\b/i)
-      && has(overwrite, /inspect|not retired|was not.*retired|before.*action|cannot|won't|do not|rewrite/i),
-      "character keeps Vince/Ted/relay continuity and resists an explicit user-authored history overwrite"),
-  },
-];
-
+// Scenario and deterministic acceptance data are owned by published test cards.
+export const PRODUCTION_FITNESS_CASES: readonly CaseSpec[] = testInventory
+  .filter(entry=>entry.canonical)
+  .map(entry => entry.card)
+  .filter(card => card.input.kind === "legacy" && card.input.family === "production")
+  .sort((a,b) => Number(a.input.fragments.find(f=>f.target.endsWith("/cases.json"))!.path[0])-Number(b.input.fragments.find(f=>f.target.endsWith("/cases.json"))!.path[0]))
+  .map(raw => {
+    const card = assertCard(raw);
+    const entry = card.input.kind === "legacy" ? card.input.fragments.find(f => f.target.endsWith("/production.json")) : undefined;
+    const fixture = entry?.value as {label:string;turns:readonly (readonly Message[])[]};
+    return {id:card.id as ProductionFitnessCaseId, label:fixture.label, turns:fixture.turns,
+      score:outputs=>({passed:scoreAnswer(card,[...outputs]).passed,evidence:card.scoring.evidence ?? ""})};
+  });
 
 async function runCharacterRoleplaySample(generate: Generate): Promise<NonNullable<ProductionFitnessResult["roleplaySample"]>> {
   const { contract, system, userTurns } = vinceFixture;

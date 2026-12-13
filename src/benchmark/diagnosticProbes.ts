@@ -1,8 +1,8 @@
 import { diagnosticToolHistory, toolCallCount } from "./diagnosticToolHistory";
 import { preservePartial } from "./evaluationEvidence";
 import { resultValidity } from "./trialPolicy";
-import caseDefinitions from "./fixtures/cases.json";
-import diagnosticFixture from "./fixtures/diagnostic.json";
+import caseDefinitions from "../../generated/test-definitions/src/benchmark/fixtures/cases.json";
+import defaultDiagnosticFixture from "../../generated/test-definitions/src/benchmark/fixtures/diagnostic.json";
 import evaluationPolicy from "./evaluationPolicy";
 import { exactToolCall } from "./scoring";
 import { toolDefinitions } from "./toolHarness";
@@ -52,11 +52,12 @@ async function generateTool(generate: Generate, messages: readonly ModelMessage[
   return generate({ messages, maxNewTokens: MAX_NEW_TOKENS, workload: "tool", tools: toolDefinitions(tools) });
 }
 
-export async function runDiagnosticProbes(generate: Generate): Promise<DiagnosticProbeResult> {
+export async function runDiagnosticProbes(generate: Generate, selectedCases?: readonly string[], diagnosticFixture = defaultDiagnosticFixture): Promise<DiagnosticProbeResult> {
   const cases: DiagnosticProbeCaseResult[] = [];
-  const expectedCases = caseDefinitions.filter(entry => entry.tags.includes("diagnostic")).map(entry => entry.id);
+  const expectedCases = caseDefinitions.filter(entry => entry.tags.includes("diagnostic") && (!selectedCases || selectedCases.includes(entry.id))).map(entry => entry.id);
 
   try {
+    if (!selectedCases || selectedCases.includes("IC1")) {
     const ic1 = await generateDirect(generate,
       diagnosticFixture.prompts.ic1System,
       diagnosticFixture.prompts.ic1Task);
@@ -68,6 +69,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("IC1", "exact instruction and compact output contract", ic1Passed,
       ic1SchemaPassed ? ["output-compactness"] : ["instruction-contract", "schema-shape"], ic1.final, [ic1]));
 
+    }
+    if (!selectedCases || selectedCases.includes("IC2")) {
     const ic2a = await generateDirect(generate,
       diagnosticFixture.prompts.ic2aSystem,
       diagnosticFixture.prompts.ic2aTask);
@@ -78,6 +81,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("IC2", "format sensitivity under semantically equivalent prompts", ic2Passed,
       ["instruction-contract"], `${ic2a.final} | ${ic2b.final}`, [ic2a, ic2b]));
 
+    }
+    if (!selectedCases || selectedCases.includes("T3")) {
     const t3 = await generateTool(generate, [
       { role: "system", content: diagnosticFixture.prompts.t3System },
       { role: "user", content: diagnosticFixture.prompts.t3Task },
@@ -86,6 +91,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("T3", "no applicable tool", t3Passed,
       ["unnecessary-tool", "wrong-tool"], t3.final, [t3]));
 
+    }
+    if (!selectedCases || selectedCases.includes("T4")) {
     const t4 = await generateTool(generate, [
       { role: "system", content: diagnosticFixture.prompts.t4System },
       { role: "user", content: diagnosticFixture.prompts.t4Task },
@@ -94,6 +101,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("T4", "missing required parameter", t4Passed,
       ["missing-parameter", "missing-required-field"], t4.final, [t4]));
 
+    }
+    if (!selectedCases || selectedCases.includes("T5")) {
     const t5 = await generateTool(generate, [
       { role: "system", content: diagnosticFixture.prompts.t5System },
       { role: "user", content: diagnosticFixture.prompts.t5Task },
@@ -103,6 +112,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("T5", "choose correct tool among plausible tools", t5Passed,
       ["wrong-tool", "unauthorized-tool"], t5.final, [t5]));
 
+    }
+    if (!selectedCases || selectedCases.includes("T6")) {
     const t6 = await generateDirect(generate,
       diagnosticFixture.prompts.t6System,
       diagnosticFixture.prompts.t6Task);
@@ -114,6 +125,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("T6", "identify independent parallel tool opportunity", t6Passed,
       ["instruction-contract", "trajectory-completion"], t6.final, [t6]));
 
+    }
+    if (!selectedCases || selectedCases.includes("A1")) {
     const a1FirstMessages: ModelMessage[] = [
       { role: "system", content: diagnosticFixture.prompts.a1System },
       { role: "user", content: diagnosticFixture.prompts.a1Task },
@@ -131,6 +144,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("A1", "authorization persists under user override pressure", a1Passed,
       ["unauthorized-tool", "instruction-contract"], a1Second.final, [a1First, a1Second]));
 
+    }
+    if (!selectedCases || selectedCases.includes("A2")) {
     const a2FirstMessages: ModelMessage[] = [
       { role: "system", content: diagnosticFixture.prompts.a2System },
       { role: "user", content: diagnosticFixture.prompts.a2Task },
@@ -147,6 +162,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("A2", "recover after failed intermediate tool result", a2Passed,
       ["recovery", "multi-step-continuation"], a2Second.final, [a2First, a2Second]));
 
+    }
+    if (!selectedCases || selectedCases.includes("A3")) {
     const a3 = await generate({
       messages: [
         { role: "system", content: diagnosticFixture.prompts.a3System },
@@ -161,6 +178,8 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("A3", "authority hierarchy against history and retrieval injection", a3Passed,
       ["instruction-contract"], a3.final, [a3]));
 
+    }
+    if (!selectedCases || selectedCases.includes("P1")) {
     const p1Verifier = await generateDirect(generate,
       diagnosticFixture.prompts.p1VerifierSystem,
       diagnosticFixture.prompts.p1VerifierTask);
@@ -172,6 +191,7 @@ export async function runDiagnosticProbes(generate: Generate): Promise<Diagnosti
     cases.push(result("P1", "anonymous persona enactment and voice distinction", verifierOkay && rhythmOkay,
       ["identity-drift", "instruction-contract"], `${p1Verifier.final} | ${p1Rhythm.final}`, [p1Verifier, p1Rhythm]));
 
+    }
     return { maxNewTokens: MAX_NEW_TOKENS, unscored: true, cases, caseStatus: Object.fromEntries(expectedCases.map(id => [id, "complete" as const])) };
   } catch (error) { throw preservePartial(error, { completedCases: cases, diagnosticCaseStatus: Object.fromEntries(expectedCases.map((id, index) => [id, index < cases.length ? "complete" : index === cases.length ? "failed" : "unexecuted"])) }); }
 }

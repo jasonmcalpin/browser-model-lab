@@ -1,7 +1,7 @@
 import {validateReasoningSelection} from "./reasoning-plan-lib.mjs";
 import path from "node:path";
 import { readFileSync } from "node:fs";
-const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
 const registry = JSON.parse(readFileSync(new URL("../gauntlets/index.json", import.meta.url), "utf8"));
 const TESTS = new Set([...registry.suites.filter(suite => suite.cli).map(suite => suite.id), "all"]);

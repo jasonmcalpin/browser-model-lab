@@ -8,7 +8,7 @@ export const reasoningDefinition = JSON.parse(
 );
 export const reasoningCases = JSON.parse(
   readFileSync(
-    new URL("../gauntlets/advanced-reasoning/cases.json", import.meta.url),
+    new URL("../generated/test-definitions/gauntlets/advanced-reasoning/cases.json", import.meta.url),
     "utf8",
   ),
 );

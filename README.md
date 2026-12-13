@@ -1,5 +1,7 @@
 # Browser Model Lab
 
+Model evaluation: [test inventory](docs/TESTING.md) · [test authoring](docs/TEST-AUTHORING.md) · browser **Test Builder**.
+
 **Execution runner:** Browser Model Lab uses [ArcanAI](https://github.com/jasonmcalpin/ArcanAI) by default for text and multimodal model execution in the browser, and for supported headless Node model execution. ArcanAI owns the underlying model loaders and preprocessing. See [integration and migration boundaries](docs/ARCANAI-INTEGRATION.md).
 
 Browser Model Lab (BML) is a browser-local model qualification harness for testing small language models under real runtime constraints and determining what each model can reliably be trusted to do.

@@ -1,6 +1,6 @@
 import { validateOutputBudget } from "../executionPolicy";
 import characterFixture from "../fixtures/character-lab.json";
-import mara from "../fixtures/mara-character.json";
+import mara from "../../../generated/test-definitions/src/benchmark/fixtures/mara-character.json";
 import type { ModelMessage } from "../types";
 
 export interface CharacterTurn {
