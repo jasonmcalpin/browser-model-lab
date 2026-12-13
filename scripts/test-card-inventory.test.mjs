@@ -322,3 +322,24 @@ test("production finite rules replay historical observations and match the froze
       }
   }
 });
+test("collection catalog projection recovers flattened protocol data from the immutable model snapshot", async () => {
+  const { buildModelRuntimeCatalog } = await import(
+    "./export-model-capability-catalog.mjs"
+  );
+  const file =
+    "docs/benchmarks/runs/test-collection-2026-12-13T06-05-21-865Z-607019.json";
+  const catalog = buildModelRuntimeCatalog({
+    cards: [read("experiments/extended-mini/qwen3-4b/model.json")],
+    artifacts: [{ ref: file, artifact: read(file) }],
+  });
+  assert.equal(catalog.profiles.length, 1);
+  assert.equal(catalog.profiles[0].evidence[0].matchesCurrentProtocol, true);
+  assert.deepEqual(
+    catalog.profiles[0].currentQualification.staleConfigurationEvidence,
+    [],
+  );
+  assert.equal(
+    catalog.profiles[0].evidence[0].testCollection.observations[0].passed,
+    true,
+  );
+});

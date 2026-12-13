@@ -60,6 +60,11 @@
       "artifact": "docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T142103Z_88c1.json",
       "classification": "ADAPTER_FAILURE",
       "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-05-37-005Z.json",
+      "classification": "HARNESS_FAILURE",
+      "reason": "Prepublication schema-19 collection metadata confused external runtime selection with execution host and labeled this verified browser run node/test-collection. Inference and scoring evidence are preserved; only this incorrect host observation is excluded from catalog grouping. The corrected browser-only repetition records environment.host, the actual user agent and complete protocol metadata. See docs/benchmarks/verification/test-card-authoring/integration-corrections.md."
     }
   ]
 }

@@ -306,3 +306,32 @@ it("retains observations and withdraws local qualification when cleanup fails", 
   });
   expect(client.terminate).toHaveBeenCalledOnce();
 });
+it("distinguishes the executor host from external inference selection and retains protocol identity", async () => {
+  const { options } = setup();
+  const artifact = await runTestCollection(options);
+  expect(artifact.environment.host).toBe("node");
+  expect(artifact.environment.userAgent).toMatch(/^node\//);
+  expect(artifact.candidates[0]!.structuredOutput).toBe(
+    options.candidates[0]!.structuredOutput,
+  );
+});
+it("previews intrinsic long-context input targets plus reserved output before initializing a model", async () => {
+  const card = assertCard(inventory.find((r) => r.card.id === "AR-8-1")!.card),
+    { options } = setup([card]);
+  const profile = (
+    await import(
+      "../../../experiments/test-card-authoring/runtime-qwen3-4b.json"
+    )
+  ).default;
+  const effective = await previewTestRun({
+    ...options,
+    runtime: "external",
+    externalRuntime: profile as import("../types").ExternalRuntimeConfig,
+    selection: { ...options.selection, inputTokens: 4096 },
+  });
+  expect(
+    effective.knownIncompatibilities.some((message) =>
+      message.includes("input target plus output allocation"),
+    ),
+  ).toBe(true);
+});

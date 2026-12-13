@@ -564,6 +564,7 @@ export function TestBuilder({
                   }
                 />
                 <button
+                  className="ui-secondary"
                   type="button"
                   onClick={() => {
                     setText(pretty(c));
@@ -599,6 +600,7 @@ export function TestBuilder({
             />
           </label>
           <button
+            className="ui-secondary"
             onClick={() => download(collection, "test-collection.json")}
             disabled={!collection.length}
           >
@@ -608,6 +610,7 @@ export function TestBuilder({
         <div>
           <div className="test-builder-actions">
             <button
+              className="ui-secondary"
               onClick={() => {
                 setText(pretty({ ...template, id: "my-test" }));
                 setManual(undefined);
@@ -615,7 +618,11 @@ export function TestBuilder({
             >
               New test
             </button>
-            <button onClick={duplicate} disabled={!current}>
+            <button
+              className="ui-secondary"
+              onClick={duplicate}
+              disabled={!current}
+            >
               Duplicate test
             </button>
             <button disabled={!current} onClick={() => void action(addDraft)}>
@@ -759,6 +766,7 @@ export function TestBuilder({
               />
             </label>
             <button
+              className="ui-secondary"
               disabled={!current}
               onClick={() =>
                 void action(() => {
@@ -847,6 +855,7 @@ export function TestBuilder({
             </button>
           </fieldset>
           <button
+            className="ui-secondary"
             disabled={!busy}
             onClick={() => {
               abort.current?.abort();
@@ -856,6 +865,7 @@ export function TestBuilder({
             Cancel diagnostic
           </button>
           <button
+            className="ui-secondary"
             disabled={!evidence}
             onClick={() => download(evidence, "test-builder-evidence.json")}
           >
@@ -893,7 +903,9 @@ export function TestBuilder({
             onChange={(e) => setThreshold(Number(e.target.value))}
           />
         </label>
-        <button onClick={() => void action(compose)}>Compose gauntlet</button>
+        <button className="ui-secondary" onClick={() => void action(compose)}>
+          Compose gauntlet
+        </button>
         <label>
           Gauntlet JSON
           <textarea
@@ -904,6 +916,7 @@ export function TestBuilder({
           />
         </label>
         <button
+          className="ui-secondary"
           onClick={() =>
             void action(async () => {
               const g: unknown = JSON.parse(gauntletText);
@@ -917,6 +930,7 @@ export function TestBuilder({
           Validate gauntlet
         </button>
         <button
+          className="ui-secondary"
           onClick={() =>
             void action(async () => {
               const g: unknown = JSON.parse(gauntletText);
@@ -927,7 +941,10 @@ export function TestBuilder({
         >
           Export gauntlet
         </button>
-        <button onClick={() => void action(exportPlan)}>
+        <button
+          className="ui-secondary"
+          onClick={() => void action(exportPlan)}
+        >
           Export evaluation plan
         </button>
         <p role="status">{gauntletResult}</p>

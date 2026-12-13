@@ -1,10 +1,41 @@
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import {
+  readFileSync,
+  writeFileSync,
+  readdirSync,
+  existsSync,
+  lstatSync,
+  realpathSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { readTestCards, repositoryRoot } from "./test-card-inventory.mjs";
 import { key, resolveGauntlet } from "../src/benchmark/test-cards/core.mjs";
+const option = (name) => {
+  const i = process.argv.indexOf(name);
+  if (i < 0) return undefined;
+  const value = process.argv[i + 1];
+  if (!value || value.startsWith("--"))
+    throw new Error(name + " requires a value");
+  return value;
+};
+const folder = option("--folder"),
+  output = option("--output");
+if (folder && !output)
+  throw new Error(
+    "Custom folder documentation requires --output docs/NAME.generated.md; canonical documentation remains separately reproducible",
+  );
+if (output && !/^docs\/[A-Za-z0-9._-]+\.md$/.test(output))
+  throw new Error(
+    "Documentation output must be a Markdown filename directly inside docs/",
+  );
 const cards = [
   ...readTestCards(),
   ...readTestCards({ path: "test-cards/collections/authoring-examples" }),
+  ...(folder &&
+  !["test-cards/builtin", "test-cards/collections/authoring-examples"].includes(
+    folder,
+  )
+    ? readTestCards({ path: folder })
+    : []),
 ];
 const gauntlets = readdirSync(resolve(repositoryRoot, "gauntlets/collections"))
   .sort()
@@ -139,7 +170,17 @@ for (const { card: c, source } of cards) {
     );
 }
 const content = lines.join("\n") + "\n",
-  target = resolve(repositoryRoot, "docs/TEST-INVENTORY.generated.md");
+  target = resolve(
+    repositoryRoot,
+    output ?? "docs/TEST-INVENTORY.generated.md",
+  );
+if (
+  !realpathSync(resolve(repositoryRoot, "docs")).startsWith(
+    realpathSync(repositoryRoot) + "/",
+  ) ||
+  (existsSync(target) && lstatSync(target).isSymbolicLink())
+)
+  throw new Error("Unsafe documentation output path");
 if (process.argv.includes("--check")) {
   if (readFileSync(target, "utf8") !== content)
     throw new Error("Stale testing inventory: run pnpm tests:generate");

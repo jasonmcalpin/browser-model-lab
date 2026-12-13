@@ -371,8 +371,21 @@ export async function previewTestRun(
     )
       issues.push(`${key(card)} vision requires browser image execution`);
     if (card.input.kind === "legacy" && card.input.family === "reasoning")
-      for (const v of options.selection.variants ?? ["reference"])
-        reasoningFixture(card, v);
+      for (const v of options.selection.variants ?? ["reference"]) {
+        const fixture = reasoningFixture(card, v),
+          target = fixture.problem.records
+            ? (options.selection.inputTokens ??
+              fixture.parameters.targetInputTokens)
+            : null;
+        if (
+          target &&
+          options.externalRuntime &&
+          target + options.budget > options.externalRuntime.context
+        )
+          issues.push(
+            `${key(card)} prepared-input target plus output allocation exceeds deployment context`,
+          );
+      }
   }
   return {
     purpose: options.purpose,
@@ -404,14 +417,16 @@ async function runLegacy(
 ): Promise<unknown> {
   if (card.input.kind !== "legacy") throw new Error("Invalid specialized test");
   const family = card.input.family;
-  if (family === "reasoning")
+  if (family === "reasoning") {
+    const fixture = reasoningFixture(card, variant);
     return runReasoningFixture(
       client,
-      reasoningFixture(card, variant),
+      fixture,
       budget,
       trialCountFor(candidate, "direct"),
-      inputTokens,
+      inputTokens ?? fixture.parameters.targetInputTokens ?? undefined,
     );
+  }
   if (family === "production") {
     const fixture = fragment(card, "/production.json") as {
         turns: ModelMessage[][];
@@ -601,15 +616,20 @@ export async function runTestCollection(options: TestRunOptions) {
     );
   const selected = await selectTests(options.selection),
     started = performance.now();
+  const host =
+    typeof process !== "undefined" && Boolean(process.versions?.node)
+      ? "node"
+      : "browser";
   const artifact = {
     schemaVersion: 19,
     suite: "bml-test-collection-v1",
     generatedAt: new Date().toISOString(),
     environment: {
+      host,
       userAgent:
-        options.runtime === "browser"
+        host === "browser"
           ? navigator.userAgent
-          : `node/test-collection`,
+          : `node/${process.version} ${process.platform}/${process.arch}`,
       executor: "arcanai",
       webgpu: !options.externalRuntime,
       ...(options.externalRuntime
@@ -670,6 +690,7 @@ export async function runTestCollection(options: TestRunOptions) {
       dtype: candidate.dtype,
       family: candidate.family,
       pipelineTask: candidate.pipelineTask,
+      structuredOutput: candidate.structuredOutput,
       adapter: adapterReport(candidate),
       candidate: structuredClone(candidate),
       observations,

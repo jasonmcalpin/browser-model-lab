@@ -105,6 +105,7 @@ export function ConversationEditor({
               </div>
             ))}
             <button
+              className="ui-secondary"
               onClick={() =>
                 onChange({
                   ...card,
@@ -122,6 +123,7 @@ export function ConversationEditor({
           </fieldset>
         ))}
         <button
+          className="ui-secondary"
           onClick={() =>
             onChange({
               ...card,
@@ -175,6 +177,7 @@ export function ConversationEditor({
           </fieldset>
         ))}
         <button
+          className="ui-secondary"
           onClick={() =>
             onChange({
               ...card,
@@ -367,6 +370,7 @@ export function ConversationEditor({
               />
             </label>
             <button
+              className="ui-secondary"
               onClick={() =>
                 onChange({
                   ...card,
@@ -382,6 +386,7 @@ export function ConversationEditor({
           </fieldset>
         ))}
         <button
+          className="ui-secondary"
           onClick={() =>
             onChange({
               ...card,

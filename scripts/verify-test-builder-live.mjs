@@ -200,37 +200,39 @@ try {
     !preview.knownIncompatibilities.length,
     "Exported plan resolves references and previews without loading a model",
   );
-  const authored = await executeTestPlan({
-    plan: relative(root, effectivePlan),
-  });
-  check(
-    authored.candidates[0].testCollection.observations[0].passed === true,
-    "Browser-created card executes successfully through existing Node runtime and collection engine",
-  );
-  proof.artifacts.push({
-    kind: "node-builder-card",
-    generatedAt: authored.generatedAt,
-    plan: authored.plan,
-  });
-  const examples = await executeTestPlan({
-    plan: "plans/authored-tests-example.json",
-  });
-  check(
-    examples.candidates[0].testCollection.observations.length === 7,
-    "Reference authoring collection executes built-in reuse plus six authored examples",
-  );
-  proof.artifacts.push({
-    kind: "authoring-examples",
-    generatedAt: examples.generatedAt,
-    completionStatus: examples.candidates[0].completionStatus,
-    observations: examples.candidates[0].testCollection.observations.map(
-      (o) => ({
-        testId: o.testId,
-        completionStatus: o.completionStatus,
-        passed: o.passed ?? null,
-      }),
-    ),
-  });
+  if (!process.argv.includes("--browser-only")) {
+    const authored = await executeTestPlan({
+      plan: relative(root, effectivePlan),
+    });
+    check(
+      authored.candidates[0].testCollection.observations[0].passed === true,
+      "Browser-created card executes successfully through existing Node runtime and collection engine",
+    );
+    proof.artifacts.push({
+      kind: "node-builder-card",
+      generatedAt: authored.generatedAt,
+      plan: authored.plan,
+    });
+    const examples = await executeTestPlan({
+      plan: "plans/authored-tests-example.json",
+    });
+    check(
+      examples.candidates[0].testCollection.observations.length === 7,
+      "Reference authoring collection executes built-in reuse plus six authored examples",
+    );
+    proof.artifacts.push({
+      kind: "authoring-examples",
+      generatedAt: examples.generatedAt,
+      completionStatus: examples.candidates[0].completionStatus,
+      observations: examples.candidates[0].testCollection.observations.map(
+        (o) => ({
+          testId: o.testId,
+          completionStatus: o.completionStatus,
+          passed: o.passed ?? null,
+        }),
+      ),
+    });
+  }
   await builder
     .getByLabel("Imported model execution card (optional JSON)", {
       exact: true,
@@ -252,6 +254,16 @@ try {
   check(
     live.candidates[0].testCollection.observations[0].passed === true,
     "Browser-created card executes successfully through the browser and existing ArcanAI external client",
+  );
+  check(
+    live.environment.host === "browser" &&
+      !/^node\//i.test(live.environment.userAgent),
+    "External browser runtime records the actual browser host",
+  );
+  check(
+    live.candidates[0].structuredOutput ===
+      live.candidates[0].candidate.structuredOutput,
+    "Flattened protocol metadata agrees with retained model snapshot",
   );
   check(
     live.candidates[0].qualification.canonical === false,

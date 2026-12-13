@@ -26,7 +26,7 @@ const usage = `Usage: pnpm benchmark:tests -- <command> [options]
   new --from PF1 --id my-test --output test-cards/collections/mine/my-test.json
   score --file path.json --answer 'example answer'
   gauntlets [--file gauntlets/collections/production.json] [--folder custom]
-  docs [--check]
+  docs [--check] [--folder custom --output docs/CUSTOM.generated.md]
   preview --plan plans/my-tests.json
   run --plan plans/my-tests.json [--candidate model-id] [--budget 256]
 An explicit --root authorizes reading a selected directory outside this repository.
@@ -73,9 +73,18 @@ async function main() {
   const o = argumentsFor(argv),
     root = o.root ? resolve(o.root) : repositoryRoot;
   if (command === "docs") {
+    if (o.root)
+      throw new Error(
+        "Documentation selects repository-contained folders; --root is supported by inventory inspection/authoring commands",
+      );
     const child = spawnSync(
       process.execPath,
-      ["scripts/generate-testing-docs.mjs", ...(o.check ? ["--check"] : [])],
+      [
+        "scripts/generate-testing-docs.mjs",
+        ...(o.check ? ["--check"] : []),
+        ...(o.folder ? ["--folder", o.folder] : []),
+        ...(o.output ? ["--output", o.output] : []),
+      ],
       { cwd: repositoryRoot, stdio: "inherit" },
     );
     process.exitCode = child.status ?? 1;

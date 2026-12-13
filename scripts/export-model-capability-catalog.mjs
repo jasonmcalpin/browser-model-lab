@@ -26,7 +26,7 @@ function slug(value) {
 }
 
 function hostFromArtifact(artifact) {
-  return /^node\//i.test(artifact.environment?.userAgent ?? "") ? "node" : "browser";
+  return ["node","browser"].includes(artifact.environment?.host)?artifact.environment.host:/^node\//i.test(artifact.environment?.userAgent ?? "") ? "node" : "browser";
 }
 
 function engineFromArtifact(artifact) {
@@ -93,7 +93,7 @@ export function executionProfileIdentity(artifact, candidate) {
       toolSupport: candidate.adapter?.toolSupportMode ?? null,
       toolCallFormat: candidate.adapter?.toolCallFormat ?? null,
       reasoningFormat: candidate.adapter?.reasoningFormat ?? null,
-      structuredOutput: candidate.structuredOutput ?? null,
+      structuredOutput: candidate.structuredOutput ?? (candidate.testCollection?candidate.candidate?.structuredOutput:undefined) ?? null,
       generationProfiles: candidate.adapter?.profiles ?? null,
     },
   };
@@ -106,7 +106,7 @@ function protocolSnapshotFromCandidate(candidate) {
     toolSupport: candidate.adapter?.toolSupportMode ?? null,
     toolCallFormat: candidate.adapter?.toolCallFormat ?? null,
     reasoningFormat: candidate.adapter?.reasoningFormat ?? null,
-    structuredOutput: candidate.structuredOutput ?? null,
+    structuredOutput: candidate.structuredOutput ?? (candidate.testCollection?candidate.candidate?.structuredOutput:undefined) ?? null,
     generationProfiles: candidate.adapter?.profiles ?? null,
   };
 }
@@ -119,7 +119,7 @@ function protocolSnapshotFromCard(candidate) {
     toolSupport: profile.tools?.mode ?? null,
     toolCallFormat: profile.tools?.callFormat ?? null,
     reasoningFormat: profile.reasoning?.control === "forced-think-prefix" ? "think-tags" : "none",
-    structuredOutput: candidate.structuredOutput ?? null,
+    structuredOutput: candidate.structuredOutput ?? (candidate.testCollection?candidate.candidate?.structuredOutput:undefined) ?? null,
     generationProfiles: profile.profiles ?? null,
   };
 }

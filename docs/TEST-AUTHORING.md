@@ -87,3 +87,11 @@ Select cards with the inventory checkboxes, include their dependencies, configur
 ## Reproduction and evidence
 
 CLI execution writes immutable schema-19 JSON, a generated summary, and an append-only fsynced invocation/generation journal. Resolved cards, digests, scorer contracts, gauntlet references, generator metadata, model/runtime settings, prepared-token accounting and partial prefixes remain available for reproduction. The existing capability catalog projects this evidence separately from historical qualifications. Regenerate inventory documentation with `pnpm tests:generate`; verify with `pnpm tests:check`.
+
+Generate a separate inventory including an explicitly selected custom collection without changing the canonical documentation selection:
+
+```sh
+pnpm benchmark:tests -- docs --folder test-cards/collections/mine --output docs/MY-TESTS.generated.md
+```
+
+The default `docs --check` command continues to check the built-in and reviewed example inventory.
