@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "planId": "reasoning-mini-qwen3-8b-feasible-complex",
+  "planDigest": "0363104957978e9de9a45f882f6399e27744625539b483722adf143169951ecd",
+  "startedAt": "2026-12-12T16:56:59.459Z",
+  "updatedAt": "2026-12-12T16:58:20.112Z",
+  "machine": "mini-k8-plus",
+  "sourceRevision": "457c0e0e7abad1e0bdedbfd4adeccb4997bef1cf",
+  "jobs": [
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 4096
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "879a47788e899408"
+    },
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "023fccba7f509aa9"
+    },
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 12288
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "cases": [
+          "AR-2-4",
+          "AR-5-4"
+        ],
+        "variants": [
+          "alternate"
+        ]
+      },
+      "id": "d3f7b4c4fabc9f2d"
+    }
+  ],
+  "results": [
+    {
+      "id": "879a47788e899408",
+      "exitCode": 0,
+      "durationMs": 24813
+    },
+    {
+      "id": "023fccba7f509aa9",
+      "exitCode": 0,
+      "durationMs": 33484
+    },
+    {
+      "id": "d3f7b4c4fabc9f2d",
+      "exitCode": 0,
+      "durationMs": 22355
+    }
+  ],
+  "status": "complete"
+}

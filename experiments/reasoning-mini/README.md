@@ -38,14 +38,25 @@ python3 experiments/mini-comparison/operate.py \
   --evidence-directory docs/benchmarks/verification/NEW-UNIQUE-SMOKE
 # Inspect diagnostic artifacts: runtime errors, exact input accounting, adaptive
 # histories, reasoning/answer separation and subsequent generation availability.
-python3 experiments/mini-comparison/operate.py \
+systemd-run --user --unit=bml-reasoning-campaign --collect \
+  --working-directory="$PWD" /usr/bin/python3 experiments/mini-comparison/operate.py \
   --campaign experiments/reasoning-mini/campaign.json \
   --evidence-directory docs/benchmarks/verification/NEW-UNIQUE-REFERENCE
 ```
 
-Profiles keep fixed deployment/offload/sampling/speculation settings. Larger-context
-profiles reserve 300 seconds for prompt preparation/processing and retain a five-
-minute idle limit and one-hour trusted request ceiling. Cancellation and host/unit
+The transient user service keeps the operator and its guards alive if the client
+connection closes. Inspect it with `systemctl --user status bml-reasoning-campaign`
+and `journalctl --user -u bml-reasoning-campaign`; cancel through
+`systemctl --user stop bml-reasoning-campaign`. Do not launch a second campaign
+while that unit or an experimental model instance is active.
+
+Profiles keep fixed deployment/offload/sampling/speculation settings. Before any
+32K group started, live diagnostic prompt timing justified the recorded input-aware
+operational amendment: reserve prepared input at a conservative 30 tokens/s,
+output at 4 tokens/s, and 120 seconds fixed overhead, with a bounded 20-minute
+idle limit and the unchanged one-hour trusted request ceiling. The revised profiles
+have distinct `-input-aware` configuration identities. The original profile
+revision remains in repository history; the case/variant/budget selection is fixed. Cancellation and host/unit
 resource guards remain active. The operator records memory, process/cgroup/GPU,
 paging, SSD and thermal observations during loading and evaluation, verifies actual
 arguments/context, restores temporary files and stops experimental services.
@@ -71,3 +82,22 @@ never a scoring input. Available provider timings/tokens are retained; missing
 reasoning/visible token splits remain unavailable. Long-context calibration records
 actual prepared-token counts and adds only deterministic irrelevant records; it
 never removes required evidence, changes output reservations or shortens history.
+
+The recorded connection interruption is recovered by
+`recover-journal.mjs JOURNAL PROFILE NEW-ARTIFACT`: it accepts only completed
+cases, checks the original profile digest, and replays exactly the retained
+requests through the existing evaluator without a provider. Original trial
+timings survive; replay wall time is not substituted for inference time.
+`campaign-continuation.json` is the explicit remainder of this particular campaign,
+not a general resume policy. Its first plan selects the three missing cases; the
+other 13 remain in their separate recovered-prefix artifact. The reporting
+projection reads the recorded split and counts their union as one original job.
+
+After the selected scopes finish, archive launcher evidence with the existing
+`experiments/extended-mini/archive-launches.py` workflow and project each scope's
+host samples with `experiments/mini-comparison/summarize-host.py SCOPE-DIRECTORY`.
+An interrupted scope requires an explicit archive window end and must already be
+stopped. It remains labeled interrupted. Finally run
+`python3 experiments/reasoning-mini/report.py` to reproduce the evidence index,
+comparison tables and fixture-complexity table. None of these projection commands
+loads a model or changes retained scores.

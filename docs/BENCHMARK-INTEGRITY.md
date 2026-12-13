@@ -132,3 +132,28 @@ contain current scoring and retain execution evidence. Catalog v5 marks those
 original scoring projections superseded and distinguishes historical contracts.
 See [the completed extended Mini report](benchmarks/extended-qwen-mini-2026-12-11.md)
 for all 15 extended conditions and eight baseline/discovery repairs.
+
+## Independent reasoning contract and scoring-only corrections
+
+`advanced-reasoning` is separate from the production and earlier advanced
+gauntlets. Its task, fixture/generator and scorer revisions remain independent.
+The Mini reference capture retains its original scorer-v1 artifacts. The bounded
+scorer-v2 correction selects a unique complete visible structured proposal and
+records formatting separately; domain requirements and thresholds are unchanged.
+It does not score private reasoning traces or surrounding prose.
+
+Corrected observations are digest-linked derived artifacts, never edits to raw
+inference evidence. They preserve the original manifest, requests, responses,
+usage, timing and failure evidence. Catalog identities distinguish scorer
+revisions, budgets, selections and runtime conditions. Historical/superseded
+scores remain visible but cannot silently become current qualifications. Discovery
+and incomplete evidence never grant full reasoning qualification. See
+[the reasoning contract](ADVANCED-REASONING.md#structured-proposal-correction-scorer-v2)
+for deterministic selection, replay and publication requirements.
+
+
+Scorer v3 additionally corrects v2's false detection of non-JSON mathematical sets
+as competing JSON proposals. Complete JSON proposals are counted; malformed
+JSON-shaped proposals are not silently ignored. Original v1 and derived v2 bytes
+remain immutable, and current v3 projections derive directly from v1 without
+inference. See the reasoning contract's set-notation correction.

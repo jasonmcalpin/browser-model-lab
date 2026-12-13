@@ -11,6 +11,8 @@ import { definition, addDistractors } from "./fixtures";
 import { isObject } from "./domain";
 import type { Assignment, Fixture, ReasoningScore } from "./domain";
 import { scoreGeneration } from "./validators";
+import { selectReasoningAnswer } from "./answer";
+import { reasoningTrialOutcome } from "./aggregation";
 export interface ReasoningTurn {
   trial: number;
   stage: number;
@@ -209,7 +211,7 @@ export async function runReasoningFixture(
           scores.push(score);
           messages.push({ role: "assistant", content: result.final });
           try {
-            const value: unknown = JSON.parse(result.final);
+            const value: unknown = selectReasoningAnswer(result.final).answer;
             if (isObject(value) && Array.isArray(value.assignments))
               previous = value.assignments as Assignment[];
             else previous = undefined;
@@ -221,15 +223,12 @@ export async function runReasoningFixture(
           throw error;
         }
       }
-      const critical = scores.some((s) => s.critical.length);
-      const score = critical
-        ? 0
-        : scores.reduce((sum, s) => sum + s.score, 0) / scores.length;
+      const outcome = reasoningTrialOutcome(scores);
       attempts.push(
         trialAttempt(
           trial,
-          scores.every((s) => s.passed) && !critical,
-          score,
+          outcome.passed,
+          outcome.score,
           generated,
           performance.now() - started,
         ),

@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: execution profile identity separates browser and node hosts
+ok 1 - execution profile identity separates browser and node hosts
+  ---
+  duration_ms: 1.771948
+  type: 'test'
+  ...
+# Subtest: external profiles preserve runtime commit and separate offload/speculation settings
+ok 2 - external profiles preserve runtime commit and separate offload/speculation settings
+  ---
+  duration_ms: 0.841497
+  type: 'test'
+  ...
+# Subtest: same engine profile aggregates repeated runs instead of keeping the best score
+ok 3 - same engine profile aggregates repeated runs instead of keeping the best score
+  ---
+  duration_ms: 7.955441
+  type: 'test'
+  ...
+# Subtest: audited infrastructure exclusions preserve raw evidence without qualifying a model
+ok 4 - audited infrastructure exclusions preserve raw evidence without qualifying a model
+  ---
+  duration_ms: 0.514839
+  type: 'test'
+  ...
+# Subtest: new scorer revision becomes current without mixing superseded evidence
+ok 5 - new scorer revision becomes current without mixing superseded evidence
+  ---
+  duration_ms: 0.583967
+  type: 'test'
+  ...
+# Subtest: machine differences remain observations, not separate execution profiles
+ok 6 - machine differences remain observations, not separate execution profiles
+  ---
+  duration_ms: 0.469844
+  type: 'test'
+  ...
+# Subtest: declared models without evidence stay explicitly unqualified
+ok 7 - declared models without evidence stay explicitly unqualified
+  ---
+  duration_ms: 0.154959
+  type: 'test'
+  ...
+# Subtest: current executable protocol comes from the model card and stale runtime evidence is not current qualification
+ok 8 - current executable protocol comes from the model card and stale runtime evidence is not current qualification
+  ---
+  duration_ms: 0.411256
+  type: 'test'
+  ...
+# Subtest: receipt-defect evidence retains independent scores and cannot qualify affected roles
+ok 9 - receipt-defect evidence retains independent scores and cannot qualify affected roles
+  ---
+  duration_ms: 0.959166
+  type: 'test'
+  ...
+# Subtest: new evaluation conditions never aggregate and external declarations remain provenance-limited
+ok 10 - new evaluation conditions never aggregate and external declarations remain provenance-limited
+  ---
+  duration_ms: 3.208243
+  type: 'test'
+  ...
+# Subtest: discovery and incomplete evidence never acquire aggregate qualification
+ok 11 - discovery and incomplete evidence never acquire aggregate qualification
+  ---
+  duration_ms: 0.307873
+  type: 'test'
+  ...
+# Subtest: digest-linked rescoring supersedes qualification while preserving original evidence
+ok 12 - digest-linked rescoring supersedes qualification while preserving original evidence
+  ---
+  duration_ms: 0.786975
+  type: 'test'
+  ...
+# Subtest: schema17 multi-budget evidence keeps role qualification specific to each budget
+ok 13 - schema17 multi-budget evidence keeps role qualification specific to each budget
+  ---
+  duration_ms: 0.770104
+  type: 'test'
+  ...
+# Subtest: reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery
+ok 14 - reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery
+  ---
+  duration_ms: 0.66074
+  type: 'test'
+  ...
+# Subtest: reasoning identity includes operational capacity and deadlines without changing historical identities
+ok 15 - reasoning identity includes operational capacity and deadlines without changing historical identities
+  ---
+  duration_ms: 0.514878
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.36215

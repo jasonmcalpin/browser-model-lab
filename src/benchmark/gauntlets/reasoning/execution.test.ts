@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { runReasoningFixture, prompt } from "./execution";
-import { generateFixture } from "./fixtures";
+import { generateFixture, referenceCases, definition } from "./fixtures";
 import { referenceAnswer } from "./validators";
 import { selectReasoning } from "./selection";
 import {
@@ -12,6 +12,69 @@ import { reasoningQualification } from "./artifact";
 import type { BenchmarkRuntimeClient } from "../../runtimeClient";
 import type { GenerationResult } from "../../types";
 import type { Assignment } from "./domain";
+import type { ReasoningObservation } from "./execution";
+
+it("requires complete declared coverage and each case threshold even when category averages pass", async () => {
+  const observations: ReasoningObservation[] = [];
+  for (const c of referenceCases)
+    for (const variant of definition.qualification.requiredVariants) {
+      const fixture = generateFixture(c.id, variant);
+      let previous: Assignment[] | undefined;
+      observations.push(
+        await runReasoningFixture(
+          runtime(async (request) => {
+            const stage =
+              JSON.parse(request.messages.at(-1)!.content).problem.stage ?? 0;
+            const answer = referenceAnswer(fixture, stage, previous);
+            previous = Array.isArray(answer.assignments)
+              ? (answer.assignments as Assignment[])
+              : undefined;
+            return output(JSON.stringify(answer));
+          }),
+          fixture,
+          512,
+          1,
+        ),
+      );
+    }
+  expect(observations).toHaveLength(64);
+  expect(reasoningQualification(observations, "qualification").status).toBe(
+    "qualified-observation",
+  );
+  expect(
+    reasoningQualification(observations, "discovery").categories.every(
+      (c) => !c.qualified,
+    ),
+  ).toBe(true);
+  const bad = await runReasoningFixture(
+    runtime(async () => output("{}")),
+    observations[0]!.fixture,
+    512,
+    1,
+  );
+  const failed = reasoningQualification(
+    [bad, ...observations.slice(1)],
+    "qualification",
+  );
+  expect(failed.categories[0]!.averageScore).toBe(87.5);
+  expect(failed.status).toBe("not-qualified");
+  expect(failed.categories.slice(1).every((c) => c.qualified)).toBe(true);
+  const partial = await runReasoningFixture(
+    runtime(async () => {
+      throw Error("RESOURCE_FAILURE: test");
+    }),
+    observations[0]!.fixture,
+    512,
+    1,
+  );
+  const incomplete = reasoningQualification(
+    [partial, ...observations.slice(1)],
+    "qualification",
+  );
+  expect(incomplete.status).toBe("insufficient-coverage");
+  expect(incomplete.categories[0]!.averageScore).toBe(100);
+  expect(incomplete.categories[0]!.completed).toBe(7);
+});
 const output = (text: string): GenerationResult => ({
   raw: text,
   final: text,
@@ -271,4 +334,10 @@ it("an invalid prior proposal does not turn a feasible updated scenario into an 
   expect(result.turns[1]!.score?.score).toBe(100);
   expect(result.turns[1]!.score?.classification).toBe("correct-completion");
   expect(result.trialSummary?.passCount).toBe(0);
+});
+
+it('emits case lifecycle checkpoints around the retained generation sequence',async()=>{
+ const {runReasoningGauntlet}=await import('./artifact');const {BROWSER_AI_BENCHMARK_CANDIDATES}=await import('../../candidates');const f=generateFixture('AR-1-1','heldout');const checkpoints:unknown[]=[];
+ await runReasoningGauntlet({selection:{cases:[f.caseId],variants:['heldout']},purpose:'discovery',budgets:[512],candidates:[BROWSER_AI_BENCHMARK_CANDIDATES[0]!],clientFactory:()=>runtime(async()=>output(JSON.stringify(referenceAnswer(f)))),machine:'test',benchmarkRevision:'test',progress:()=>{},onEvidence:e=>checkpoints.push(e)});
+ const values=checkpoints.filter((x):x is Record<string,unknown>=>Boolean(x)&&typeof x==='object');const first=values.findIndex(x=>x.event==='case-start'),last=values.findIndex(x=>x.event==='case-complete');expect(first).toBeGreaterThanOrEqual(0);expect(last).toBeGreaterThan(first);expect(values[first]).toMatchObject({caseId:f.caseId,budget:512,variant:'heldout'});
 });

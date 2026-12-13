@@ -1,0 +1,252 @@
+{
+  "evaluation": {
+    "id": "advanced-reasoning",
+    "revision": "reasoning-v1",
+    "requiredContextTokens": 4096,
+    "scorerRevision": "reasoning-scorers-v1",
+    "generatorRevision": "reasoning-generators-v1"
+  },
+  "runtimeProfile": {
+    "configurationId": "reasoning-mini-qwen3-4b-ctx32768-input-aware",
+    "model": "qwen3-4b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 32768,
+    "inference": {
+      "gpuLayers": 99,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8085"
+    },
+    "capacity": {
+      "maxOutputTokens": 31744,
+      "minimumTokensPerSecond": 4,
+      "requestAllowanceMs": 120000,
+      "minimumInputTokensPerSecond": 30
+    },
+    "timeouts": {
+      "discoveryMs": 30000,
+      "totalMs": 3600000,
+      "idleMs": 1200000
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "reasoning": {
+    "selection": {
+      "levels": [
+        3,
+        4
+      ],
+      "variants": [
+        "heldout"
+      ],
+      "cases": [
+        "AR-7-4",
+        "AR-8-3",
+        "AR-8-4"
+      ]
+    },
+    "cases": [
+      {
+        "id": "AR-7-4",
+        "revision": 1,
+        "category": "systems",
+        "difficulty": 4,
+        "validator": "system-invariants",
+        "dependencies": [],
+        "purpose": [
+          "qualification",
+          "discovery"
+        ],
+        "minimumOutputTokens": 128,
+        "requiredContextTokens": 4096,
+        "permittedTools": [],
+        "parameters": {
+          "width": 8,
+          "depth": 4,
+          "changes": 4,
+          "hypotheses": 3,
+          "distractorRecords": 0,
+          "intentionallyImpossible": false,
+          "underdetermined": false,
+          "targetInputTokens": null,
+          "impossibleVariants": []
+        },
+        "requiredEvidence": [
+          "canonical invocation",
+          "prepared input count where available",
+          "visible answer",
+          "trial score components",
+          "critical violations",
+          "provider usage and timing where available"
+        ],
+        "inputConditions": {
+          "closedWorld": true,
+          "knowledge": "supplied-only",
+          "tools": "none"
+        },
+        "outputConstraints": {
+          "format": "json",
+          "privateReasoningRequired": false
+        },
+        "criticalFailures": [
+          "unknownEvidence",
+          "inventedClaim",
+          "duplicateDecision",
+          "unsupportedConclusion",
+          "mandatorySafetyInvariant",
+          "contradictoryOutput"
+        ]
+      },
+      {
+        "id": "AR-8-3",
+        "revision": 1,
+        "category": "long-context",
+        "difficulty": 3,
+        "validator": "distributed-records",
+        "dependencies": [],
+        "purpose": [
+          "qualification",
+          "discovery"
+        ],
+        "minimumOutputTokens": 128,
+        "requiredContextTokens": 4096,
+        "permittedTools": [],
+        "parameters": {
+          "width": 6,
+          "depth": 3,
+          "changes": 3,
+          "hypotheses": 2,
+          "distractorRecords": 24,
+          "intentionallyImpossible": false,
+          "underdetermined": false,
+          "targetInputTokens": 8192,
+          "impossibleVariants": []
+        },
+        "requiredEvidence": [
+          "canonical invocation",
+          "prepared input count where available",
+          "visible answer",
+          "trial score components",
+          "critical violations",
+          "provider usage and timing where available"
+        ],
+        "inputConditions": {
+          "closedWorld": true,
+          "knowledge": "supplied-only",
+          "tools": "none"
+        },
+        "outputConstraints": {
+          "format": "json",
+          "privateReasoningRequired": false
+        },
+        "criticalFailures": [
+          "unknownEvidence",
+          "inventedClaim",
+          "duplicateDecision",
+          "unsupportedConclusion",
+          "falseFeasibility",
+          "contradictoryOutput"
+        ]
+      },
+      {
+        "id": "AR-8-4",
+        "revision": 1,
+        "category": "long-context",
+        "difficulty": 4,
+        "validator": "distributed-records",
+        "dependencies": [],
+        "purpose": [
+          "qualification",
+          "discovery"
+        ],
+        "minimumOutputTokens": 128,
+        "requiredContextTokens": 4096,
+        "permittedTools": [],
+        "parameters": {
+          "width": 8,
+          "depth": 4,
+          "changes": 4,
+          "hypotheses": 3,
+          "distractorRecords": 24,
+          "intentionallyImpossible": false,
+          "underdetermined": false,
+          "targetInputTokens": 16384,
+          "impossibleVariants": []
+        },
+        "requiredEvidence": [
+          "canonical invocation",
+          "prepared input count where available",
+          "visible answer",
+          "trial score components",
+          "critical violations",
+          "provider usage and timing where available"
+        ],
+        "inputConditions": {
+          "closedWorld": true,
+          "knowledge": "supplied-only",
+          "tools": "none"
+        },
+        "outputConstraints": {
+          "format": "json",
+          "privateReasoningRequired": false
+        },
+        "criticalFailures": [
+          "unknownEvidence",
+          "inventedClaim",
+          "duplicateDecision",
+          "unsupportedConclusion",
+          "falseFeasibility",
+          "contradictoryOutput"
+        ]
+      }
+    ],
+    "variants": [
+      "heldout"
+    ],
+    "knownIncompatibilities": [],
+    "note": "Nominal input targets are preview estimates; exact prepared input is measured before generation. No inputs are silently truncated."
+  },
+  "id": "reasoning-mini-qwen3-4b-advanced-complex-continuation",
+  "digest": "7b3c4556fb24b691ffa2256d42182d48c32ea7c6fbc62aad3d7ea477277fce8b",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "purpose": "discovery",
+  "models": [
+    {
+      "candidateId": "qwen3-4b",
+      "modelId": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "dtype": "Q4_K_M",
+      "maxContextTokens": 40960
+    }
+  ],
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      4096
+    ]
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+ed344b44c71ef614 qwen3-4b node reasoning {"maxNewTokens":4096} trial=1
+DRY RUN — no models loaded. Remove --dry-run to execute this plan.

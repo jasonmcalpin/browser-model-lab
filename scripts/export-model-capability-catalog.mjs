@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v6";
+const GENERATOR_VERSION = "model-runtime-catalog-v7";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));
@@ -47,9 +47,14 @@ export function executionProfileIdentity(artifact, candidate) {
   const revision = candidate.revision ?? "unknown";
   const dtype = candidate.dtype ?? "unknown";
   const external = artifact.environment?.externalRuntime;
+  // Schema 18 introduces reasoning observations. Keep durable legacy identities
+  // unchanged while distinguishing the new contract's operational conditions.
+  const operationalConditions = external && artifact.schemaVersion >= 18
+    ? { capacity: external.capacity, timeouts: external.timeouts, declaredHardware: external.hardware } : {};
   const externalConditions = external ? { context: external.context, inference: external.inference,
     ...(artifact.manifest?.evaluationRevision ? { plugin: external.plugin, model: external.model,
       expectedObserved: external.expectedObserved } : {}),
+    ...operationalConditions,
   } : null;
   const id = [
     slug(modelId), slug(revision), slug(engine.name), slug(engine.version ?? "unknown"),
@@ -71,6 +76,7 @@ export function executionProfileIdentity(artifact, candidate) {
       engine: engine.name,
       engineVersion: engine.version,
       ...(external ? { configurationId: external.configurationId, context: external.context, inference: external.inference } : {}),
+      ...operationalConditions,
       host,
       accelerator,
       dtype,
@@ -174,12 +180,14 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     roles,
     historicalRoles,
     reasoning: candidate.reasoningGauntlet ? {
+      completionStatus: artifact.recoveryEvidence ? "partial-recovered-prefix" : candidate.reasoningGauntlet.observations.some(o=>!["correct-completion","completed-with-failed-cases"].includes(o.completionStatus)) ? "partial" : "complete",
+      recoveryEvidence: artifact.recoveryEvidence ?? null,
       qualifications: candidate.reasoningGauntlet.qualifications,
-      observations: candidate.reasoningGauntlet.observations.map(o=>({fixtureId:o.fixture.id,caseId:o.fixture.caseId,caseRevision:o.fixture.caseRevision,category:o.fixture.category,difficulty:o.fixture.difficulty,variant:o.fixture.variant,partition:o.fixture.partition,seed:o.fixture.seed,generatorRevision:o.fixture.generatorRevision,characteristics:o.fixture.characteristics,budget:o.budget,inputTarget:o.inputTarget,completionStatus:o.completionStatus,score:o.trialSummary?.medianScore??null,trialSummary:o.trialSummary?{attemptCount:o.trialSummary.attemptCount,passCount:o.trialSummary.passCount,medianScore:o.trialSummary.medianScore}:null,preparedInputs:o.turns.flatMap(t=>t.result?.contextUsage?.inputTokens===undefined?[]:[t.result.contextUsage.inputTokens]),outputTokens:o.turns.reduce((sum,t)=>sum+(t.result?.metrics.generatedTokens??0),0),failure:o.failure??null})),
+      observations: candidate.reasoningGauntlet.observations.map(o=>({fixtureId:o.fixture.id,caseId:o.fixture.caseId,caseRevision:o.fixture.caseRevision,category:o.fixture.category,difficulty:o.fixture.difficulty,variant:o.fixture.variant,partition:o.fixture.partition,seed:o.fixture.seed,generatorRevision:o.fixture.generatorRevision,characteristics:o.fixture.characteristics,budget:o.budget,inputTarget:o.inputTarget,completionStatus:o.completionStatus,score:o.trialSummary?.medianScore??null,trialSummary:o.trialSummary?{attemptCount:o.trialSummary.attemptCount,passCount:o.trialSummary.passCount,medianScore:o.trialSummary.medianScore}:null,preparedInputs:o.turns.flatMap(t=>t.result?.contextUsage?.inputTokens===undefined?[]:[t.result.contextUsage.inputTokens]),outputTokens:o.turns.some(t=>t.result)?o.turns.reduce((sum,t)=>sum+(t.result?.metrics.generatedTokens??0),0):null,failure:o.failure??null})),
     } : null,
     affectedCases: affected,
     discoveryOnly: artifact.manifest?.purpose === "discovery",
-    partial: candidate.reasoningGauntlet?.observations.some(o=>!["correct-completion","completed-with-failed-cases"].includes(o.completionStatus)) || candidate.productionFitness?.validity === "RUNTIME_BLOCKED" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
+    partial: Boolean(artifact.recoveryEvidence) || candidate.reasoningGauntlet?.observations.some(o=>!["correct-completion","completed-with-failed-cases"].includes(o.completionStatus)) || candidate.productionFitness?.validity === "RUNTIME_BLOCKED" || Object.values(candidate.advancedAgent?.budgets ?? {}).some(budget => budget.status === "failed"),
     budgets: Object.fromEntries(Object.entries(candidate.advancedAgent?.budgets ?? {}).map(([budget, result]) => [budget, {
       status: result.status, completionStatus: result.completionStatus, purpose: result.purpose ?? "qualification",
       gatePass: result.gatePass, qualityScore: result.qualityScore ?? null, caseStatus: result.caseStatus,

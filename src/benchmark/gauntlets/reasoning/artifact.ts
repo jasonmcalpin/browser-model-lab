@@ -213,6 +213,7 @@ export async function runReasoningGauntlet(options: ReasoningRunOptions) {
             continue;
           }
           options.progress(`${candidate.id}: ${fixture.id}, output=${budget}`);
+          options.onEvidence?.({event:"case-start",candidateId:candidate.id,fixtureId:fixture.id,caseId:fixture.caseId,variant:fixture.variant,budget});
           const result = await runReasoningFixture(
             client,
             fixture,
@@ -231,6 +232,7 @@ export async function runReasoningGauntlet(options: ReasoningRunOptions) {
             event: "case-complete",
             candidateId: candidate.id,
             fixtureId: result.fixture.id,
+            caseId:result.fixture.caseId,variant:result.fixture.variant,
             budget,
             completionStatus: result.completionStatus,
             trialSummary: result.trialSummary,
