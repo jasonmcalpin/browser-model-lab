@@ -1,0 +1,49 @@
+{
+  "telemetrySamples": 15,
+  "minimumAvailableHostBytes": 20276633600,
+  "maximumHostSwapUsedBytes": 1403777024,
+  "peakObservedProcessHwmBytes": 2635350016,
+  "maximumCgroupMemoryPeakBytes": 3047206912,
+  "maximumCgroupSwapBytes": 0,
+  "thermalPeaks": {
+    "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+    "/sys/class/hwmon/hwmon3/temp1_input": 74625,
+    "/sys/class/hwmon/hwmon1/temp2_input": 37850,
+    "/sys/class/hwmon/hwmon6/temp1_input": 49000,
+    "/sys/class/hwmon/hwmon4/temp1_input": 44750,
+    "/sys/class/hwmon/hwmon1/temp1_input": 37850,
+    "/sys/class/hwmon/hwmon5/temp1_input": 43750,
+    "/sys/class/hwmon/hwmon2/temp1_input": 58000
+  },
+  "gpuPeaks": {
+    "/sys/class/drm/card1/device/mem_info_gtt_used": 6021697536,
+    "/sys/class/drm/card1/device/mem_info_vram_used": 3192098816,
+    "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824,
+    "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+    "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472
+  },
+  "sensorNames": {
+    "/sys/class/hwmon/hwmon6": "iwlwifi_1",
+    "/sys/class/hwmon/hwmon4": "spd5118",
+    "/sys/class/hwmon/hwmon2": "amdgpu",
+    "/sys/class/hwmon/hwmon0": "acpitz",
+    "/sys/class/hwmon/hwmon5": "spd5118",
+    "/sys/class/hwmon/hwmon3": "k10temp",
+    "/sys/class/hwmon/hwmon1": "nvme"
+  },
+  "hostNvmeDelta": {
+    "sectorsRead": 5200208,
+    "sectorsWritten": 8072,
+    "ioMs": 873,
+    "sectorBytes": 512,
+    "scope": "Host-wide sampled counters; includes unrelated activity."
+  },
+  "limitations": [
+    "Two-second host sampling may miss transient peaks; process VmHWM and cgroup memory.peak are retained where available.",
+    "GPU counters are shared host/device observations, not independently attributable to this runtime.",
+    "Launch-to-health includes lazy mmap initialization; it does not establish complete weight residency."
+  ],
+  "minimumHostSwapUsedBytes": 1403752448,
+  "hostSwapUsedIncreaseBytes": 24576,
+  "samplingIntervalSecondsDuringExecution": 2
+}

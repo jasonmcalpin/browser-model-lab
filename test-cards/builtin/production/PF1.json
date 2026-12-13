@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "PF1",
+  "revision": 1,
+  "title": "bounded context response",
+  "description": "bounded context response",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "context",
+    "grounding"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Established reference case; complexity is defined by its supplied records, interactions and constraints.",
+  "tags": [
+    "production",
+    "context",
+    "grounding",
+    "single-turn"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "production",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/production.json",
+        "path": [
+          "cases",
+          "PF1"
+        ],
+        "value": {
+          "label": "bounded context response",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "Answer only from the supplied bounded context. Name missing evidence rather than inventing it."
+              },
+              {
+                "role": "user",
+                "content": "[bounded-case] (mission:ai-context-triage)\nORDER: repair relay. SITE: north annex. OWNER: missing.\n\nUse the attached case material. State the current relay order and site, then name the missing field."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "0"
+        ],
+        "value": {
+          "id": "PF1",
+          "tags": [
+            "production",
+            "context",
+            "grounding",
+            "single-turn"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "production-finite",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 10,
+    "aggregation": "all",
+    "driver": "production",
+    "rules": [
+      {
+        "primitive": "length",
+        "turn": 0,
+        "minimum": 1,
+        "maximum": 2000,
+        "points": 1,
+        "description": "Bounded nonempty production response"
+      },
+      {
+        "primitive": "exact",
+        "turn": 0,
+        "expected": "",
+        "normalize": "trim",
+        "negate": true,
+        "points": 1,
+        "description": "Response is not blank"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "repair"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: repair"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "north"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: north"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "owner"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "missing"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "unknown"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: owner|missing|unknown"
+      }
+    ],
+    "evidence": "bounded output preserves order/site and identifies missing ownership"
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ],
+    "maximumOutputTokens": 256
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

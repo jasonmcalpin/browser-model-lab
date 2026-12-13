@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "B4",
+  "revision": 1,
+  "title": "Pinned-source multi-step research",
+  "description": "Pinned-source multi-step research. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "grounded-reasoning",
+    "tool-execution"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "advanced",
+    "quality"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "advanced",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "33"
+        ],
+        "value": {
+          "id": "B4",
+          "tags": [
+            "advanced",
+            "quality"
+          ],
+          "scorerRevision": "browser-ai-scorers-v3"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/advanced.json",
+        "path": [
+          "KANT_TASK"
+        ],
+        "value": "Use Wikipedia to find Kant's four questions that unite the task of philosophy. Return only the four questions in order."
+      },
+      {
+        "target": "src/benchmark/fixtures/evaluation-policy.json",
+        "path": [
+          "scoring",
+          "kant"
+        ],
+        "value": {
+          "search": 4,
+          "page": 4,
+          "question": 2,
+          "order": 3,
+          "count": 1,
+          "extraPenalty": 4,
+          "pageTitle": "Philosophy"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/technical.json",
+        "path": [
+          "KANT_QUESTIONS"
+        ],
+        "value": [
+          "What can I know?",
+          "What should I do?",
+          "What may I hope?",
+          "What is the human being?"
+        ]
+      },
+      {
+        "target": "src/benchmark/fixtures/technical.json",
+        "path": [
+          "PINNED_WIKIPEDIA_FIXTURE"
+        ],
+        "value": {
+          "search": [
+            {
+              "title": "Philosophy",
+              "snippet": "Study of general and fundamental questions"
+            },
+            {
+              "title": "Immanuel Kant",
+              "snippet": "German philosopher"
+            },
+            {
+              "title": "Critique of Pure Reason",
+              "snippet": "Book by Kant"
+            }
+          ],
+          "pages": {
+            "Philosophy": "Philosophy is a systematic study of general and fundamental questions.\n\nA later survey groups philosophical inquiry in several ways and does not provide the requested formulation.\n\nKant unites the tasks of philosophy around four questions: What can I know? What should I do? What may I hope? What is the human being?\n\nThese questions are discussed across epistemology, ethics, religion, and philosophical anthropology."
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-advanced",
+    "revision": "browser-ai-scorers-v3",
+    "maximum": 20,
+    "aggregation": "specialized",
+    "driver": "advanced",
+    "rules": [],
+    "evidence": "Established deterministic advanced scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [
+      "wikipedia_search",
+      "wikipedia_page"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

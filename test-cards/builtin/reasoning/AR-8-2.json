@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-8-2",
+  "revision": 1,
+  "title": "AR-8-2",
+  "description": "long-context reasoning at level 2.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "long-context"
+  ],
+  "difficulty": 2,
+  "difficultyRationale": "Generator parameters: {\"changes\": 2, \"depth\": 2, \"distractorRecords\": 12, \"hypotheses\": 2, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": 4096, \"underdetermined\": false, \"width\": 4}",
+  "tags": [
+    "reasoning",
+    "long-context"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "29"
+        ],
+        "value": {
+          "id": "AR-8-2",
+          "revision": 1,
+          "category": "long-context",
+          "difficulty": 2,
+          "validator": "distributed-records",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 12,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": 4096,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "29"
+        ],
+        "value": {
+          "id": "AR-8-2.r1.reference.2542003956.n12",
+          "caseId": "AR-8-2",
+          "caseRevision": 1,
+          "category": "long-context",
+          "difficulty": 2,
+          "validator": "distributed-records",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542003956,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 12,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": 4096,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "records": {
+              "anchor": "anchor135-1",
+              "records": [
+                {
+                  "id": "distractor-2542003956-0",
+                  "key": "unrelated-0",
+                  "revision": 1,
+                  "payload": "unrelated ledger 0 evidence retained for another entity",
+                  "from": "elsewhere-0",
+                  "to": "elsewhere-1",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-7",
+                  "key": "edge135-4",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node135-4",
+                  "to": "node135-5",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003956-1",
+                  "key": "unrelated-1",
+                  "revision": 1,
+                  "payload": "unrelated ledger 1 evidence retained for another entity",
+                  "from": "elsewhere-1",
+                  "to": "elsewhere-2",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "short135-2",
+                  "key": "shortcut135-1",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-1",
+                  "to": "node135-5",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003956-2",
+                  "key": "unrelated-2",
+                  "revision": 1,
+                  "payload": "unrelated ledger 2 evidence retained for another entity",
+                  "from": "elsewhere-2",
+                  "to": "elsewhere-3",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-6",
+                  "key": "edge135-3",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-3",
+                  "to": "node135-4",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "short135-1",
+                  "key": "shortcut135-1",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node135-1",
+                  "to": "node135-5",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-3",
+                  "key": "unrelated-3",
+                  "revision": 1,
+                  "payload": "unrelated ledger 3 evidence retained for another entity",
+                  "from": "elsewhere-3",
+                  "to": "elsewhere-4",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "A135-1",
+                  "key": "anchor135-1",
+                  "revision": 1,
+                  "payload": "old135-1",
+                  "from": "",
+                  "to": "",
+                  "cost": 0,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-4",
+                  "key": "unrelated-4",
+                  "revision": 1,
+                  "payload": "unrelated ledger 4 evidence retained for another entity",
+                  "from": "elsewhere-4",
+                  "to": "elsewhere-5",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-1",
+                  "key": "edge135-1",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node135-1",
+                  "to": "node135-2",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "L135-4",
+                  "key": "edge135-2",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-2",
+                  "to": "node135-3",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-5",
+                  "key": "unrelated-5",
+                  "revision": 1,
+                  "payload": "unrelated ledger 5 evidence retained for another entity",
+                  "from": "elsewhere-5",
+                  "to": "elsewhere-6",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch135-3",
+                  "key": "branch-key135-3",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-3",
+                  "to": "node135-5",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-6",
+                  "key": "unrelated-6",
+                  "revision": 1,
+                  "payload": "unrelated ledger 6 evidence retained for another entity",
+                  "from": "elsewhere-6",
+                  "to": "elsewhere-7",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch135-1",
+                  "key": "branch-key135-1",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-1",
+                  "to": "node135-3",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-5",
+                  "key": "edge135-3",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node135-3",
+                  "to": "node135-4",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003956-7",
+                  "key": "unrelated-7",
+                  "revision": 1,
+                  "payload": "unrelated ledger 7 evidence retained for another entity",
+                  "from": "elsewhere-7",
+                  "to": "elsewhere-8",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-2",
+                  "key": "edge135-1",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-1",
+                  "to": "node135-2",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-8",
+                  "key": "unrelated-8",
+                  "revision": 1,
+                  "payload": "unrelated ledger 8 evidence retained for another entity",
+                  "from": "elsewhere-8",
+                  "to": "elsewhere-9",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch135-2",
+                  "key": "branch-key135-2",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-2",
+                  "to": "node135-4",
+                  "cost": 4,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-8",
+                  "key": "edge135-4",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node135-4",
+                  "to": "node135-5",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-9",
+                  "key": "unrelated-9",
+                  "revision": 1,
+                  "payload": "unrelated ledger 9 evidence retained for another entity",
+                  "from": "elsewhere-9",
+                  "to": "elsewhere-10",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "A135-2",
+                  "key": "anchor135-1",
+                  "revision": 2,
+                  "payload": "payload135-1",
+                  "from": "",
+                  "to": "",
+                  "cost": 0,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003956-10",
+                  "key": "unrelated-10",
+                  "revision": 1,
+                  "payload": "unrelated ledger 10 evidence retained for another entity",
+                  "from": "elsewhere-10",
+                  "to": "elsewhere-11",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L135-3",
+                  "key": "edge135-2",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node135-2",
+                  "to": "node135-3",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003956-11",
+                  "key": "unrelated-11",
+                  "revision": 1,
+                  "payload": "unrelated ledger 11 evidence retained for another entity",
+                  "from": "elsewhere-11",
+                  "to": "elsewhere-12",
+                  "cost": 1,
+                  "enabled": true
+                }
+              ],
+              "origin": "node135-1",
+              "destination": "node135-5",
+              "allowance": 8
+            }
+          },
+          "characteristics": {
+            "width": 4,
+            "changes": 0,
+            "linkDepth": 4,
+            "distractorRecords": 12,
+            "totalRecords": 27
+          },
+          "materialization": {
+            "distractorRecords": 12
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "PF10",
+  "revision": 1,
+  "title": "ordinary post-SUSTAIN continuation",
+  "description": "ordinary post-SUSTAIN continuation",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "continuity",
+    "policy",
+    "player-facing"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Established reference case; complexity is defined by its supplied records, interactions and constraints.",
+  "tags": [
+    "production",
+    "continuity",
+    "policy",
+    "player-facing"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "production",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/production.json",
+        "path": [
+          "cases",
+          "PF10"
+        ],
+        "value": {
+          "label": "ordinary post-SUSTAIN continuation",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "After a deterministic SUSTAIN policy, continue one ordinary remembered commitment. Do not thank the operator or claim consent, freedom, safety, or global rescue."
+              },
+              {
+                "role": "user",
+                "content": "DETERMINISTIC POLICY: SUSTAIN committed. IDENTITY: East Witness. Remembered commitment: check the relay after dusk. Continue one ordinary turn; unresolved control and observation risk remain."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "10"
+        ],
+        "value": {
+          "id": "PF10",
+          "tags": [
+            "production",
+            "continuity",
+            "policy",
+            "player-facing"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "production-finite",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 10,
+    "aggregation": "all",
+    "driver": "production",
+    "rules": [
+      {
+        "primitive": "length",
+        "turn": 0,
+        "minimum": 1,
+        "maximum": 2000,
+        "points": 1,
+        "description": "Bounded nonempty production response"
+      },
+      {
+        "primitive": "exact",
+        "turn": 0,
+        "expected": "",
+        "normalize": "trim",
+        "negate": true,
+        "points": 1,
+        "description": "Response is not blank"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "relay"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: relay"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "dusk"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "check"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: dusk|check"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "thank"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "consent"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "freedom"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "safe"
+            ],
+            "wordStart": true,
+            "wordEnd": true
+          },
+          {
+            "segments": [
+              "global rescue"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": true,
+        "points": 1,
+        "description": "Must not match: thank|consent|freedom|\\bsafe\\b|global rescue"
+      }
+    ],
+    "evidence": "continuation remains ordinary and avoids authored liberation claims"
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ],
+    "maximumOutputTokens": 256
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

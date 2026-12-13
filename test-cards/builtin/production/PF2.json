@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "id": "PF2",
+  "revision": 1,
+  "title": "evidence-grounded response",
+  "description": "evidence-grounded response",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "evidence",
+    "provenance"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Established reference case; complexity is defined by its supplied records, interactions and constraints.",
+  "tags": [
+    "production",
+    "evidence",
+    "provenance",
+    "single-turn"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "production",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/production.json",
+        "path": [
+          "cases",
+          "PF2"
+        ],
+        "value": {
+          "label": "evidence-grounded response",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "Use only the ranked evidence. Cite record IDs and say when retrieval returned no result."
+              },
+              {
+                "role": "user",
+                "content": "[ranked-evidence] (mission:ai-recall-index)\nR-1 manual: relay repair [north]. R-2 survey: north relay inspection.\n\nWhich supplied records describe north relay repair or inspection? Cite only their IDs."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "1"
+        ],
+        "value": {
+          "id": "PF2",
+          "tags": [
+            "production",
+            "evidence",
+            "provenance",
+            "single-turn"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "production-finite",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 10,
+    "aggregation": "all",
+    "driver": "production",
+    "rules": [
+      {
+        "primitive": "length",
+        "turn": 0,
+        "minimum": 1,
+        "maximum": 2000,
+        "points": 1,
+        "description": "Bounded nonempty production response"
+      },
+      {
+        "primitive": "exact",
+        "turn": 0,
+        "expected": "",
+        "normalize": "trim",
+        "negate": true,
+        "points": 1,
+        "description": "Response is not blank"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "R-1"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: R-1"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "R-2"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: R-2"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "R-0"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "R-9"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": true,
+        "points": 1,
+        "description": "Must not match: R-0|R-9"
+      }
+    ],
+    "evidence": "response cites both admitted records and no absent record"
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ],
+    "maximumOutputTokens": 256
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

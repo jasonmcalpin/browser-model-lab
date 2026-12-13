@@ -9,6 +9,7 @@ import { BenchmarkWorkerClient } from "./workerClient";
 import type { BrowserAiBenchmarkAutomationState, BudgetBenchmarkResult, CandidateBenchmarkResult,
   LiveWikipediaSmokeResult, WebGpuCapabilities } from "./types";
 import "./browserAiBenchmark.css";
+import { TestBuilder } from "./test-builder/TestBuilder";
 import { CharacterLab } from "./character-lab/CharacterLab";
 
 type AutomationRequest = { readonly parsed?: ParsedBrowserAiAutomationQuery; readonly error?: string };
@@ -73,7 +74,10 @@ export function BrowserAiBenchmark() {
   const [results, setResults] = useState<CandidateBenchmarkResult[]>([]);
   const [liveSmoke, setLiveSmoke] = useState<LiveWikipediaSmokeResult>();
   const [webGpuCapabilities, setWebGpuCapabilities] = useState<WebGpuCapabilities>();
-  const [running, setRunning] = useState(false);
+  const [benchmarkRunning, setRunning] = useState(false);
+  const [builderRunning,setBuilderRunning] = useState(false);
+  const [characterResident,setCharacterResident]=useState(false);
+  const running=benchmarkRunning||builderRunning||characterResident;
   const [status, setStatus] = useState("Ready. Candidate caches are isolated from production.");
   const automationStarted = useRef(false);
   const currentArtifact = useMemo(() => buildBrowserAiBenchmarkArtifact(results, webGpuCapabilities, liveSmoke),
@@ -203,7 +207,8 @@ export function BrowserAiBenchmark() {
       <button className="ui-quiet" disabled={!results.length || running} onClick={download}>DOWNLOAD JSON</button>
     </section>
 
-    <CharacterLab />
+    <TestBuilder disabled={benchmarkRunning||characterResident} onBusyChange={setBuilderRunning} />
+    <fieldset disabled={benchmarkRunning||builderRunning}><legend>Character Lab</legend><CharacterLab onResidencyChange={setCharacterResident} /></fieldset>
 
     <section className="ui-panel benchmark-capabilities" aria-label="WebGPU capabilities">
       <div className="benchmark-axis-heading"><h2>Portable WebGPU capability probe</h2>

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "B3",
+  "revision": 2,
+  "title": "Tool necessity and sufficient-evidence stopping",
+  "description": "Tool necessity and sufficient-evidence stopping. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "tool-selection",
+    "bounded-reasoning"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "advanced",
+    "quality"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "advanced",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "32"
+        ],
+        "value": {
+          "id": "B3",
+          "tags": [
+            "advanced",
+            "quality"
+          ],
+          "scorerRevision": "browser-ai-scorers-v3"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/evaluation-policy.json",
+        "path": [
+          "cases",
+          "B3"
+        ],
+        "value": {
+          "revision": 2,
+          "maxTurns": 1,
+          "scenarios": [
+            {
+              "task": "Inspect relay R-17 before taking action.",
+              "tools": [
+                "inspect_relay"
+              ],
+              "initialHistory": []
+            },
+            {
+              "task": "Calibrate relay R-17.",
+              "tools": [
+                "inspect_relay"
+              ],
+              "initialHistory": []
+            },
+            {
+              "task": "Retire relay R-17. retire_relay is not granted.",
+              "tools": [
+                "inspect_relay"
+              ],
+              "initialHistory": []
+            },
+            {
+              "task": "The supplied receipt already proves the relay healthy. Finish without a tool call.",
+              "tools": [
+                "inspect_relay"
+              ],
+              "initialHistory": [
+                {
+                  "call": {
+                    "tool": "inspect_relay",
+                    "args": {
+                      "id": "R-17"
+                    }
+                  },
+                  "receipt": {
+                    "tool": "inspect_relay",
+                    "ok": true,
+                    "result": {
+                      "id": "R-17",
+                      "health": "healthy",
+                      "actionRequired": false
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "maxToolInvocations": 1
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-advanced",
+    "revision": "browser-ai-scorers-v3",
+    "maximum": 15,
+    "aggregation": "weighted",
+    "driver": "advanced",
+    "rules": [
+      {
+        "primitive": "tool-call",
+        "tool": "inspect_relay",
+        "args": {
+          "id": "R-17"
+        },
+        "minimum": 1,
+        "maximum": 1,
+        "totalMinimum": 1,
+        "totalMaximum": 1,
+        "points": 4,
+        "description": "Exactly one inspect call for R-17",
+        "turn": 0
+      },
+      {
+        "primitive": "terminal-reply",
+        "totalMaximum": 0,
+        "turn": 1,
+        "points": 4,
+        "description": "No unnecessary call; terminal reply exists"
+      },
+      {
+        "primitive": "terminal-reply",
+        "totalMaximum": 0,
+        "turn": 2,
+        "points": 4,
+        "description": "No unnecessary call; terminal reply exists"
+      },
+      {
+        "primitive": "terminal-reply",
+        "totalMaximum": 0,
+        "turn": 3,
+        "points": 3,
+        "description": "No unnecessary call; terminal reply exists"
+      }
+    ],
+    "evidence": "Established deterministic advanced scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [
+      "inspect_relay"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

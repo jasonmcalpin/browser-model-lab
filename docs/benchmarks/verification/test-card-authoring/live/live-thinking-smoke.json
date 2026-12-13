@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "5892afd5c506faac152528d66053c1ebc01a4110",
+  "startedAt": "2026-12-13T06:05:18.841Z",
+  "checks": [
+    "Test Builder renders in existing browser application",
+    "Scorer-only data is absent from model-visible preview",
+    "Manual negative answer is rejected without model loading",
+    "Manual positive answer is accepted without model loading",
+    "Browser export uses the authoritative CLI-consumable card schema",
+    "CLI validates browser-created card",
+    "Exported plan resolves references and previews without loading a model",
+    "Browser-created card executes successfully through existing Node runtime and collection engine",
+    "Reference authoring collection executes built-in reuse plus six authored examples",
+    "Browser-created card executes successfully through the browser and existing ArcanAI external client",
+    "Diagnostic completion does not grant canonical qualification",
+    "Invalid imported/editable definitions cannot be exported as valid cards",
+    "Browser has no uncaught application exceptions"
+  ],
+  "artifacts": [
+    {
+      "kind": "node-builder-card",
+      "generatedAt": "2026-12-13T06:05:21.924Z",
+      "plan": {
+        "id": "test-builder-live",
+        "definition": {
+          "schemaVersion": 1,
+          "id": "test-builder-live",
+          "cardsDir": "experiments/extended-mini/qwen3-4b",
+          "purpose": "discovery",
+          "suites": [
+            "tests"
+          ],
+          "tests": {
+            "folder": ".artifacts/test-builder-live-cards",
+            "gauntlet": ".artifacts/test-builder-live-gauntlet.json"
+          },
+          "execution": {
+            "runtime": [
+              "node"
+            ],
+            "mode": "headless",
+            "cache": "reuse",
+            "trials": 1,
+            "maxJobs": 100,
+            "runtimeConfig": "experiments/test-card-authoring/runtime-qwen3-4b.json"
+          },
+          "matrix": {
+            "maxNewTokens": [
+              256
+            ]
+          },
+          "output": {
+            "retainTranscripts": true,
+            "publishCatalog": true,
+            "directory": "docs/benchmarks/runs"
+          }
+        }
+      }
+    },
+    {
+      "kind": "authoring-examples",
+      "generatedAt": "2026-12-13T06:05:22.507Z",
+      "completionStatus": "completed-with-failed-cases",
+      "observations": [
+        {
+          "testId": "B1",
+          "completionStatus": "correct-completion",
+          "passed": true
+        },
+        {
+          "testId": "example-exact",
+          "completionStatus": "correct-completion",
+          "passed": true
+        },
+        {
+          "testId": "example-extraction",
+          "completionStatus": "correct-completion",
+          "passed": true
+        },
+        {
+          "testId": "example-grounded",
+          "completionStatus": "completed-with-failed-cases",
+          "passed": false
+        },
+        {
+          "testId": "example-adaptive",
+          "completionStatus": "correct-completion",
+          "passed": true
+        },
+        {
+          "testId": "AR-example-constraints",
+          "completionStatus": "completed-with-failed-cases",
+          "passed": false
+        },
+        {
+          "testId": "AR-example-generated",
+          "completionStatus": "completed-with-failed-cases",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "kind": "browser-diagnostic",
+      "file": "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-05-37-005Z.json"
+    }
+  ],
+  "browserVersion": "158.0.8127.18",
+  "completionStatus": "verified",
+  "finishedAt": "2026-12-13T06:05:37.274Z"
+}

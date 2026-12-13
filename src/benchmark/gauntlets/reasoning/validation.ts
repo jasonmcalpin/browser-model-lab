@@ -55,9 +55,9 @@ export function validateCaseDefinitions(value: unknown): void {
     if (item.dependencies.some((id: string) => !seen.has(id)))
       throw new Error("HARNESS_FAILURE: unknown case dependency");
 }
-export function validateFixture(f: Fixture): void {
+export function validateFixture(f: Fixture, caseDefinitions = referenceCases): void {
   if (
-    !referenceCases.some(
+    !caseDefinitions.some(
       (c) =>
         c.id === f.caseId &&
         c.revision === f.caseRevision &&

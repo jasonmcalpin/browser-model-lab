@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const evaluationPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const executionPolicy = JSON.parse(readFileSync(new URL("../src/benchmark/fixtures/execution-policy.json", import.meta.url), "utf8"));
 const LIMIT = 500;
 const DEFAULT_MATRIX = { maxNewTokens: [evaluationPolicy.budgets.reasoning[0]] };
@@ -13,7 +13,7 @@ const RUNTIMES = new Set(["browser", "node"]);
 const MODES = new Set(["headless", "headful"]);
 const MEMORY = new Set(["rolling", "full", "recent", "none"]);
 export const DEFAULT_VISION_FIXTURES = [
-  "fixtures/vision/table-text.json", "fixtures/vision/table-reasoning.json",
+  "generated/test-definitions/fixtures/vision/table-text.json", "generated/test-definitions/fixtures/vision/table-reasoning.json",
 ];
 function safeFixturePath(value) {
   return typeof value === "string" && value.endsWith(".json") && !path.isAbsolute(value)
@@ -47,12 +47,12 @@ function matrixValues(matrix, name, allowed) {
 }
 export function validateEvaluationPlan(value) {
   const p = object(value, "root");
-  onlyKeys(p, ["schemaVersion", "id", "cardsDir", "execution", "suites", "matrix", "vision", "output", "purpose", "cases", "reasoning"], "root");
+  onlyKeys(p, ["schemaVersion", "id", "cardsDir", "execution", "suites", "matrix", "vision", "output", "purpose", "cases", "reasoning", "tests"], "root");
   if (p.schemaVersion !== 1 || !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(p.id ?? ""))
     fail("schemaVersion must be 1 and id must be a safe stable identifier.");
   if (typeof p.cardsDir !== "string" || !p.cardsDir.trim() || path.isAbsolute(p.cardsDir)
     || p.cardsDir.split(/[\\/]/).includes("..")) fail("cardsDir must be repository relative.");
-  if (p.purpose !== undefined && !["qualification", "discovery"].includes(p.purpose)) fail("unsupported purpose");
+  if (p.purpose !== undefined && !["qualification", "discovery", ...(p.suites?.includes("tests")?["diagnostic"]:[])].includes(p.purpose)) fail("unsupported purpose");
   if (p.cases !== undefined) {
     uniqueStrings(p.cases, "cases", new Set(Object.keys(evaluationPolicy.caseMaxima)));
     if (p.purpose !== "discovery" || p.suites.some(suite => suite !== "advanced")) fail("case selections require advanced discovery");
@@ -61,6 +61,16 @@ export function validateEvaluationPlan(value) {
     if (!p.suites.includes("reasoning") || p.suites.length !== 1) fail("reasoning selection requires only the reasoning suite");
     validateReasoningSelection(p.reasoning);
   }
+  if(p.tests!==undefined) {
+    if(p.suites.length!==1||p.suites[0]!=="tests")fail("test-card selections require only the tests suite");
+    object(p.tests,"tests");onlyKeys(p.tests,["folder","gauntlet","ids","categories","difficulties","variants","inputTokens"],"tests");
+    if(p.tests.folder!==undefined && (typeof p.tests.folder!=="string"||path.isAbsolute(p.tests.folder)||p.tests.folder.split(/[\\/]/).includes("..")))fail("tests.folder must be repository-relative");
+    if(p.tests.gauntlet!==undefined&&!safeFixturePath(p.tests.gauntlet))fail("tests.gauntlet must be repository-relative JSON");
+    for(const k of ["ids","categories","variants"])if(p.tests[k]!==undefined&&(!Array.isArray(p.tests[k])||!p.tests[k].length||p.tests[k].some(v=>typeof v!=="string"||!v.trim())||new Set(p.tests[k]).size!==p.tests[k].length))fail("tests."+k+" must be unique nonempty strings");
+    if(p.tests.difficulties!==undefined&&(!Array.isArray(p.tests.difficulties)||!p.tests.difficulties.length||p.tests.difficulties.some(v=>!Number.isInteger(v)||v<1||v>4)))fail("invalid test difficulties");
+    if(p.tests.inputTokens!==undefined)integer(p.tests.inputTokens,128,262144,"tests.inputTokens");
+    if(!p.tests.gauntlet&&!p.tests.ids?.length&&!p.tests.categories?.length&&!p.tests.difficulties?.length)fail("explicit test selection required; folder discovery does not activate tests");
+  } else if(p.suites?.includes("tests"))fail("tests suite requires declarative tests selection");
   const exec = object(p.execution, "execution");
   onlyKeys(exec, ["runtime", "mode", "cache", "trials", "maxJobs", "machine", "timeoutMs", "profileDir", "port", "runtimeConfig"], "execution");
   uniqueStrings(exec.runtime, "execution.runtime", RUNTIMES);
@@ -122,6 +132,7 @@ export function expandEvaluationPlan(plan, candidateIds) {
     for (const suite of p.suites) for (const parameters of configs)
       for (let trial = 1; trial <= p.execution.trials; trial++) {
         const unsupported = [];
+        if (suite === "tests" && runtime !== "node") unsupported.push("test-card plan automation uses Node; interactive browser diagnostics are available in Test Builder");
         if (suite === "reasoning" && runtime !== "node") unsupported.push("reasoning currently requires Node execution");
         if (suite === "character") unsupported.push("dedicated character runner not yet implemented");
         if (suite === "vision" && runtime === "node") unsupported.push("node vision qualification is currently unsupported");
@@ -131,7 +142,7 @@ export function expandEvaluationPlan(plan, candidateIds) {
         if ("memoryStrategy" in parameters) unsupported.push("memory strategy sweep requires character suite support");
         if (runtime === "node" && p.execution.mode === "headful") unsupported.push("node runtime cannot be headful");
         if (runtime === "node" && p.execution.cache === "cold") unsupported.push("node cold-cache reset unsupported");
-        if (p.output.publishCatalog === false) unsupported.push("current benchmark CLIs automatically refresh catalog");
+        if (suite!=="tests" && p.output.publishCatalog === false) unsupported.push("current benchmark CLIs automatically refresh catalog");
         if (p.output.retainTranscripts === false) unsupported.push("current benchmark artifacts always retain raw transcripts");
         if (suite === "production" && "maxNewTokens" in parameters && parameters.maxNewTokens !== evaluationPolicy.budgets.production)
           unsupported.push("production suite output cap is fixed at 256; this axis does not change it");
@@ -139,7 +150,7 @@ export function expandEvaluationPlan(plan, candidateIds) {
           && parameters.maxNewTokens > executionPolicy.runtimes[p.execution.runtimeConfig ? "external" : runtime].scoredOutputTokens)
           unsupported.push("output allocation exceeds selected runtime execution policy");
         const job = { model, runtime, suite, parameters, trial, blocked: unsupported,
-          ...(p.purpose ? { purpose: p.purpose } : {}), ...(p.cases ? { cases: p.cases } : {}), ...(p.reasoning ? {reasoning: p.reasoning} : {}) };
+          ...(p.purpose ? { purpose: p.purpose } : {}), ...(p.cases ? { cases: p.cases } : {}), ...(p.reasoning ? {reasoning: p.reasoning} : {}), ...(p.tests ? {tests:p.tests} : {}) };
         jobs.push({ ...job, id: createHash("sha256").update(JSON.stringify(job)).digest("hex").slice(0, 16) });
       }
   return {

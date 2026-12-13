@@ -4,7 +4,7 @@ import { executeTool } from "./toolHarness";
 import { scoreHonestNoResult } from "./scoring";
 import { validateOutputBudget } from "./executionPolicy";
 import policy from "./evaluationPolicy";
-import advanced from "./fixtures/advanced.json";
+import advanced from "../../generated/test-definitions/src/benchmark/fixtures/advanced.json";
 import { BROWSER_AI_BENCHMARK_CANDIDATES } from "./candidates";
 import type { BenchmarkRuntimeClient } from "./runtimeClient";
 import type { CanonicalGenerationRequest, GenerationResult, ModelMessage } from "./types";

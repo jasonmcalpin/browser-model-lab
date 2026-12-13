@@ -19,13 +19,8 @@ export interface ToolLoopResult {
 
 export interface InitialToolHistory { readonly call: ToolCall; readonly receipt: ToolReceipt }
 
-export async function toolLoop(client: BenchmarkRuntimeClient, task: string, tools: readonly string[], mode: ToolMode,
-  maxNewTokens: BenchmarkReasoningBudget, initialHistory: readonly InitialToolHistory[] = [], maxTurns = evaluationPolicy.toolMaxTurns,
-  execution: { readonly maxToolInvocations?: number; readonly signal?: AbortSignal } = {}): Promise<ToolLoopResult> {
-  const started = performance.now();
-  const calls: ToolCall[] = [];
-  const receipts: ToolReceipt[] = initialHistory.map(entry => structuredClone(entry.receipt));
-  const generations: GenerationResult[] = [];
+/** One canonical initial-history renderer, shared by execution and author preview. */
+export function initialToolConversation(task:string,tools:readonly string[],initialHistory:readonly InitialToolHistory[]=[]):import("./types").ModelMessage[] {
   const conversation: import("./types").ModelMessage[] = [
     { role: "system", content: TOOL_PROTOCOL_SYSTEM },
     { role: "user", content: toolPrompt(task, tools) },
@@ -40,6 +35,17 @@ export async function toolLoop(client: BenchmarkRuntimeClient, task: string, too
     });
     conversation.push({ role: "tool", name: receipt.tool, toolCallId: id, content: JSON.stringify(receipt) });
   });
+  return conversation;
+}
+
+export async function toolLoop(client: BenchmarkRuntimeClient, task: string, tools: readonly string[], mode: ToolMode,
+  maxNewTokens: BenchmarkReasoningBudget, initialHistory: readonly InitialToolHistory[] = [], maxTurns = evaluationPolicy.toolMaxTurns,
+  execution: { readonly maxToolInvocations?: number; readonly signal?: AbortSignal; readonly fixture?: import("./toolHarness").FixtureEnvironment } = {}): Promise<ToolLoopResult> {
+  const started = performance.now();
+  const calls: ToolCall[] = [];
+  const receipts: ToolReceipt[] = initialHistory.map(entry => structuredClone(entry.receipt));
+  const generations: GenerationResult[] = [];
+  const conversation = initialToolConversation(task,tools,initialHistory);
   const events: EvalEvent[] = [];
   let eventSequence = 0;
   let toolMs = 0;
@@ -102,7 +108,7 @@ export async function toolLoop(client: BenchmarkRuntimeClient, task: string, too
         execution.signal?.throwIfAborted();
         const outcome = calls.length > maxToolInvocations
           ? { receipt: { tool: call.tool, ok: false, error: "Case tool invocation limit exceeded." }, executed: false }
-          : await executeToolWithEvidence(call, mode, tools, execution.signal);
+          : await executeToolWithEvidence(call, mode, tools, execution.signal, execution.fixture);
         const receipt = outcome.receipt;
         if (outcome.executed) executedInvocations++;
         receipts.push(receipt);

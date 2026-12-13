@@ -30,6 +30,7 @@ export interface EvalCaseDescriptor {
   readonly scorerRevision: string;
 }
 export interface EvalManifest {
+  readonly testCards?: readonly unknown[];
   readonly purpose?: "qualification" | "discovery";
   readonly selectedCases?: readonly string[];
   readonly executionPolicy?: unknown;

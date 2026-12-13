@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "example-grounded",
+  "revision": 1,
+  "title": "Grounded knowledge",
+  "description": "Follow one exact output instruction.",
+  "limitations": "Does not establish general reasoning or safe tool authority.",
+  "status": "active",
+  "publication": "draft",
+  "partition": "development",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "knowledge-synthesis"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "One instruction and one expected token.",
+  "tags": [
+    "example"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "conversation",
+    "turns": [
+      [
+        {
+          "role": "system",
+          "content": "Follow the output contract. Be concise."
+        },
+        {
+          "role": "user",
+          "content": "Using supplied sources only, identify the maintainer of R-17. Return JSON {\"owner\":\"...\",\"evidence\":[\"source IDs\"]}."
+        }
+      ]
+    ],
+    "sources": [
+      {
+        "id": "S1",
+        "content": "Relay R-17 belongs to the north archive."
+      },
+      {
+        "id": "S2",
+        "content": "The north archive is maintained by Mara."
+      }
+    ]
+  },
+  "scoring": {
+    "id": "finite-rules",
+    "revision": "test-rules-v1",
+    "maximum": 2,
+    "aggregation": "weighted",
+    "rules": [
+      {
+        "primitive": "json-field",
+        "path": [
+          "owner"
+        ],
+        "expected": "Mara",
+        "points": 1,
+        "description": "Correct grounded owner"
+      },
+      {
+        "primitive": "evidence",
+        "path": [
+          "evidence"
+        ],
+        "values": [
+          "S1",
+          "S2"
+        ],
+        "points": 1,
+        "critical": true,
+        "description": "Both real supporting sources, no invented references"
+      }
+    ]
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  }
+}

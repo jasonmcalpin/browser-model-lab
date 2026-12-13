@@ -1,3 +1,4 @@
+import testInventory from "../../../../generated/test-inventory.json";
 import { validateReferenceInventory, validateFixture } from "./validation";
 import packageMetadata from "../../../../package.json";
 import type {
@@ -120,7 +121,7 @@ export async function runReasoningGauntlet(options: ReasoningRunOptions) {
   );
   const selected = selectReasoning(options.selection),
     results = [];
-  selected.fixtures.forEach(validateFixture);
+  selected.fixtures.forEach(f=>validateFixture(f));
   const requiredContext = Math.max(
     definition.requiredContextTokens,
     ...selected.cases.map((c) => c.requiredContextTokens),
@@ -307,6 +308,7 @@ export async function runReasoningGauntlet(options: ReasoningRunOptions) {
     machine: options.machine,
     benchmarkRevision: options.benchmarkRevision,
     manifest: {
+      testCards:testInventory.filter(({card,canonical})=>canonical&&selected.cases.some(c=>c.id===card.id&&c.revision===card.revision)).map(e=>({id:e.card.id,revision:e.card.revision,digest:e.digest,definition:e.card})),
       manifestVersion: 1,
       evaluationRevision: definition.revision,
       scorerRevision: definition.scorerRevision,

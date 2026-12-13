@@ -152,3 +152,15 @@ projection correction; it changes no fixtures, scorer results or raw artifacts.
 A reasoning observation without a completed generation reports `outputTokens: null`,
 not a measured zero. When completed generations precede a failure, their retained
 output usage remains available alongside the partial completion status.
+
+## Declarative test collections
+
+Generator v8 projects schema-19 collection evidence under `testCollection` /
+`testCollections`. Resolved card digests, scorer revisions, selected gauntlet,
+variant, budget, completion, partial credit and failures remain independently
+identifiable. Collection diagnostics and local qualifications do not grant
+canonical roles. Execution host is separate from the selected external inference
+runtime. A missing flattened protocol field can be recovered from the immutable
+candidate snapshot when present; unavailable metadata is not invented. Per-candidate runtime provenance is retained with its declared, observed, independently verified and unavailable distinctions. The
+prepublication host-metadata exclusion is documented in the authoring verification
+report. Historical raw observations are unchanged.

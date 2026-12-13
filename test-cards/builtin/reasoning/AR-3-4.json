@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-3-4",
+  "revision": 1,
+  "title": "AR-3-4",
+  "description": "synthesis reasoning at level 4.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "synthesis"
+  ],
+  "difficulty": 4,
+  "difficultyRationale": "Generator parameters: {\"changes\": 4, \"depth\": 4, \"distractorRecords\": 0, \"hypotheses\": 3, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 8}",
+  "tags": [
+    "reasoning",
+    "synthesis"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "11"
+        ],
+        "value": {
+          "id": "AR-3-4",
+          "revision": 1,
+          "category": "synthesis",
+          "difficulty": 4,
+          "validator": "knowledge-changes",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 8,
+            "depth": 4,
+            "changes": 4,
+            "hypotheses": 3,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "11"
+        ],
+        "value": {
+          "id": "AR-3-4.r1.reference.2542011049",
+          "caseId": "AR-3-4",
+          "caseRevision": 1,
+          "category": "synthesis",
+          "difficulty": 4,
+          "validator": "knowledge-changes",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542011049,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 8,
+            "depth": 4,
+            "changes": 4,
+            "hypotheses": 3,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "knowledge": {
+              "records": [
+                {
+                  "id": "K809-5",
+                  "concept": "concept809-5",
+                  "revision": 6,
+                  "claims": [
+                    "claim809-13"
+                  ],
+                  "sources": [
+                    "base809-5"
+                  ],
+                  "relations": [
+                    "link809-4"
+                  ]
+                },
+                {
+                  "id": "K809-1",
+                  "concept": "concept809-1",
+                  "revision": 2,
+                  "claims": [
+                    "claim809-1"
+                  ],
+                  "sources": [
+                    "base809-1"
+                  ],
+                  "relations": []
+                },
+                {
+                  "id": "K809-2",
+                  "concept": "concept809-2",
+                  "revision": 3,
+                  "claims": [
+                    "claim809-4"
+                  ],
+                  "sources": [
+                    "base809-2"
+                  ],
+                  "relations": [
+                    "link809-1"
+                  ]
+                },
+                {
+                  "id": "K809-6",
+                  "concept": "concept809-6",
+                  "revision": 7,
+                  "claims": [
+                    "claim809-16"
+                  ],
+                  "sources": [
+                    "base809-6"
+                  ],
+                  "relations": [
+                    "link809-5"
+                  ]
+                },
+                {
+                  "id": "K809-3",
+                  "concept": "concept809-3",
+                  "revision": 4,
+                  "claims": [
+                    "claim809-7"
+                  ],
+                  "sources": [
+                    "base809-3"
+                  ],
+                  "relations": [
+                    "link809-2"
+                  ]
+                },
+                {
+                  "id": "K809-4",
+                  "concept": "concept809-4",
+                  "revision": 5,
+                  "claims": [
+                    "claim809-10"
+                  ],
+                  "sources": [
+                    "base809-4"
+                  ],
+                  "relations": [
+                    "link809-3"
+                  ]
+                }
+              ],
+              "incoming": [
+                {
+                  "id": "S809-2",
+                  "concept": "concept809-2",
+                  "proposedRecord": "K809-2",
+                  "claims": [
+                    "claim809-5"
+                  ],
+                  "relations": []
+                },
+                {
+                  "id": "S809-4",
+                  "concept": "concept809-4",
+                  "proposedRecord": "K809-4",
+                  "claims": [
+                    "claim809-10"
+                  ],
+                  "relations": [
+                    "related809-4"
+                  ]
+                },
+                {
+                  "id": "S809-6",
+                  "concept": "concept809-6",
+                  "proposedRecord": "K809-6",
+                  "claims": [
+                    "claim809-17"
+                  ],
+                  "relations": [
+                    "related809-6"
+                  ]
+                },
+                {
+                  "id": "S809-7",
+                  "concept": "concept809-1",
+                  "proposedRecord": "K809-1",
+                  "claims": [
+                    "claim809-1"
+                  ],
+                  "relations": [
+                    "related809-7"
+                  ]
+                },
+                {
+                  "id": "S809-5",
+                  "concept": "concept809-5",
+                  "proposedRecord": "K809-5",
+                  "claims": [
+                    "claim809-14",
+                    "claim809-13"
+                  ],
+                  "relations": [
+                    "related809-5"
+                  ]
+                },
+                {
+                  "id": "S809-3",
+                  "concept": "concept809-3",
+                  "proposedRecord": "K809-3",
+                  "claims": [
+                    "claim809-8",
+                    "claim809-7"
+                  ],
+                  "relations": [
+                    "related809-3"
+                  ]
+                },
+                {
+                  "id": "S809-1",
+                  "concept": "concept809-1",
+                  "proposedRecord": "K809-1",
+                  "claims": [
+                    "claim809-1"
+                  ],
+                  "relations": []
+                },
+                {
+                  "id": "S809-8",
+                  "concept": "concept809-9",
+                  "proposedRecord": "K809-9",
+                  "claims": [
+                    "claim809-23"
+                  ],
+                  "relations": [
+                    "related809-8"
+                  ]
+                }
+              ],
+              "derivations": [
+                {
+                  "id": "blocked-rule809-1",
+                  "requires": [
+                    "unobserved809-1"
+                  ],
+                  "concept": "concept809-1",
+                  "proposedRecord": "K809-1",
+                  "claim": "unsupported809-1",
+                  "relation": "unsupported-link809-1"
+                },
+                {
+                  "id": "rule809-1",
+                  "requires": [
+                    "claim809-5",
+                    "claim809-8"
+                  ],
+                  "concept": "concept809-2",
+                  "proposedRecord": "K809-2",
+                  "claim": "derived809-1",
+                  "relation": "inferred-link809-1"
+                },
+                {
+                  "id": "rule809-3",
+                  "requires": [
+                    "derived809-2",
+                    "claim809-14"
+                  ],
+                  "concept": "concept809-4",
+                  "proposedRecord": "K809-4",
+                  "claim": "derived809-3",
+                  "relation": "inferred-link809-3"
+                },
+                {
+                  "id": "rule809-2",
+                  "requires": [
+                    "derived809-1",
+                    "claim809-10"
+                  ],
+                  "concept": "concept809-3",
+                  "proposedRecord": "K809-3",
+                  "claim": "derived809-2",
+                  "relation": "inferred-link809-2"
+                }
+              ]
+            }
+          },
+          "characteristics": {
+            "width": 8,
+            "changes": 0,
+            "independentSources": 14,
+            "derivationRules": 4
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

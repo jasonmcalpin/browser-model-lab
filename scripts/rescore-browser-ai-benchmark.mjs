@@ -52,7 +52,7 @@ async function main() {
   }
   const revision = spawnSync("git", ["rev-parse", "HEAD"], {cwd: root, encoding: "utf8"});
   if (advanced && revision.status !== 0) throw new Error("Unable to establish scoring source revision");
-  const policy = JSON.parse(readFileSync(path.join(root, "src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
+  const policy = JSON.parse(readFileSync(path.join(root, "generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json"), "utf8"));
   for (const source of sources) {
     const sourcePath = path.resolve(source), bytes = readFileSync(sourcePath);
     const artifact = JSON.parse(bytes.toString("utf8")), parsed = path.parse(sourcePath);

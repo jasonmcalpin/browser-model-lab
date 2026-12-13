@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-5-2",
+  "revision": 1,
+  "title": "AR-5-2",
+  "description": "planning reasoning at level 2.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "planning"
+  ],
+  "difficulty": 2,
+  "difficultyRationale": "Generator parameters: {\"changes\": 2, \"depth\": 2, \"distractorRecords\": 0, \"hypotheses\": 2, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 4}",
+  "tags": [
+    "reasoning",
+    "planning"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "17"
+        ],
+        "value": {
+          "id": "AR-5-2",
+          "revision": 1,
+          "category": "planning",
+          "difficulty": 2,
+          "validator": "dependency-plan",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "17"
+        ],
+        "value": {
+          "id": "AR-5-2.r1.reference.2542017321",
+          "caseId": "AR-5-2",
+          "caseRevision": 1,
+          "category": "planning",
+          "difficulty": 2,
+          "validator": "dependency-plan",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542017321,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "plan": {
+              "tasks": [
+                {
+                  "id": "T296-1",
+                  "after": [],
+                  "available": true
+                },
+                {
+                  "id": "optional296-1",
+                  "after": [],
+                  "available": true
+                },
+                {
+                  "id": "T296-2",
+                  "after": [],
+                  "available": true
+                },
+                {
+                  "id": "T296-4",
+                  "after": [
+                    "T296-2"
+                  ],
+                  "available": true
+                },
+                {
+                  "id": "T296-5",
+                  "after": [
+                    "T296-4",
+                    "T296-3"
+                  ],
+                  "available": true
+                },
+                {
+                  "id": "T296-3",
+                  "after": [
+                    "T296-1"
+                  ],
+                  "available": true
+                }
+              ],
+              "destination": "T296-5",
+              "capacity": 2,
+              "exclusive": [
+                [
+                  "T296-1",
+                  "T296-2"
+                ]
+              ]
+            }
+          },
+          "characteristics": {
+            "width": 4,
+            "changes": 0,
+            "dependencyDepth": 3,
+            "dependencyEdges": 4
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

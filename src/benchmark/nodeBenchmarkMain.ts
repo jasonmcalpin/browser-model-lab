@@ -109,3 +109,15 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
     environment: { userAgent, webgpu: !options.externalRuntime, executor: options.executor ?? "arcanai" },
   });
 }
+
+/** The same collection executor is used by the browser builder and plan/CLI execution. */
+export async function runNodeTestCollection(options: Omit<import('./test-cards/execution').TestRunOptions,'candidates'|'clientFactory'|'runtime'> & {cards:readonly unknown[];candidate:string}) {
+ const {runTestCollection}=await import('./test-cards/execution');
+ const candidates=options.cards.map((c,i)=>parseBrowserModelCard(c,`test collection model ${i+1}`).candidate).filter(c=>options.candidate==='all'||c.id===options.candidate);
+ if(!candidates.length)throw new Error('No selected model');
+ if(options.externalRuntime)validateExternalRuntime(options.externalRuntime);
+ if(!options.externalRuntime&&candidates.some(c=>c.backend!=='webgpu'))throw new Error('External model requires an operator-selected runtime profile');
+ return runTestCollection({...options,candidates,runtime:options.externalRuntime?'external':'node',clientFactory:()=>options.externalRuntime?new ExternalBenchmarkRuntimeClient(options.externalRuntime):new NodeBenchmarkRuntimeClient(()=>undefined,'arcanai')});
+}
+export {previewTestRun,effectivePreview,reasoningFixture} from './test-cards/execution';
+export {scoreGeneration} from './gauntlets/reasoning/validators';

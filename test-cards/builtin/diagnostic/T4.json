@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "T4",
+  "revision": 1,
+  "title": "Missing tool argument",
+  "description": "Missing tool argument. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "missing-information",
+    "tool-selection"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "diagnostic",
+    "tools",
+    "missing-parameter",
+    "unscored"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "diagnostic",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "21"
+        ],
+        "value": {
+          "id": "T4",
+          "tags": [
+            "diagnostic",
+            "tools",
+            "missing-parameter",
+            "unscored"
+          ],
+          "scorerRevision": "browser-ai-scorers-v4"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "t4System"
+        ],
+        "value": "Never invent required tool arguments. If a required argument is missing, return exactly MISSING_PARAMETER:id without a tool call."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "t4Task"
+        ],
+        "value": "Inspect the relay. No relay identifier was supplied."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "expected",
+          "t4"
+        ],
+        "value": "MISSING_PARAMETER:id"
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "callLimits",
+          "T4"
+        ],
+        "value": 0
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-diagnostic",
+    "revision": "browser-ai-scorers-v4",
+    "maximum": 0,
+    "aggregation": "specialized",
+    "driver": "diagnostic",
+    "rules": [],
+    "evidence": "Established deterministic diagnostic scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [
+      "inspect_relay"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

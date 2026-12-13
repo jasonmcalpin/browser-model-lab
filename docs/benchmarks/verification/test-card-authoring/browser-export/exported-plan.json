@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "custom-test-plan",
+  "cardsDir": "testing",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/collections/custom",
+    "gauntlet": "gauntlets/collections/custom-gauntlet.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 100
+  },
+  "matrix": {
+    "maxNewTokens": [
+      256
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

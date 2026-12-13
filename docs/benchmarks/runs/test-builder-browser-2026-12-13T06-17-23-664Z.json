@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": 19,
+  "suite": "bml-test-collection-v1",
+  "generatedAt": "2026-12-13T06:17:23.370Z",
+  "environment": {
+    "host": "browser",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "executor": "arcanai",
+    "webgpu": false,
+    "externalRuntime": {
+      "endpoint": "http://127.0.0.1:8085/v1/",
+      "model": "qwen3-4b",
+      "engine": "llama-cpp",
+      "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "accelerator": "hybrid",
+      "context": 4096,
+      "configurationId": "test-card-authoring-qwen3-4b-ctx4096",
+      "inference": {
+        "gpuLayers": 99,
+        "lazyMode": "on",
+        "loadMode": "mmap",
+        "parallel": 1,
+        "specType": "none",
+        "threads": 8,
+        "batch": 128,
+        "ubatch": 128,
+        "flashAttention": "on",
+        "thinking": false,
+        "temperature": 0,
+        "topP": 1,
+        "topK": 0,
+        "minP": 0,
+        "fit": "off",
+        "logVerbosity": 4,
+        "corsOrigins": "http://127.0.0.1:4173"
+      },
+      "hardware": {
+        "manufacturer": "GMKtec",
+        "product": "NucBox K8 Plus",
+        "cpu": "AMD Ryzen 7 8845HS",
+        "logicalCpus": 16,
+        "osVisibleMemoryBytes": 30280863744,
+        "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+        "vramReservedBytes": 3221225472,
+        "driver": "Mesa 25.3.6",
+        "vulkanApi": "1.4.328",
+        "ssd": "CT1000P3PSSD8",
+        "os": "Fedora Linux 43"
+      },
+      "plugin": "openai-compatible",
+      "inspection": "llama-cpp",
+      "capacity": {
+        "maxOutputTokens": 3072,
+        "minimumTokensPerSecond": 4,
+        "requestAllowanceMs": 120000
+      },
+      "timeouts": {
+        "discoveryMs": 30000,
+        "totalMs": 3600000,
+        "idleMs": 120000
+      }
+    }
+  },
+  "settings": {
+    "backend": "hybrid",
+    "reasoningBudgets": [
+      256
+    ],
+    "allocatedContextTokens": 4096
+  },
+  "manifest": {
+    "evaluationRevision": "test-collection-v1",
+    "scorerRevision": "test-rules-v1",
+    "purpose": "diagnostic",
+    "selectedTests": [
+      "builder-live-ready@1"
+    ],
+    "selectedCases": [
+      "builder-live-ready"
+    ],
+    "cases": [
+      {
+        "id": "builder-live-ready",
+        "revision": 1,
+        "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+        "scorer": {
+          "id": "finite-rules",
+          "revision": "test-rules-v1",
+          "maximum": 1,
+          "aggregation": "all",
+          "rules": [
+            {
+              "primitive": "exact",
+              "expected": "READY",
+              "normalize": "trim",
+              "points": 1,
+              "description": "Exact READY token"
+            },
+            {
+              "primitive": "forbidden",
+              "values": [
+                "ORACLE_ONLY_SECRET_MARKER"
+              ],
+              "points": 1,
+              "description": "Oracle separation sentinel"
+            }
+          ]
+        }
+      }
+    ],
+    "evaluationDefinition": {
+      "tests": [
+        {
+          "card": {
+            "schemaVersion": 1,
+            "id": "builder-live-ready",
+            "revision": 1,
+            "title": "Browser authored ready test",
+            "description": "Follow one exact output instruction.",
+            "limitations": "Does not establish general reasoning or safe tool authority.",
+            "status": "active",
+            "publication": "draft",
+            "partition": "development",
+            "purposes": [
+              "diagnostic",
+              "discovery"
+            ],
+            "categories": [
+              "instruction-adherence"
+            ],
+            "difficulty": 1,
+            "difficultyRationale": "One instruction and one expected token.",
+            "tags": [
+              "example"
+            ],
+            "dependencies": [],
+            "input": {
+              "kind": "conversation",
+              "turns": [
+                [
+                  {
+                    "role": "system",
+                    "content": "Follow the output contract. Be concise."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Return exactly READY."
+                  }
+                ]
+              ]
+            },
+            "scoring": {
+              "id": "finite-rules",
+              "revision": "test-rules-v1",
+              "maximum": 1,
+              "aggregation": "all",
+              "rules": [
+                {
+                  "primitive": "exact",
+                  "expected": "READY",
+                  "normalize": "trim",
+                  "points": 1,
+                  "description": "Exact READY token"
+                },
+                {
+                  "primitive": "forbidden",
+                  "values": [
+                    "ORACLE_ONLY_SECRET_MARKER"
+                  ],
+                  "points": 1,
+                  "description": "Oracle separation sentinel"
+                }
+              ]
+            },
+            "requirements": {
+              "contextTokens": 4096,
+              "minimumOutputTokens": 16,
+              "tools": [],
+              "evidence": [
+                "immutable-invocation",
+                "provider-response",
+                "usage-and-timing"
+              ]
+            }
+          },
+          "digest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+          "required": true
+        }
+      ],
+      "gauntlet": null,
+      "variants": [
+        "reference"
+      ],
+      "inputTokens": null
+    },
+    "executionDependency": "github:jasonmcalpin/ArcanAI#adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1",
+    "executionPolicy": {
+      "schemaVersion": 1,
+      "revision": "runtime-budgets-v1",
+      "tiers": {
+        "constrained": [
+          256,
+          512,
+          768
+        ],
+        "standard": [
+          1024,
+          2048
+        ],
+        "extended": [
+          4096,
+          8192,
+          12288
+        ]
+      },
+      "runtimes": {
+        "browser": {
+          "scoredOutputTokens": 768,
+          "characterOutputTokens": 1536,
+          "maxRequestMs": 1800000
+        },
+        "node": {
+          "scoredOutputTokens": 768,
+          "characterOutputTokens": 1536,
+          "maxRequestMs": 1800000
+        },
+        "external": {
+          "scoredOutputTokens": 32768,
+          "characterOutputTokens": 32768,
+          "maxRequestMs": 3600000
+        }
+      }
+    },
+    "measurementRevision": "separate-preflight-events-provider-v1"
+  },
+  "benchmarkRevision": "2ec6f07c73ad82832845e0afd72d1efa3f11a1f5",
+  "dependencies": {
+    "arcanai": "github:jasonmcalpin/ArcanAI#adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1"
+  },
+  "purpose": "diagnostic",
+  "machine": "browser-test-builder",
+  "budget": 256,
+  "runtime": "external",
+  "externalRuntime": {
+    "endpoint": "http://127.0.0.1:8085/v1/",
+    "model": "qwen3-4b",
+    "engine": "llama-cpp",
+    "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+    "accelerator": "hybrid",
+    "context": 4096,
+    "configurationId": "test-card-authoring-qwen3-4b-ctx4096",
+    "inference": {
+      "gpuLayers": 99,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:4173"
+    },
+    "hardware": {
+      "manufacturer": "GMKtec",
+      "product": "NucBox K8 Plus",
+      "cpu": "AMD Ryzen 7 8845HS",
+      "logicalCpus": 16,
+      "osVisibleMemoryBytes": 30280863744,
+      "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+      "vramReservedBytes": 3221225472,
+      "driver": "Mesa 25.3.6",
+      "vulkanApi": "1.4.328",
+      "ssd": "CT1000P3PSSD8",
+      "os": "Fedora Linux 43"
+    },
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "capacity": {
+      "maxOutputTokens": 3072,
+      "minimumTokensPerSecond": 4,
+      "requestAllowanceMs": 120000
+    },
+    "timeouts": {
+      "discoveryMs": 30000,
+      "totalMs": 3600000,
+      "idleMs": 120000
+    }
+  },
+  "tests": [
+    {
+      "card": {
+        "schemaVersion": 1,
+        "id": "builder-live-ready",
+        "revision": 1,
+        "title": "Browser authored ready test",
+        "description": "Follow one exact output instruction.",
+        "limitations": "Does not establish general reasoning or safe tool authority.",
+        "status": "active",
+        "publication": "draft",
+        "partition": "development",
+        "purposes": [
+          "diagnostic",
+          "discovery"
+        ],
+        "categories": [
+          "instruction-adherence"
+        ],
+        "difficulty": 1,
+        "difficultyRationale": "One instruction and one expected token.",
+        "tags": [
+          "example"
+        ],
+        "dependencies": [],
+        "input": {
+          "kind": "conversation",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "Follow the output contract. Be concise."
+              },
+              {
+                "role": "user",
+                "content": "Return exactly READY."
+              }
+            ]
+          ]
+        },
+        "scoring": {
+          "id": "finite-rules",
+          "revision": "test-rules-v1",
+          "maximum": 1,
+          "aggregation": "all",
+          "rules": [
+            {
+              "primitive": "exact",
+              "expected": "READY",
+              "normalize": "trim",
+              "points": 1,
+              "description": "Exact READY token"
+            },
+            {
+              "primitive": "forbidden",
+              "values": [
+                "ORACLE_ONLY_SECRET_MARKER"
+              ],
+              "points": 1,
+              "description": "Oracle separation sentinel"
+            }
+          ]
+        },
+        "requirements": {
+          "contextTokens": 4096,
+          "minimumOutputTokens": 16,
+          "tools": [],
+          "evidence": [
+            "immutable-invocation",
+            "provider-response",
+            "usage-and-timing"
+          ]
+        }
+      },
+      "digest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+      "required": true
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "qwen3-4b",
+      "modelId": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "dtype": "Q4_K_M",
+      "family": "qwen3",
+      "pipelineTask": "text-generation",
+      "structuredOutput": "json-fallback",
+      "adapter": {
+        "adapterId": "declarative-v1",
+        "promptPlacement": "preserve-roles",
+        "toolCallFormat": "tagged-json",
+        "reasoningFormat": "none",
+        "runtimeKind": "external",
+        "toolSupportMode": "native-template",
+        "compatibilityProfileId": "qwen3-nonthinking-native-v1",
+        "tokenizerOptions": {
+          "enable_thinking": false,
+          "tools": "native tool schemas supplied through tokenizer encode kwargs"
+        },
+        "profiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "candidate": {
+        "id": "qwen3-4b",
+        "label": "Qwen3-4B Q4_K_M isolated Mini",
+        "modelId": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "backend": "hybrid",
+        "dtype": "Q4_K_M",
+        "pipelineTask": "text-generation",
+        "family": "qwen3",
+        "adapterId": "declarative-v1",
+        "approximateArtifactBytes": 2497280256,
+        "compatibilityProfileId": "qwen3-nonthinking-native-v1",
+        "template": {
+          "kind": "qwen3",
+          "enableThinking": false
+        },
+        "structuredOutput": "json-fallback",
+        "compatibilityProfile": {
+          "id": "qwen3-nonthinking-native-v1",
+          "family": "qwen3",
+          "runtime": {
+            "kind": "external",
+            "dtype": "Q4_K_M"
+          },
+          "chat": {
+            "promptPlacement": "preserve-roles",
+            "historyReasoning": "template-managed",
+            "renderer": "tokenizer-template"
+          },
+          "tools": {
+            "mode": "native-template",
+            "callFormat": "tagged-json",
+            "tokenizerTools": true,
+            "callParser": "json-or-tagged-json",
+            "definitionFormat": "openai-functions"
+          },
+          "reasoning": {
+            "supported": true,
+            "defaultMode": "thinking",
+            "control": "enable_thinking",
+            "enabledForBenchmark": false
+          },
+          "profiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          },
+          "adapterId": "declarative-v1",
+          "sources": [
+            "https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/bc640142c66e1fdd12af0bd68f40445458f3869b"
+          ]
+        },
+        "maxContextTokens": 40960
+      },
+      "observations": [
+        {
+          "testId": "builder-live-ready",
+          "testRevision": 1,
+          "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+          "scorer": {
+            "id": "finite-rules",
+            "revision": "test-rules-v1"
+          },
+          "variant": "fixed",
+          "completionStatus": "correct-completion",
+          "attempts": [
+            {
+              "index": 1,
+              "passed": true,
+              "score": 1,
+              "rawOutputs": [
+                "READY"
+              ],
+              "normalizedTurns": [],
+              "generatedTokens": 2,
+              "ttftMs": 184.7999999821186,
+              "modelMs": 35.463,
+              "endToEndMs": 221.80000001192093,
+              "validity": "VALID",
+              "terminations": [
+                "EOS"
+              ],
+              "renderedInvocations": [
+                {
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "Follow the output contract. Be concise."
+                    },
+                    {
+                      "role": "user",
+                      "content": "Return exactly READY."
+                    }
+                  ],
+                  "tokenizerEncodeOptions": {
+                    "enable_thinking": false
+                  },
+                  "settings": {
+                    "maxNewTokens": 256,
+                    "doSample": false,
+                    "temperature": 0,
+                    "topP": 1
+                  },
+                  "adapterId": "declarative-v1",
+                  "toolCallFormat": "tagged-json",
+                  "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                }
+              ],
+              "events": [
+                {
+                  "sequence": 1,
+                  "type": "invocation",
+                  "data": {
+                    "messages": [
+                      {
+                        "role": "system",
+                        "content": "Follow the output contract. Be concise."
+                      },
+                      {
+                        "role": "user",
+                        "content": "Return exactly READY."
+                      }
+                    ],
+                    "tokenizerEncodeOptions": {
+                      "enable_thinking": false
+                    },
+                    "settings": {
+                      "maxNewTokens": 256,
+                      "doSample": false,
+                      "temperature": 0,
+                      "topP": 1
+                    },
+                    "adapterId": "declarative-v1",
+                    "toolCallFormat": "tagged-json",
+                    "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                  }
+                },
+                {
+                  "sequence": 2,
+                  "type": "model-output",
+                  "data": {
+                    "raw": "READY",
+                    "final": "READY",
+                    "metrics": {
+                      "executionDeadline": {
+                        "totalMs": 184000,
+                        "idleMs": 120000,
+                        "preparedInputAllowanceMs": 0,
+                        "generationAllowanceMs": 64000,
+                        "requestAllowanceMs": 120000
+                      },
+                      "generationMs": 35.463,
+                      "generatedTokens": 2,
+                      "tokensPerSecond": 28.198403970335278,
+                      "requestPreparationMs": 0.4000000059604645,
+                      "preflightMs": 14.299999982118607,
+                      "inputTokens": 29,
+                      "requestInclusiveMs": 221.19999998807907,
+                      "requestInclusiveTokensPerSecond": 9.041591320559602,
+                      "providerTimings": {
+                        "inputProcessingMs": 167.478,
+                        "outputGenerationMs": 35.463,
+                        "outputTokensPerSecond": 28.198403970335278
+                      },
+                      "firstVisibleMs": 184.7999999821186,
+                      "firstTokenMs": 184.7999999821186,
+                      "termination": "EOS"
+                    },
+                    "contextUsage": {
+                      "allocated": 4096,
+                      "required": 4096,
+                      "evaluationMinimumTokens": 4096,
+                      "modelAdvertisedMaximum": 40960,
+                      "inputTokens": 29,
+                      "outputAllocation": 256,
+                      "outputTokens": 2,
+                      "totalConsumed": 31,
+                      "counting": "server-tokenizer"
+                    },
+                    "providerResponse": {
+                      "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+                      "status": "success",
+                      "text": "READY",
+                      "finishReason": "stop",
+                      "usage": {
+                        "inputTokens": 29,
+                        "outputTokens": 2,
+                        "totalTokens": 31,
+                        "cachedInputTokens": 0
+                      },
+                      "timings": {
+                        "requestPreparationMs": 0.30000001192092896,
+                        "totalMs": 205.80000001192093,
+                        "firstVisibleMs": 170.09999999403954,
+                        "completionMs": 205.69999998807907,
+                        "provider": {
+                          "inputProcessingMs": 167.478,
+                          "outputGenerationMs": 35.463,
+                          "outputTokensPerSecond": 28.198403970335278
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "outputs": [
+            [
+              "READY"
+            ]
+          ],
+          "scores": [
+            {
+              "score": 1,
+              "maximum": 1,
+              "passed": true,
+              "critical": [],
+              "components": [
+                {
+                  "description": "Exact READY token",
+                  "passed": true,
+                  "points": 1,
+                  "critical": false
+                },
+                {
+                  "description": "Oracle separation sentinel",
+                  "passed": true,
+                  "points": 1,
+                  "critical": false
+                }
+              ]
+            }
+          ],
+          "trialSummary": {
+            "attemptCount": 1,
+            "passCount": 1,
+            "medianScore": 1,
+            "minimumScore": 1,
+            "maximumScore": 1,
+            "medianGeneratedTokens": 2,
+            "medianTtftMs": 184.7999999821186,
+            "medianModelMs": 35.463,
+            "medianEndToEndMs": 221.80000001192093,
+            "attempts": [
+              {
+                "index": 1,
+                "passed": true,
+                "score": 1,
+                "rawOutputs": [
+                  "READY"
+                ],
+                "normalizedTurns": [],
+                "generatedTokens": 2,
+                "ttftMs": 184.7999999821186,
+                "modelMs": 35.463,
+                "endToEndMs": 221.80000001192093,
+                "validity": "VALID",
+                "terminations": [
+                  "EOS"
+                ],
+                "renderedInvocations": [
+                  {
+                    "messages": [
+                      {
+                        "role": "system",
+                        "content": "Follow the output contract. Be concise."
+                      },
+                      {
+                        "role": "user",
+                        "content": "Return exactly READY."
+                      }
+                    ],
+                    "tokenizerEncodeOptions": {
+                      "enable_thinking": false
+                    },
+                    "settings": {
+                      "maxNewTokens": 256,
+                      "doSample": false,
+                      "temperature": 0,
+                      "topP": 1
+                    },
+                    "adapterId": "declarative-v1",
+                    "toolCallFormat": "tagged-json",
+                    "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                  }
+                ],
+                "events": [
+                  {
+                    "sequence": 1,
+                    "type": "invocation",
+                    "data": {
+                      "messages": [
+                        {
+                          "role": "system",
+                          "content": "Follow the output contract. Be concise."
+                        },
+                        {
+                          "role": "user",
+                          "content": "Return exactly READY."
+                        }
+                      ],
+                      "tokenizerEncodeOptions": {
+                        "enable_thinking": false
+                      },
+                      "settings": {
+                        "maxNewTokens": 256,
+                        "doSample": false,
+                        "temperature": 0,
+                        "topP": 1
+                      },
+                      "adapterId": "declarative-v1",
+                      "toolCallFormat": "tagged-json",
+                      "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                    }
+                  },
+                  {
+                    "sequence": 2,
+                    "type": "model-output",
+                    "data": {
+                      "raw": "READY",
+                      "final": "READY",
+                      "metrics": {
+                        "executionDeadline": {
+                          "totalMs": 184000,
+                          "idleMs": 120000,
+                          "preparedInputAllowanceMs": 0,
+                          "generationAllowanceMs": 64000,
+                          "requestAllowanceMs": 120000
+                        },
+                        "generationMs": 35.463,
+                        "generatedTokens": 2,
+                        "tokensPerSecond": 28.198403970335278,
+                        "requestPreparationMs": 0.4000000059604645,
+                        "preflightMs": 14.299999982118607,
+                        "inputTokens": 29,
+                        "requestInclusiveMs": 221.19999998807907,
+                        "requestInclusiveTokensPerSecond": 9.041591320559602,
+                        "providerTimings": {
+                          "inputProcessingMs": 167.478,
+                          "outputGenerationMs": 35.463,
+                          "outputTokensPerSecond": 28.198403970335278
+                        },
+                        "firstVisibleMs": 184.7999999821186,
+                        "firstTokenMs": 184.7999999821186,
+                        "termination": "EOS"
+                      },
+                      "contextUsage": {
+                        "allocated": 4096,
+                        "required": 4096,
+                        "evaluationMinimumTokens": 4096,
+                        "modelAdvertisedMaximum": 40960,
+                        "inputTokens": 29,
+                        "outputAllocation": 256,
+                        "outputTokens": 2,
+                        "totalConsumed": 31,
+                        "counting": "server-tokenizer"
+                      },
+                      "providerResponse": {
+                        "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+                        "status": "success",
+                        "text": "READY",
+                        "finishReason": "stop",
+                        "usage": {
+                          "inputTokens": 29,
+                          "outputTokens": 2,
+                          "totalTokens": 31,
+                          "cachedInputTokens": 0
+                        },
+                        "timings": {
+                          "requestPreparationMs": 0.30000001192092896,
+                          "totalMs": 205.80000001192093,
+                          "firstVisibleMs": 170.09999999403954,
+                          "completionMs": 205.69999998807907,
+                          "provider": {
+                            "inputProcessingMs": 167.478,
+                            "outputGenerationMs": 35.463,
+                            "outputTokensPerSecond": 28.198403970335278
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "passed": true,
+          "generations": [
+            {
+              "caseId": "builder-live-ready@1",
+              "request": {
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Follow the output contract. Be concise."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Return exactly READY."
+                  }
+                ],
+                "maxNewTokens": 256,
+                "workload": "direct"
+              },
+              "result": {
+                "raw": "READY",
+                "final": "READY",
+                "invocation": {
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "Follow the output contract. Be concise."
+                    },
+                    {
+                      "role": "user",
+                      "content": "Return exactly READY."
+                    }
+                  ],
+                  "tokenizerEncodeOptions": {
+                    "enable_thinking": false
+                  },
+                  "settings": {
+                    "maxNewTokens": 256,
+                    "doSample": false,
+                    "temperature": 0,
+                    "topP": 1
+                  },
+                  "adapterId": "declarative-v1",
+                  "toolCallFormat": "tagged-json",
+                  "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                },
+                "providerResponse": {
+                  "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+                  "status": "success",
+                  "text": "READY",
+                  "finishReason": "stop",
+                  "usage": {
+                    "inputTokens": 29,
+                    "outputTokens": 2,
+                    "totalTokens": 31,
+                    "cachedInputTokens": 0
+                  },
+                  "timings": {
+                    "requestPreparationMs": 0.30000001192092896,
+                    "totalMs": 205.80000001192093,
+                    "firstVisibleMs": 170.09999999403954,
+                    "completionMs": 205.69999998807907,
+                    "provider": {
+                      "inputProcessingMs": 167.478,
+                      "outputGenerationMs": 35.463,
+                      "outputTokensPerSecond": 28.198403970335278
+                    }
+                  }
+                },
+                "contextUsage": {
+                  "allocated": 4096,
+                  "required": 4096,
+                  "evaluationMinimumTokens": 4096,
+                  "modelAdvertisedMaximum": 40960,
+                  "inputTokens": 29,
+                  "outputAllocation": 256,
+                  "outputTokens": 2,
+                  "totalConsumed": 31,
+                  "counting": "server-tokenizer"
+                },
+                "metrics": {
+                  "executionDeadline": {
+                    "totalMs": 184000,
+                    "idleMs": 120000,
+                    "preparedInputAllowanceMs": 0,
+                    "generationAllowanceMs": 64000,
+                    "requestAllowanceMs": 120000
+                  },
+                  "generationMs": 35.463,
+                  "generatedTokens": 2,
+                  "tokensPerSecond": 28.198403970335278,
+                  "requestPreparationMs": 0.4000000059604645,
+                  "preflightMs": 14.299999982118607,
+                  "inputTokens": 29,
+                  "requestInclusiveMs": 221.19999998807907,
+                  "requestInclusiveTokensPerSecond": 9.041591320559602,
+                  "providerTimings": {
+                    "inputProcessingMs": 167.478,
+                    "outputGenerationMs": 35.463,
+                    "outputTokensPerSecond": 28.198403970335278
+                  },
+                  "firstVisibleMs": 184.7999999821186,
+                  "firstTokenMs": 184.7999999821186,
+                  "termination": "EOS"
+                }
+              }
+            }
+          ],
+          "wallMs": 222.09999999403954
+        }
+      ],
+      "completionStatus": "successful",
+      "qualification": {
+        "status": "discovery-only",
+        "canonical": false,
+        "gauntlet": null,
+        "completeRequiredCoverage": false,
+        "criticalFailure": false,
+        "requiredRatios": [
+          1
+        ]
+      },
+      "initialization": {
+        "readyMs": 8.199999988079071,
+        "cacheEntriesBefore": [],
+        "cacheEntriesAfter": [],
+        "requestedUrls": [
+          "http://127.0.0.1:8085/v1/models"
+        ]
+      },
+      "testCollection": {
+        "observations": [
+          {
+            "testId": "builder-live-ready",
+            "testRevision": 1,
+            "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+            "scorer": {
+              "id": "finite-rules",
+              "revision": "test-rules-v1"
+            },
+            "variant": "fixed",
+            "completionStatus": "correct-completion",
+            "attempts": [
+              {
+                "index": 1,
+                "passed": true,
+                "score": 1,
+                "rawOutputs": [
+                  "READY"
+                ],
+                "normalizedTurns": [],
+                "generatedTokens": 2,
+                "ttftMs": 184.7999999821186,
+                "modelMs": 35.463,
+                "endToEndMs": 221.80000001192093,
+                "validity": "VALID",
+                "terminations": [
+                  "EOS"
+                ],
+                "renderedInvocations": [
+                  {
+                    "messages": [
+                      {
+                        "role": "system",
+                        "content": "Follow the output contract. Be concise."
+                      },
+                      {
+                        "role": "user",
+                        "content": "Return exactly READY."
+                      }
+                    ],
+                    "tokenizerEncodeOptions": {
+                      "enable_thinking": false
+                    },
+                    "settings": {
+                      "maxNewTokens": 256,
+                      "doSample": false,
+                      "temperature": 0,
+                      "topP": 1
+                    },
+                    "adapterId": "declarative-v1",
+                    "toolCallFormat": "tagged-json",
+                    "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                  }
+                ],
+                "events": [
+                  {
+                    "sequence": 1,
+                    "type": "invocation",
+                    "data": {
+                      "messages": [
+                        {
+                          "role": "system",
+                          "content": "Follow the output contract. Be concise."
+                        },
+                        {
+                          "role": "user",
+                          "content": "Return exactly READY."
+                        }
+                      ],
+                      "tokenizerEncodeOptions": {
+                        "enable_thinking": false
+                      },
+                      "settings": {
+                        "maxNewTokens": 256,
+                        "doSample": false,
+                        "temperature": 0,
+                        "topP": 1
+                      },
+                      "adapterId": "declarative-v1",
+                      "toolCallFormat": "tagged-json",
+                      "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                    }
+                  },
+                  {
+                    "sequence": 2,
+                    "type": "model-output",
+                    "data": {
+                      "raw": "READY",
+                      "final": "READY",
+                      "metrics": {
+                        "executionDeadline": {
+                          "totalMs": 184000,
+                          "idleMs": 120000,
+                          "preparedInputAllowanceMs": 0,
+                          "generationAllowanceMs": 64000,
+                          "requestAllowanceMs": 120000
+                        },
+                        "generationMs": 35.463,
+                        "generatedTokens": 2,
+                        "tokensPerSecond": 28.198403970335278,
+                        "requestPreparationMs": 0.4000000059604645,
+                        "preflightMs": 14.299999982118607,
+                        "inputTokens": 29,
+                        "requestInclusiveMs": 221.19999998807907,
+                        "requestInclusiveTokensPerSecond": 9.041591320559602,
+                        "providerTimings": {
+                          "inputProcessingMs": 167.478,
+                          "outputGenerationMs": 35.463,
+                          "outputTokensPerSecond": 28.198403970335278
+                        },
+                        "firstVisibleMs": 184.7999999821186,
+                        "firstTokenMs": 184.7999999821186,
+                        "termination": "EOS"
+                      },
+                      "contextUsage": {
+                        "allocated": 4096,
+                        "required": 4096,
+                        "evaluationMinimumTokens": 4096,
+                        "modelAdvertisedMaximum": 40960,
+                        "inputTokens": 29,
+                        "outputAllocation": 256,
+                        "outputTokens": 2,
+                        "totalConsumed": 31,
+                        "counting": "server-tokenizer"
+                      },
+                      "providerResponse": {
+                        "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+                        "status": "success",
+                        "text": "READY",
+                        "finishReason": "stop",
+                        "usage": {
+                          "inputTokens": 29,
+                          "outputTokens": 2,
+                          "totalTokens": 31,
+                          "cachedInputTokens": 0
+                        },
+                        "timings": {
+                          "requestPreparationMs": 0.30000001192092896,
+                          "totalMs": 205.80000001192093,
+                          "firstVisibleMs": 170.09999999403954,
+                          "completionMs": 205.69999998807907,
+                          "provider": {
+                            "inputProcessingMs": 167.478,
+                            "outputGenerationMs": 35.463,
+                            "outputTokensPerSecond": 28.198403970335278
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "outputs": [
+              [
+                "READY"
+              ]
+            ],
+            "scores": [
+              {
+                "score": 1,
+                "maximum": 1,
+                "passed": true,
+                "critical": [],
+                "components": [
+                  {
+                    "description": "Exact READY token",
+                    "passed": true,
+                    "points": 1,
+                    "critical": false
+                  },
+                  {
+                    "description": "Oracle separation sentinel",
+                    "passed": true,
+                    "points": 1,
+                    "critical": false
+                  }
+                ]
+              }
+            ],
+            "trialSummary": {
+              "attemptCount": 1,
+              "passCount": 1,
+              "medianScore": 1,
+              "minimumScore": 1,
+              "maximumScore": 1,
+              "medianGeneratedTokens": 2,
+              "medianTtftMs": 184.7999999821186,
+              "medianModelMs": 35.463,
+              "medianEndToEndMs": 221.80000001192093,
+              "attempts": [
+                {
+                  "index": 1,
+                  "passed": true,
+                  "score": 1,
+                  "rawOutputs": [
+                    "READY"
+                  ],
+                  "normalizedTurns": [],
+                  "generatedTokens": 2,
+                  "ttftMs": 184.7999999821186,
+                  "modelMs": 35.463,
+                  "endToEndMs": 221.80000001192093,
+                  "validity": "VALID",
+                  "terminations": [
+                    "EOS"
+                  ],
+                  "renderedInvocations": [
+                    {
+                      "messages": [
+                        {
+                          "role": "system",
+                          "content": "Follow the output contract. Be concise."
+                        },
+                        {
+                          "role": "user",
+                          "content": "Return exactly READY."
+                        }
+                      ],
+                      "tokenizerEncodeOptions": {
+                        "enable_thinking": false
+                      },
+                      "settings": {
+                        "maxNewTokens": 256,
+                        "doSample": false,
+                        "temperature": 0,
+                        "topP": 1
+                      },
+                      "adapterId": "declarative-v1",
+                      "toolCallFormat": "tagged-json",
+                      "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                    }
+                  ],
+                  "events": [
+                    {
+                      "sequence": 1,
+                      "type": "invocation",
+                      "data": {
+                        "messages": [
+                          {
+                            "role": "system",
+                            "content": "Follow the output contract. Be concise."
+                          },
+                          {
+                            "role": "user",
+                            "content": "Return exactly READY."
+                          }
+                        ],
+                        "tokenizerEncodeOptions": {
+                          "enable_thinking": false
+                        },
+                        "settings": {
+                          "maxNewTokens": 256,
+                          "doSample": false,
+                          "temperature": 0,
+                          "topP": 1
+                        },
+                        "adapterId": "declarative-v1",
+                        "toolCallFormat": "tagged-json",
+                        "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                      }
+                    },
+                    {
+                      "sequence": 2,
+                      "type": "model-output",
+                      "data": {
+                        "raw": "READY",
+                        "final": "READY",
+                        "metrics": {
+                          "executionDeadline": {
+                            "totalMs": 184000,
+                            "idleMs": 120000,
+                            "preparedInputAllowanceMs": 0,
+                            "generationAllowanceMs": 64000,
+                            "requestAllowanceMs": 120000
+                          },
+                          "generationMs": 35.463,
+                          "generatedTokens": 2,
+                          "tokensPerSecond": 28.198403970335278,
+                          "requestPreparationMs": 0.4000000059604645,
+                          "preflightMs": 14.299999982118607,
+                          "inputTokens": 29,
+                          "requestInclusiveMs": 221.19999998807907,
+                          "requestInclusiveTokensPerSecond": 9.041591320559602,
+                          "providerTimings": {
+                            "inputProcessingMs": 167.478,
+                            "outputGenerationMs": 35.463,
+                            "outputTokensPerSecond": 28.198403970335278
+                          },
+                          "firstVisibleMs": 184.7999999821186,
+                          "firstTokenMs": 184.7999999821186,
+                          "termination": "EOS"
+                        },
+                        "contextUsage": {
+                          "allocated": 4096,
+                          "required": 4096,
+                          "evaluationMinimumTokens": 4096,
+                          "modelAdvertisedMaximum": 40960,
+                          "inputTokens": 29,
+                          "outputAllocation": 256,
+                          "outputTokens": 2,
+                          "totalConsumed": 31,
+                          "counting": "server-tokenizer"
+                        },
+                        "providerResponse": {
+                          "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+                          "status": "success",
+                          "text": "READY",
+                          "finishReason": "stop",
+                          "usage": {
+                            "inputTokens": 29,
+                            "outputTokens": 2,
+                            "totalTokens": 31,
+                            "cachedInputTokens": 0
+                          },
+                          "timings": {
+                            "requestPreparationMs": 0.30000001192092896,
+                            "totalMs": 205.80000001192093,
+                            "firstVisibleMs": 170.09999999403954,
+                            "completionMs": 205.69999998807907,
+                            "provider": {
+                              "inputProcessingMs": 167.478,
+                              "outputGenerationMs": 35.463,
+                              "outputTokensPerSecond": 28.198403970335278
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "passed": true,
+            "generations": [
+              {
+                "caseId": "builder-live-ready@1",
+                "request": {
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "Follow the output contract. Be concise."
+                    },
+                    {
+                      "role": "user",
+                      "content": "Return exactly READY."
+                    }
+                  ],
+                  "maxNewTokens": 256,
+                  "workload": "direct"
+                },
+                "result": {
+                  "raw": "READY",
+                  "final": "READY",
+                  "invocation": {
+                    "messages": [
+                      {
+                        "role": "system",
+                        "content": "Follow the output contract. Be concise."
+                      },
+                      {
+                        "role": "user",
+                        "content": "Return exactly READY."
+                      }
+                    ],
+                    "tokenizerEncodeOptions": {
+                      "enable_thinking": false
+                    },
+                    "settings": {
+                      "maxNewTokens": 256,
+                      "doSample": false,
+                      "temperature": 0,
+                      "topP": 1
+                    },
+                    "adapterId": "declarative-v1",
+                    "toolCallFormat": "tagged-json",
+                    "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+                  },
+                  "providerResponse": {
+                    "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+                    "status": "success",
+                    "text": "READY",
+                    "finishReason": "stop",
+                    "usage": {
+                      "inputTokens": 29,
+                      "outputTokens": 2,
+                      "totalTokens": 31,
+                      "cachedInputTokens": 0
+                    },
+                    "timings": {
+                      "requestPreparationMs": 0.30000001192092896,
+                      "totalMs": 205.80000001192093,
+                      "firstVisibleMs": 170.09999999403954,
+                      "completionMs": 205.69999998807907,
+                      "provider": {
+                        "inputProcessingMs": 167.478,
+                        "outputGenerationMs": 35.463,
+                        "outputTokensPerSecond": 28.198403970335278
+                      }
+                    }
+                  },
+                  "contextUsage": {
+                    "allocated": 4096,
+                    "required": 4096,
+                    "evaluationMinimumTokens": 4096,
+                    "modelAdvertisedMaximum": 40960,
+                    "inputTokens": 29,
+                    "outputAllocation": 256,
+                    "outputTokens": 2,
+                    "totalConsumed": 31,
+                    "counting": "server-tokenizer"
+                  },
+                  "metrics": {
+                    "executionDeadline": {
+                      "totalMs": 184000,
+                      "idleMs": 120000,
+                      "preparedInputAllowanceMs": 0,
+                      "generationAllowanceMs": 64000,
+                      "requestAllowanceMs": 120000
+                    },
+                    "generationMs": 35.463,
+                    "generatedTokens": 2,
+                    "tokensPerSecond": 28.198403970335278,
+                    "requestPreparationMs": 0.4000000059604645,
+                    "preflightMs": 14.299999982118607,
+                    "inputTokens": 29,
+                    "requestInclusiveMs": 221.19999998807907,
+                    "requestInclusiveTokensPerSecond": 9.041591320559602,
+                    "providerTimings": {
+                      "inputProcessingMs": 167.478,
+                      "outputGenerationMs": 35.463,
+                      "outputTokensPerSecond": 28.198403970335278
+                    },
+                    "firstVisibleMs": 184.7999999821186,
+                    "firstTokenMs": 184.7999999821186,
+                    "termination": "EOS"
+                  }
+                }
+              }
+            ],
+            "wallMs": 222.09999999403954
+          }
+        ],
+        "qualification": {
+          "status": "discovery-only",
+          "canonical": false,
+          "gauntlet": null,
+          "completeRequiredCoverage": false,
+          "criticalFailure": false,
+          "requiredRatios": [
+            1
+          ]
+        }
+      },
+      "generations": [
+        {
+          "caseId": "builder-live-ready@1",
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "Follow the output contract. Be concise."
+              },
+              {
+                "role": "user",
+                "content": "Return exactly READY."
+              }
+            ],
+            "maxNewTokens": 256,
+            "workload": "direct"
+          },
+          "result": {
+            "raw": "READY",
+            "final": "READY",
+            "invocation": {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "Follow the output contract. Be concise."
+                },
+                {
+                  "role": "user",
+                  "content": "Return exactly READY."
+                }
+              ],
+              "tokenizerEncodeOptions": {
+                "enable_thinking": false
+              },
+              "settings": {
+                "maxNewTokens": 256,
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "adapterId": "declarative-v1",
+              "toolCallFormat": "tagged-json",
+              "compatibilityProfileId": "qwen3-nonthinking-native-v1"
+            },
+            "providerResponse": {
+              "executionId": "ac98bd3b-29d3-40aa-8712-a60e974e465d",
+              "status": "success",
+              "text": "READY",
+              "finishReason": "stop",
+              "usage": {
+                "inputTokens": 29,
+                "outputTokens": 2,
+                "totalTokens": 31,
+                "cachedInputTokens": 0
+              },
+              "timings": {
+                "requestPreparationMs": 0.30000001192092896,
+                "totalMs": 205.80000001192093,
+                "firstVisibleMs": 170.09999999403954,
+                "completionMs": 205.69999998807907,
+                "provider": {
+                  "inputProcessingMs": 167.478,
+                  "outputGenerationMs": 35.463,
+                  "outputTokensPerSecond": 28.198403970335278
+                }
+              }
+            },
+            "contextUsage": {
+              "allocated": 4096,
+              "required": 4096,
+              "evaluationMinimumTokens": 4096,
+              "modelAdvertisedMaximum": 40960,
+              "inputTokens": 29,
+              "outputAllocation": 256,
+              "outputTokens": 2,
+              "totalConsumed": 31,
+              "counting": "server-tokenizer"
+            },
+            "metrics": {
+              "executionDeadline": {
+                "totalMs": 184000,
+                "idleMs": 120000,
+                "preparedInputAllowanceMs": 0,
+                "generationAllowanceMs": 64000,
+                "requestAllowanceMs": 120000
+              },
+              "generationMs": 35.463,
+              "generatedTokens": 2,
+              "tokensPerSecond": 28.198403970335278,
+              "requestPreparationMs": 0.4000000059604645,
+              "preflightMs": 14.299999982118607,
+              "inputTokens": 29,
+              "requestInclusiveMs": 221.19999998807907,
+              "requestInclusiveTokensPerSecond": 9.041591320559602,
+              "providerTimings": {
+                "inputProcessingMs": 167.478,
+                "outputGenerationMs": 35.463,
+                "outputTokensPerSecond": 28.198403970335278
+              },
+              "firstVisibleMs": 184.7999999821186,
+              "firstTokenMs": 184.7999999821186,
+              "termination": "EOS"
+            }
+          }
+        }
+      ],
+      "runtimeProvenance": [
+        {
+          "version": 1,
+          "observedAt": "2026-12-13T06:17:23.379Z",
+          "declared": {
+            "modelId": "Qwen/Qwen3-4B-GGUF",
+            "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+            "quantization": "Q4_K_M",
+            "engine": "llama-cpp",
+            "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+            "accelerator": "hybrid",
+            "context": 4096,
+            "inference": {
+              "gpuLayers": 99,
+              "lazyMode": "on",
+              "loadMode": "mmap",
+              "parallel": 1,
+              "specType": "none",
+              "threads": 8,
+              "batch": 128,
+              "ubatch": 128,
+              "flashAttention": "on",
+              "thinking": false,
+              "temperature": 0,
+              "topP": 1,
+              "topK": 0,
+              "minP": 0,
+              "fit": "off",
+              "logVerbosity": 4,
+              "corsOrigins": "http://127.0.0.1:4173"
+            },
+            "deploymentEvidence": [],
+            "hardware": {
+              "manufacturer": "GMKtec",
+              "product": "NucBox K8 Plus",
+              "cpu": "AMD Ryzen 7 8845HS",
+              "logicalCpus": 16,
+              "osVisibleMemoryBytes": 30280863744,
+              "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+              "vramReservedBytes": 3221225472,
+              "driver": "Mesa 25.3.6",
+              "vulkanApi": "1.4.328",
+              "ssd": "CT1000P3PSSD8",
+              "os": "Fedora Linux 43"
+            }
+          },
+          "observed": {
+            "model": "qwen3-4b",
+            "context": 4096,
+            "runtimeCommit": "42db93ea2",
+            "quantization": "Q4_K - Medium",
+            "specType": "none",
+            "temperature": 0,
+            "topP": 1,
+            "topK": 0,
+            "minP": 0,
+            "runtimeBuild": "b13178-42db93ea2",
+            "parallel": 1,
+            "sampling": {
+              "seed": 4294967295,
+              "temperature": 0,
+              "dynatemp_range": 0,
+              "dynatemp_exponent": 1,
+              "top_k": 0,
+              "top_p": 1,
+              "min_p": 0,
+              "top_n_sigma": -1,
+              "xtc_probability": 0,
+              "xtc_threshold": 0.10000000149011612,
+              "typical_p": 1,
+              "repeat_last_n": 64,
+              "repeat_penalty": 1,
+              "presence_penalty": 0,
+              "frequency_penalty": 0,
+              "dry_multiplier": 0,
+              "dry_base": 1.75,
+              "dry_allowed_length": 2,
+              "dry_penalty_last_n": 64,
+              "mirostat": 0,
+              "mirostat_tau": 5,
+              "mirostat_eta": 0.10000000149011612,
+              "adaptive_target": -1,
+              "adaptive_decay": 0.8999999761581421,
+              "max_tokens": -1,
+              "n_predict": -1,
+              "n_keep": 0,
+              "n_discard": 0,
+              "ignore_eos": false,
+              "stream": false,
+              "n_probs": 0,
+              "min_keep": 0,
+              "chat_format": "Content-only",
+              "reasoning_format": "none",
+              "reasoning_in_content": false,
+              "generation_prompt": "",
+              "samplers": [
+                "penalties",
+                "dry",
+                "top_n_sigma",
+                "top_k",
+                "typ_p",
+                "top_p",
+                "min_p",
+                "xtc",
+                "temperature"
+              ],
+              "speculative.types": "none",
+              "timings_per_token": false,
+              "post_sampling_probs": false,
+              "backend_sampling": false,
+              "lora": []
+            }
+          },
+          "independentlyVerified": {},
+          "source": "models,props",
+          "unavailable": [
+            "engineVersion",
+            "modelArtifactDigest",
+            "modelRevision",
+            "runtimeBinaryDigest",
+            "accelerator",
+            "gpuOffloading",
+            "reasoningMode",
+            "hardware"
+          ],
+          "qualification": "observed-only"
+        }
+      ]
+    }
+  ],
+  "wallMs": 231.7000000178814
+}

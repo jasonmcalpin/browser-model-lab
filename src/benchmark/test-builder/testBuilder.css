@@ -1,0 +1,105 @@
+.test-builder {
+  margin-block: 1.5rem;
+}
+.test-builder-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.test-builder label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block: 0.7rem;
+}
+.test-builder input,
+.test-builder select,
+.test-builder textarea {
+  font: inherit;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  background: var(--panel-bg, #111827);
+  color: inherit;
+  border: 1px solid #64748b;
+  border-radius: 4px;
+}
+.test-builder textarea {
+  min-height: 5rem;
+  width: 100%;
+}
+.test-builder .test-builder-json {
+  min-height: 24rem;
+  font: 0.85rem/1.5 monospace;
+  tab-size: 2;
+}
+.test-builder pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 32rem;
+  overflow: auto;
+  background: #101827;
+  padding: 1rem;
+  color: #e5e7eb;
+}
+.test-builder-list {
+  list-style: none;
+  padding: 0;
+  max-height: 38rem;
+  overflow: auto;
+}
+.test-builder-list li {
+  display: flex;
+  align-items: start;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.test-builder-list button {
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.test-builder-list small {
+  display: block;
+  font-size: 0.75rem;
+  margin-top: 0.4rem;
+}
+.test-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.test-builder fieldset {
+  min-width: 0;
+  margin-block: 1rem;
+  border: 1px solid #64748b;
+  border-radius: 4px;
+}
+.test-builder button {
+  margin: 0.2rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.test-builder button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+@media (max-width: 800px) {
+  .test-builder-layout {
+    grid-template-columns: 1fr;
+  }
+  .test-builder-list {
+    max-height: 18rem;
+  }
+}
+
+.test-builder-layout > aside {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+}
+@media (max-width: 800px) {
+  .test-builder-layout > aside {
+    position: static;
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-2-3",
+  "revision": 1,
+  "title": "AR-2-3",
+  "description": "constraints reasoning at level 3.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "constraints"
+  ],
+  "difficulty": 3,
+  "difficultyRationale": "Generator parameters: {\"changes\": 3, \"depth\": 3, \"distractorRecords\": 0, \"hypotheses\": 2, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 6}",
+  "tags": [
+    "reasoning",
+    "constraints"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "6"
+        ],
+        "value": {
+          "id": "AR-2-3",
+          "revision": 1,
+          "category": "constraints",
+          "difficulty": 3,
+          "validator": "schedule",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 6,
+            "depth": 3,
+            "changes": 3,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "6"
+        ],
+        "value": {
+          "id": "AR-2-3.r1.reference.2542009967",
+          "caseId": "AR-2-3",
+          "caseRevision": 1,
+          "category": "constraints",
+          "difficulty": 3,
+          "validator": "schedule",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542009967,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 6,
+            "depth": 3,
+            "changes": 3,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "schedule": {
+              "tasks": [
+                {
+                  "id": "T431-1",
+                  "duration": 1,
+                  "release": 0,
+                  "deadline": 12,
+                  "resources": [
+                    "R431-1"
+                  ],
+                  "after": []
+                },
+                {
+                  "id": "T431-2",
+                  "duration": 2,
+                  "release": 0,
+                  "deadline": 12,
+                  "resources": [
+                    "R431-1",
+                    "R431-2"
+                  ],
+                  "after": []
+                },
+                {
+                  "id": "T431-3",
+                  "duration": 1,
+                  "release": 0,
+                  "deadline": 12,
+                  "resources": [
+                    "R431-1",
+                    "R431-2"
+                  ],
+                  "after": [
+                    "T431-1"
+                  ]
+                },
+                {
+                  "id": "T431-4",
+                  "duration": 1,
+                  "release": 0,
+                  "deadline": 12,
+                  "resources": [
+                    "R431-1"
+                  ],
+                  "after": [
+                    "T431-2"
+                  ]
+                },
+                {
+                  "id": "T431-5",
+                  "duration": 2,
+                  "release": 0,
+                  "deadline": 12,
+                  "resources": [
+                    "R431-1",
+                    "R431-2"
+                  ],
+                  "after": [
+                    "T431-2"
+                  ]
+                },
+                {
+                  "id": "T431-6",
+                  "duration": 1,
+                  "release": 0,
+                  "deadline": 12,
+                  "resources": [
+                    "R431-1",
+                    "R431-2"
+                  ],
+                  "after": [
+                    "T431-3"
+                  ]
+                }
+              ],
+              "resources": [
+                "R431-1",
+                "R431-2"
+              ],
+              "capacity": 2,
+              "horizon": 12
+            }
+          },
+          "characteristics": {
+            "width": 6,
+            "changes": 0,
+            "dependencyDepth": 3,
+            "dependencyEdges": 4
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

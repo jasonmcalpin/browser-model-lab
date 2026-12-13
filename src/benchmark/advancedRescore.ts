@@ -1,4 +1,4 @@
-import currentCases from "./fixtures/cases.json";
+import currentCases from "../../generated/test-definitions/src/benchmark/fixtures/cases.json";
 import evaluationPolicy from "./evaluationPolicy";
 import { BROWSER_AI_SCORER_REVISION } from "./evalManifest";
 import { scoreHonestNoResult } from "./scoring";

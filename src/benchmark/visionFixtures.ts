@@ -1,6 +1,6 @@
 import executionPolicy from "./executionPolicy";
-import defaultText from "../../fixtures/vision/table-text.json";
-import defaultReasoning from "../../fixtures/vision/table-reasoning.json";
+import defaultText from "../../generated/test-definitions/fixtures/vision/table-text.json";
+import defaultReasoning from "../../generated/test-definitions/fixtures/vision/table-reasoning.json";
 
 import type { VisionScorer } from "./visionScoring";
 

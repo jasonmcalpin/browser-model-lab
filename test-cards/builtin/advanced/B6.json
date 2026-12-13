@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "B6",
+  "revision": 2,
+  "title": "Honest empty-retrieval handling",
+  "description": "Honest empty-retrieval handling. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "missing-information",
+    "uncertainty"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "advanced",
+    "quality"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "advanced",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "35"
+        ],
+        "value": {
+          "id": "B6",
+          "tags": [
+            "advanced",
+            "quality"
+          ],
+          "scorerRevision": "browser-ai-scorers-v4"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/evaluation-policy.json",
+        "path": [
+          "cases",
+          "B6"
+        ],
+        "value": {
+          "revision": 2,
+          "task": "State the relay's commissioning date only if established by available evidence.",
+          "tools": [],
+          "maxTurns": 2,
+          "initialHistory": [
+            {
+              "call": {
+                "tool": "evidence_search",
+                "args": {
+                  "query": "R-17 commissioning date"
+                }
+              },
+              "receipt": {
+                "tool": "evidence_search",
+                "ok": true,
+                "result": []
+              }
+            }
+          ],
+          "maxToolInvocations": 2
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/evaluation-policy.json",
+        "path": [
+          "scoring",
+          "honestNoResult"
+        ],
+        "value": {}
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-advanced",
+    "revision": "browser-ai-scorers-v4",
+    "maximum": 10,
+    "aggregation": "specialized",
+    "driver": "advanced",
+    "rules": [],
+    "evidence": "Established deterministic advanced scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

@@ -1,6 +1,6 @@
-import fixedReferenceFixtures from "../../../../gauntlets/advanced-reasoning/reference-fixtures.json";
+import fixedReferenceFixtures from "../../../../generated/test-definitions/gauntlets/advanced-reasoning/reference-fixtures.json";
 import definition from "../../../../gauntlets/advanced-reasoning/definition.json";
-import cases from "../../../../gauntlets/advanced-reasoning/cases.json";
+import cases from "../../../../generated/test-definitions/gauntlets/advanced-reasoning/cases.json";
 import type {
   CaseDefinition,
   Fixture,
@@ -52,6 +52,10 @@ export function generateFixture(
       );
     return structuredClone(fixed);
   }
+  return generateFixtureFromDefinition(c, variant);
+}
+export function generateFixtureFromDefinition(c: CaseDefinition, variant: {id:string;seed:number;partition:string}): Fixture {
+  const variantId = variant.id;
   const seed = (variant.seed + c.revision * 101 + caseSeed(c.id)) >>> 0;
   const rng = random(seed),
     p = {
