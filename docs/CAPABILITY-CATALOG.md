@@ -164,3 +164,12 @@ runtime. A missing flattened protocol field can be recovered from the immutable
 candidate snapshot when present; unavailable metadata is not invented. Per-candidate runtime provenance is retained with its declared, observed, independently verified and unavailable distinctions. The
 prepublication host-metadata exclusion is documented in the authoring verification
 report. Historical raw observations are unchanged.
+
+
+## Comparison dashboard (generator v9)
+
+The read-only [dashboard](CAPABILITY-DASHBOARD.md) consumes this same materialized
+catalog. Additive observation fields retain recorded timing/token measurements,
+artifact digests, completion/failures and resolved test metadata. Case aggregates
+and generation measurements keep distinct names; qualifiers and profile identities
+are unchanged. Missing operational telemetry remains unavailable.

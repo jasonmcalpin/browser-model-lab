@@ -21,7 +21,9 @@
     "benchmark:arcanai:compare": "node scripts/compare-arcanai-parity.mjs",
     "benchmark:tests": "node scripts/test-cards.mjs",
     "tests:generate": "node scripts/generate-test-projections.mjs && node scripts/generate-testing-docs.mjs",
-    "tests:check": "node scripts/generate-test-projections.mjs --check && node scripts/generate-testing-docs.mjs --check"
+    "tests:check": "node scripts/generate-test-projections.mjs --check && node scripts/generate-testing-docs.mjs --check",
+    "benchmark:catalog:check": "node scripts/export-model-capability-catalog.mjs --additional-cards-dir experiments/mini-comparison/qwen3-4b --check",
+    "dashboard:verify": "node scripts/verify-capability-dashboard.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

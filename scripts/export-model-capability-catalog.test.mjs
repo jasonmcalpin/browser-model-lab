@@ -320,3 +320,24 @@ test('digest-linked reasoning rescoring preserves historical observations and ke
  assert.equal(old.currentQualification.contractStatus,'historical-scorer');assert.deepEqual(old.evidence[0].scoringSupersededBy,['runs/corrected.json']);assert.equal(old.evidence[0].reasoning.observations[0].score,0);
  assert.equal(current.currentQualification.contractStatus,'current-scorer');assert.equal(current.currentQualification.status,'discovery-only');assert.equal(current.currentQualification.sampleSize,0);assert.equal(current.evidence[0].inferenceArtifact,'runs/original.json');
 });
+
+test('dashboard projection retains measured zero, method names and source conditions without changing qualification',()=>{
+ const run=artifact({generatedAt:'2026-12-13T00:00:00Z'});
+ run.candidates[0].productionFitness.cases=[{id:'PF1',metrics:{modelMs:0,endToEndMs:17,totalGeneratedTokens:0}}];
+ const catalog=buildModelRuntimeCatalog({artifacts:[{artifact:run,ref:'runs/dashboard.json',sha256:'a'.repeat(64)}]});
+ const entry=catalog.profiles[0].evidence[0];
+ assert.equal(entry.artifactSha256,'a'.repeat(64));assert.equal(entry.productionMaximum,120);
+ assert.equal(entry.measurements[0].metrics.modelMs,0);assert.equal(entry.measurements[0].metrics.generationMs,undefined);
+ assert.equal(entry.measurements[0].kind,'case');assert.equal(catalog.profiles[0].currentQualification.production.median,80);
+ const without=structuredClone(run);delete without.candidates[0].productionFitness.cases;
+ assert.deepEqual(buildModelRuntimeCatalog({artifacts:[{artifact:without,ref:'runs/dashboard.json'}]}).profiles[0].currentQualification,catalog.profiles[0].currentQualification);
+});
+test('declared hardware is observable without changing legacy execution identity or qualifiers',()=>{
+ const run=artifact({generatedAt:'2026-12-13T00:00:00Z'});run.schemaVersion=17;
+ run.environment.externalRuntime={engine:'llama-cpp',engineVersion:'runtime',context:4096,configurationId:'legacy',inference:{},hardware:{cpu:'Example CPU',osVisibleMemoryBytes:32000000000,secret:'omitted'}};
+ const first=buildModelRuntimeCatalog({artifacts:[{artifact:run,ref:'runs/hardware.json'}]}).profiles[0];
+ assert.equal(first.evidence[0].declaredHardware.cpu,'Example CPU');assert.equal(first.evidence[0].declaredHardware.secret,undefined);
+ const changed=structuredClone(run);changed.environment.externalRuntime.hardware.cpu='Other CPU';
+ const second=buildModelRuntimeCatalog({artifacts:[{artifact:changed,ref:'runs/hardware.json'}]}).profiles[0];
+ assert.equal(first.id,second.id);assert.deepEqual(first.currentQualification,second.currentQualification);
+});

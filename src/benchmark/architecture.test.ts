@@ -12,12 +12,11 @@ describe("Browser Model Lab architecture", () => {
       "compatibilityProfiles.ts", "compatibilityQualification.ts", "modelRuntime.ts", "modelAdapters.ts",
       "adapterConformance.ts", "trialPolicy.ts", "operatingEnvelope.ts", "webGpuCapabilities.ts",
       "automation.ts", "artifact.ts", "diagnosticProbes.ts", "diagnostics.ts",
+      "../main.tsx", "../App.tsx", "capability-dashboard/model.ts", "capability-dashboard/CapabilityDashboard.tsx",
     ].map((file) => readFileSync(`${root}/${file}`, "utf8")).join("\n");
     expect(sources).not.toMatch(/@code-gauntlet\//);
     expect(sources).not.toMatch(/pantheon/i);
 
-    const main = readFileSync(fileURLToPath(new URL("../main.tsx", import.meta.url)), "utf8");
-    expect(main).toContain('import { BrowserAiBenchmark } from "./benchmark"');
   });
 
   it("discovers active model cards behind one compatibility-aware descriptor shape", () => {

@@ -29,7 +29,8 @@
         "model-runtime-catalog-v5",
         "model-runtime-catalog-v6",
         "model-runtime-catalog-v7",
-        "model-runtime-catalog-v8"
+        "model-runtime-catalog-v8",
+        "model-runtime-catalog-v9"
       ]
     },
     "sourceRevision": {
@@ -140,7 +141,92 @@
           "evidence": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "type": "string"
+                },
+                "artifactSha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "measurements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "caseId",
+                      "budget",
+                      "source",
+                      "metrics",
+                      "context",
+                      "counting",
+                      "termination",
+                      "providerTimings"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "case",
+                          "generation"
+                        ]
+                      },
+                      "caseId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "budget": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "source": {
+                        "type": "string"
+                      },
+                      "metrics": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "context": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "providerTimings": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "counting": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "termination": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
