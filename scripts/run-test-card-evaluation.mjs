@@ -17,6 +17,7 @@ import { loadModelCardInventory } from "./model-card-inventory.mjs";
 import { readEvaluationPlan } from "./evaluation-plan-lib.mjs";
 import { loadTestSelection, readBoundedJson } from "./test-card-selection.mjs";
 import { repositoryRoot } from "./test-card-inventory.mjs";
+/** Execute one effective condition; benchmark:plan owns complete matrices and repetitions. */
 export async function executeTestPlan({
   plan: filename,
   candidate = "all",

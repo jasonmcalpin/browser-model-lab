@@ -147,6 +147,9 @@ Review additionally found an unforwarded intrinsic long-context target in the ne
 collection wrapper. It now uses the canonical case default and checks target plus
 reserved output before deployment. No live case here used that path, so no
 completed model result was invalidated. Focused regressions protect these fixes.
+Authoring run/preview aliases delegate complete matrices and repetitions to the
+established plan orchestrator; a model-free regression verifies four jobs from
+two budgets and two repetitions. The live single-condition plans are unaffected.
 The [correction record](verification/test-card-authoring/integration-corrections.md)
 distinguishes infrastructure metadata failures from model failures.
 
@@ -186,7 +189,7 @@ operator telemetry and server logs retain the measurements and limitations.
 
 Frozen dependency installation, typecheck, build, generated inventory/projection
 checks, software tests, schema validation, fixture verification and representative
-live integration passed. The final suite contains **66 Node tests and 185 Vitest
+live integration passed. The final suite contains **67 Node tests and 185 Vitest
 tests**. The catalog was regenerated twice with identical bytes: **230 profiles**,
 including three separate collection conditions. Browser/Node host identities match
 the retained protocol snapshots; external deployment provenance remains limited.

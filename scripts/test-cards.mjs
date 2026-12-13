@@ -28,7 +28,7 @@ const usage = `Usage: pnpm benchmark:tests -- <command> [options]
   gauntlets [--file gauntlets/collections/production.json] [--folder custom]
   docs [--check] [--folder custom --output docs/CUSTOM.generated.md]
   preview --plan plans/my-tests.json
-  run --plan plans/my-tests.json [--candidate model-id] [--budget 256]
+  run --plan plans/my-tests.json
 An explicit --root authorizes reading a selected directory outside this repository.
 Discovery never activates a collection. Plans select IDs/categories/levels or a gauntlet.`;
 function argumentsFor(argv) {
@@ -91,14 +91,21 @@ async function main() {
     return;
   }
   if (command === "run" || command === "preview") {
-    const { executeTestPlan } = await import("./run-test-card-evaluation.mjs");
-    const value = await executeTestPlan({
-      plan: o.plan,
-      candidate: o.candidate ?? "all",
-      budget: o.budget,
-      preview: command === "preview",
-    });
-    if (command === "preview") console.log(JSON.stringify(value, null, 2));
+    if (Object.keys(o).some((k) => k !== "plan"))
+      throw new Error(
+        "Run/preview conditions belong in the evaluation plan; use --plan only",
+      );
+    const child = spawnSync(
+      process.execPath,
+      [
+        "scripts/run-evaluation-plan.mjs",
+        "--plan",
+        o.plan ?? "",
+        ...(command === "preview" ? ["--dry-run"] : []),
+      ],
+      { cwd: repositoryRoot, stdio: "inherit" },
+    );
+    process.exitCode = child.status ?? 1;
     return;
   }
   if (command === "validate" && o.file) {

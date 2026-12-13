@@ -342,8 +342,39 @@ test("collection catalog projection recovers flattened protocol data from the im
     catalog.profiles[0].evidence[0].testCollection.observations[0].passed,
     true,
   );
-  assert.deepEqual(catalog.profiles[0].evidence[0].runtimeProvenance,read(file).candidates[0].runtimeProvenance);
+  assert.deepEqual(
+    catalog.profiles[0].evidence[0].runtimeProvenance,
+    read(file).candidates[0].runtimeProvenance,
+  );
 });
-test('specialized generator identity requirements are diagnosed by the authoring schema before execution',()=>{
- const card=read('test-cards/collections/authoring-examples/AR-example-generated.json');card.id='invalid-reasoning-namespace';assert.match(validateCard(card).join(' '),/\/id must match pattern/);
+test("specialized generator identity requirements are diagnosed by the authoring schema before execution", () => {
+  const card = read(
+    "test-cards/collections/authoring-examples/AR-example-generated.json",
+  );
+  card.id = "invalid-reasoning-namespace";
+  assert.match(validateCard(card).join(" "), /\/id must match pattern/);
+});
+test("authoring preview delegates complete budget matrices and repetitions to the existing plan orchestrator", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const plan = read("plans/authored-tests-example.json");
+  plan.id = "authoring-matrix-preview";
+  plan.matrix.maxNewTokens = [256, 512];
+  plan.execution.trials = 2;
+  plan.execution.maxJobs = 4;
+  const file = ".artifacts/test-card-matrix-preview-" + process.pid + ".json";
+  mkdirSync(new URL("../.artifacts/", import.meta.url), { recursive: true });
+  writeFileSync(new URL("../" + file, import.meta.url), JSON.stringify(plan));
+  try {
+    const result = spawnSync(
+      process.execPath,
+      ["scripts/test-cards.mjs", "preview", "--plan", file],
+      { cwd: new URL("..", import.meta.url), encoding: "utf8", timeout: 60000 },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /"jobs": 4/);
+    assert.match(result.stdout, /"runnable": 4/);
+    assert.match(result.stdout, /DRY RUN — no models loaded/);
+  } finally {
+    rmSync(new URL("../" + file, import.meta.url), { force: true });
+  }
 });

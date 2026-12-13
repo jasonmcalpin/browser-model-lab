@@ -24,3 +24,10 @@ No live observation in this task used a long-context case, so none of its comple
 model results require replacement. Focused regressions protect host/protocol identity
 and context rejection before model initialization. Scoring semantics and published
 historical fixtures are unchanged.
+
+Final CLI review corrected the authoring `run`/`preview` aliases to delegate complete
+plans to the established orchestrator. The internal collection runner executes one
+effective condition; it does not replace matrix/repetition orchestration. A
+model-free CLI regression verifies a two-budget, two-repetition plan expands to
+four jobs. The live plans used one condition and one repetition, so their evidence
+is unaffected.

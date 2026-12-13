@@ -66,7 +66,7 @@ pnpm benchmark:plan -- --plan plans/authored-tests-example.json --dry-run
 pnpm benchmark:plan -- --plan plans/authored-tests-example.json
 ```
 
-The plan preview does not load models. It resolves test definitions, revisions, digests, generator conditions, context/output requirements and known deployment incompatibilities. Before execution, select the actual model-card folder and an existing runtime profile appropriate to your host. Model cards own sampling/formatting settings; do not put them into a test. Input-token targeting uses the established exact-counting long-context generator path. Unsupported conditions fail visibly.
+`benchmark:tests run` and `preview` delegate complete plans to `benchmark:plan`; all matrix conditions, repetitions and job limits remain owned by that orchestrator. Run conditions belong in the plan. The plan preview does not load models. It resolves test definitions, revisions, digests, generator conditions, context/output requirements and known deployment incompatibilities. Before execution, select the actual model-card folder and an existing runtime profile appropriate to your host. Model cards own sampling/formatting settings; do not put them into a test. Input-token targeting uses the established exact-counting long-context generator path. Unsupported conditions fail visibly.
 
 ## Gauntlets and plans
 
