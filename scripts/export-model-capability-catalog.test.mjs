@@ -311,14 +311,14 @@ test('digest-linked reasoning rescoring preserves historical observations and ke
  const original=artifact({generatedAt:'2026-12-12T00:00:00Z',scorerRevision:'reasoning-scorers-v1'});
  original.schemaVersion=18;original.suite='advanced-reasoning';original.manifest.evaluationRevision='reasoning-v1';original.manifest.purpose='discovery';original.settings.reasoningBudgets=[512];
  const candidate=original.candidates[0];delete candidate.productionFitness;delete candidate.advancedAgent;delete candidate.diagnostics;
- candidate.reasoningGauntlet={observations:[{fixture:{id:'AR-2-1.r1.diagnostic.1',caseId:'AR-2-1',caseRevision:1,category:'constraints',difficulty:1,variant:'diagnostic',partition:'diagnostic',seed:1,generatorRevision:'reasoning-generators-v1',characteristics:{}},budget:512,inputTarget:null,completionStatus:'completed-with-failed-cases',turns:[],trialSummary:{medianScore:0,attemptCount:1,passCount:0}}],qualifications:{512:{status:'discovery-only'}}};
+ candidate.reasoningGauntlet={observations:[{fixture:{id:'AR-2-1.r1.diagnostic.1',caseId:'AR-2-1',caseRevision:1,category:'constraints',difficulty:1,variant:'diagnostic',partition:'diagnostic',seed:1,generatorRevision:'reasoning-generators-v1',characteristics:{}},budget:512,inputTarget:null,completionStatus:'completed-with-failed-cases',turns:[{score:{maximum:100}}],trialSummary:{medianScore:0,attemptCount:1,passCount:0}}],qualifications:{512:{status:'discovery-only'}}};
  const corrected=structuredClone(original);corrected.manifest.scorerRevision='reasoning-scorers-v3';corrected.originalManifest=structuredClone(original.manifest);
  corrected.rescoreEvidence={inferenceReused:true,sourceArtifact:'runs/original.json',sourceSha256:'verified-digest'};
  corrected.candidates[0].reasoningGauntlet.observations[0].trialSummary={medianScore:100,attemptCount:1,passCount:1};
  const catalog=buildModelRuntimeCatalog({artifacts:[{ref:'runs/original.json',sha256:'verified-digest',artifact:original},{ref:'runs/corrected.json',artifact:corrected}]});
  const old=catalog.profiles.find(p=>p.evidence[0].artifact==='runs/original.json'),current=catalog.profiles.find(p=>p.evidence[0].artifact==='runs/corrected.json');
  assert.equal(old.currentQualification.contractStatus,'historical-scorer');assert.deepEqual(old.evidence[0].scoringSupersededBy,['runs/corrected.json']);assert.equal(old.evidence[0].reasoning.observations[0].score,0);
- assert.equal(current.currentQualification.contractStatus,'current-scorer');assert.equal(current.currentQualification.status,'discovery-only');assert.equal(current.currentQualification.sampleSize,0);assert.equal(current.evidence[0].inferenceArtifact,'runs/original.json');
+ assert.equal(current.evidence[0].reasoning.observations[0].maximum,100);assert.equal(current.currentQualification.contractStatus,'current-scorer');assert.equal(current.currentQualification.status,'discovery-only');assert.equal(current.currentQualification.sampleSize,0);assert.equal(current.evidence[0].inferenceArtifact,'runs/original.json');
 });
 
 test('dashboard projection retains measured zero, method names and source conditions without changing qualification',()=>{

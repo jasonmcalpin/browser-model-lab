@@ -238,3 +238,13 @@ it("discloses offload, sampling and operational limits when comparing runtime co
   );
   expect(facetValues([row], "configuration")).toEqual([row.configuration]);
 });
+it("uses the recorded reasoning score scale and leaves older missing scales unavailable", () => {
+  const catalog = parseCatalog(structuredClone(fixture));
+  const original = observations(catalog).find(r => r.kind === "advanced-reasoning")!;
+  original.detail.maximum = 100;
+  const row = observations(catalog).find(r => r.id === original.id)!;
+  expect(row.maximum).toBe(100);
+  expect(row.score).toBe(original.score);
+  delete original.detail.maximum;
+  expect(observations(catalog).find(r => r.id === original.id)!.maximum).toBeNull();
+});

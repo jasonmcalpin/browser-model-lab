@@ -4,7 +4,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-import { catalogMeasurements, collectionCaseMetadata, declaredHardware } from "./catalog-observation-details.mjs";
+import { catalogMeasurements, collectionCaseMetadata, declaredHardware, reasoningScoreMaximum } from "./catalog-observation-details.mjs";
 const GENERATOR_VERSION = "model-runtime-catalog-v9";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
@@ -403,7 +403,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
         scoringContractStatus: entry.scorerRevision === activeScorerForSuite(entry.suite) ? "current-scorer" : "historical-scorer",
         scoringSupersededBy: entry.scoringSupersededBy, inferenceArtifact: entry.inferenceArtifact,
         sourceBudgetSelection: entry.sourceBudgetSelection, purpose: entry.purpose,
-        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence, reasoning: entry.reasoning, testCollection:entry.testCollection ? {...entry.testCollection,observations:entry.testCollection.observations.map(o=>({...o,metadata:collectionCaseMetadata(byReference.get(entry.artifact)?.artifact??{},o)}))} : null,
+        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence, reasoning: entry.reasoning ? {...entry.reasoning, observations: entry.reasoning.observations.map(o => ({...o, maximum: reasoningScoreMaximum(byReference.get(entry.artifact)?.artifact ?? {}, o)}))} : null, testCollection:entry.testCollection ? {...entry.testCollection,observations:entry.testCollection.observations.map(o=>({...o,metadata:collectionCaseMetadata(byReference.get(entry.artifact)?.artifact??{},o)}))} : null,
         machine: entry.machine,
         protocol: entry.protocol,
         affectedCases: entry.affectedCases,

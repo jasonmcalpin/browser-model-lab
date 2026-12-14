@@ -166,6 +166,16 @@ export function collectionCaseMetadata(artifact, observation) {
     : null;
 }
 
+/** Preserve the recorded scale; no assumption about normalized or percentage scores. */
+export function reasoningScoreMaximum(artifact, observation) {
+  const maxima = (artifact.candidates ?? []).flatMap(candidate =>
+    (candidate.reasoningGauntlet?.observations ?? [])
+      .filter(o => o.fixture?.id === observation.fixtureId && o.budget === observation.budget)
+      .flatMap(o => (o.turns ?? []).flatMap(t =>
+        Number.isFinite(t.score?.maximum) ? [t.score.maximum] : [])));
+  return maxima.length && new Set(maxima).size === 1 ? maxima[0] : null;
+}
+
 export function declaredHardware(environment) {
   const value =
     environment?.externalRuntime?.hardware ??

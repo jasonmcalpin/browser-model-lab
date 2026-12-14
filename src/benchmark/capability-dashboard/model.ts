@@ -366,7 +366,7 @@ export function observations(catalog: Catalog): Observation[] {
           fixture: text(entry.fixtureId),
           variant: text(entry.variant),
           score: number(entry.score),
-          maximum: entry.score === null ? null : 1,
+          maximum: entry.score === null ? null : number(entry.maximum),
           completion: text(entry.completionStatus),
         });
       const collection = object(evidence.testCollection);
