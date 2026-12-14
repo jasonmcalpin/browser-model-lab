@@ -63,3 +63,13 @@ Classify at least MODEL_FAILURE, RESOURCE_FAILURE, ADAPTER_FAILURE, TOOL_FAILURE
 ## Consumer boundary
 
 Code Gauntlet and Pantheon may consume BML artifacts or provide suites, but BML must not encode their routing policy or orchestration internals.
+
+
+## Recorded evidence dashboard
+
+The independently lazy-loaded comparison view reads the existing materialized
+capability catalog and its authoritative schema. Its transient filters, selections
+and task views do not persist another catalog or score models. The exporter owns
+additive measurement projections; the browser owns presentation and comparison
+limitations. Dashboard navigation never instantiates a model runtime or benchmark
+worker. See [the dashboard contract](CAPABILITY-DASHBOARD.md).

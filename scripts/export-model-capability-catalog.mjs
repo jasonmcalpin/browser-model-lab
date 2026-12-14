@@ -4,7 +4,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
-const GENERATOR_VERSION = "model-runtime-catalog-v8";
+import { catalogMeasurements, collectionCaseMetadata, declaredHardware, reasoningScoreMaximum } from "./catalog-observation-details.mjs";
+const GENERATOR_VERSION = "model-runtime-catalog-v9";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));
@@ -167,6 +168,9 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     compatibility: candidate.compatibilityQualification?.state ?? null,
     validity: candidate.validity ?? null,
     productionScore: candidate.productionFitness?.score ?? null,
+    productionBudget: artifact.settings?.productionFitnessMaxNewTokens ?? null,
+    measurements: catalogMeasurements(candidate),
+    conditions: { warmup: artifact.settings?.warmup ?? null, generationPolicy: artifact.settings?.generationPolicy ?? null },
     productionMaximum: candidate.productionFitness?.maximum ?? null,
     vision: candidate.visionCapability ? {
       status: !candidate.visionCapability.supported ? "unsupported"
@@ -382,13 +386,24 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
       },
       evidence: observations.map((entry) => ({
         artifact: entry.artifact,
+        artifactSha256: byReference.get(entry.artifact)?.sha256 ?? null,
+        suite: entry.suite,
+        partial: Boolean(entry.partial),
+        failures: entry.failures,
+        performance: entry.performance,
+        measurements: entry.measurements,
+        conditions: entry.conditions,
+        declaredHardware: declaredHardware(entry.environment),
+        vision: entry.vision,
+        productionMaximum: entry.productionMaximum,
+        productionBudget: entry.productionBudget,
         generatedAt: entry.generatedAt,
         benchmarkRevision: entry.benchmarkRevision,
         scorerRevision: entry.scorerRevision, evaluationRevision: entry.evaluationRevision,
         scoringContractStatus: entry.scorerRevision === activeScorerForSuite(entry.suite) ? "current-scorer" : "historical-scorer",
         scoringSupersededBy: entry.scoringSupersededBy, inferenceArtifact: entry.inferenceArtifact,
         sourceBudgetSelection: entry.sourceBudgetSelection, purpose: entry.purpose,
-        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence, reasoning: entry.reasoning, testCollection:entry.testCollection,
+        selectedCases: entry.selectedCases, budgets: entry.budgets, rescoreEvidence: entry.rescoreEvidence, reasoning: entry.reasoning ? {...entry.reasoning, observations: entry.reasoning.observations.map(o => ({...o, maximum: reasoningScoreMaximum(byReference.get(entry.artifact)?.artifact ?? {}, o)}))} : null, testCollection:entry.testCollection ? {...entry.testCollection,observations:entry.testCollection.observations.map(o=>({...o,metadata:collectionCaseMetadata(byReference.get(entry.artifact)?.artifact??{},o)}))} : null,
         machine: entry.machine,
         protocol: entry.protocol,
         affectedCases: entry.affectedCases,
@@ -456,7 +471,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   const cardsDir = arg(args, "--cards-dir", "testing");
   const runsDir = arg(args, "--runs-dir", "docs/benchmarks/runs");
   const output = arg(args, "--output", "catalog/model-runtime-catalog.json");
-  const sourceRevision = arg(args, "--source-revision", null);
+  const check=args.includes("--check");
+  const destination = path.resolve(root, output);
+  const sourceRevision = arg(args, "--source-revision", check && existsSync(destination) ? readJson(destination).sourceRevision : null);
   try {
     const catalog = buildModelRuntimeCatalog({
       cards: [...loadCards(root, cardsDir), ...args.flatMap((item, index) => item === "--additional-cards-dir" ? loadCards(root, args[index + 1]) : [])],
@@ -464,7 +481,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
       sourceRevision,
       evidenceExclusions: loadEvidenceExclusions(root),
     });
-    const destination = path.resolve(root, output);
+    if(check) {
+      if(!existsSync(destination)||readFileSync(destination,"utf8")!==JSON.stringify(catalog,null,2)+"\n")throw new Error("Materialized capability catalog is stale; regenerate with the same card selections.");
+      process.stdout.write(`Verified ${path.relative(root,destination)} with ${catalog.profiles.length} execution profiles.\n`);
+      process.exit(0);
+    }
     mkdirSync(path.dirname(destination), { recursive: true });
     writeFileSync(destination, JSON.stringify(catalog, null, 2) + "\n");
     process.stdout.write(`Wrote ${path.relative(root, destination)} with ${catalog.profiles.length} execution profiles.\n`);

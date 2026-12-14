@@ -1,0 +1,2521 @@
+{
+  "schemaVersion": 1,
+  "activeScorerRevision": "browser-ai-scorers-v4",
+  "activeScorerRevisions": {
+    "browser-ai-benchmark-v2": "browser-ai-scorers-v4",
+    "advanced-reasoning": "reasoning-scorers-v3",
+    "bml-test-collection-v1": "test-rules-v1"
+  },
+  "generatedAt": "2026-12-13T06:17:23.370Z",
+  "generatorVersion": "model-runtime-catalog-v9",
+  "sourceRevision": "ba80c34-dirty",
+  "excludedEvidence": [
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-4b_mini-k8-plus-arcanai_20261211T141247Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-4b_mini-k8-plus-arcanai_20261211T141327Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-4b_mini-k8-plus-arcanai_20261211T141350Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-4b_mini-k8-plus-arcanai_20261211T141423Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T141638Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T141814Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T141942Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T142103Z_88c1.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Operator launch/profile mismatch in the initial controlled comparison: profiles declared explicit loadMode=mmap, lazyMode=on and corsOrigins, but Qwen3 argv omitted these flags and used defaults. Context, concurrency, sampling and output budgets were correct; this exclusion does not attribute quality failures to the model. Raw evidence is preserved. Corrected v2 profiles and explicit argv verification replace these jobs; see docs/benchmarks/verification/mini-comparison-2026-12-11/operator-correction.md."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T180616Z_ce0e.json",
+      "classification": "HARNESS_FAILURE",
+      "reason": "Pre-correction invocation evidence retained a mutable conversation reference, so earlier generation records acquired later dialogue turns. Actual outputs and raw artifact are retained, but qualification is replaced by a full production rerun with immutable invocation snapshots."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T181015Z_f2f7.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Pre-correction OpenAI-compatible integration did not project terminal assistant content to a BML final turn. T1 raw completion was present but answer remained undefined. Unscored diagnostic histories also dropped provider tool-call IDs. Raw artifacts retained; rerun with corrected integration before model qualification."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T181217Z_f2f7.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Pre-correction OpenAI-compatible integration did not project terminal assistant content to a BML final turn. T1 raw completion was present but answer remained undefined. Unscored diagnostic histories also dropped provider tool-call IDs. Raw artifacts retained; rerun with corrected integration before model qualification."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261210T181419Z_f2f7.json",
+      "classification": "ADAPTER_FAILURE",
+      "reason": "Pre-correction OpenAI-compatible integration did not project terminal assistant content to a BML final turn. T1 raw completion was present but answer remained undefined. Unscored diagnostic histories also dropped provider tool-call IDs. Raw artifacts retained; rerun with corrected integration before model qualification."
+    },
+    {
+      "artifact": "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-05-37-005Z.json",
+      "classification": "HARNESS_FAILURE",
+      "reason": "Prepublication schema-19 collection metadata confused external runtime selection with execution host and labeled this verified browser run node/test-collection. Inference and scoring evidence are preserved; only this incorrect host observation is excluded from catalog grouping. The corrected browser-only repetition records environment.host, the actual user agent and complete protocol metadata. See docs/benchmarks/verification/test-card-authoring/integration-corrections.md."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "qwen-qwen3-4b-gguf--bc640142c66e1fdd12af0bd68f40445458f3869b--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--node--hybrid--q4_k_m--qwen3-nonthinking-native-v1--reasoning-mini-qwen3-4b-ctx32768-input-aware--efeb5514ac99--4a71058d70b1b1a5",
+      "model": {
+        "modelId": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "family": "qwen3"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "reasoning-mini-qwen3-4b-ctx32768-input-aware",
+        "context": 32768,
+        "inference": {
+          "gpuLayers": 99,
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "none",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "off",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:8085"
+        },
+        "capacity": {
+          "maxOutputTokens": 31744,
+          "minimumTokensPerSecond": 4,
+          "requestAllowanceMs": 120000,
+          "minimumInputTokensPerSecond": 30
+        },
+        "timeouts": {
+          "discoveryMs": 30000,
+          "totalMs": 3600000,
+          "idleMs": 1200000
+        },
+        "declaredHardware": {
+          "manufacturer": "GMKtec",
+          "product": "NucBox K8 Plus",
+          "cpu": "AMD Ryzen 7 8845HS",
+          "logicalCpus": 16,
+          "osVisibleMemoryBytes": 30280863744,
+          "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+          "vramReservedBytes": 3221225472,
+          "driver": "Mesa 25.3.6",
+          "vulkanApi": "1.4.328",
+          "ssd": "CT1000P3PSSD8",
+          "os": "Fedora Linux 43"
+        },
+        "host": "node",
+        "accelerator": "hybrid",
+        "dtype": "Q4_K_M",
+        "pipelineTask": "text-generation"
+      },
+      "evaluation": {
+        "revision": "reasoning-v1",
+        "scorerRevision": "reasoning-scorers-v3",
+        "purpose": "discovery",
+        "selectedTests": [
+          "advanced-reasoning"
+        ],
+        "selectedCases": [
+          "AR-1-3",
+          "AR-1-4",
+          "AR-2-3",
+          "AR-2-4",
+          "AR-3-3",
+          "AR-3-4",
+          "AR-4-3",
+          "AR-4-4",
+          "AR-5-3",
+          "AR-5-4",
+          "AR-6-3",
+          "AR-6-4",
+          "AR-7-3"
+        ],
+        "outputBudgets": [
+          4096
+        ],
+        "executionDependency": "github:jasonmcalpin/ArcanAI#adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1",
+        "measurementRevision": "separate-preflight-events-provider-v1",
+        "executionPolicy": {
+          "schemaVersion": 1,
+          "revision": "runtime-budgets-v1",
+          "tiers": {
+            "constrained": [
+              256,
+              512,
+              768
+            ],
+            "standard": [
+              1024,
+              2048
+            ],
+            "extended": [
+              4096,
+              8192,
+              12288
+            ]
+          },
+          "runtimes": {
+            "browser": {
+              "scoredOutputTokens": 768,
+              "characterOutputTokens": 1536,
+              "maxRequestMs": 1800000
+            },
+            "node": {
+              "scoredOutputTokens": 768,
+              "characterOutputTokens": 1536,
+              "maxRequestMs": 1800000
+            },
+            "external": {
+              "scoredOutputTokens": 32768,
+              "characterOutputTokens": 32768,
+              "maxRequestMs": 3600000
+            }
+          }
+        },
+        "gauntletSelection": {
+          "levels": [
+            3,
+            4
+          ],
+          "variants": [
+            "heldout"
+          ],
+          "cases": [
+            "AR-1-3",
+            "AR-1-4",
+            "AR-2-3",
+            "AR-2-4",
+            "AR-3-3",
+            "AR-3-4",
+            "AR-4-3",
+            "AR-4-4",
+            "AR-5-3",
+            "AR-5-4",
+            "AR-6-3",
+            "AR-6-4",
+            "AR-7-3"
+          ]
+        }
+      },
+      "protocol": {
+        "profileId": "qwen3-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "tagged-json",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen3-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "tagged-json",
+        "reasoningFormat": "none",
+        "structuredOutput": null,
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen3-4b",
+        "modelId": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "family": "qwen3",
+        "compatibilityProfileId": "qwen3-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen3-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "tagged-json",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "stale-config",
+        "scorerRevision": "reasoning-scorers-v3",
+        "activeScorerRevision": "reasoning-scorers-v3",
+        "scope": "recorded-profile-contract",
+        "contractStatus": "current-scorer",
+        "supersededScoringEvidence": [],
+        "comparability": "definition-and-execution-snapshot",
+        "staleConfigurationEvidence": [
+          "docs/benchmarks/runs/qwen3-4b_reasoning-recovered-prefix_20261212.reasoning-rescored-reasoning-scorers-v3.json"
+        ],
+        "affectedHistoricalEvidence": [],
+        "provenanceLimitedEvidence": [],
+        "sampleSize": 0,
+        "evidence": [],
+        "compatibility": null,
+        "validity": null,
+        "production": null,
+        "capabilities": {},
+        "testCollections": [],
+        "gauntlets": [],
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {}
+      },
+      "observationSummary": {
+        "totalRuns": 1,
+        "machines": [
+          "mini-k8-plus"
+        ],
+        "firstObservedAt": "2026-12-12T16:27:12.717Z",
+        "lastObservedAt": "2026-12-12T16:27:12.717Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/qwen3-4b_reasoning-recovered-prefix_20261212.reasoning-rescored-reasoning-scorers-v3.json",
+          "artifactSha256": "4c34911592b53676fafbdbe56809d2558ba48d119cb75d4eae4296a8a11a75f5",
+          "suite": "advanced-reasoning",
+          "partial": true,
+          "failures": [],
+          "performance": {
+            "coldReadyMs": null,
+            "warmReadyMedianMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": null,
+            "g1ModelMs": null
+          },
+          "measurements": [
+            {
+              "kind": "generation",
+              "caseId": "AR-1-3",
+              "fixtureId": "AR-1-3.r1.heldout.2542019016",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1181.875884,
+                "generationMs": 5668.473,
+                "generatedTokens": 163,
+                "tokensPerSecond": 28.57912527765414,
+                "requestPreparationMs": 0.8956880000000069,
+                "preflightMs": 7.0151369999999815,
+                "inputTokens": 638,
+                "firstVisibleMs": 1182.381416,
+                "requestInclusiveMs": 6852.929532,
+                "requestInclusiveTokensPerSecond": 23.785440109862137
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4734,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 638,
+                "outputAllocation": 4096,
+                "outputTokens": 163,
+                "totalConsumed": 801
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1169.117,
+                "outputGenerationMs": 5668.473,
+                "outputTokensPerSecond": 28.57912527765414
+              },
+              "variant": "heldout",
+              "inputTarget": null
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-1-4",
+              "fixtureId": "AR-1-4.r1.heldout.2542019015",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1035.8602070000006,
+                "generationMs": 4261.302,
+                "generatedTokens": 122,
+                "tokensPerSecond": 28.395077373065792,
+                "requestPreparationMs": 0.1434079999999085,
+                "preflightMs": 4.272356999999829,
+                "inputTokens": 743,
+                "firstVisibleMs": 1035.973779,
+                "requestInclusiveMs": 5298.392906,
+                "requestInclusiveTokensPerSecond": 23.025833269503803
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4839,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 743,
+                "outputAllocation": 4096,
+                "outputTokens": 122,
+                "totalConsumed": 865
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 959.805,
+                "outputGenerationMs": 4261.302,
+                "outputTokensPerSecond": 28.395077373065792
+              },
+              "variant": "heldout",
+              "inputTarget": null
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-2-3",
+              "fixtureId": "AR-2-3.r1.heldout.2542015755",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 939.5459840000003,
+                "generationMs": 6500.959,
+                "generatedTokens": 188,
+                "tokensPerSecond": 28.764986827328094,
+                "requestPreparationMs": 0.402379999999539,
+                "preflightMs": 4.682861999999659,
+                "inputTokens": 498,
+                "firstVisibleMs": 939.9280660000004,
+                "requestInclusiveMs": 7441.701899999998,
+                "requestInclusiveTokensPerSecond": 25.263035663513534
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4594,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 498,
+                "outputAllocation": 4096,
+                "outputTokens": 188,
+                "totalConsumed": 686
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 850.906,
+                "outputGenerationMs": 6500.959,
+                "outputTokensPerSecond": 28.764986827328094
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-2-4",
+              "fixtureId": "AR-2-4.r1.heldout.2542015748",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 892.1342159999986,
+                "generationMs": 8612.13,
+                "generatedTokens": 247,
+                "tokensPerSecond": 28.56436212644259,
+                "requestPreparationMs": 0.23591900000246824,
+                "preflightMs": 3.8663219999980356,
+                "inputTokens": 600,
+                "firstVisibleMs": 892.3539960000016,
+                "requestInclusiveMs": 9505.054419,
+                "requestInclusiveTokensPerSecond": 25.986173413619415
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4696,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 600,
+                "outputAllocation": 4096,
+                "outputTokens": 247,
+                "totalConsumed": 847
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 841.85,
+                "outputGenerationMs": 8612.13,
+                "outputTokensPerSecond": 28.56436212644259
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-3-3",
+              "fixtureId": "AR-3-3.r1.heldout.2542016842",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1735.089801000002,
+                "generationMs": 20454.568,
+                "generatedTokens": 428,
+                "tokensPerSecond": 20.875532546079683,
+                "requestPreparationMs": 0.3055789999998524,
+                "preflightMs": 3.7571380000008503,
+                "inputTokens": 964,
+                "firstVisibleMs": 1735.377117,
+                "requestInclusiveMs": 22191.095686,
+                "requestInclusiveTokensPerSecond": 19.287014939557196
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5060,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 964,
+                "outputAllocation": 4096,
+                "outputTokens": 428,
+                "totalConsumed": 1392
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1675.138,
+                "outputGenerationMs": 20454.568,
+                "outputTokensPerSecond": 20.875532546079683
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-3-4",
+              "fixtureId": "AR-3-4.r1.heldout.2542016837",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 2527.1194039999973,
+                "generationMs": 28319.585,
+                "generatedTokens": 603,
+                "tokensPerSecond": 21.25737365148536,
+                "requestPreparationMs": 0.20452099999965867,
+                "preflightMs": 5.739770000000135,
+                "inputTokens": 1230,
+                "firstVisibleMs": 2527.2967439999993,
+                "requestInclusiveMs": 30847.164568,
+                "requestInclusiveTokensPerSecond": 19.547987845558314
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5326,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 1230,
+                "outputAllocation": 4096,
+                "outputTokens": 603,
+                "totalConsumed": 1833
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 2360.113,
+                "outputGenerationMs": 28319.585,
+                "outputTokensPerSecond": 21.25737365148536
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-4-3",
+              "fixtureId": "AR-4-3.r1.heldout.2542022021",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1965.4562180000066,
+                "generationMs": 9602.081,
+                "generatedTokens": 269,
+                "tokensPerSecond": 27.910616459077982,
+                "requestPreparationMs": 0.5728169999929378,
+                "preflightMs": 3.357443000000785,
+                "inputTokens": 1037,
+                "firstVisibleMs": 1966.009659999996,
+                "requestInclusiveMs": 11568.634451999998,
+                "requestInclusiveTokensPerSecond": 23.252527818690687
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5133,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 1037,
+                "outputAllocation": 4096,
+                "outputTokens": 269,
+                "totalConsumed": 1306
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1820.295,
+                "outputGenerationMs": 9602.081,
+                "outputTokensPerSecond": 27.910616459077982
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-4-4",
+              "fixtureId": "AR-4-4.r1.heldout.2542022026",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 2622.4759840000042,
+                "generationMs": 27317.682,
+                "generatedTokens": 426,
+                "tokensPerSecond": 15.557688972292743,
+                "requestPreparationMs": 0.25019500000053085,
+                "preflightMs": 4.287956999993185,
+                "inputTokens": 1531,
+                "firstVisibleMs": 2622.708136000001,
+                "requestInclusiveMs": 29941.119722000003,
+                "requestInclusiveTokensPerSecond": 14.22792471055786
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5627,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 1531,
+                "outputAllocation": 4096,
+                "outputTokens": 426,
+                "totalConsumed": 1957
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 2538.186,
+                "outputGenerationMs": 27317.682,
+                "outputTokensPerSecond": 15.557688972292743
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-5-3",
+              "fixtureId": "AR-5-3.r1.heldout.2542023108",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1277.398663,
+                "generationMs": 2314.465,
+                "generatedTokens": 68,
+                "tokensPerSecond": 28.948374678381395,
+                "requestPreparationMs": 0.3319080000073882,
+                "preflightMs": 4.721342999997432,
+                "inputTokens": 382,
+                "firstVisibleMs": 1277.4890500000038,
+                "requestInclusiveMs": 3592.75447900001,
+                "requestInclusiveTokensPerSecond": 18.92698170555156
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4478,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 382,
+                "outputAllocation": 4096,
+                "outputTokens": 68,
+                "totalConsumed": 450
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1047.387,
+                "outputGenerationMs": 2314.465,
+                "outputTokensPerSecond": 28.948374678381395
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-5-4",
+              "fixtureId": "AR-5-4.r1.heldout.2542023115",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 490.4561470000044,
+                "generationMs": 2591.46,
+                "generatedTokens": 76,
+                "tokensPerSecond": 28.94121460489454,
+                "requestPreparationMs": 0.2344359999988228,
+                "preflightMs": 3.1556779999955324,
+                "inputTokens": 432,
+                "firstVisibleMs": 490.66415399999823,
+                "requestInclusiveMs": 3082.5692359999957,
+                "requestInclusiveTokensPerSecond": 24.654757668472897
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4528,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 432,
+                "outputAllocation": 4096,
+                "outputTokens": 76,
+                "totalConsumed": 508
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 458.765,
+                "outputGenerationMs": 2591.46,
+                "outputTokensPerSecond": 28.94121460489454
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-3",
+              "fixtureId": "AR-6-3.r1.heldout.2542019847",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1005.6692439999897,
+                "generationMs": 6560.065,
+                "generatedTokens": 189,
+                "tokensPerSecond": 28.65825262402126,
+                "requestPreparationMs": 0.20718600001418963,
+                "preflightMs": 3.1522709999990184,
+                "inputTokens": 582,
+                "firstVisibleMs": 1005.8628940000199,
+                "requestInclusiveMs": 7566.452768999996,
+                "requestInclusiveTokensPerSecond": 24.9786794118434
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4678,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 582,
+                "outputAllocation": 4096,
+                "outputTokens": 189,
+                "totalConsumed": 771
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 968.42,
+                "outputGenerationMs": 6560.065,
+                "outputTokensPerSecond": 28.65825262402126
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-3",
+              "fixtureId": "AR-6-3.r1.heldout.2542019847",
+              "budget": 4096,
+              "turn": 1,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1458.572045000008,
+                "generationMs": 6815.798,
+                "generatedTokens": 189,
+                "tokensPerSecond": 27.582977077665742,
+                "requestPreparationMs": 0.11119699999107979,
+                "preflightMs": 3.783037000015611,
+                "inputTokens": 1319,
+                "firstVisibleMs": 1458.671199000004,
+                "requestInclusiveMs": 8274.880547999986,
+                "requestInclusiveTokensPerSecond": 22.84020858303021
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5415,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 1319,
+                "outputAllocation": 4096,
+                "outputTokens": 189,
+                "totalConsumed": 1508
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1452.586,
+                "outputGenerationMs": 6815.798,
+                "outputTokensPerSecond": 27.582977077665742
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-3",
+              "fixtureId": "AR-6-3.r1.heldout.2542019847",
+              "budget": 4096,
+              "turn": 2,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1597.568747000012,
+                "generationMs": 7062.201,
+                "generatedTokens": 189,
+                "tokensPerSecond": 26.620596043641353,
+                "requestPreparationMs": 0.411777000001166,
+                "preflightMs": 4.4873179999995045,
+                "inputTokens": 2062,
+                "firstVisibleMs": 1597.9683010000153,
+                "requestInclusiveMs": 8660.458748000005,
+                "requestInclusiveTokensPerSecond": 21.823323937467435
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 6158,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 2062,
+                "outputAllocation": 4096,
+                "outputTokens": 189,
+                "totalConsumed": 2251
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1590.485,
+                "outputGenerationMs": 7062.201,
+                "outputTokensPerSecond": 26.620596043641353
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-3",
+              "fixtureId": "AR-6-3.r1.heldout.2542019847",
+              "budget": 4096,
+              "turn": 3,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1688.1067150000017,
+                "generationMs": 10650.007,
+                "generatedTokens": 189,
+                "tokensPerSecond": 17.65257055699588,
+                "requestPreparationMs": 0.11324100001365878,
+                "preflightMs": 4.355773999996018,
+                "inputTokens": 2806,
+                "firstVisibleMs": 1688.21093999999,
+                "requestInclusiveMs": 12339.001860000018,
+                "requestInclusiveTokensPerSecond": 15.317283933475014
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 6902,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 2806,
+                "outputAllocation": 4096,
+                "outputTokens": 189,
+                "totalConsumed": 2995
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1680.965,
+                "outputGenerationMs": 10650.007,
+                "outputTokensPerSecond": 17.65257055699588
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-4",
+              "fixtureId": "AR-6-4.r1.heldout.2542019848",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 2064.1259900000005,
+                "generationMs": 13744.072,
+                "generatedTokens": 193,
+                "tokensPerSecond": 13.969659064649836,
+                "requestPreparationMs": 0.0700199999846518,
+                "preflightMs": 4.0371500000183005,
+                "inputTokens": 671,
+                "firstVisibleMs": 2064.177616000001,
+                "requestInclusiveMs": 15808.571494000003,
+                "requestInclusiveTokensPerSecond": 12.208566645652272
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 4767,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 671,
+                "outputAllocation": 4096,
+                "outputTokens": 193,
+                "totalConsumed": 864
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1693.29,
+                "outputGenerationMs": 13744.072,
+                "outputTokensPerSecond": 13.969659064649836
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-4",
+              "fixtureId": "AR-6-4.r1.heldout.2542019848",
+              "budget": 4096,
+              "turn": 1,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 2165.3901830000104,
+                "generationMs": 7069.598,
+                "generatedTokens": 194,
+                "tokensPerSecond": 27.299996407150733,
+                "requestPreparationMs": 0.13233600000967272,
+                "preflightMs": 4.976058000000194,
+                "inputTokens": 1501,
+                "firstVisibleMs": 2165.5064280000224,
+                "requestInclusiveMs": 9235.528885000007,
+                "requestInclusiveTokensPerSecond": 21.00583510319717
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5597,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 1501,
+                "outputAllocation": 4096,
+                "outputTokens": 194,
+                "totalConsumed": 1695
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 2157.679,
+                "outputGenerationMs": 7069.598,
+                "outputTokensPerSecond": 27.299996407150733
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-4",
+              "fixtureId": "AR-6-4.r1.heldout.2542019848",
+              "budget": 4096,
+              "turn": 2,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1780.862998000026,
+                "generationMs": 1407.377,
+                "generatedTokens": 38,
+                "tokensPerSecond": 26.29004168747962,
+                "requestPreparationMs": 0.178792999999132,
+                "preflightMs": 4.378996000014013,
+                "inputTokens": 2338,
+                "firstVisibleMs": 1781.0322140000062,
+                "requestInclusiveMs": 3188.7465900000243,
+                "requestInclusiveTokensPerSecond": 11.916907779945948
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 6434,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 2338,
+                "outputAllocation": 4096,
+                "outputTokens": 38,
+                "totalConsumed": 2376
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1773.803,
+                "outputGenerationMs": 1407.377,
+                "outputTokensPerSecond": 26.29004168747962
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-4",
+              "fixtureId": "AR-6-4.r1.heldout.2542019848",
+              "budget": 4096,
+              "turn": 3,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 1545.7687349999906,
+                "generationMs": 7588.249,
+                "generatedTokens": 194,
+                "tokensPerSecond": 25.4340625880885,
+                "requestPreparationMs": 0.17983500001719221,
+                "preflightMs": 4.387140999984695,
+                "inputTokens": 3020,
+                "firstVisibleMs": 1545.9388920000056,
+                "requestInclusiveMs": 9134.574037999992,
+                "requestInclusiveTokensPerSecond": 21.237990635267433
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 7116,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 3020,
+                "outputAllocation": 4096,
+                "outputTokens": 194,
+                "totalConsumed": 3214
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 1538.439,
+                "outputGenerationMs": 7588.249,
+                "outputTokensPerSecond": 25.4340625880885
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-6-4",
+              "fixtureId": "AR-6-4.r1.heldout.2542019848",
+              "budget": 4096,
+              "turn": 4,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 2129.400800000003,
+                "generationMs": 1505.606,
+                "generatedTokens": 38,
+                "tokensPerSecond": 24.574822363885374,
+                "requestPreparationMs": 0.19412100000772625,
+                "preflightMs": 5.031611999991583,
+                "inputTokens": 3849,
+                "firstVisibleMs": 2129.584472000017,
+                "requestInclusiveMs": 3635.618828000006,
+                "requestInclusiveTokensPerSecond": 10.45214040028588
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 7945,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 3849,
+                "outputAllocation": 4096,
+                "outputTokens": 38,
+                "totalConsumed": 3887
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 2120.756,
+                "outputGenerationMs": 1505.606,
+                "outputTokensPerSecond": 24.574822363885374
+              }
+            },
+            {
+              "kind": "generation",
+              "caseId": "AR-7-3",
+              "fixtureId": "AR-7-3.r1.heldout.2542020934",
+              "budget": 4096,
+              "turn": 0,
+              "source": "reasoningGauntlet.observations.turns.result",
+              "metrics": {
+                "firstTokenMs": 2669.256956999976,
+                "generationMs": 4096.835,
+                "generatedTokens": 114,
+                "tokensPerSecond": 27.582267775001924,
+                "requestPreparationMs": 0.1821590000181459,
+                "preflightMs": 3.19943899998907,
+                "inputTokens": 1323,
+                "firstVisibleMs": 2669.429157000006,
+                "requestInclusiveMs": 6766.79348600001,
+                "requestInclusiveTokensPerSecond": 16.846974524759943
+              },
+              "context": {
+                "allocated": 32768,
+                "required": 5419,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 1323,
+                "outputAllocation": 4096,
+                "outputTokens": 114,
+                "totalConsumed": 1437
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 2365.526,
+                "outputGenerationMs": 4096.835,
+                "outputTokensPerSecond": 27.582267775001924
+              }
+            }
+          ],
+          "vision": {
+            "status": "not-run",
+            "score": null,
+            "maximum": null,
+            "completed": 0
+          },
+          "productionMaximum": null,
+          "productionBudget": null,
+          "generatedAt": "2026-12-12T16:27:12.717Z",
+          "benchmarkRevision": "d35a6ad5b84ad8ba92ed8e1d67c1003384fa9bbd",
+          "scorerRevision": "reasoning-scorers-v3",
+          "evaluationRevision": "reasoning-v1",
+          "scoringContractStatus": "current-scorer",
+          "scoringSupersededBy": [],
+          "inferenceArtifact": "docs/benchmarks/runs/qwen3-4b_reasoning-recovered-prefix_20261212.json",
+          "sourceBudgetSelection": [
+            4096
+          ],
+          "purpose": "discovery",
+          "selectedCases": [
+            "AR-1-3",
+            "AR-1-4",
+            "AR-2-3",
+            "AR-2-4",
+            "AR-3-3",
+            "AR-3-4",
+            "AR-4-3",
+            "AR-4-4",
+            "AR-5-3",
+            "AR-5-4",
+            "AR-6-3",
+            "AR-6-4",
+            "AR-7-3"
+          ],
+          "budgets": {},
+          "rescoreEvidence": {
+            "sourceArtifact": "docs/benchmarks/runs/qwen3-4b_reasoning-recovered-prefix_20261212.json",
+            "sourceSha256": "a85ff5b10d4d06becefa3cdfeba296407e3d740257ed2993992ba75be9caf001",
+            "scoringSourceRevision": "80482683995bd43c21cd2db29e62922f1c6b7015",
+            "rescoredAt": "2026-12-12T23:34:51.504Z",
+            "inferenceReused": true,
+            "corrections": [],
+            "scope": "Unique complete visible structured proposal selection; constraints, evidence, thresholds, inputs, generation results and measurements retained."
+          },
+          "reasoning": {
+            "completionStatus": "partial-recovered-prefix",
+            "recoveryEvidence": {
+              "sourceJournal": "docs/benchmarks/runs/reasoning-journal-1797063875066-388270.jsonl",
+              "sourceSha256": "da6182b8801bae4c33c2b30090dd50b91d6c7ede3eee24053e97d050768dc1aa",
+              "originalSelection": {
+                "levels": [
+                  3,
+                  4
+                ],
+                "variants": [
+                  "heldout"
+                ]
+              },
+              "completedCaseIds": [
+                "AR-1-3",
+                "AR-1-4",
+                "AR-2-3",
+                "AR-2-4",
+                "AR-3-3",
+                "AR-3-4",
+                "AR-4-3",
+                "AR-4-4",
+                "AR-5-3",
+                "AR-5-4",
+                "AR-6-3",
+                "AR-6-4",
+                "AR-7-3"
+              ],
+              "interruptedCaseIds": [
+                "AR-7-4"
+              ],
+              "status": "partial evaluation after operator connection loss; completed cases only",
+              "recoveredAt": "2026-12-12T16:27:12.717Z",
+              "inferenceExecuted": false
+            },
+            "qualifications": {
+              "4096": {
+                "purpose": "discovery",
+                "status": "discovery-only",
+                "categories": [
+                  {
+                    "category": "deduction",
+                    "tested": 2,
+                    "completed": 2,
+                    "averageScore": 72.5,
+                    "requiredCoverage": false,
+                    "criticalFailures": false,
+                    "qualified": false
+                  },
+                  {
+                    "category": "constraints",
+                    "tested": 2,
+                    "completed": 2,
+                    "averageScore": 37.5,
+                    "requiredCoverage": false,
+                    "criticalFailures": true,
+                    "qualified": false
+                  },
+                  {
+                    "category": "synthesis",
+                    "tested": 2,
+                    "completed": 2,
+                    "averageScore": 77.215,
+                    "requiredCoverage": false,
+                    "criticalFailures": false,
+                    "qualified": false
+                  },
+                  {
+                    "category": "epistemic",
+                    "tested": 2,
+                    "completed": 2,
+                    "averageScore": 0,
+                    "requiredCoverage": false,
+                    "criticalFailures": true,
+                    "qualified": false
+                  },
+                  {
+                    "category": "planning",
+                    "tested": 2,
+                    "completed": 2,
+                    "averageScore": 0,
+                    "requiredCoverage": false,
+                    "criticalFailures": true,
+                    "qualified": false
+                  },
+                  {
+                    "category": "adaptive",
+                    "tested": 2,
+                    "completed": 2,
+                    "averageScore": 0,
+                    "requiredCoverage": false,
+                    "criticalFailures": true,
+                    "qualified": false
+                  },
+                  {
+                    "category": "systems",
+                    "tested": 1,
+                    "completed": 1,
+                    "averageScore": 0,
+                    "requiredCoverage": false,
+                    "criticalFailures": true,
+                    "qualified": false
+                  },
+                  {
+                    "category": "long-context",
+                    "tested": 0,
+                    "completed": 0,
+                    "averageScore": null,
+                    "requiredCoverage": false,
+                    "criticalFailures": false,
+                    "qualified": false
+                  }
+                ]
+              }
+            },
+            "observations": [
+              {
+                "fixtureId": "AR-1-3.r1.heldout.2542019016",
+                "caseId": "AR-1-3",
+                "caseRevision": 1,
+                "category": "deduction",
+                "difficulty": 3,
+                "variant": "heldout",
+                "partition": "held-out",
+                "seed": 2542019016,
+                "generatorRevision": "reasoning-generators-v1",
+                "characteristics": {
+                  "width": 6,
+                  "changes": 0,
+                  "relevantPremises": 9,
+                  "implicationDepth": 5,
+                  "logicalAssignments": 512
+                },
+                "budget": 4096,
+                "inputTarget": null,
+                "completionStatus": "completed-with-failed-cases",
+                "score": 72.5,
+                "trialSummary": {
+                  "attemptCount": 1,
+                  "passCount": 0,
+                  "medianScore": 72.5
+                },
+                "preparedInputs": [
+                  638
+                ],
+                "outputTokens": 163,
+                "failure": null
+              },
+              {
+                "fixtureId": "AR-1-4.r1.heldout.2542019015",
+                "caseId": "AR-1-4",
+                "caseRevision": 1,
+                "category": "deduction",
+                "difficulty": 4,
+                "variant": "heldout",
+                "partition": "held-out",
+                "seed": 2542019015,
+                "generatorRevision": "reasoning-generators-v1",
+                "characteristics": {
+                  "width": 8,
+                  "changes": 0,
+                  "relevantPremises": 11,
+                  "implicationDepth": 7,
+                  "logicalAssignments": 2048
+                },
+                "budget": 4096,
+                "inputTarget": null,
+                "completionStatus": "completed-with-failed-cases",
+                "score": 72.5,
+                "trialSummary": {
+                  "attemptCount": 1,
+                  "passCount": 0,
+                  "medianScore": 72.5
+                },
+                "preparedInputs": [
+                  743
+                ],
+                "outputTokens": 122,
+                "failure": null
+              }
+            ]
+          },
+          "testCollection": null,
+          "machine": "mini-k8-plus",
+          "protocol": {
+            "profileId": "qwen3-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "tagged-json",
+            "reasoningFormat": "none",
+            "structuredOutput": null,
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "affectedCases": [],
+          "historicalRoles": {},
+          "productionScore": null,
+          "runtimeProvenance": [
+            {
+              "version": 1,
+              "observedAt": "2026-12-12T08:24:35.098Z",
+              "declared": {
+                "modelId": "Qwen/Qwen3-4B-GGUF",
+                "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+                "quantization": "Q4_K_M",
+                "engine": "llama-cpp",
+                "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+                "accelerator": "hybrid",
+                "context": 32768,
+                "inference": {
+                  "gpuLayers": 99,
+                  "lazyMode": "on",
+                  "loadMode": "mmap",
+                  "parallel": 1,
+                  "specType": "none",
+                  "threads": 8,
+                  "batch": 128,
+                  "ubatch": 128,
+                  "flashAttention": "on",
+                  "thinking": false,
+                  "temperature": 0,
+                  "topP": 1,
+                  "topK": 0,
+                  "minP": 0,
+                  "fit": "off",
+                  "logVerbosity": 4,
+                  "corsOrigins": "http://127.0.0.1:8085"
+                },
+                "deploymentEvidence": [],
+                "hardware": {
+                  "manufacturer": "GMKtec",
+                  "product": "NucBox K8 Plus",
+                  "cpu": "AMD Ryzen 7 8845HS",
+                  "logicalCpus": 16,
+                  "osVisibleMemoryBytes": 30280863744,
+                  "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+                  "vramReservedBytes": 3221225472,
+                  "driver": "Mesa 25.3.6",
+                  "vulkanApi": "1.4.328",
+                  "ssd": "CT1000P3PSSD8",
+                  "os": "Fedora Linux 43"
+                }
+              },
+              "observed": {
+                "model": "qwen3-4b",
+                "context": 32768,
+                "runtimeCommit": "42db93ea2",
+                "quantization": "Q4_K - Medium",
+                "specType": "none",
+                "temperature": 0,
+                "topP": 1,
+                "topK": 0,
+                "minP": 0,
+                "runtimeBuild": "b13178-42db93ea2",
+                "parallel": 1,
+                "sampling": {
+                  "seed": 4294967295,
+                  "temperature": 0,
+                  "dynatemp_range": 0,
+                  "dynatemp_exponent": 1,
+                  "top_k": 0,
+                  "top_p": 1,
+                  "min_p": 0,
+                  "top_n_sigma": -1,
+                  "xtc_probability": 0,
+                  "xtc_threshold": 0.10000000149011612,
+                  "typical_p": 1,
+                  "repeat_last_n": 64,
+                  "repeat_penalty": 1,
+                  "presence_penalty": 0,
+                  "frequency_penalty": 0,
+                  "dry_multiplier": 0,
+                  "dry_base": 1.75,
+                  "dry_allowed_length": 2,
+                  "dry_penalty_last_n": 64,
+                  "mirostat": 0,
+                  "mirostat_tau": 5,
+                  "mirostat_eta": 0.10000000149011612,
+                  "adaptive_target": -1,
+                  "adaptive_decay": 0.8999999761581421,
+                  "max_tokens": -1,
+                  "n_predict": -1,
+                  "n_keep": 0,
+                  "n_discard": 0,
+                  "ignore_eos": false,
+                  "stream": false,
+                  "n_probs": 0,
+                  "min_keep": 0,
+                  "chat_format": "Content-only",
+                  "reasoning_format": "none",
+                  "reasoning_in_content": false,
+                  "generation_prompt": "",
+                  "samplers": [
+                    "penalties",
+                    "dry",
+                    "top_n_sigma",
+                    "top_k",
+                    "typ_p",
+                    "top_p",
+                    "min_p",
+                    "xtc",
+                    "temperature"
+                  ],
+                  "speculative.types": "none",
+                  "timings_per_token": false,
+                  "post_sampling_probs": false,
+                  "backend_sampling": false,
+                  "lora": []
+                }
+              },
+              "independentlyVerified": {},
+              "source": "models,props",
+              "unavailable": [
+                "engineVersion",
+                "modelArtifactDigest",
+                "modelRevision",
+                "runtimeBinaryDigest",
+                "accelerator",
+                "gpuOffloading",
+                "reasoningMode",
+                "hardware"
+              ],
+              "qualification": "observed-only"
+            }
+          ],
+          "qualificationLimitations": [
+            "Deployment identity, quantization and execution configuration lack independent verification."
+          ],
+          "matchesCurrentProtocol": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-qwen3-4b-gguf--bc640142c66e1fdd12af0bd68f40445458f3869b--llama-cpp--42db93ea2bf0b25015d3daa2013a007dd565610b--browser--hybrid--q4_k_m--qwen3-nonthinking-native-v1--test-card-authoring-qwen3-4b-ctx4096--d8c4060a4436--4c9b4eb7750c745b",
+      "model": {
+        "modelId": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "family": "qwen3"
+      },
+      "execution": {
+        "engine": "llama-cpp",
+        "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+        "configurationId": "test-card-authoring-qwen3-4b-ctx4096",
+        "context": 4096,
+        "inference": {
+          "gpuLayers": 99,
+          "lazyMode": "on",
+          "loadMode": "mmap",
+          "parallel": 1,
+          "specType": "none",
+          "threads": 8,
+          "batch": 128,
+          "ubatch": 128,
+          "flashAttention": "on",
+          "thinking": false,
+          "temperature": 0,
+          "topP": 1,
+          "topK": 0,
+          "minP": 0,
+          "fit": "off",
+          "logVerbosity": 4,
+          "corsOrigins": "http://127.0.0.1:4173"
+        },
+        "capacity": {
+          "maxOutputTokens": 3072,
+          "minimumTokensPerSecond": 4,
+          "requestAllowanceMs": 120000
+        },
+        "timeouts": {
+          "discoveryMs": 30000,
+          "totalMs": 3600000,
+          "idleMs": 120000
+        },
+        "declaredHardware": {
+          "manufacturer": "GMKtec",
+          "product": "NucBox K8 Plus",
+          "cpu": "AMD Ryzen 7 8845HS",
+          "logicalCpus": 16,
+          "osVisibleMemoryBytes": 30280863744,
+          "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+          "vramReservedBytes": 3221225472,
+          "driver": "Mesa 25.3.6",
+          "vulkanApi": "1.4.328",
+          "ssd": "CT1000P3PSSD8",
+          "os": "Fedora Linux 43"
+        },
+        "host": "browser",
+        "accelerator": "hybrid",
+        "dtype": "Q4_K_M",
+        "pipelineTask": "text-generation"
+      },
+      "evaluation": {
+        "revision": "test-collection-v1",
+        "scorerRevision": "test-rules-v1",
+        "purpose": "diagnostic",
+        "selectedTests": [
+          "builder-live-ready@1"
+        ],
+        "selectedCases": [
+          "builder-live-ready"
+        ],
+        "outputBudgets": [
+          256
+        ],
+        "executionDependency": "github:jasonmcalpin/ArcanAI#adbcaafcb2202f0d8161fe2f5c4d8a10ed40bcc1",
+        "measurementRevision": "separate-preflight-events-provider-v1",
+        "executionPolicy": {
+          "schemaVersion": 1,
+          "revision": "runtime-budgets-v1",
+          "tiers": {
+            "constrained": [
+              256,
+              512,
+              768
+            ],
+            "standard": [
+              1024,
+              2048
+            ],
+            "extended": [
+              4096,
+              8192,
+              12288
+            ]
+          },
+          "runtimes": {
+            "browser": {
+              "scoredOutputTokens": 768,
+              "characterOutputTokens": 1536,
+              "maxRequestMs": 1800000
+            },
+            "node": {
+              "scoredOutputTokens": 768,
+              "characterOutputTokens": 1536,
+              "maxRequestMs": 1800000
+            },
+            "external": {
+              "scoredOutputTokens": 32768,
+              "characterOutputTokens": 32768,
+              "maxRequestMs": 3600000
+            }
+          }
+        },
+        "gauntletSelection": null
+      },
+      "protocol": {
+        "profileId": "qwen3-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "tagged-json",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "qwen3-nonthinking-native-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "native-template",
+        "toolCallFormat": "tagged-json",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "direct": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          },
+          "tool": {
+            "doSample": false,
+            "temperature": 0,
+            "topP": 1
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "qwen3-4b",
+        "modelId": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "family": "qwen3",
+        "compatibilityProfileId": "qwen3-nonthinking-native-v1",
+        "protocol": {
+          "profileId": "qwen3-nonthinking-native-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "native-template",
+          "toolCallFormat": "tagged-json",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "direct": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            },
+            "tool": {
+              "doSample": false,
+              "temperature": 0,
+              "topP": 1
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "provenance-limited",
+        "scorerRevision": "test-rules-v1",
+        "activeScorerRevision": "test-rules-v1",
+        "scope": "recorded-profile-contract",
+        "contractStatus": "current-scorer",
+        "supersededScoringEvidence": [],
+        "comparability": "definition-and-execution-snapshot",
+        "staleConfigurationEvidence": [],
+        "affectedHistoricalEvidence": [],
+        "provenanceLimitedEvidence": [
+          "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-17-23-664Z.json"
+        ],
+        "sampleSize": 0,
+        "evidence": [],
+        "compatibility": null,
+        "validity": null,
+        "production": null,
+        "capabilities": {},
+        "testCollections": [
+          {
+            "artifact": "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-17-23-664Z.json",
+            "purpose": "diagnostic",
+            "qualification": {
+              "status": "discovery-only",
+              "canonical": false,
+              "gauntlet": null,
+              "completeRequiredCoverage": false,
+              "criticalFailure": false,
+              "requiredRatios": [
+                1
+              ]
+            },
+            "definitions": [
+              {
+                "id": "builder-live-ready",
+                "revision": 1,
+                "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+                "scorer": {
+                  "id": "finite-rules",
+                  "revision": "test-rules-v1",
+                  "maximum": 1,
+                  "aggregation": "all",
+                  "rules": [
+                    {
+                      "primitive": "exact",
+                      "expected": "READY",
+                      "normalize": "trim",
+                      "points": 1,
+                      "description": "Exact READY token"
+                    },
+                    {
+                      "primitive": "forbidden",
+                      "values": [
+                        "ORACLE_ONLY_SECRET_MARKER"
+                      ],
+                      "points": 1,
+                      "description": "Oracle separation sentinel"
+                    }
+                  ]
+                }
+              }
+            ],
+            "gauntlet": null,
+            "budget": 256,
+            "observations": [
+              {
+                "testId": "builder-live-ready",
+                "testRevision": 1,
+                "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+                "scorer": {
+                  "id": "finite-rules",
+                  "revision": "test-rules-v1"
+                },
+                "variant": "fixed",
+                "completionStatus": "correct-completion",
+                "passed": true,
+                "score": 1,
+                "wallMs": 222.09999999403954,
+                "preparedInputTokens": [
+                  29
+                ],
+                "outputTokens": 2,
+                "failure": null
+              }
+            ]
+          }
+        ],
+        "gauntlets": [],
+        "vision": {
+          "status": "not-run",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "browser-test-builder": {
+            "sampleSize": 1,
+            "warmReadyMedianMs": null,
+            "coldReadyMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": null,
+            "g1ModelMs": null
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 1,
+        "machines": [
+          "browser-test-builder"
+        ],
+        "firstObservedAt": "2026-12-13T06:17:23.370Z",
+        "lastObservedAt": "2026-12-13T06:17:23.370Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-17-23-664Z.json",
+          "artifactSha256": "e5e624c880648c57ecfe737401f4ea2b477da39f1b79d5547db9bd35cfc3fd46",
+          "suite": "bml-test-collection-v1",
+          "partial": false,
+          "failures": [],
+          "performance": {
+            "coldReadyMs": null,
+            "warmReadyMedianMs": null,
+            "cacheBytes": null,
+            "g1TtftMs": null,
+            "g1ModelMs": null
+          },
+          "measurements": [
+            {
+              "kind": "generation",
+              "caseId": "builder-live-ready",
+              "budget": null,
+              "turn": 0,
+              "source": "testCollection.observations.generations",
+              "metrics": {
+                "firstTokenMs": 184.7999999821186,
+                "generationMs": 35.463,
+                "generatedTokens": 2,
+                "tokensPerSecond": 28.198403970335278,
+                "requestPreparationMs": 0.4000000059604645,
+                "preflightMs": 14.299999982118607,
+                "inputTokens": 29,
+                "firstVisibleMs": 184.7999999821186,
+                "requestInclusiveMs": 221.19999998807907,
+                "requestInclusiveTokensPerSecond": 9.041591320559602
+              },
+              "context": {
+                "allocated": 4096,
+                "required": 4096,
+                "modelAdvertisedMaximum": 40960,
+                "inputTokens": 29,
+                "outputAllocation": 256,
+                "outputTokens": 2,
+                "totalConsumed": 31
+              },
+              "counting": "server-tokenizer",
+              "termination": "EOS",
+              "providerTimings": {
+                "inputProcessingMs": 167.478,
+                "outputGenerationMs": 35.463,
+                "outputTokensPerSecond": 28.198403970335278
+              },
+              "variant": "fixed",
+              "testRevision": 1,
+              "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24"
+            }
+          ],
+          "vision": {
+            "status": "not-run",
+            "score": null,
+            "maximum": null,
+            "completed": 0
+          },
+          "productionMaximum": null,
+          "productionBudget": null,
+          "generatedAt": "2026-12-13T06:17:23.370Z",
+          "benchmarkRevision": "2ec6f07c73ad82832845e0afd72d1efa3f11a1f5",
+          "scorerRevision": "test-rules-v1",
+          "evaluationRevision": "test-collection-v1",
+          "scoringContractStatus": "current-scorer",
+          "scoringSupersededBy": [],
+          "inferenceArtifact": "docs/benchmarks/runs/test-builder-browser-2026-12-13T06-17-23-664Z.json",
+          "sourceBudgetSelection": [
+            256
+          ],
+          "purpose": "diagnostic",
+          "selectedCases": [
+            "builder-live-ready"
+          ],
+          "budgets": {},
+          "rescoreEvidence": null,
+          "reasoning": null,
+          "testCollection": {
+            "qualification": {
+              "status": "discovery-only",
+              "canonical": false,
+              "gauntlet": null,
+              "completeRequiredCoverage": false,
+              "criticalFailure": false,
+              "requiredRatios": [
+                1
+              ]
+            },
+            "definitions": [
+              {
+                "id": "builder-live-ready",
+                "revision": 1,
+                "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+                "scorer": {
+                  "id": "finite-rules",
+                  "revision": "test-rules-v1",
+                  "maximum": 1,
+                  "aggregation": "all",
+                  "rules": [
+                    {
+                      "primitive": "exact",
+                      "expected": "READY",
+                      "normalize": "trim",
+                      "points": 1,
+                      "description": "Exact READY token"
+                    },
+                    {
+                      "primitive": "forbidden",
+                      "values": [
+                        "ORACLE_ONLY_SECRET_MARKER"
+                      ],
+                      "points": 1,
+                      "description": "Oracle separation sentinel"
+                    }
+                  ]
+                }
+              }
+            ],
+            "gauntlet": null,
+            "budget": 256,
+            "observations": [
+              {
+                "testId": "builder-live-ready",
+                "testRevision": 1,
+                "definitionDigest": "9d228b85a913b48806d82a9ecd381a85ab26417dd7efdf7c8baae8a44b6a0b24",
+                "scorer": {
+                  "id": "finite-rules",
+                  "revision": "test-rules-v1"
+                },
+                "variant": "fixed",
+                "completionStatus": "correct-completion",
+                "passed": true,
+                "score": 1,
+                "wallMs": 222.09999999403954,
+                "preparedInputTokens": [
+                  29
+                ],
+                "outputTokens": 2,
+                "failure": null,
+                "metadata": {
+                  "title": "Browser authored ready test",
+                  "categories": [
+                    "instruction-adherence"
+                  ],
+                  "difficulty": 1,
+                  "limitations": "Does not establish general reasoning or safe tool authority.",
+                  "partition": "development",
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          "machine": "browser-test-builder",
+          "protocol": {
+            "profileId": "qwen3-nonthinking-native-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "native-template",
+            "toolCallFormat": "tagged-json",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "direct": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              },
+              "tool": {
+                "doSample": false,
+                "temperature": 0,
+                "topP": 1
+              }
+            }
+          },
+          "affectedCases": [],
+          "historicalRoles": {},
+          "productionScore": null,
+          "runtimeProvenance": [
+            {
+              "version": 1,
+              "observedAt": "2026-12-13T06:17:23.379Z",
+              "declared": {
+                "modelId": "Qwen/Qwen3-4B-GGUF",
+                "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+                "quantization": "Q4_K_M",
+                "engine": "llama-cpp",
+                "engineVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+                "accelerator": "hybrid",
+                "context": 4096,
+                "inference": {
+                  "gpuLayers": 99,
+                  "lazyMode": "on",
+                  "loadMode": "mmap",
+                  "parallel": 1,
+                  "specType": "none",
+                  "threads": 8,
+                  "batch": 128,
+                  "ubatch": 128,
+                  "flashAttention": "on",
+                  "thinking": false,
+                  "temperature": 0,
+                  "topP": 1,
+                  "topK": 0,
+                  "minP": 0,
+                  "fit": "off",
+                  "logVerbosity": 4,
+                  "corsOrigins": "http://127.0.0.1:4173"
+                },
+                "deploymentEvidence": [],
+                "hardware": {
+                  "manufacturer": "GMKtec",
+                  "product": "NucBox K8 Plus",
+                  "cpu": "AMD Ryzen 7 8845HS",
+                  "logicalCpus": 16,
+                  "osVisibleMemoryBytes": 30280863744,
+                  "gpu": "AMD Radeon 780M Graphics (RADV PHOENIX)",
+                  "vramReservedBytes": 3221225472,
+                  "driver": "Mesa 25.3.6",
+                  "vulkanApi": "1.4.328",
+                  "ssd": "CT1000P3PSSD8",
+                  "os": "Fedora Linux 43"
+                }
+              },
+              "observed": {
+                "model": "qwen3-4b",
+                "context": 4096,
+                "runtimeCommit": "42db93ea2",
+                "quantization": "Q4_K - Medium",
+                "specType": "none",
+                "temperature": 0,
+                "topP": 1,
+                "topK": 0,
+                "minP": 0,
+                "runtimeBuild": "b13178-42db93ea2",
+                "parallel": 1,
+                "sampling": {
+                  "seed": 4294967295,
+                  "temperature": 0,
+                  "dynatemp_range": 0,
+                  "dynatemp_exponent": 1,
+                  "top_k": 0,
+                  "top_p": 1,
+                  "min_p": 0,
+                  "top_n_sigma": -1,
+                  "xtc_probability": 0,
+                  "xtc_threshold": 0.10000000149011612,
+                  "typical_p": 1,
+                  "repeat_last_n": 64,
+                  "repeat_penalty": 1,
+                  "presence_penalty": 0,
+                  "frequency_penalty": 0,
+                  "dry_multiplier": 0,
+                  "dry_base": 1.75,
+                  "dry_allowed_length": 2,
+                  "dry_penalty_last_n": 64,
+                  "mirostat": 0,
+                  "mirostat_tau": 5,
+                  "mirostat_eta": 0.10000000149011612,
+                  "adaptive_target": -1,
+                  "adaptive_decay": 0.8999999761581421,
+                  "max_tokens": -1,
+                  "n_predict": -1,
+                  "n_keep": 0,
+                  "n_discard": 0,
+                  "ignore_eos": false,
+                  "stream": false,
+                  "n_probs": 0,
+                  "min_keep": 0,
+                  "chat_format": "Content-only",
+                  "reasoning_format": "none",
+                  "reasoning_in_content": false,
+                  "generation_prompt": "",
+                  "samplers": [
+                    "penalties",
+                    "dry",
+                    "top_n_sigma",
+                    "top_k",
+                    "typ_p",
+                    "top_p",
+                    "min_p",
+                    "xtc",
+                    "temperature"
+                  ],
+                  "speculative.types": "none",
+                  "timings_per_token": false,
+                  "post_sampling_probs": false,
+                  "backend_sampling": false,
+                  "lora": []
+                }
+              },
+              "independentlyVerified": {},
+              "source": "models,props",
+              "unavailable": [
+                "engineVersion",
+                "modelArtifactDigest",
+                "modelRevision",
+                "runtimeBinaryDigest",
+                "accelerator",
+                "gpuOffloading",
+                "reasoningMode",
+                "hardware"
+              ],
+              "qualification": "observed-only"
+            }
+          ],
+          "qualificationLimitations": [
+            "Deployment identity, quantization and execution configuration lack independent verification."
+          ],
+          "matchesCurrentProtocol": true
+        }
+      ]
+    },
+    {
+      "id": "huggingfacetb-smollm2-1.7b-instruct--84e8f3e31df252d9cdd9a1da5aa0adefe4dac0ea--transformers-js--4.3.2--browser--webgpu--q4f16--smollm2-function-prompt-v1",
+      "model": {
+        "modelId": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "84e8f3e31df252d9cdd9a1da5aa0adefe4dac0ea",
+        "family": "smollm2"
+      },
+      "execution": {
+        "engine": "transformers-js",
+        "engineVersion": "4.3.2",
+        "host": "browser",
+        "accelerator": "webgpu",
+        "dtype": "q4f16",
+        "pipelineTask": "text-generation"
+      },
+      "evaluation": {
+        "revision": null,
+        "scorerRevision": "browser-ai-scorers-v2",
+        "purpose": "qualification",
+        "selectedTests": [
+          "all"
+        ],
+        "selectedCases": null,
+        "outputBudgets": [
+          256,
+          512,
+          768
+        ],
+        "executionDependency": null,
+        "measurementRevision": null,
+        "executionPolicy": null,
+        "gauntletSelection": null
+      },
+      "protocol": {
+        "profileId": "smollm2-function-prompt-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "prompted-protocol",
+        "toolCallFormat": "tagged-json",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": true,
+            "temperature": 0.2,
+            "topP": 0.9
+          },
+          "direct": {
+            "doSample": false
+          },
+          "tool": {
+            "doSample": false
+          }
+        }
+      },
+      "observedProtocol": {
+        "profileId": "smollm2-function-prompt-v1",
+        "adapterId": "smollm2",
+        "toolSupport": "prompted-protocol",
+        "toolCallFormat": "smollm2-native",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": true,
+            "temperature": 0.2,
+            "topP": 0.9
+          },
+          "direct": {
+            "doSample": false
+          },
+          "tool": {
+            "doSample": false
+          }
+        }
+      },
+      "declaration": {
+        "candidateId": "smollm2-1.7b-instruct-q4f16",
+        "modelId": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "84e8f3e31df252d9cdd9a1da5aa0adefe4dac0ea",
+        "family": "smollm2",
+        "compatibilityProfileId": "smollm2-function-prompt-v1",
+        "protocol": {
+          "profileId": "smollm2-function-prompt-v1",
+          "adapterId": "declarative-v1",
+          "toolSupport": "prompted-protocol",
+          "toolCallFormat": "tagged-json",
+          "reasoningFormat": "none",
+          "structuredOutput": "json-fallback",
+          "generationProfiles": {
+            "production": {
+              "doSample": true,
+              "temperature": 0.2,
+              "topP": 0.9
+            },
+            "direct": {
+              "doSample": false
+            },
+            "tool": {
+              "doSample": false
+            }
+          }
+        }
+      },
+      "currentQualification": {
+        "status": "current",
+        "scorerRevision": "browser-ai-scorers-v2",
+        "activeScorerRevision": "browser-ai-scorers-v4",
+        "scope": "recorded-profile-contract",
+        "contractStatus": "historical-scorer",
+        "supersededScoringEvidence": [],
+        "comparability": "legacy-recorded-fields",
+        "staleConfigurationEvidence": [
+          "docs/benchmarks/runs/20261111T174616Z_mac-m4_573c0dabd697-dirty.json"
+        ],
+        "affectedHistoricalEvidence": [],
+        "provenanceLimitedEvidence": [],
+        "sampleSize": 4,
+        "evidence": [
+          "docs/benchmarks/runs/20261113T140647Z_mac-m4_5f18d90809c2.json",
+          "docs/benchmarks/runs/20261113T173321Z_mac-m4_43ba864b8a97-dirty.json",
+          "docs/benchmarks/runs/20261113T181823Z_mac-m4_ae618f0fac47-dirty.json",
+          "docs/benchmarks/runs/smollm2-1.7b-instruct-q4f16_mac-m4_20261113T191948Z_ae08.json"
+        ],
+        "compatibility": "COMPATIBLE_WITH_PROMPTED_TOOLS",
+        "validity": "VALID",
+        "production": {
+          "median": 50,
+          "minimum": 50,
+          "maximum": 50,
+          "scaleMaximum": 120,
+          "sampleSize": 1
+        },
+        "capabilities": {
+          "agent-control": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "WEAK": 2,
+              "UNMEASURED": 2
+            },
+            "sampleSize": 4
+          },
+          "efficiency-reliability": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "PARTIAL": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "evidence-security": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "general-game": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "instruction-contract": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "scene-roleplay": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          },
+          "tool-operator": {
+            "latestRating": "UNMEASURED",
+            "latestScore": 0,
+            "latestMaximum": 0,
+            "ratingDistribution": {
+              "WEAK": 1,
+              "UNMEASURED": 3
+            },
+            "sampleSize": 4
+          }
+        },
+        "testCollections": [],
+        "gauntlets": [],
+        "vision": {
+          "status": "unsupported",
+          "score": null,
+          "maximum": null,
+          "completed": 0
+        },
+        "performanceByMachine": {
+          "mac-m4": {
+            "sampleSize": 4,
+            "warmReadyMedianMs": 644.2000002861023,
+            "coldReadyMs": null,
+            "cacheBytes": 1167473781,
+            "g1TtftMs": 113.7999997138977,
+            "g1ModelMs": 127.69999980926514
+          }
+        }
+      },
+      "observationSummary": {
+        "totalRuns": 5,
+        "machines": [
+          "mac-m4"
+        ],
+        "firstObservedAt": "2026-11-11T17:46:16.103Z",
+        "lastObservedAt": "2026-11-13T19:19:48.046Z",
+        "supersededEvidence": []
+      },
+      "evidence": [
+        {
+          "artifact": "docs/benchmarks/runs/smollm2-1.7b-instruct-q4f16_mac-m4_20261113T191948Z_ae08.json",
+          "artifactSha256": "dc8762e3e524f6b25e30fdf8289e239db2fead740f7a4e8197c76c5a0291ca1f",
+          "suite": "browser-ai-benchmark-v2",
+          "partial": false,
+          "failures": [],
+          "performance": {
+            "coldReadyMs": null,
+            "warmReadyMedianMs": 533.7000002861023,
+            "cacheBytes": 1167473781,
+            "g1TtftMs": null,
+            "g1ModelMs": null
+          },
+          "measurements": [],
+          "vision": {
+            "status": "unsupported",
+            "score": null,
+            "maximum": null,
+            "completed": 0
+          },
+          "productionMaximum": null,
+          "productionBudget": 256,
+          "generatedAt": "2026-11-13T19:19:48.046Z",
+          "benchmarkRevision": "eb73015bf96618d9be5e50245a131e277a8eae08",
+          "scorerRevision": "browser-ai-scorers-v2",
+          "evaluationRevision": null,
+          "scoringContractStatus": "historical-scorer",
+          "scoringSupersededBy": [],
+          "inferenceArtifact": "docs/benchmarks/runs/smollm2-1.7b-instruct-q4f16_mac-m4_20261113T191948Z_ae08.json",
+          "sourceBudgetSelection": [
+            256,
+            512,
+            768
+          ],
+          "purpose": "qualification",
+          "selectedCases": null,
+          "budgets": {},
+          "rescoreEvidence": null,
+          "reasoning": null,
+          "testCollection": null,
+          "machine": "mac-m4",
+          "protocol": {
+            "profileId": "smollm2-function-prompt-v1",
+            "adapterId": "declarative-v1",
+            "toolSupport": "prompted-protocol",
+            "toolCallFormat": "tagged-json",
+            "reasoningFormat": "none",
+            "structuredOutput": "json-fallback",
+            "generationProfiles": {
+              "production": {
+                "doSample": true,
+                "temperature": 0.2,
+                "topP": 0.9
+              },
+              "direct": {
+                "doSample": false
+              },
+              "tool": {
+                "doSample": false
+              }
+            }
+          },
+          "affectedCases": [],
+          "historicalRoles": {
+            "general-game": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            },
+            "scene-roleplay": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            },
+            "instruction-contract": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            },
+            "tool-operator": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            },
+            "agent-control": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            },
+            "evidence-security": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            },
+            "efficiency-reliability": {
+              "rating": "UNMEASURED",
+              "score": 0,
+              "maximum": 0
+            }
+          },
+          "productionScore": null,
+          "runtimeProvenance": null,
+          "qualificationLimitations": [
+            "Legacy comparability is limited to recorded fields; definition/dependency snapshots are absent."
+          ],
+          "matchesCurrentProtocol": true
+        }
+      ]
+    }
+  ],
+  "declaredModelsWithoutEvidence": [
+    {
+      "candidateId": "gemma4-e2b-roleplay-q4f16",
+      "modelId": "skillsafe-ai/gemma-4-E2B-it-roleplay-ONNX",
+      "revision": "main",
+      "family": "gemma4",
+      "compatibilityProfileId": "gemma4-e2b-roleplay-browser-v1",
+      "protocol": {
+        "profileId": "gemma4-e2b-roleplay-browser-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "unknown",
+        "toolCallFormat": "canonical-json",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": true,
+            "temperature": 0.9,
+            "topP": 0.95
+          },
+          "direct": {
+            "doSample": true,
+            "temperature": 0.9,
+            "topP": 0.95
+          },
+          "tool": {
+            "doSample": true,
+            "temperature": 0.9,
+            "topP": 0.95
+          }
+        }
+      }
+    },
+    {
+      "candidateId": "violet-1b4-chat-q8",
+      "modelId": "zakarth/violet-1b4-chat-onnx",
+      "revision": "main",
+      "family": "gpt-neox-violet",
+      "compatibilityProfileId": "violet-1b4-victorian-character-v1",
+      "protocol": {
+        "profileId": "violet-1b4-victorian-character-v1",
+        "adapterId": "declarative-v1",
+        "toolSupport": "unknown",
+        "toolCallFormat": "canonical-json",
+        "reasoningFormat": "none",
+        "structuredOutput": "json-fallback",
+        "generationProfiles": {
+          "production": {
+            "doSample": true,
+            "temperature": 0.8,
+            "topP": 0.9,
+            "topK": 40
+          },
+          "direct": {
+            "doSample": true,
+            "temperature": 0.8,
+            "topP": 0.9,
+            "topK": 40
+          },
+          "tool": {
+            "doSample": true,
+            "temperature": 0.8,
+            "topP": 0.9,
+            "topK": 40
+          }
+        }
+      }
+    }
+  ]
+}
