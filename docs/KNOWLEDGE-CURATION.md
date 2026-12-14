@@ -42,7 +42,7 @@ unsupported certainty, lost historical evidence or an invalid revision target.
 Partial credit is displayed separately from complete success.
 
 Set and evidence primitives accept different array ordering; JSON object key order
-and code fences are immaterial. Relationship tuples retain semantic subject/relation/
+and a single enclosing code fence are immaterial. Prose outside the JSON is a format failure; unsolicited fields inside a valid object have no additional supported-claim audit. Relationship tuples retain semantic subject/relation/
 object order. Adaptive cases score all three stages, not only the last answer.
 Evidence arrays must contain all and only the specified supporting sources. These
 contracts deliberately measure exact proof coverage, not arbitrary minimal proofs.
@@ -100,4 +100,4 @@ The [Mini workflow](../experiments/knowledge-curation/README.md) defines the
 representative campaign, guards and reproduction. No card content, expected
 outcome, score or resource budget may be adjusted after inspecting campaign scores.
 Diagnostic additions would need separate identities and evidence. Actual results
-and operational limits are recorded in the final benchmark report.
+and operational limits are recorded in the [benchmark report](benchmarks/knowledge-curation-mini-2026-12-14.md).

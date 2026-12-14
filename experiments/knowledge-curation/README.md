@@ -45,3 +45,10 @@ baseline before scores. `validation/answers.json` is scorer-only authority, neve
 sent to a model. Reference/held-out partitions are card metadata; the existing
 conversation executor records variant `fixed`. They are not generated variants and
 have no invented seed. All comparisons use the same fixed scenario identities.
+
+After execution, replay and reproduce report projections without inference:
+
+```sh
+node experiments/knowledge-curation/verify-evidence.mjs
+python3 experiments/knowledge-curation/report.py
+```
