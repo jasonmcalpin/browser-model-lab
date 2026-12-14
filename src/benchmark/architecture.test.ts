@@ -13,6 +13,7 @@ describe("Browser Model Lab architecture", () => {
       "adapterConformance.ts", "trialPolicy.ts", "operatingEnvelope.ts", "webGpuCapabilities.ts",
       "automation.ts", "artifact.ts", "diagnosticProbes.ts", "diagnostics.ts",
       "../main.tsx", "../App.tsx", "capability-dashboard/model.ts", "capability-dashboard/CapabilityDashboard.tsx",
+      "capability-dashboard/Comparison.tsx", "capability-dashboard/EvidenceDetails.tsx", "capability-dashboard/presentation.tsx",
     ].map((file) => readFileSync(`${root}/${file}`, "utf8")).join("\n");
     expect(sources).not.toMatch(/@code-gauntlet\//);
     expect(sources).not.toMatch(/pantheon/i);
