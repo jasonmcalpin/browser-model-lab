@@ -159,3 +159,5 @@ See [AGENTS.md](AGENTS.md) and [docs/ENGINEERING-GUIDANCE.md](docs/ENGINEERING-G
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Knowledge curation: [gauntlet contracts and workflow](docs/KNOWLEDGE-CURATION.md).

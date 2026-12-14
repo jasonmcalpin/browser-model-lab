@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "knowledge-curation-mini-qwen4-thinking",
+  "cardsDir": "experiments/extended-mini/qwen4-thinking",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/collections/knowledge-curation",
+    "gauntlet": "gauntlets/collections/knowledge-curation.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen4-thinking-ctx8192.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      2048
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}
