@@ -341,3 +341,14 @@ it('emits case lifecycle checkpoints around the retained generation sequence',as
  await runReasoningGauntlet({selection:{cases:[f.caseId],variants:['heldout']},purpose:'discovery',budgets:[512],candidates:[BROWSER_AI_BENCHMARK_CANDIDATES[0]!],clientFactory:()=>runtime(async()=>output(JSON.stringify(referenceAnswer(f)))),machine:'test',benchmarkRevision:'test',progress:()=>{},onEvidence:e=>checkpoints.push(e)});
  const values=checkpoints.filter((x):x is Record<string,unknown>=>Boolean(x)&&typeof x==='object');const first=values.findIndex(x=>x.event==='case-start'),last=values.findIndex(x=>x.event==='case-complete');expect(first).toBeGreaterThanOrEqual(0);expect(last).toBeGreaterThan(first);expect(values[first]).toMatchObject({caseId:f.caseId,budget:512,variant:'heldout'});
 });
+
+
+it("preserves native output contracts for finite reasoning requests without changing semantic scoring",async()=>{
+ const fixture=generateFixture("AR-2-2"),spec={mode:"native-schema" as const,schema:{type:"object",properties:{status:{type:"string"}},required:["status"],additionalProperties:false}};
+ const observation=await runReasoningFixture(runtime(async request=>{
+  expect(request.structuredOutput).toEqual(spec);
+  return output(JSON.stringify(referenceAnswer(fixture)));
+ }),fixture,1024,1,undefined,undefined,spec);
+ expect(observation.trialSummary?.passCount).toBe(1);
+ expect(observation.turns[0]?.request.structuredOutput).toEqual(spec);
+});

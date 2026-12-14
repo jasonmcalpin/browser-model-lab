@@ -1,0 +1,233 @@
+{
+  "id": "wp5-mini-preregistered-v1",
+  "baselineBml": "1030672d1c2629ccc3321b605fc3ac9dcb125d59",
+  "baselineArcanai": "60a9b213002eb7be9c1e4fb37e3e365743bd9b97",
+  "engineeringGuidelines": "19ae350d03cc05d652e96f2e743cf9c53b849589",
+  "prerequisites": {
+    "bml40PostMergeCi": "https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49213217994",
+    "arcanai31PostMergeCi": "https://github.com/jasonmcalpin/ArcanAI/actions/runs/49213233447"
+  },
+  "executionDependency": "github:jasonmcalpin/ArcanAI#1f8023b2d701567dedc5a878de241c9b890f6ce8",
+  "plannedJobs": 13,
+  "plannedPrimaryCases": 40,
+  "plannedRepeatCases": 8,
+  "plannedGenerations": 48,
+  "primaryEndpoint": "Existing full-case pass, including feasibility and optimality, in one prespecified primary job per sampled fixture",
+  "sampleSizePerStratum": 4,
+  "repeatedFixturePolicy": "First sampled level2 fixture; two additional plan executions in first four conditions; no increase to generalization n",
+  "analysis": "Exact equal-tail hypergeometric marginal intervals over declared finite frames; suppress incomplete samples or contradicted fixed binary outcome assumption; no replacement samples or outcome-based stopping",
+  "files": [
+    {
+      "path": ".github/workflows/verify.yml",
+      "sha256": "ac214043e344aafe46d6d9c618a36e96a8c5ff9ed8fe657d2464bb8471c7454d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "907df2c8fbf8b35a573be4b7d54c5389cbfe46b65d849ecd1054417d4f30026f"
+    },
+    {
+      "path": "docs/STRUCTURED-OUTPUT-EVALUATION.md",
+      "sha256": "7ad7133ae4e69329039b21bc997dc17fec2e87fbca024d9d42a9d50f17946b57"
+    },
+    {
+      "path": "docs/TEST-INVENTORY.generated.md",
+      "sha256": "2b09c88052f4c3fe41d4579dfae6b3d536f88ddd7d93d3dc7e51c245a95b9d94"
+    },
+    {
+      "path": "experiments/statistical-reliability/README.md",
+      "sha256": "5de06d913f4ad4a914dd552441321f79e73d7fc2b0d78e2a8ba4e7730b9cd0a5"
+    },
+    {
+      "path": "experiments/statistical-reliability/campaign-definition.json",
+      "sha256": "cfc1179cf955b124c2a1aad9649f97daed6421968287d0150432d0630be3fbf1"
+    },
+    {
+      "path": "experiments/statistical-reliability/campaign-qwen3-8b-prompted-1024.json",
+      "sha256": "efeec2615ca24f0c3d6b976319ba553269f19de70cbee5512ff0a25a47ed1ad8"
+    },
+    {
+      "path": "experiments/statistical-reliability/campaign-qwen4-native-1024.json",
+      "sha256": "ef5a70a2792bc71f396dd9e189a50793610eeb082eb6d5e7f2eafe633e1d8312"
+    },
+    {
+      "path": "experiments/statistical-reliability/campaign-qwen4-prompted-1024.json",
+      "sha256": "93b8fd3c2d87f5a70186692495b46893afd57569e9a6a355bcffcb2ad413dbd6"
+    },
+    {
+      "path": "experiments/statistical-reliability/campaign-qwen4-thinking-native-1024.json",
+      "sha256": "4c87b20930a9998d478371bee6093b39566fe6b307a84e8ef7de3c051d18da5e"
+    },
+    {
+      "path": "experiments/statistical-reliability/campaign-qwen4-thinking-native-2048.json",
+      "sha256": "ebe4d5b53482ede30c837f4aaf2c90e49a7e4524c8289f4806fb85093582172d"
+    },
+    {
+      "path": "experiments/statistical-reliability/population-definition.json",
+      "sha256": "44d6bf8763ce5620a3ce6a24bf91c4625fe9088e6e93781f2a295e3347ffebfd"
+    },
+    {
+      "path": "experiments/statistical-reliability/population.json",
+      "sha256": "e49d5fb7367d968b35aa765b255e346c86e13e348e34d090d6f24d97679e72d6"
+    },
+    {
+      "path": "experiments/statistical-reliability/prepare.mjs",
+      "sha256": "ce1b6bafb8450aa2095307f9c08657807319c2554a3035d76233987a81b193f2"
+    },
+    {
+      "path": "experiments/statistical-reliability/runtime-qwen4-thinking-ctx8192.json",
+      "sha256": "8d8a068f28194c8b3cc90cc12fb3f7a790e0c435972ddcf0b9698d7d6f6d0d79"
+    },
+    {
+      "path": "experiments/statistical-reliability/study.json",
+      "sha256": "876acda72bdafe7f3ef65b195ee7d6fb8165f8f71caa8c64dfb37139046f73c7"
+    },
+    {
+      "path": "fixtures/structured-output/statistical-reliability/schedule.json",
+      "sha256": "d37184954f59bf90ff87831eff073991d4352278abe10a6c3035ef59e7dc221d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a909c17674e9ed119d858a36f9a3769f3f222f8f933617f25f41f5ab41e9bcba"
+    },
+    {
+      "path": "plans/reliability-mini-qwen3-8b-prompted-1024-population.json",
+      "sha256": "14f6f6480ab856801d3f3f13aafef096af01cf646b8423845c69f03dc4af88da"
+    },
+    {
+      "path": "plans/reliability-mini-qwen3-8b-prompted-1024-repeat.json",
+      "sha256": "4474927eacade4e0175abf367a85c120c75448e463dd0d56584099e1e3866a3d"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-native-1024-population.json",
+      "sha256": "c0ded34b224a2ebc1ebb27cfc5e7be4f3669b7bf1af8a4028d50638f877ba376"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-native-1024-repeat.json",
+      "sha256": "8248e1bc5df847414b42c2958c30fea6c374273d1ba4f1c7b1da3d1a7aa409d0"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-prompted-1024-population.json",
+      "sha256": "7d6e22fd22096052598f24a7959e8ea5a3727c27824601b146a0dac5887e764c"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-prompted-1024-repeat.json",
+      "sha256": "afd48fb5db6f0b52d4d2ebd8bacdd9631bb6dfa9b180f979d2e9fddbaf31e6ef"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-thinking-native-1024-population.json",
+      "sha256": "cdcae3a69a53f672e54e4c83071b15b98329481655aa5799443e1433d321d292"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-thinking-native-1024-repeat.json",
+      "sha256": "0f9ed21c852ba6e8e0677a20c6f6359d6f7a8fe46c138c238d6da695c2b1c95c"
+    },
+    {
+      "path": "plans/reliability-mini-qwen4-thinking-native-2048-population.json",
+      "sha256": "9c2b55c7b8e8cb4e7fc6914b5208eafbe94c310c1a45a7603566364b384d7a5e"
+    },
+    {
+      "path": "schemas/fixture-population.schema.json",
+      "sha256": "bd9ecb7de4f7728238ea4861f9d5c43d0739a07f9694244718a1b869b08ee5f6"
+    },
+    {
+      "path": "schemas/model-runtime-catalog.schema.json",
+      "sha256": "440051624b48c56db38ce6d4b77226debc2f7ce3d96846d3b36f9f2d2275c35e"
+    },
+    {
+      "path": "schemas/reliability-study.schema.json",
+      "sha256": "82dbf019b96e6dda5ea7b57326bbe220cc80cdb2329664a572b404451d5bd21a"
+    },
+    {
+      "path": "scripts/benchmark-artifacts.mjs",
+      "sha256": "a81304485d6a291be6d4be67850cb992cbe371acda1e2fca7947edec8904c692"
+    },
+    {
+      "path": "scripts/export-model-capability-catalog.mjs",
+      "sha256": "8018ad57b600e49fcb8fd84da750031b8d2a1472178cd329b2357eacabd9bc06"
+    },
+    {
+      "path": "scripts/fixture-population.mjs",
+      "sha256": "15fbe255f4a576044e6cf70161a781d36dc3ea7aa12ede218a7a501814b73cbf"
+    },
+    {
+      "path": "scripts/reliability-study.mjs",
+      "sha256": "6d28d58f27dcc518dc456c7937171a346b99468c016345c14bc8c549a5a5c092"
+    },
+    {
+      "path": "scripts/reliability-study.test.mjs",
+      "sha256": "53fd499aa8139e4d30f8a3005f12146c52a5376c6b851842c4aac2fd6a3d86ee"
+    },
+    {
+      "path": "scripts/run-evaluation-plan.mjs",
+      "sha256": "69b8f9a8138c9fe099b754cb6ff80e25cc9b876cc0eba67bed4b46f8bdad6f18"
+    },
+    {
+      "path": "scripts/run-test-card-evaluation.mjs",
+      "sha256": "f64b9b5ded5beb222491277b5f6cec6ea1b29c6fd45423a41bee90997d171ff5"
+    },
+    {
+      "path": "src/benchmark/gauntlets/reasoning/execution.test.ts",
+      "sha256": "f3ef63e771307c325ce35261a3a19feb6691e09f6000d767cc29cad1350849c4"
+    },
+    {
+      "path": "src/benchmark/gauntlets/reasoning/execution.ts",
+      "sha256": "86104269cd0c40bf2495ce1c1c4164adba6a72566d55edc5ce0ddad4a0f2a079"
+    },
+    {
+      "path": "src/benchmark/statistics/intervals.d.mts",
+      "sha256": "45c794c12d6cdc88a9bee3b149a18975c2084cc5de8df0de650e455561f4f9cc"
+    },
+    {
+      "path": "src/benchmark/statistics/intervals.mjs",
+      "sha256": "b5136b5b60c5310c83309efd9b498026c0701cc2222e20f83a871433238308bb"
+    },
+    {
+      "path": "src/benchmark/statistics/population.ts",
+      "sha256": "f40f0d730e37f10306f26aafd7749a598742de3d1847092f30f31822245e9b07"
+    },
+    {
+      "path": "src/benchmark/statistics/statistics.test.ts",
+      "sha256": "d9001e1534da4371f7c65f39cdb434ac39d3cd3b77f41277e6e3d6a89ab7a860"
+    },
+    {
+      "path": "src/benchmark/statistics/study.mjs",
+      "sha256": "4bf3d8859d6c83b472d472b2e853274daa0019e165aac3916bd11937e919837a"
+    },
+    {
+      "path": "src/benchmark/test-cards/execution.ts",
+      "sha256": "8a1ea60bcf331e7d2a4fece3cd1675feeb58fcd34eaace2273cf155dab6cc47d"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level2-11.json",
+      "sha256": "8196ecd52f139529de07e4f97d92c10310e27c912fecab3157f9356a29575e46"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level2-4.json",
+      "sha256": "d6f472fbe7afa46699699e5f86d91c1caf61627e6637d692b6e38be81eff9f06"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level2-7.json",
+      "sha256": "83d50bc9006405d00e6306569f44a0e872a504b82e5240788e7ce5ee503a320a"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level2-9.json",
+      "sha256": "364899144dbc86d26284402680d809ccc3acac079f769560dd5772cd026c6a7f"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level3-23.json",
+      "sha256": "44fc49b850501d5ec30c0d9d8d68d21109f919b3968be2e6293bc830048cb644"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level3-28.json",
+      "sha256": "a9ffcc023f893e4eeda09d6b324ff30c3e26848ca63386a1c19490ece43f4913"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level3-4.json",
+      "sha256": "a1d5ec3319d8d4719fc58db50cc5369cbdb443293268d6b9631ff31ac4024707"
+    },
+    {
+      "path": "test-cards/collections/statistical-reliability/AR-WP5-level3-51.json",
+      "sha256": "96d844b5aa9817142ad0d955ec04c971a5f1b1614675ea28137bed88d53118ef"
+    }
+  ]
+}

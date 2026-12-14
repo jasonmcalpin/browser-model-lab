@@ -19,6 +19,7 @@ import {
 import type { BenchmarkRuntimeClient } from "../runtimeClient";
 import type {
   BrowserModelCandidate,
+  CanonicalGenerationRequest,
   ExternalRuntimeConfig,
   ModelMessage,
   GenerationResult,
@@ -356,7 +357,7 @@ export async function previewTestRun(
     for(const id of Object.keys(options.selection.structuredOutput.schemas))if(!expected.has(id))issues.push('Output schema not in selected tests: '+id);
   }
   for (const { card } of selected) {
-    if(options.selection.structuredOutput){outputForTest(options.selection.structuredOutput,card);if(card.input.kind!=='conversation')issues.push(key(card)+' structured output requires a conversation test');}
+    if(options.selection.structuredOutput){outputForTest(options.selection.structuredOutput,card);if(card.input.kind!=='conversation'&&!(card.input.kind==='legacy'&&card.input.family==='reasoning'))issues.push(key(card)+' structured output requires conversation or reasoning tests');}
     if (!card.purposes.includes(options.purpose))
       issues.push(`${key(card)} does not support ${options.purpose}`);
     if (
@@ -425,6 +426,7 @@ async function runLegacy(
   journal: EvaluationEvidence,
   variant: string,
   inputTokens?: number,
+  structuredOutput?: CanonicalGenerationRequest["structuredOutput"],
 ): Promise<unknown> {
   if (card.input.kind !== "legacy") throw new Error("Invalid specialized test");
   const family = card.input.family;
@@ -436,6 +438,8 @@ async function runLegacy(
       budget,
       trialCountFor(candidate, "direct"),
       inputTokens ?? fixture.parameters.targetInputTokens ?? undefined,
+      undefined,
+      structuredOutput,
     );
   }
   if (family === "production") {
@@ -790,6 +794,7 @@ export async function runTestCollection(options: TestRunOptions) {
                   journal,
                   variant,
                   options.selection.inputTokens,
+                  outputForTest(options.selection.structuredOutput,card),
                 ),
               );
               observation.result = result;

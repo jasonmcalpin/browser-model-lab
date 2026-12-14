@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "wp5-mini-reliability",
+  "revision": 1,
+  "population": "experiments/statistical-reliability/population.json",
+  "populationDigest": "0689c35eeb066d509600737e25387de6b7b136460fceddb15f7ed5611916b68a",
+  "executionDependency": "github:jasonmcalpin/ArcanAI#1f8023b2d701567dedc5a878de241c9b890f6ce8",
+  "confidence": 0.95,
+  "conditions": [
+    {
+      "id": "qwen3-8b-prompted-1024",
+      "runtimeDigest": "6bff1bb2cadb6688687dbd33c2ebb3cd5337edfec3b4afb4f7d9c5941c8185af",
+      "budget": 1024,
+      "model": {
+        "modelId": "Qwen/Qwen3-8B-GGUF",
+        "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+        "dtype": "Q4_K_M"
+      },
+      "repeatTest": "AR-WP5-level2-4",
+      "plans": [
+        {
+          "id": "reliability-mini-qwen3-8b-prompted-1024-population",
+          "path": "plans/reliability-mini-qwen3-8b-prompted-1024-population.json",
+          "digest": "4c73a2d49a4bbe57240007f48adf54e48d208e08349818503bf2b84e77855121",
+          "role": "population",
+          "repetitions": 1,
+          "jobIds": [
+            "2158c924dcb5ac16"
+          ]
+        },
+        {
+          "id": "reliability-mini-qwen3-8b-prompted-1024-repeat",
+          "path": "plans/reliability-mini-qwen3-8b-prompted-1024-repeat.json",
+          "digest": "5526e98cdf4dde4d9a0ac5fdfb17c513b85b02f929fe2dcc140024f83cb7977e",
+          "role": "repeat",
+          "repetitions": 2,
+          "jobIds": [
+            "efcf7a01a5bb7e32",
+            "bd6c044269e26aea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen4-prompted-1024",
+      "runtimeDigest": "452c738888a681d7a110baed245408d24def84086a532387f8cff811d5663f46",
+      "budget": 1024,
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "dtype": "UD-IQ4_XS"
+      },
+      "repeatTest": "AR-WP5-level2-4",
+      "plans": [
+        {
+          "id": "reliability-mini-qwen4-prompted-1024-population",
+          "path": "plans/reliability-mini-qwen4-prompted-1024-population.json",
+          "digest": "ab4927f292663018ea71793cb0f928866fd4f654ff3be8d4756265faa4928fda",
+          "role": "population",
+          "repetitions": 1,
+          "jobIds": [
+            "851c360e35d8b93f"
+          ]
+        },
+        {
+          "id": "reliability-mini-qwen4-prompted-1024-repeat",
+          "path": "plans/reliability-mini-qwen4-prompted-1024-repeat.json",
+          "digest": "b022db8eeca76bc753692bb1b0a9138b5094393b61c64732215b8ed88dc2a712",
+          "role": "repeat",
+          "repetitions": 2,
+          "jobIds": [
+            "c7ee25263a6d560e",
+            "8ed7bc6870b28002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen4-native-1024",
+      "runtimeDigest": "452c738888a681d7a110baed245408d24def84086a532387f8cff811d5663f46",
+      "budget": 1024,
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "dtype": "UD-IQ4_XS"
+      },
+      "repeatTest": "AR-WP5-level2-4",
+      "plans": [
+        {
+          "id": "reliability-mini-qwen4-native-1024-population",
+          "path": "plans/reliability-mini-qwen4-native-1024-population.json",
+          "digest": "54be79bbebf5bc987a82b3b463c64586fd03d23c113fe6f0aed0bc8eb6b76404",
+          "role": "population",
+          "repetitions": 1,
+          "jobIds": [
+            "27eb064d41b81352"
+          ]
+        },
+        {
+          "id": "reliability-mini-qwen4-native-1024-repeat",
+          "path": "plans/reliability-mini-qwen4-native-1024-repeat.json",
+          "digest": "60125653181e6f331a38d0e9ca079db7269b1188c3a097c2668318547f7dbf89",
+          "role": "repeat",
+          "repetitions": 2,
+          "jobIds": [
+            "8cd59640281c33af",
+            "8639ce4d0e915702"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen4-thinking-native-1024",
+      "runtimeDigest": "694dfc2ccf7b110a9d5e1c0914332b7d036f936c7d450f93121cf14738d58199",
+      "budget": 1024,
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "dtype": "UD-IQ4_XS"
+      },
+      "repeatTest": "AR-WP5-level2-4",
+      "plans": [
+        {
+          "id": "reliability-mini-qwen4-thinking-native-1024-population",
+          "path": "plans/reliability-mini-qwen4-thinking-native-1024-population.json",
+          "digest": "9c48a42084b7a0c73384017766d4de4d14d70b876fe745daf5fed016e18d1993",
+          "role": "population",
+          "repetitions": 1,
+          "jobIds": [
+            "87971cbd4dd0bca5"
+          ]
+        },
+        {
+          "id": "reliability-mini-qwen4-thinking-native-1024-repeat",
+          "path": "plans/reliability-mini-qwen4-thinking-native-1024-repeat.json",
+          "digest": "94edb9ec17821d882de5d2c688445eb06d680c24c8c7899faf6c76f59a0fd6cf",
+          "role": "repeat",
+          "repetitions": 2,
+          "jobIds": [
+            "cc5fdb1265584c8a",
+            "d4e1b160dd884615"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen4-thinking-native-2048",
+      "runtimeDigest": "694dfc2ccf7b110a9d5e1c0914332b7d036f936c7d450f93121cf14738d58199",
+      "budget": 2048,
+      "model": {
+        "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+        "dtype": "UD-IQ4_XS"
+      },
+      "repeatTest": "AR-WP5-level2-4",
+      "plans": [
+        {
+          "id": "reliability-mini-qwen4-thinking-native-2048-population",
+          "path": "plans/reliability-mini-qwen4-thinking-native-2048-population.json",
+          "digest": "5e3e52b5abe0ae58ec805b8a39a69ee62e6f8fa2c9429524ae1a5f4e08ba7165",
+          "role": "population",
+          "repetitions": 1,
+          "jobIds": [
+            "ff39e638c24fe9b5"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -133,7 +133,7 @@ async function main() {
   mkdirSync(reportDir, { recursive: true });
   for (const [index, job] of expanded.jobs.entries()) {
     process.stdout.write(`\n[${index + 1}/${expanded.count}] ${job.id} ${job.model} ${job.runtime} ${job.suite}\n`);
-    const command = job.suite==="tests"?["--plan",options.plan,"--candidate",job.model,"--budget",String(job.parameters.maxNewTokens??256)]:planArguments(job, plan, machine, visionCases, sourceRevision);
+    const command = job.suite==="tests"?["--plan",options.plan,"--candidate",job.model,"--budget",String(job.parameters.maxNewTokens??256),"--job-id",job.id,"--repetition",String(job.trial)]:planArguments(job, plan, machine, visionCases, sourceRevision);
     const script = job.suite==="tests"?"scripts/run-test-card-evaluation.mjs":job.runtime === "node" ? "scripts/run-node-ai-benchmark.mjs" : "scripts/run-browser-ai-benchmark.mjs";
     const begun = Date.now();
     let exitCode = 1;

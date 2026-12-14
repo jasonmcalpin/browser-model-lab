@@ -86,6 +86,7 @@ export async function runReasoningFixture(
   trials: number,
   inputTarget?: number,
   onEvidence?: (entry: unknown) => void,
+  structuredOutput?: CanonicalGenerationRequest["structuredOutput"],
 ): Promise<ReasoningObservation> {
   const wallStarted = performance.now();
   if (!fixture.problem.records) inputTarget = undefined;
@@ -135,6 +136,7 @@ export async function runReasoningFixture(
           ],
           maxNewTokens: budget,
           workload: "direct",
+          ...(structuredOutput ? {structuredOutput} : {}),
         });
         observation.calibration.push(measurement);
         observation.fixture = f;
@@ -185,6 +187,7 @@ export async function runReasoningFixture(
           messages: structuredClone(messages),
           maxNewTokens: budget,
           workload: "direct",
+          ...(structuredOutput ? {structuredOutput} : {}),
         };
         const turn: ReasoningTurn = { trial, stage, request };
         observation.turns.push(turn);
