@@ -50,5 +50,5 @@ for c in projection['conditions']:
  lines+=['### '+c['id'],'']
  for a in c['artifacts']:lines.append(f'- {a["role"]} repetition {a["repetition"]}: [{pathlib.Path(a["path"]).name}](runs/{pathlib.Path(a["path"]).name}), SHA256 `{a["sha256"]}`.')
  lines+=['']
-(R/'docs/benchmarks/statistical-reliability-mini-2026-12-14.generated.md').write_text('\n'.join(lines)+'\n')
+(R/'docs/benchmarks/statistical-reliability-mini-2026-12-14.generated.md').write_text('\n'.join(lines).rstrip()+'\n')
 print('Projected',index['publishedJobs'],'jobs;',index['distinctSampledFixtures'],'distinct sampled fixtures')

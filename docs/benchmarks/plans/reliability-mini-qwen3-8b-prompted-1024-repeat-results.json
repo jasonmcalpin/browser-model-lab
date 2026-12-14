@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "planId": "reliability-mini-qwen3-8b-prompted-1024-repeat",
+  "planDigest": "155013e5693cb768bb83d130ef90820dbeb2fea973e94d56e0f76ffae7ece52e",
+  "startedAt": "2026-12-14T04:51:53.866Z",
+  "updatedAt": "2026-12-14T04:52:22.599Z",
+  "machine": "mini",
+  "sourceRevision": "8bfd92a25a0942b6985faf3989b1065a94095e52",
+  "jobs": [
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 1024
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/collections/statistical-reliability",
+        "ids": [
+          "AR-WP5-level2-4@1"
+        ],
+        "structuredOutput": {
+          "mode": "prompted-json",
+          "schemas": {
+            "AR-WP5-level2-4@1": "fixtures/structured-output/statistical-reliability/schedule.json"
+          }
+        }
+      },
+      "id": "efcf7a01a5bb7e32"
+    },
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 1024
+      },
+      "trial": 2,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/collections/statistical-reliability",
+        "ids": [
+          "AR-WP5-level2-4@1"
+        ],
+        "structuredOutput": {
+          "mode": "prompted-json",
+          "schemas": {
+            "AR-WP5-level2-4@1": "fixtures/structured-output/statistical-reliability/schedule.json"
+          }
+        }
+      },
+      "id": "bd6c044269e26aea"
+    }
+  ],
+  "results": [
+    {
+      "id": "efcf7a01a5bb7e32",
+      "exitCode": 0,
+      "durationMs": 16113
+    },
+    {
+      "id": "bd6c044269e26aea",
+      "exitCode": 0,
+      "durationMs": 12618
+    }
+  ],
+  "status": "complete"
+}
