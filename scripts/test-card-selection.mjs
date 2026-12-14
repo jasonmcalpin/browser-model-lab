@@ -1,3 +1,4 @@
+import {validateStructuredOutput} from "arcanai";
 import { readFileSync, realpathSync } from "node:fs";
 import { resolve, relative, isAbsolute } from "node:path";
 import { readTestCards, repositoryRoot } from "./test-card-inventory.mjs";
@@ -29,6 +30,9 @@ export function loadTestSelection(settings, { root = repositoryRoot } = {}) {
         .filter((k) => settings[k] !== undefined)
         .map((k) => [k, settings[k]]),
     ),
+    ...(settings.structuredOutput?{structuredOutput:{mode:settings.structuredOutput.mode,schemas:Object.fromEntries(Object.entries(settings.structuredOutput.schemas).map(([id,path])=>{
+      const schema=readBoundedJson(root,path);validateStructuredOutput({mode:settings.structuredOutput.mode,schema});return[id,schema];
+    }))}}:{}),
     ...(settings.gauntlet
       ? { gauntlet: readBoundedJson(root, settings.gauntlet) }
       : {}),

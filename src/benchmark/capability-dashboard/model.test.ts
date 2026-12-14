@@ -248,3 +248,12 @@ it("uses the recorded reasoning score scale and leaves older missing scales unav
   delete original.detail.maximum;
   expect(observations(catalog).find(r => r.id === original.id)!.maximum).toBeNull();
 });
+it('distinguishes output execution conditions from legacy model declarations',()=>{
+ const catalog=parseCatalog(structuredClone(fixture));
+ const p=catalog.profiles[0]!,e=(p.evidence as Record<string,unknown>[])[0]!;
+ e.conditions={structuredOutput:{mode:'native-schema'}};
+ const rows=observations(catalog).filter(r=>r.profile===p&&r.evidence===e);
+ expect(rows.length).toBeGreaterThan(0);expect(facetValues(rows,'outputMode')).toEqual(['native-schema']);
+ const changed={...rows[0]!,outputMode:'prompted-json'};
+ expect(comparisonWarnings([rows[0]!,changed])).toContain('Different output contracts.');
+});

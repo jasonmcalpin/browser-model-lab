@@ -129,6 +129,7 @@ export interface Observation {
   context: string;
   inputTarget: string;
   thinking: string;
+  outputMode:string;
   purpose: string;
   contract: string;
   evidenceState: string;
@@ -162,6 +163,7 @@ export type FilterKey =
   | "context"
   | "inputTarget"
   | "thinking"
+  | "outputMode"
   | "purpose"
   | "contract"
   | "evidenceState"
@@ -226,6 +228,7 @@ export function observations(catalog: Catalog): Observation[] {
               ? "Enabled"
               : "Disabled"
             : "Unknown",
+        outputMode:text(object(object(evidence.conditions).structuredOutput).mode),
         purpose: text(evidence.purpose),
         contract: text(evidence.scoringContractStatus),
         evidenceState: state,
@@ -492,6 +495,7 @@ export function comparisonWarnings(rows: Observation[]): string[] {
     ["contract", "current/historical contracts"],
     ["evidenceState", "evidence states"],
     ["thinking", "reasoning modes"],
+    ["outputMode","output contracts"],
     ["machine", "machines"],
     ["hardware", "declared hardware"],
     ["host", "execution hosts"],

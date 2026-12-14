@@ -1,5 +1,5 @@
 import {runtimeDeadline} from "./runtimeDeadline.mjs";
-import { createArcanAI, type GenerateResult, type Message } from "arcanai";
+import { createArcanAI,validateCapabilityEvidence,validateStructuredOutput, type GenerateResult, type Message } from "arcanai";
 import executionPolicy, { validateOutputBudget } from "./executionPolicy";
 import defaults from "./fixtures/external-runtime-defaults.json";
 import evaluationPolicy from "./evaluationPolicy";
@@ -15,9 +15,13 @@ export function validateExternalRuntime(value: ExternalRuntimeConfig): URL {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new Error("ADAPTER_FAILURE: runtime profile must be an object");
   const allowed = new Set(["endpoint", "model", "engine", "engineVersion", "accelerator", "context",
-    "plugin", "inspection", "timeouts", "capacity", "configurationId", "inference", "hardware", "expectedObserved", "deploymentEvidence"]);
+    "plugin", "inspection", "timeouts", "capacity", "configurationId", "inference", "hardware", "expectedObserved", "deploymentEvidence","capabilityEvidence"]);
   for (const key of Object.keys(value)) if (!allowed.has(key))
     throw new Error(`ADAPTER_FAILURE: unsupported runtime profile field ${key}`);
+  if(value.capabilityEvidence!==undefined){
+    if(!Array.isArray(value.capabilityEvidence))throw new Error("ADAPTER_FAILURE: capabilityEvidence must be an array");
+    for(const item of value.capabilityEvidence)validateCapabilityEvidence(item,value.model);
+  }
   const url = new URL(value.endpoint);
   if (url.protocol !== "http:" || url.hostname !== "127.0.0.1" || url.username || url.password
     || url.search || url.hash || url.pathname !== "/v1/")
@@ -77,7 +81,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     validateExternalRuntime(this.config);
     // Redirects cannot expand the explicitly authorized loopback target.
     this.plugin = this.registration.create(this.config, this.transport);
-    this.engine.register({ id: "external", plugin: this.plugin });
+    this.engine.register({ id: "external", plugin: this.plugin,capabilityEvidence:[...(this.config.capabilityEvidence??[])] });
   }
 
   async initialize(candidate: BrowserModelCandidate): Promise<InitializationMetrics> {
@@ -112,7 +116,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     this.provenance = { version: 1, observedAt: new Date().toISOString(), declared: { modelId: candidate.modelId, revision: candidate.revision,
       quantization: candidate.dtype, engine: this.config.engine, engineVersion: this.config.engineVersion,
       accelerator: this.config.accelerator, context: this.config.context,
-      inference: this.config.inference, deploymentEvidence: this.config.deploymentEvidence ?? [], hardware: this.config.hardware ?? null }, observed,
+      inference: this.config.inference, capabilityEvidence:this.config.capabilityEvidence??[], deploymentEvidence: this.config.deploymentEvidence ?? [], hardware: this.config.hardware ?? null }, observed,
       independentlyVerified: {}, source: inspection.source,
       unavailable: ["engineVersion", "modelArtifactDigest", "modelRevision", "runtimeBinaryDigest",
         "accelerator", "gpuOffloading", "reasoningMode", "hardware",
@@ -128,7 +132,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   private prepareRequest(request: CanonicalGenerationRequest) {
     if (!this.candidate) throw new Error("ADAPTER_FAILURE: external runtime is not initialized");
     const candidate = this.candidate!;
-    const invocation = structuredClone(buildModelInvocation(candidate, request));
+    const invocation = {...structuredClone(buildModelInvocation(candidate, request)),...(request.structuredOutput?{structuredOutput:validateStructuredOutput(request.structuredOutput)}:{})};
     const settings = invocation.settings;
     validateOutputBudget(settings.maxNewTokens, "external");
     if (settings.maxNewTokens > (this.config.capacity?.maxOutputTokens ?? executionPolicy.runtimes.external.scoredOutputTokens))
@@ -145,6 +149,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       ? this.registration.countInputTokens(this.config, this.transport, {
         model: prepared.card.execution.model, messages: prepared.messages,
         options: prepared.card.execution.options ?? {}, providerOptions: prepared.card.execution.providerOptions ?? {},
+        ...(prepared.card.execution.structuredOutput?{structuredOutput:prepared.card.execution.structuredOutput}:{}),
       }, signal) : undefined;
   }
   async countPreparedInput(request: CanonicalGenerationRequest) {
@@ -220,6 +225,7 @@ export class ExternalBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
         metrics: { executionDeadline, generationMs: result.timings?.provider?.outputGenerationMs ?? elapsed - preflightMs,
           generatedTokens: count, tokensPerSecond: result.timings?.provider?.outputTokensPerSecond ?? count / ((elapsed - preflightMs) / 1000),
           requestPreparationMs: preparationMs, preflightMs, inputTokens,
+          ...(result.structuredOutput?.validationMs===undefined?{}:{structuredValidationMs:result.structuredOutput.validationMs}),
           requestInclusiveMs: performance.now() - requestStarted,
           requestInclusiveTokensPerSecond: count / ((performance.now() - requestStarted) / 1000),
           ...(result.timings?.provider ? { providerTimings: result.timings.provider } : {}),

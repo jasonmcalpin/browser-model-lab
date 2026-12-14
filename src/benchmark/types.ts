@@ -72,6 +72,7 @@ export interface CanonicalGenerationRequest {
   readonly workload: BenchmarkWorkload;
   readonly generationOverrides?: GenerationProfileSpec;
   readonly reasoningOverride?: boolean;
+  readonly structuredOutput?: import("arcanai").StructuredOutputRequest;
   readonly tools?: readonly CanonicalToolDefinition[];
 }
 export interface GenerationSettings {
@@ -150,6 +151,7 @@ export interface ModelCompatibilityProfile {
 }
 
 export interface ModelInvocation {
+  readonly structuredOutput?: import("arcanai").StructuredOutputRequest;
   readonly messages: readonly ModelMessage[];
   readonly tokenizerEncodeOptions?: Readonly<Record<string, unknown>>;
   readonly settings: GenerationSettings;
@@ -217,6 +219,7 @@ export interface GenerationMetrics {
   readonly executionDeadline?: {readonly totalMs:number;readonly idleMs:number;readonly preparedInputAllowanceMs:number;readonly generationAllowanceMs:number;readonly requestAllowanceMs:number};
   readonly requestPreparationMs?: number;
   readonly preflightMs?: number;
+  readonly structuredValidationMs?: number;
   readonly requestInclusiveMs?: number;
   readonly requestInclusiveTokensPerSecond?: number;
   readonly firstReasoningMs?: number;
@@ -661,6 +664,7 @@ export interface ExternalRuntimeConfig {
   readonly accelerator: "cpu" | "vulkan" | "hybrid";
   readonly context: number;
   readonly expectedObserved?: Readonly<Record<string, string | number | boolean>>;
+  readonly capabilityEvidence?: readonly import("arcanai").CapabilityEvidence[];
   readonly deploymentEvidence?: readonly { readonly reference: string; readonly digest: string;
     readonly description: string }[];
   readonly configurationId: string;

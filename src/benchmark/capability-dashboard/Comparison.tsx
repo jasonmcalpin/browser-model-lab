@@ -82,6 +82,7 @@ export function Comparison({
                 (r: Observation) => r.machine + " / " + r.hardware,
               ],
               ["Thinking", (r: Observation) => r.thinking],
+              ["Output contract",(r:Observation)=>r.outputMode],
               [
                 "Prepared input",
                 (r: Observation) =>
@@ -128,6 +129,7 @@ export function Comparison({
                     "tokens/s",
                   ),
               ],
+              ["SDK JSON validation",(r:Observation)=>metricRange(metricValues(r,"structuredValidationMs"),"ms")],
               [
                 "Preflight",
                 (r: Observation) =>

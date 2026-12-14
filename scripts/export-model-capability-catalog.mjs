@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import { catalogMeasurements, collectionCaseMetadata, declaredHardware, reasoningScoreMaximum } from "./catalog-observation-details.mjs";
-const GENERATOR_VERSION = "model-runtime-catalog-v9";
+const GENERATOR_VERSION = "model-runtime-catalog-v10";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));
@@ -87,7 +87,8 @@ export function executionProfileIdentity(artifact, candidate) {
       purpose: artifact.manifest?.purpose ?? "qualification", selectedTests: artifact.manifest?.selectedTests ?? [],
       selectedCases: artifact.manifest?.selectedCases ?? null, outputBudgets: artifact.settings?.reasoningBudgets ?? [],
       executionDependency: artifact.manifest?.executionDependency ?? null, measurementRevision: artifact.manifest?.measurementRevision ?? null,
-      executionPolicy: artifact.manifest?.executionPolicy ?? null, gauntletSelection: artifact.manifest?.reasoningSelection ?? null },
+      executionPolicy: artifact.manifest?.executionPolicy ?? null, gauntletSelection: artifact.manifest?.reasoningSelection ?? null,
+      ...(artifact.settings?.structuredOutput?{structuredOutput:artifact.settings.structuredOutput}:{}) },
     protocol: {
       profileId: protocol,
       adapterId: candidate.adapter?.adapterId ?? null,
@@ -170,7 +171,8 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
     productionScore: candidate.productionFitness?.score ?? null,
     productionBudget: artifact.settings?.productionFitnessMaxNewTokens ?? null,
     measurements: catalogMeasurements(candidate),
-    conditions: { warmup: artifact.settings?.warmup ?? null, generationPolicy: artifact.settings?.generationPolicy ?? null },
+    conditions: { warmup: artifact.settings?.warmup ?? null, generationPolicy: artifact.settings?.generationPolicy ?? null,
+      ...(artifact.settings?.structuredOutput?{structuredOutput:artifact.settings.structuredOutput}:{}) },
     productionMaximum: candidate.productionFitness?.maximum ?? null,
     vision: candidate.visionCapability ? {
       status: !candidate.visionCapability.supported ? "unsupported"

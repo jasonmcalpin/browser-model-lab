@@ -335,3 +335,11 @@ it("previews intrinsic long-context input targets plus reserved output before in
     ),
   ).toBe(true);
 });
+it('rejects unsupported structured runtimes and missing schema selections before model loading',async()=>{
+ const {options,client}=setup();
+ options.selection.structuredOutput={mode:'native-schema',schemas:{[key(template)]:{type:'object',properties:{answer:{type:'string'}},required:['answer'],additionalProperties:false}}};
+ await expect(runTestCollection(options)).rejects.toThrow('external runtime');
+ expect(client.initialize).not.toHaveBeenCalled();
+ options.selection.structuredOutput.schemas={};
+ await expect(previewTestRun(options)).rejects.toThrow('missing output schema');
+});

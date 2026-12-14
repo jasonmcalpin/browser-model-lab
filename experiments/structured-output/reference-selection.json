@@ -1,11 +1,11 @@
 {
   "id": "structured-output-mini-targeted-v1",
-  "status": "planned; awaiting approved merged ArcanAI dependency and BML integration",
+  "status": "frozen pre-run reference selection; completion is recorded in immutable run evidence",
   "baseline": "22e5faa9cd5ed9d197cbb3675d4b66a983156cfd",
   "dependencyReview": "https://github.com/jasonmcalpin/ArcanAI/pull/30",
   "purpose": "discovery",
   "modelConfiguration": "qwen4-hybrid",
-  "runtimeProfile": "experiments/reasoning-mini/runtime-qwen4-hybrid-ctx8192.json",
+  "runtimeProfile": "experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json",
   "outputTokens": 2048,
   "contextTokens": 8192,
   "modes": [
@@ -56,6 +56,47 @@
       "definitionDigest": "6168f20fe8addf84561f6893b8c927c5e05eb6116503260e1d77816a14a99524",
       "schema": "fixtures/structured-output/knowledge-curation/KC-heldout-adaptation.json",
       "schemaSha256": "6e32741bd2a96fc39dcbd7575b527ea404609fee274c53e565842edd43915415"
+    }
+  ],
+  "approvedArcanaiRevision": "1f8023b2d701567dedc5a878de241c9b890f6ce8",
+  "approvedDependencyVerification": {
+    "finalHead": "f5b6dd560151d81c2952d64c3f7436c8fd8369aa",
+    "finalHeadCi": "https://github.com/jasonmcalpin/ArcanAI/actions/runs/49204981347",
+    "mergedRevision": "1f8023b2d701567dedc5a878de241c9b890f6ce8",
+    "postMergeCi": "https://github.com/jasonmcalpin/ArcanAI/actions/runs/49205947127"
+  },
+  "files": [
+    {
+      "path": "plans/structured-output-mini-prompted-json.json",
+      "sha256": "ec02deda96051dfd359bc0a3dfb91d80ef85a5ee92de26bd8b7f95dddae2a055"
+    },
+    {
+      "path": "plans/structured-output-mini-native-schema.json",
+      "sha256": "d65e848db367ecc8ab7f38911946763adcccee231899dc10e0359f5e522c4147"
+    },
+    {
+      "path": "experiments/structured-output/campaign-prompted-json.json",
+      "sha256": "f3e919589709668b2d4a838a3a45328f9c9b19a597993bcdee49099a92f613d0"
+    },
+    {
+      "path": "experiments/structured-output/campaign-native-schema.json",
+      "sha256": "5baf9d46f326fd5406b416ed3a18d4c1af354aa64b057e4e7f020a3c2ff0a914"
+    },
+    {
+      "path": "experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json",
+      "sha256": "5dba535ff49b96b47daa54ab21a7d84b707caa0360c61a8946d058d96cfd15e1"
+    },
+    {
+      "path": "experiments/extended-mini/qwen4-hybrid/model.json",
+      "sha256": "9bddaf339f6f468cfbaa11099692f56691619ce9d3131adf725b8485fcd598de"
+    },
+    {
+      "path": "src/benchmark/test-cards/core.mjs",
+      "sha256": "fd30bcc544c509ef79c8fd75cff898acc112058bebf50bed3d41d564d6ce9bbc"
+    },
+    {
+      "path": "src/benchmark/trialPolicy.ts",
+      "sha256": "0840f904cd2d8d969141714c1baa3c927447a5251ce3fb94070cc5f23b3570d1"
     }
   ]
 }

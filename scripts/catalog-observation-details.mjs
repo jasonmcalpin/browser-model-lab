@@ -6,6 +6,7 @@ const metricKeys = [
   "tokensPerSecond",
   "requestPreparationMs",
   "preflightMs",
+  "structuredValidationMs",
   "inputTokens",
   "reasoningTokens",
   "visibleOutputTokens",
@@ -44,6 +45,7 @@ export function catalogMeasurements(candidate) {
     if (!Object.keys(metrics).length) return;
     records.push({
       ...condition,
+      ...(result.providerResponse?.structuredOutput?{structuredOutput:Object.fromEntries(['revision','mode','enforcement','status','validationMs'].filter(k=>result.providerResponse.structuredOutput[k]!==undefined).map(k=>[k,result.providerResponse.structuredOutput[k]]))}:{}),
       metrics,
       context,
       counting:
