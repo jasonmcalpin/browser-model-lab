@@ -455,7 +455,6 @@ function loadCards(root, directory) {
     .map((name) => readJson(path.join(dir, name)));
 }
 
-export {loadArtifacts} from "./benchmark-artifacts.mjs";
 
 function arg(args, name, fallback) {
   const index = args.indexOf(name);

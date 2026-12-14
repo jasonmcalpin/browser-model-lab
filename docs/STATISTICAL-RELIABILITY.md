@@ -23,7 +23,9 @@ pnpm benchmark:population -- --definition experiments/statistical-reliability/po
 For a new experiment, copy/edit the definition and select a new manifest path;
 replace `--check` with explicit `--draw` once. Sampling uses OS cryptographic
 uniform draws without replacement over the deduplicated finite frame, before model
-execution. The saved member indexes and seeds reproduce the draw. `--draw` refuses
+execution. The saved member indexes and seeds reproduce the draw. New test identities derive
+from the declared population identity; reproduction retains the exact member
+identities in an existing frozen manifest. `--draw` refuses
 to overwrite an existing manifest. Frozen cards are normal declarative cards in an
 explicitly selected collection. They use existing reference-snapshot driver
 semantics; their card partition is diagnostic, not a claim of independent canonical
@@ -85,6 +87,10 @@ The samples are not treated as independent Bernoulli trials: without-replacement
 dependence is represented by the sampling distribution. No binomial/Wald interval,
 normal approximation, invented effective n or unplanned independence assumption
 is substituted. The intervals are not simultaneous across many conditions.
+
+Explicit stochastic or unavailable sampling controls also suppress fixed-outcome
+intervals; no stochastic inference model is invented. Declared deterministic
+sampling is necessary for this method, but does not prove numerical determinism.
 
 If the primary sample is incomplete, no interval is emitted: missing executions
 are unmeasured, not zero, and missing-at-random is not assumed. If the repeated

@@ -6,7 +6,7 @@ const {study,population}=readReliabilityStudy(repositoryRoot,'experiments/statis
 function fixture(){
  const s=structuredClone(study);s.conditions=[s.conditions[0]];const c=s.conditions[0],p=c.plans[0],plan=read(p.path),runtime=read(plan.execution.runtimeConfig),members=population.strata.flatMap(s=>s.members);
  const observations=members.map(m=>({testId:m.testId,passed:true,completionStatus:'correct-completion',result:{trialSummary:{medianScore:100}},generations:[]}));
- const candidate={...c.model,qualification:{canonical:false},observations,generations:[]};
+ const candidate={...c.model,candidate:read(plan.cardsDir+'/model.json').candidate,qualification:{canonical:false},observations,generations:[]};
  const artifact={plan:{id:p.id,definition:plan,executionJob:{id:p.jobIds[0],repetition:1}},purpose:'discovery',dependencies:{arcanai:s.executionDependency},budget:c.budget,externalRuntime:runtime,candidates:[candidate],tests:members.map(m=>({card:read(m.source),digest:m.definitionDigest}))};
  return {s,artifact,entries:[{artifact,ref:'docs/benchmarks/runs/fixture.json'}]};
 }
@@ -34,4 +34,27 @@ test('changing repeated binary outcomes suppresses fixed-outcome generalization 
  r.tests=r.tests.filter(t=>t.card.id===id);r.candidates[0].observations=r.candidates[0].observations.filter(o=>o.testId===id);r.candidates[0].observations[0].passed=false;
  const a=analyzeReliabilityStudy(f.s,population,[...f.entries,{artifact:r,ref:'docs/benchmarks/runs/repeat.json'}]).conditions[0];
  assert.equal(a.repeatedFixture.allMeasuredAgree,false);assert.equal(a.strata[0].confidenceInterval,null);assert.match(a.strata[0].intervalSuppression,/contradicts/);
+});
+
+test('unavailable numerical scores remain unavailable instead of becoming zero',()=>{
+ const f=fixture();for(const o of f.artifact.candidates[0].observations)o.result={};
+ const s=analyzeReliabilityStudy(f.s,population,f.entries).conditions[0].strata[0];
+ assert.deepEqual(s.scores,{minimum:null,median:null,maximum:null});
+});
+test('unexecuted repeated requests are missing evidence rather than conflicting schemas',()=>{
+ const f=fixture(),c=f.s.conditions[0],p=c.plans[1],r=structuredClone(f.artifact),schema={mode:'prompted-json',schema:{type:'object'}};
+ for(const o of f.artifact.candidates[0].observations)o.generations=[{request:{structuredOutput:schema},result:{final:'visible'}}];
+ r.plan={id:p.id,definition:read(p.path),executionJob:{id:p.jobIds[0],repetition:1}};r.tests=r.tests.filter(t=>t.card.id===c.repeatTest);r.candidates[0].observations=r.candidates[0].observations.filter(o=>o.testId===c.repeatTest);r.candidates[0].observations[0].completionStatus='unexecuted-cancellation';
+ const a=analyzeReliabilityStudy(f.s,population,[...f.entries,{artifact:r,ref:'docs/benchmarks/runs/cancelled.json'}]).conditions[0];
+ assert.equal(a.repeatedFixture.measured,1);assert.equal(a.repeatedFixture.uniqueVisibleAnswerSequences,1);
+});
+test('explicit stochastic or unknown sampling does not establish fixed-outcome interval support',()=>{
+ for(const unknown of [false,true]){
+  const f=fixture(),profile=f.artifact.candidates[0].candidate.compatibilityProfile.profiles;
+  if(unknown)delete profile.direct;else profile.direct.doSample=true;
+  const s=analyzeReliabilityStudy(f.s,population,f.entries).conditions[0].strata[0];assert.equal(s.confidenceInterval,null);assert.match(s.intervalSuppression,/sampling/);
+ }
+});
+test('no measured generation does not invent a measured zero-token workload',()=>{
+ const a=analyzeReliabilityStudy(study,population,[]);assert.equal(a.conditions[0].measurements.generatedTokens,null);
 });

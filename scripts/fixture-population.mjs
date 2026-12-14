@@ -4,7 +4,8 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync,lstatSync}f
 import {resolve,relative,dirname}from'node:path';import{pathToFileURL}from'node:url';import{randomInt}from'node:crypto';
 import{Ajv2020}from'ajv/dist/2020.js';import{buildNodeRunner}from'./node-runner-build.mjs';
 import{repositoryRoot as root,hash}from'./test-card-inventory.mjs';import{readBoundedJson}from'./test-card-selection.mjs';
-const args=process.argv.slice(2),flag=k=>args[args.indexOf(k)+1];
+const args=process.argv.slice(2).filter(a=>a!=="--"),flag=k=>args[args.indexOf(k)+1];
+if(args.includes('--help')||args.includes('-h')){console.log('Usage: pnpm benchmark:population -- --definition file --manifest file [--draw|--check]');process.exit(0);}
 if(!args.includes('--definition')||!args.includes('--manifest')||args.some(x=>x.startsWith('--')&&!['--definition','--manifest','--draw','--check'].includes(x)))throw Error('Usage: node scripts/fixture-population.mjs --definition file --manifest file [--draw|--check]');
 const spec=readBoundedJson(root,flag('--definition')),manifestFile=resolve(root,flag('--manifest'));
 if(relative(root,manifestFile).startsWith('..')||relative(realpathSync(root),realpathSync(dirname(manifestFile))).startsWith('..')||existsSync(manifestFile)&&lstatSync(manifestFile).isSymbolicLink())throw Error('Manifest outside repository or symbolic');
@@ -27,7 +28,7 @@ for(const stratum of spec.strata){
  if(!selected){const indexes=frame.map((_,i)=>i);for(let i=indexes.length-1;i>0;i--){const j=randomInt(i+1);[indexes[i],indexes[j]]=[indexes[j],indexes[i]];}selected=indexes.slice(0,stratum.sampleSize).sort((a,b)=>a-b);}
  if(selected.length!==stratum.sampleSize||new Set(selected).size!==selected.length||selected.some(i=>!Number.isInteger(i)||i<0||i>=frame.length))throw Error('Invalid frozen sample');
  const members=selected.map(index=>{
-  const f=frame[index],id=`AR-WP5-${stratum.id}-${index}`,result=populationCard(base,f.fixture,id,spec.id),cardFile=resolve(destination,id+'.json'),bytes=JSON.stringify(result.card,null,2)+'\n';
+  const f=frame[index],id=previous?.strata.find(s=>s.id===stratum.id)?.members.find(m=>m.index===index)?.testId??`AR-${spec.id}-${stratum.id}-${index}`,result=populationCard(base,f.fixture,id,spec.id),cardFile=resolve(destination,id+'.json'),bytes=JSON.stringify(result.card,null,2)+'\n';
   if(existsSync(cardFile)&&lstatSync(cardFile).isSymbolicLink())throw Error('Symbolic output card');
   if(args.includes('--check')){if(readFileSync(cardFile,'utf8')!==bytes)throw Error('Stale population card: '+id);}else if(!existsSync(cardFile))writeFileSync(cardFile,bytes,{flag:'wx'});else if(readFileSync(cardFile,'utf8')!==bytes)throw Error('Conflicting existing card: '+id);
   return {index,testId:id,testRevision:1,definitionDigest:hash(result.card),source:relative(root,cardFile),seedInput:f.seed,effectiveSeed:f.fixture.seed,generatorRevision:result.generatorRevision,fixtureId:result.fixture.id,fixtureDigest:hash(result.fixture),structureDigest:hash(f.structure)};

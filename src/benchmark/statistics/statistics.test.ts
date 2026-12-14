@@ -1,3 +1,5 @@
+import{Ajv2020}from'ajv/dist/2020.js';
+import outputShape from '../../../fixtures/structured-output/statistical-reliability/schedule.json';
 import{it,expect}from'vitest';
 import{finitePopulationInterval,hypergeometricProbability,executionConsistency}from'./intervals.mjs';
 import{scheduleFrame,populationCard}from'./population';
@@ -33,4 +35,13 @@ it('reproduces and deduplicates finite generator structures and independently va
  const generated=populationCard(card,a[0]!.fixture,'AR-WP5-example','test-frame');
  expect(scoreReasoning(generated.fixture,JSON.stringify(referenceAnswer(generated.fixture)))).toMatchObject({passed:true});
  expect(scoreReasoning(generated.fixture,JSON.stringify({status:'feasible',assignments:[],makespan:0}))).toMatchObject({passed:false});
+});
+
+it('native public shape admits both correct and wrong semantic schedules',()=>{
+ const f=scheduleFrame(assertCard(base),[100003])[0]!.fixture;
+ const validate=new Ajv2020({strict:true,allowUnionTypes:true}).compile(outputShape);
+ const correct=referenceAnswer(f),wrong={status:'feasible',assignments:[],makespan:0};
+ expect(validate(correct)).toBe(true);expect(validate(wrong)).toBe(true);
+ expect(scoreReasoning(f,JSON.stringify(correct)).passed).toBe(true);
+ expect(scoreReasoning(f,JSON.stringify(wrong)).passed).toBe(false);
 });
