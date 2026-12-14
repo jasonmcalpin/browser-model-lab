@@ -1,0 +1,32 @@
+{
+  "failedCi": "https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49208578668",
+  "failedHead": "6199a66f5ffbf07f2c140c6c2081fa6fce423491",
+  "failure": "ERR_MODULE_NOT_FOUND: arcanai/dist/src/structured-output/request.schema.json",
+  "owningBoundary": "BML CI dependency build environment; TypeScript JSON emission under node_modules path",
+  "compilerReproduction": {
+    "sameSdkSource": true,
+    "nestedBelowNodeModules": [
+      "index.js",
+      "index.d.ts"
+    ],
+    "outsideNodeModules": [
+      "index.js",
+      "index.d.ts",
+      "request.schema.json",
+      "policy.json"
+    ]
+  },
+  "freshFrozenInstall": {
+    "command": "pnpm --dir .artifacts/wp4-frozen --store-dir ../wp4-frozen-store install --frozen-lockfile",
+    "exit": 0,
+    "approvedRevision": "1f8023b2d701567dedc5a878de241c9b890f6ce8",
+    "runtimeAssetsByteEquivalentToEvaluatedPackage": {
+      "index.js": true,
+      "request.schema.json": true,
+      "policy.json": true
+    }
+  },
+  "correction": "Explicit runner-temp pnpm store outside node_modules and installed SDK public import smoke",
+  "semanticChange": false,
+  "rawEvidenceChanged": false
+}

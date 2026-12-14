@@ -16,7 +16,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: pnpm install --frozen-lockfile
+      # TypeScript skips imported JSON emission beneath node_modules (TS28432).
+      # Git dependency prepare runs inside the pnpm store; keep it outside the
+      # action's default PNPM_HOME/node_modules path.
+      - run: pnpm install --frozen-lockfile --store-dir "${{ runner.temp }}/bml-pnpm-store"
+      - name: Verify installed SDK public entry point
+        run: node --input-type=module -e 'import("arcanai").then(m => m.validateStructuredOutput({mode:"prompted-json"}))'
       - run: pnpm tests:check
       - run: pnpm benchmark:catalog:check
       - run: pnpm typecheck

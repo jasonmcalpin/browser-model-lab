@@ -181,6 +181,22 @@ qualification is fabricated. Catalog and generated reports reproduce byte for
 byte. Raw artifacts and journals remain authoritative; generated summaries are
 projections. See [verification commands and evidence](verification/structured-output-mini-2026-12-14/verification.json).
 
+## Clean-install CI correction
+
+Initial BML CI run [49208578668](https://github.com/jasonmcalpin/browser-model-lab/actions/runs/49208578668)
+failed importing the SDK's `request.schema.json`, before Vitest execution. This
+was a build-environment integration failure, not a scored model failure. A fresh
+store outside `node_modules` installs the exact approved revision successfully;
+compiling the same SDK sources below a `node_modules` directory reproducibly emits
+JavaScript but omits imported JSON. This matches the documented
+[pnpm action issue](https://github.com/pnpm/action-setup/issues/202) and
+[TypeScript issue 28432](https://github.com/microsoft/TypeScript/issues/28432).
+BML CI now explicitly locates its git-dependency build store under runner temp
+outside that path and smoke-imports the installed public SDK entry point. There
+is no SDK/provider behavior change, copied runtime asset workaround or dependency
+revision substitution. Original local verification and both raw jobs remain intact.
+See [reproduction evidence](verification/structured-output-mini-2026-12-14/clean-install-correction.json).
+
 ## Remaining limits and next work
 
 The targeted evidence supports native-schema integration and improved output
