@@ -221,3 +221,20 @@ it("rejects deeply nested imported metadata before rendering or comparison", () 
   (value.profiles[0] as unknown as Record<string, unknown>).extra = nested;
   expect(() => parseCatalog(value)).toThrow("nesting or complexity limits");
 });
+it("discloses offload, sampling and operational limits when comparing runtime configurations", () => {
+  const row = observations(parseCatalog(fixture))[0]!;
+  const altered = {
+    ...row,
+    profile: {
+      ...row.profile,
+      execution: {
+        ...((row.profile.execution ?? {}) as Record<string, unknown>),
+        inference: { gpuLayers: 0, specType: "none" },
+      },
+    },
+  };
+  expect(comparisonWarnings([row, altered])).toContain(
+    "Dependency, measurement, tool execution or sampling conditions differ.",
+  );
+  expect(facetValues([row], "configuration")).toEqual([row.configuration]);
+});

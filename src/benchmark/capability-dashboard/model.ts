@@ -112,6 +112,8 @@ export interface Observation {
   revision: string;
   engine: string;
   engineVersion: string;
+  configuration: string;
+  protocol: string;
   host: string;
   accelerator: string;
   dtype: string;
@@ -145,6 +147,9 @@ export interface Observation {
 }
 export type FilterKey =
   | "model"
+  | "configuration"
+  | "dtype"
+  | "protocol"
   | "engine"
   | "host"
   | "accelerator"
@@ -204,6 +209,8 @@ export function observations(catalog: Catalog): Observation[] {
         revision: text(m.revision),
         engine: text(ex.engine),
         engineVersion: text(ex.engineVersion),
+        configuration: text(ex.configurationId),
+        protocol: text(object(evidence.protocol).profileId),
         host: text(ex.host),
         accelerator: text(ex.accelerator),
         dtype: text(ex.dtype),
@@ -489,6 +496,9 @@ export function comparisonWarnings(rows: Observation[]): string[] {
     ["hardware", "declared hardware"],
     ["host", "execution hosts"],
     ["engineVersion", "runtime versions"],
+    ["configuration", "runtime configurations"],
+    ["dtype", "quantization or dtype"],
+    ["protocol", "observed protocols"],
   ];
   const warnings = conditions
     .filter(([key]) => new Set(rows.map((r) => r[key])).size > 1)
@@ -524,6 +534,9 @@ export function comparisonWarnings(rows: Observation[]): string[] {
       object(r.profile.evaluation).executionPolicy,
       object(r.evidence.protocol).generationProfiles,
       r.evidence.conditions,
+      object(r.profile.execution).inference,
+      object(r.profile.execution).capacity,
+      object(r.profile.execution).timeouts,
     ]),
   );
   if (new Set(identity).size > 1)

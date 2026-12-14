@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Real browser workflow over the built catalog UI; never runs inference. */
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,10 @@ const catalogBytes = readFileSync(
   resolve(root, "catalog/model-runtime-catalog.json"),
 );
 const proof = {
+  dashboardRevision: execFileSync("git", ["rev-parse", "HEAD"], {
+    cwd: root,
+    encoding: "utf8",
+  }).trim(),
   catalogSha256: createHash("sha256").update(catalogBytes).digest("hex"),
   schemaVersion: 1,
   browser: null,
