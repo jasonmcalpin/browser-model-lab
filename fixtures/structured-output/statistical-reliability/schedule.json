@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string"
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "resource": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task",
+          "start",
+          "resource"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "makespan": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "assignments",
+    "makespan"
+  ],
+  "additionalProperties": false
+}

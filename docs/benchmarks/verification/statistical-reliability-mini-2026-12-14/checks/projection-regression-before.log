@@ -1,0 +1,168 @@
+TAP version 13
+# Subtest: missing primary observations remain unmeasured and suppress inference; repetitions never inflate the fixture n
+ok 1 - missing primary observations remain unmeasured and suppress inference; repetitions never inflate the fixture n
+  ---
+  duration_ms: 6.475026
+  type: 'test'
+  ...
+# Subtest: duplicate publications, altered fixtures, conditions and unapproved plans fail instead of pooling
+ok 2 - duplicate publications, altered fixtures, conditions and unapproved plans fail instead of pooling
+  ---
+  duration_ms: 3.735915
+  type: 'test'
+  ...
+# Subtest: an empty study projection produces no zero scores or qualification
+ok 3 - an empty study projection produces no zero scores or qualification
+  ---
+  duration_ms: 0.579318
+  type: 'test'
+  ...
+# Subtest: changing repeated binary outcomes suppresses fixed-outcome generalization intervals
+ok 4 - changing repeated binary outcomes suppresses fixed-outcome generalization intervals
+  ---
+  duration_ms: 2.24469
+  type: 'test'
+  ...
+# Subtest: unavailable numerical scores remain unavailable instead of becoming zero
+not ok 5 - unavailable numerical scores remain unavailable instead of becoming zero
+  ---
+  duration_ms: 3.649374
+  type: 'test'
+  location: '/home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   maximum: 0,
+    +   median: 0,
+    +   minimum: 0
+    -   maximum: null,
+    -   median: null,
+    -   minimum: null
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    minimum: ~
+    median: ~
+    maximum: ~
+  actual:
+    minimum: 0
+    median: 0
+    maximum: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:42:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: unexecuted repeated requests are missing evidence rather than conflicting schemas
+not ok 6 - unexecuted repeated requests are missing evidence rather than conflicting schemas
+  ---
+  duration_ms: 1.550707
+  type: 'test'
+  location: '/home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:44:1'
+  failureType: 'testCodeFailure'
+  error: 'Incompatible output schemas across repetitions'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    analyzeReliabilityStudy (file:///home/jasonmcalpin/ai/browser-model-lab/src/benchmark/statistics/study.mjs:48:54)
+    TestContext.<anonymous> (file:///home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:48:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: explicit stochastic or unknown sampling does not establish fixed-outcome interval support
+not ok 7 - explicit stochastic or unknown sampling does not establish fixed-outcome interval support
+  ---
+  duration_ms: 1.543334
+  type: 'test'
+  location: '/home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   confidence: 0.95,
+    +   lower: 0.5,
+    +   maximumSuccesses: 16,
+    +   method: 'exact-equal-tail-hypergeometric',
+    +   minimumSuccesses: 8,
+    +   populationSize: 16,
+    +   sampleSize: 4,
+    +   scope: 'Declared finite frame only; fixed potential outcome per fixture under the recorded condition',
+    +   successes: 4,
+    +   upper: 1
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    method: 'exact-equal-tail-hypergeometric'
+    confidence: 0.95
+    populationSize: 16
+    sampleSize: 4
+    successes: 4
+    minimumSuccesses: 8
+    maximumSuccesses: 16
+    lower: 0.5
+    upper: 1
+    scope: 'Declared finite frame only; fixed potential outcome per fixture under the recorded condition'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:55:92)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no measured generation does not invent a measured zero-token workload
+not ok 8 - no measured generation does not invent a measured zero-token workload
+  ---
+  duration_ms: 0.434879
+  type: 'test'
+  location: '/home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/jasonmcalpin/ai/browser-model-lab/scripts/reliability-study.test.mjs:59:62)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 4
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 260.748066

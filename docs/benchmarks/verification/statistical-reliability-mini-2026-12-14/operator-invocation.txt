@@ -1,0 +1,15 @@
+import pathlib,json,subprocess,datetime,signal
+root=pathlib.Path.cwd();out=root/'docs/benchmarks/verification/statistical-reliability-mini-2026-12-14'
+campaign=json.loads((root/'experiments/statistical-reliability/campaign-definition.json').read_text());record={'sourceRevision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'conditions':[]};child=None
+save=lambda:(out/'campaign-execution.json').write_text(json.dumps(record,indent=2)+'\n')
+def stop(signum,frame):raise KeyboardInterrupt
+signal.signal(signal.SIGTERM,stop)
+try:
+ for c in campaign['conditions']:
+  scope='docs/benchmarks/verification/statistical-reliability-mini-2026-12-14/'+c['id'];began=datetime.datetime.now(datetime.timezone.utc).isoformat();save()
+  with (root/'.artifacts/wp5'/('operate-'+c['id']+'.log')).open('x')as log:
+   child=subprocess.Popen(['python3','experiments/mini-comparison/operate.py','--campaign','experiments/statistical-reliability/campaign-'+c['id']+'.json','--evidence-directory',scope],cwd=root,stdout=log,stderr=subprocess.STDOUT);code=child.wait()
+  record['conditions'].append({'id':c['id'],'startedAt':began,'finishedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'operatorExit':code,'scope':scope});save();child=None
+finally:
+ if child is not None and child.poll()is None:child.terminate();child.wait(timeout=90)
+ record['finishedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat();save()

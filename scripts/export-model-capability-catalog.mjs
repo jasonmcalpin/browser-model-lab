@@ -1,11 +1,13 @@
 #!/usr/bin/env node
+import {loadArtifacts} from "./benchmark-artifacts.mjs";
+import {projectReliabilityStudy} from "./reliability-study.mjs";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import { catalogMeasurements, collectionCaseMetadata, declaredHardware, reasoningScoreMaximum } from "./catalog-observation-details.mjs";
-const GENERATOR_VERSION = "model-runtime-catalog-v10";
+const GENERATOR_VERSION = "model-runtime-catalog-v11";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));
@@ -295,7 +297,7 @@ function summarizeCurrent(observations, declaredProtocol) {
 }
 
 export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generatedAt = null,
-  sourceRevision = null, evidenceExclusions = [] } = {}) {
+  sourceRevision = null, evidenceExclusions = [], reliability = [] } = {}) {
   const exclusions = new Map();
   for (const entry of evidenceExclusions) {
     if (!entry || typeof entry.artifact !== "string" || !entry.artifact.startsWith("docs/benchmarks/runs/")
@@ -420,6 +422,7 @@ export function buildModelRuntimeCatalog({ cards = [], artifacts = [], generated
 
   return {
     schemaVersion: 1,
+    ...(reliability.length?{reliability}:{}),
     activeScorerRevision: evaluationPolicy.scorerRevision,
     activeScorerRevisions,
     generatedAt: generatedAt ?? artifacts.map(entry => entry.artifact?.generatedAt).filter(Boolean).sort().at(-1) ?? null,
@@ -452,15 +455,6 @@ function loadCards(root, directory) {
     .map((name) => readJson(path.join(dir, name)));
 }
 
-function loadArtifacts(root, directory) {
-  const dir = path.resolve(root, directory);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((name) => name.endsWith(".json")).sort().map((name) => {
-    const bytes = readFileSync(path.join(dir, name));
-    return {artifact: JSON.parse(bytes.toString("utf8")), sha256: createHash("sha256").update(bytes).digest("hex"),
-      ref: path.relative(root, path.join(dir, name)).replaceAll(path.sep, "/")};
-  });
-}
 
 function arg(args, name, fallback) {
   const index = args.indexOf(name);
@@ -480,6 +474,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
     const catalog = buildModelRuntimeCatalog({
       cards: [...loadCards(root, cardsDir), ...args.flatMap((item, index) => item === "--additional-cards-dir" ? loadCards(root, args[index + 1]) : [])],
       artifacts: loadArtifacts(root, runsDir),
+      reliability: (existsSync(path.join(root,"catalog/reliability-studies.json"))?readJson(path.join(root,"catalog/reliability-studies.json")).studies:[]).map(file=>projectReliabilityStudy(root,file,loadArtifacts(root,runsDir))),
       sourceRevision,
       evidenceExclusions: loadEvidenceExclusions(root),
     });

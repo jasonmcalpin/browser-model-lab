@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test scripts/structured-output-schemas.test.mjs scripts/knowledge-curation.test.mjs scripts/test-card-inventory.test.mjs scripts/browser-card-manifest.test.mjs scripts/compare-arcanai-parity.test.mjs scripts/evaluation-plan-execution.test.mjs scripts/vision-fixture-lib.test.mjs scripts/evaluation-plan-lib.test.mjs scripts/browser-ai-benchmark-cli.test.mjs scripts/browser-ai-rescore.test.mjs scripts/model-card-inventory.test.mjs scripts/export-model-capability-catalog.test.mjs scripts/reasoning-plan.test.mjs && vitest run src",
+    "test": "node --test scripts/reliability-study.test.mjs scripts/structured-output-schemas.test.mjs scripts/knowledge-curation.test.mjs scripts/test-card-inventory.test.mjs scripts/browser-card-manifest.test.mjs scripts/compare-arcanai-parity.test.mjs scripts/evaluation-plan-execution.test.mjs scripts/vision-fixture-lib.test.mjs scripts/evaluation-plan-lib.test.mjs scripts/browser-ai-benchmark-cli.test.mjs scripts/browser-ai-rescore.test.mjs scripts/model-card-inventory.test.mjs scripts/export-model-capability-catalog.test.mjs scripts/reasoning-plan.test.mjs && vitest run src",
     "benchmark:browser-ai": "node scripts/run-browser-ai-benchmark.mjs",
     "benchmark:browser-ai:summary": "node scripts/summarize-browser-ai-benchmark.mjs",
     "benchmark:browser-ai:rescore": "node scripts/rescore-browser-ai-benchmark.mjs",
@@ -23,7 +23,9 @@
     "tests:generate": "node scripts/generate-test-projections.mjs && node scripts/generate-testing-docs.mjs",
     "tests:check": "node scripts/generate-test-projections.mjs --check && node scripts/generate-testing-docs.mjs --check",
     "benchmark:catalog:check": "node scripts/export-model-capability-catalog.mjs --additional-cards-dir experiments/mini-comparison/qwen3-4b --check",
-    "dashboard:verify": "node scripts/verify-capability-dashboard.mjs"
+    "dashboard:verify": "node scripts/verify-capability-dashboard.mjs",
+    "benchmark:population": "node scripts/fixture-population.mjs",
+    "benchmark:reliability": "node scripts/reliability-study.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

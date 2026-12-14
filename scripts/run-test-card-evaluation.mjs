@@ -23,8 +23,12 @@ export async function executeTestPlan({
   candidate = "all",
   budget,
   preview = false,
+  jobId,
+  repetition,
 }) {
   const plan = readEvaluationPlan(repositoryRoot, filename);
+  if((jobId===undefined)!==(repetition===undefined)||jobId!==undefined&&(!/^[a-f0-9]{16}$/.test(jobId)||!Number.isSafeInteger(Number(repetition))||Number(repetition)<1||Number(repetition)>100))throw new Error("Invalid execution job/repetition identity");
+  const executionJob=jobId?{id:jobId,repetition:Number(repetition)}:undefined;
   if (plan.suites.length !== 1 || plan.suites[0] !== "tests")
     throw new Error("Test-card runner requires the tests suite");
   const { selection } = loadTestSelection(plan.tests);
@@ -80,7 +84,7 @@ export async function executeTestPlan({
   process.on("SIGTERM", cancel);
   let artifact;
   try {
-    append({ event: "run-start", plan, sourceRevision: source, effective });
+    append({ event: "run-start", plan, sourceRevision: source, effective, ...(executionJob?{executionJob}:{}) });
     artifact = await runner.runNodeTestCollection({
       ...conditions,
       cards: models.cards,
@@ -91,7 +95,7 @@ export async function executeTestPlan({
       onEvidence: append,
       progress: console.log,
     });
-    artifact.plan = { id: plan.id, definition: plan };
+    artifact.plan = { id: plan.id, definition: plan, ...(executionJob?{executionJob}:{}) };
     artifact.evidenceJournal = {
       path: journalPath.replace(repositoryRoot + "/", ""),
       publication: "append-only durable prefix",
@@ -135,9 +139,9 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
       options.preview = true;
       continue;
     }
-    if (!["--plan", "--candidate", "--budget"].includes(a) || !args[i + 1])
+    if (!["--plan", "--candidate", "--budget", "--job-id", "--repetition"].includes(a) || !args[i + 1])
       throw new Error("Unknown or incomplete argument " + a);
-    options[a.slice(2)] = args[++i];
+    options[a === "--job-id" ? "jobId" : a.slice(2)] = args[++i];
   }
   executeTestPlan(options)
     .then((value) => {

@@ -31,7 +31,8 @@
         "model-runtime-catalog-v7",
         "model-runtime-catalog-v8",
         "model-runtime-catalog-v9",
-        "model-runtime-catalog-v10"
+        "model-runtime-catalog-v10",
+        "model-runtime-catalog-v11"
       ]
     },
     "sourceRevision": {
@@ -246,6 +247,56 @@
       "type": "object",
       "additionalProperties": {
         "type": "string"
+      }
+    },
+    "reliability": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "id",
+          "studyRevision",
+          "studyDigest",
+          "population",
+          "confidence",
+          "interpretation",
+          "conditions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "const": "reliability-projection-v1"
+          },
+          "id": {
+            "type": "string"
+          },
+          "studyRevision": {
+            "type": "integer"
+          },
+          "studyDigest": {
+            "type": "string"
+          },
+          "population": {
+            "type": "object"
+          },
+          "confidence": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "interpretation": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object"
+            }
+          }
+        }
       }
     }
   }

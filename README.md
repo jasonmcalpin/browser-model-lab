@@ -2,6 +2,8 @@
 
 Explore recorded evidence with the **Model comparison** browser view: [dashboard guide](docs/CAPABILITY-DASHBOARD.md).
 
+Statistical reliability: [sampling, repetition and inference](docs/STATISTICAL-RELIABILITY.md).
+
 Structured output: [evaluation workflow](docs/STRUCTURED-OUTPUT-EVALUATION.md) · [targeted Mini comparison](docs/benchmarks/structured-output-mini-2026-12-14.md).
 
 Model evaluation: [test inventory](docs/TESTING.md) · [test authoring](docs/TEST-AUTHORING.md) · browser **Test Builder**.

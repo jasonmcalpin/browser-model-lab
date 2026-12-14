@@ -23,6 +23,10 @@ jobs:
       - name: Verify installed SDK public entry point
         run: node --input-type=module -e 'import("arcanai").then(m => m.validateStructuredOutput({mode:"prompted-json"}))'
       - run: pnpm tests:check
+      - name: Reproduce frozen fixture population without model loading
+        run: pnpm benchmark:population -- --definition experiments/statistical-reliability/population-definition.json --manifest experiments/statistical-reliability/population.json --check
+      - name: Check declarative reliability campaign projections
+        run: node experiments/statistical-reliability/prepare.mjs --check
       - run: pnpm benchmark:catalog:check
       - run: pnpm typecheck
       - run: pnpm test

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "reliability-mini-qwen3-8b-prompted-1024-repeat",
+  "cardsDir": "experiments/extended-mini/qwen3-8b",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/collections/statistical-reliability",
+    "ids": [
+      "AR-WP5-level2-4@1"
+    ],
+    "structuredOutput": {
+      "mode": "prompted-json",
+      "schemas": {
+        "AR-WP5-level2-4@1": "fixtures/structured-output/statistical-reliability/schedule.json"
+      }
+    }
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 2,
+    "maxJobs": 2,
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen3-8b-ctx8192.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      1024
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

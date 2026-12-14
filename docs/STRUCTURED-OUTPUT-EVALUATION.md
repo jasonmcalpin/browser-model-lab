@@ -30,7 +30,9 @@ provisioned runtime through the ordinary `benchmark:plan` command, or use the
 existing guarded Mini operator as documented in
 [the comparison workflow](../experiments/structured-output/README.md).
 
-Structured selection currently supports conversation cards on external runtimes.
+Structured selection supports conversation cards and the existing finite reasoning
+driver on external runtimes. The same requested contract follows reasoning
+preflight and every stage; its deterministic scorer still uses original text.
 Browser/Node-local selection fails explicitly before model initialization; their
 ordinary evaluation paths remain available. SDK native modes require scoped model
 and runtime capability evidence. This is an operator-configured prerequisite;

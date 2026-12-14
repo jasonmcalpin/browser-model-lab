@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-WP5-level2-9",
+  "revision": 1,
+  "title": "AR-2-2: AR-WP5-level2-9",
+  "description": "Generated wp5-schedule-population sample; constraints reasoning at level 2.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "draft",
+  "partition": "diagnostic",
+  "purposes": [
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "constraints"
+  ],
+  "difficulty": 2,
+  "difficultyRationale": "Generator parameters: {\"changes\": 2, \"depth\": 2, \"distractorRecords\": 0, \"hypotheses\": 2, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 4}",
+  "tags": [
+    "reasoning",
+    "constraints",
+    "population"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "5"
+        ],
+        "value": {
+          "id": "AR-WP5-level2-9",
+          "revision": 1,
+          "category": "constraints",
+          "difficulty": 2,
+          "validator": "schedule",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "5"
+        ],
+        "value": {
+          "id": "AR-WP5-level2-9.r1.reference.2542179109",
+          "caseId": "AR-WP5-level2-9",
+          "caseRevision": 1,
+          "category": "constraints",
+          "difficulty": 2,
+          "validator": "schedule",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542179109,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "schedule": {
+              "tasks": [
+                {
+                  "id": "T927-1",
+                  "duration": 1,
+                  "release": 0,
+                  "deadline": 10,
+                  "resources": [
+                    "R927-1"
+                  ],
+                  "after": []
+                },
+                {
+                  "id": "T927-2",
+                  "duration": 2,
+                  "release": 0,
+                  "deadline": 10,
+                  "resources": [
+                    "R927-1",
+                    "R927-2"
+                  ],
+                  "after": []
+                },
+                {
+                  "id": "T927-3",
+                  "duration": 2,
+                  "release": 0,
+                  "deadline": 10,
+                  "resources": [
+                    "R927-1",
+                    "R927-2"
+                  ],
+                  "after": [
+                    "T927-1"
+                  ]
+                },
+                {
+                  "id": "T927-4",
+                  "duration": 2,
+                  "release": 0,
+                  "deadline": 10,
+                  "resources": [
+                    "R927-1"
+                  ],
+                  "after": [
+                    "T927-2"
+                  ]
+                }
+              ],
+              "resources": [
+                "R927-1",
+                "R927-2"
+              ],
+              "capacity": 2,
+              "horizon": 10
+            }
+          },
+          "characteristics": {
+            "width": 4,
+            "changes": 0,
+            "dependencyDepth": 2,
+            "dependencyEdges": 2
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "wp5-schedule-population"
+  }
+}
