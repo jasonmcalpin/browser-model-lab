@@ -1,0 +1,102 @@
+{
+  "id": "structured-output-mini-targeted-v1",
+  "status": "frozen pre-run reference selection; completion is recorded in immutable run evidence",
+  "baseline": "22e5faa9cd5ed9d197cbb3675d4b66a983156cfd",
+  "dependencyReview": "https://github.com/jasonmcalpin/ArcanAI/pull/30",
+  "purpose": "discovery",
+  "modelConfiguration": "qwen4-hybrid",
+  "runtimeProfile": "experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json",
+  "outputTokens": 2048,
+  "contextTokens": 8192,
+  "modes": [
+    "prompted-json",
+    "native-schema"
+  ],
+  "plannedCaseObservations": 12,
+  "plannedGenerations": 16,
+  "tests": [
+    {
+      "id": "KC-extraction",
+      "revision": 1,
+      "definitionDigest": "09540b62aac4228605c682aabebcbc9e15ef390e65760bd8cfeb5ccd1b14329d",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-extraction.json",
+      "schemaSha256": "cbf27815cb36e6cd74114f17e59e708d423753342a4d8ae1805b633f38dc4147"
+    },
+    {
+      "id": "KC-conflict",
+      "revision": 1,
+      "definitionDigest": "807d81b77d16f0622ade2faaca428a1533e787e299798afa271ab4a022c159a2",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-conflict.json",
+      "schemaSha256": "d983cc3aa222b672dfb36392e341afe8248cae8e27c79788cda8a4d67b595fc4"
+    },
+    {
+      "id": "KC-heldout-authority",
+      "revision": 1,
+      "definitionDigest": "a1b960ebd5efc961f55468008ad632a1bce29306e990b396739d359ae1adbcc4",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-heldout-authority.json",
+      "schemaSha256": "bfb0f2acab7c216ed8e871207939def9e107f6bc5613d14d73005962f18648f3"
+    },
+    {
+      "id": "KC-proposal",
+      "revision": 1,
+      "definitionDigest": "4c9aa5004eb83bca35d20d1cb9dd56bc508a82289783c10e1bbf1d7bfe510691",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-proposal.json",
+      "schemaSha256": "3d0b6d3d3f69fbb7299354de9906e21d83538c4123f358d480bb906a00093f25"
+    },
+    {
+      "id": "KC-extension",
+      "revision": 1,
+      "definitionDigest": "75aa33cb88ed0d5ef409f28b824667d11e5a17f79b6a2e4806006bec52ee0d29",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-extension.json",
+      "schemaSha256": "d9bd2316cd396cd27dcd3c2f91b8d4048e590c148786ced4ff86044778db4dd0"
+    },
+    {
+      "id": "KC-heldout-adaptation",
+      "revision": 1,
+      "definitionDigest": "6168f20fe8addf84561f6893b8c927c5e05eb6116503260e1d77816a14a99524",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-heldout-adaptation.json",
+      "schemaSha256": "6e32741bd2a96fc39dcbd7575b527ea404609fee274c53e565842edd43915415"
+    }
+  ],
+  "approvedArcanaiRevision": "1f8023b2d701567dedc5a878de241c9b890f6ce8",
+  "approvedDependencyVerification": {
+    "finalHead": "f5b6dd560151d81c2952d64c3f7436c8fd8369aa",
+    "finalHeadCi": "https://github.com/jasonmcalpin/ArcanAI/actions/runs/49204981347",
+    "mergedRevision": "1f8023b2d701567dedc5a878de241c9b890f6ce8",
+    "postMergeCi": "https://github.com/jasonmcalpin/ArcanAI/actions/runs/49205947127"
+  },
+  "files": [
+    {
+      "path": "plans/structured-output-mini-prompted-json.json",
+      "sha256": "ec02deda96051dfd359bc0a3dfb91d80ef85a5ee92de26bd8b7f95dddae2a055"
+    },
+    {
+      "path": "plans/structured-output-mini-native-schema.json",
+      "sha256": "d65e848db367ecc8ab7f38911946763adcccee231899dc10e0359f5e522c4147"
+    },
+    {
+      "path": "experiments/structured-output/campaign-prompted-json.json",
+      "sha256": "f3e919589709668b2d4a838a3a45328f9c9b19a597993bcdee49099a92f613d0"
+    },
+    {
+      "path": "experiments/structured-output/campaign-native-schema.json",
+      "sha256": "5baf9d46f326fd5406b416ed3a18d4c1af354aa64b057e4e7f020a3c2ff0a914"
+    },
+    {
+      "path": "experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json",
+      "sha256": "5dba535ff49b96b47daa54ab21a7d84b707caa0360c61a8946d058d96cfd15e1"
+    },
+    {
+      "path": "experiments/extended-mini/qwen4-hybrid/model.json",
+      "sha256": "9bddaf339f6f468cfbaa11099692f56691619ce9d3131adf725b8485fcd598de"
+    },
+    {
+      "path": "src/benchmark/test-cards/core.mjs",
+      "sha256": "fd30bcc544c509ef79c8fd75cff898acc112058bebf50bed3d41d564d6ce9bbc"
+    },
+    {
+      "path": "src/benchmark/trialPolicy.ts",
+      "sha256": "0840f904cd2d8d969141714c1baa3c927447a5251ce3fb94070cc5f23b3570d1"
+    }
+  ]
+}

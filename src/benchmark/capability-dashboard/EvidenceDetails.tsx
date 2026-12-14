@@ -68,6 +68,7 @@ export function EvidenceDetails({ row }: { row: Observation }) {
             below.
           </dd>
         </div>
+        <div><dt>Requested output contract</dt><dd>{row.outputMode}. Native request, local validation and semantic score are separate evidence.</dd></div>
         <div>
           <dt>Thinking</dt>
           <dd>{row.thinking}</dd>
@@ -269,7 +270,7 @@ export function EvidenceDetails({ row }: { row: Observation }) {
                       {value("tokensPerSecond", "tokens/s")} /{" "}
                       {value("requestInclusiveTokensPerSecond", "tokens/s")}
                     </td>
-                    <td>{value("preflightMs", "ms")}</td>
+                    <td>{value("preflightMs", "ms")}<br />SDK validation: {value("structuredValidationMs", "ms")}</td>
                     <td>
                       {value("firstReasoningMs", "ms")} /{" "}
                       {value("firstVisibleMs", "ms")} /{" "}
@@ -281,7 +282,7 @@ export function EvidenceDetails({ row }: { row: Observation }) {
                       {value("generatedTokens")} / {value("reasoningTokens")} /{" "}
                       {value("visibleOutputTokens")}
                     </td>
-                    <td>{text(m.termination, "Unavailable")}</td>
+                    <td>{text(m.termination, "Unavailable")}<br />Structure: {text(object(m.structuredOutput).status, "Not assessed")}<br />{text(object(m.structuredOutput).enforcement, "")}</td>
                   </tr>
                 );
               })}

@@ -341,3 +341,12 @@ test('declared hardware is observable without changing legacy execution identity
  const second=buildModelRuntimeCatalog({artifacts:[{artifact:changed,ref:'runs/hardware.json'}]}).profiles[0];
  assert.equal(first.id,second.id);assert.deepEqual(first.currentQualification,second.currentQualification);
 });
+test('structured execution conditions remain separate identities without changing semantic contract',()=>{
+ const a=artifact({generatedAt:'2026-12-14T00:00:00Z'});a.manifest.evaluationRevision='test-collection-v1';a.schemaVersion=19;
+ a.settings.structuredOutput={mode:'prompted-json',schemas:{'fixture@1':{type:'object'}}};
+ const b=structuredClone(a);b.settings.structuredOutput.mode='native-schema';
+ assert.notEqual(executionProfileIdentity(a,a.candidates[0]).id,executionProfileIdentity(b,b.candidates[0]).id);
+ const catalog=buildModelRuntimeCatalog({artifacts:[{artifact:a,ref:'runs/prompted.json'},{artifact:b,ref:'runs/native.json'}]});
+ assert.equal(catalog.profiles.length,2);
+ assert.deepEqual(new Set(catalog.profiles.map(p=>p.evidence[0].conditions.structuredOutput.mode)),new Set(['prompted-json','native-schema']));
+});

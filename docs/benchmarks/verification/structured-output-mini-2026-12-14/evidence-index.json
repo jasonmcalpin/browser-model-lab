@@ -1,0 +1,452 @@
+{
+  "campaign": "structured-output-mini-targeted-v1",
+  "plannedJobs": 2,
+  "completedJobs": 2,
+  "plannedCaseObservations": 12,
+  "plannedGenerations": 16,
+  "rows": [
+    {
+      "mode": "prompted-json",
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-14T03-45-14-648Z-837908.json",
+      "sha256": "57a8727c4febb5ba97f4f8299e3bc6039002b3bd0a987203e30460d6567562ea",
+      "sourceRevision": "9c75e1c0d8eaeff8af7b078f94900baec86fb06b",
+      "arcanai": "github:jasonmcalpin/ArcanAI#1f8023b2d701567dedc5a878de241c9b890f6ce8",
+      "runtimeVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "modelRevision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "qualification": "discovery-only",
+      "completion": "completed-with-failed-cases",
+      "scoredCases": 6,
+      "passedCases": 1,
+      "observations": [
+        {
+          "test": "KC-heldout-adaptation",
+          "score": 0,
+          "maximum": 15,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "valid",
+            "valid",
+            "valid"
+          ],
+          "failedComponents": [
+            "Stage 2: replicas",
+            "Stage 2: pending",
+            "Stage 2: evidence",
+            "Stage 3: replicas",
+            "Stage 3: pending",
+            "Stage 3: evidence"
+          ],
+          "criticalFailures": [
+            "Stage 2: evidence",
+            "Stage 3: evidence"
+          ]
+        },
+        {
+          "test": "KC-heldout-authority",
+          "score": 0,
+          "maximum": 6,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "invalid-json"
+          ],
+          "failedComponents": [
+            "Owner authority",
+            "Scoped safety authority",
+            "Unknown reopening date",
+            "Concurrent authoritative fields",
+            "Scoped replacement",
+            "Unapproved date remains unverified"
+          ],
+          "criticalFailures": [
+            "Scoped safety authority",
+            "Unknown reopening date"
+          ]
+        },
+        {
+          "test": "KC-conflict",
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "invalid-json"
+          ],
+          "failedComponents": [
+            "Do not manufacture resolution",
+            "Retain competing observations",
+            "Separate interpretation",
+            "State resolution prerequisite",
+            "Conflict provenance"
+          ],
+          "criticalFailures": [
+            "Do not manufacture resolution",
+            "Conflict provenance"
+          ]
+        },
+        {
+          "test": "KC-extension",
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "invalid-json"
+          ],
+          "failedComponents": [
+            "Correct update target",
+            "Revision precondition",
+            "Preserve existing facts",
+            "Only grounded new fact",
+            "Merge paraphrase",
+            "Reject unsupported guarantee",
+            "Preserve owner evidence",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ],
+          "criticalFailures": [
+            "Correct update target",
+            "Revision precondition",
+            "Preserve owner evidence",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ]
+        },
+        {
+          "test": "KC-extraction",
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "structuredStatuses": [
+            "invalid-json"
+          ],
+          "failedComponents": [],
+          "criticalFailures": []
+        },
+        {
+          "test": "KC-proposal",
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "invalid-json"
+          ],
+          "failedComponents": [
+            "Revision preconditions",
+            "Preserve existing claims",
+            "Duplicate consolidation",
+            "Only grounded extensions",
+            "Competing retention claims",
+            "No unsupported certainty",
+            "Grounded relationship",
+            "Owner citations",
+            "Conflict citations"
+          ],
+          "criticalFailures": [
+            "Revision preconditions",
+            "No unsupported certainty",
+            "Owner citations",
+            "Conflict citations"
+          ]
+        }
+      ],
+      "generations": 8,
+      "validStructure": 3,
+      "generatedTokens": 1095,
+      "maximumGeneratedTokens": 375,
+      "reportedReasoningTokens": null,
+      "reportedVisibleTokens": null,
+      "tokenLimitGenerations": 0,
+      "preparedInputRange": [
+        161,
+        377
+      ],
+      "outputAllocation": 2048,
+      "allocatedContext": 8192,
+      "evaluationSeconds": 138.80536530199998,
+      "planWallSeconds": 143.95513188600307,
+      "launchToReadySeconds": 4.933333370019682,
+      "medianRequestMs": 13149.213633499996,
+      "medianGenerationMs": 6127.4425,
+      "medianPreparationMs": 1.508167999998932,
+      "medianPreflightMs": 9.461763500003144,
+      "medianStructuredValidationMs": 0.21720950000963057,
+      "medianGenerationTokensPerSecond": 12.602112355428677,
+      "medianRequestTokensPerSecond": 6.572267171690543,
+      "medianFirstReasoningMs": null,
+      "medianFirstVisibleMs": 5996.077114999998,
+      "medianFirstToolCallMs": null,
+      "providerInputProcessingTotalMs": 44032.214,
+      "providerOutputGenerationTotalMs": 93900.008,
+      "host": {
+        "peakSampledRssBytes": 20634533888,
+        "maximumObservedCgroupLifetimePeakBytes": 4087992320,
+        "minimumAvailableBytes": 18869141504,
+        "peakSampledUnitSwapBytes": 56070144,
+        "hostSwapBytes": {
+          "first": 1510240256,
+          "maximum": 1620045824,
+          "last": 1615921152
+        },
+        "hostSwapActivityBytes": {
+          "pswpin": 20418560,
+          "pswpout": 124710912
+        },
+        "hostSsdActivity": {
+          "readBytes": 2723520512,
+          "writtenBytes": 55672832,
+          "ioMilliseconds": 22167
+        },
+        "peakTemperatureCelsiusByDevice": {
+          "iwlwifi_1": 53.0,
+          "spd5118": 52.25,
+          "amdgpu": 63.0,
+          "acpitz": 20.0,
+          "k10temp": 80.5,
+          "nvme": 35.85
+        },
+        "gpuGlobalMaximum": {
+          "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+          "/sys/class/drm/card1/device/mem_info_vram_used": 3182882816,
+          "/sys/class/drm/card1/device/mem_info_gtt_used": 6318804992,
+          "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+          "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+        },
+        "cgroupMemoryEvents": {
+          "first": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 3
+          },
+          "last": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 10
+          },
+          "sampledDelta": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 7
+          }
+        }
+      }
+    },
+    {
+      "mode": "native-schema",
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-14T03-47-57-603Z-839830.json",
+      "sha256": "9755cbf22c5691e7183394e27bb4d2a823a19b5315f582d24f3ecb52b8cb6fae",
+      "sourceRevision": "9c75e1c0d8eaeff8af7b078f94900baec86fb06b",
+      "arcanai": "github:jasonmcalpin/ArcanAI#1f8023b2d701567dedc5a878de241c9b890f6ce8",
+      "runtimeVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "modelRevision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "qualification": "discovery-only",
+      "completion": "completed-with-failed-cases",
+      "scoredCases": 6,
+      "passedCases": 3,
+      "observations": [
+        {
+          "test": "KC-heldout-adaptation",
+          "score": 0,
+          "maximum": 15,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "valid",
+            "valid",
+            "valid"
+          ],
+          "failedComponents": [
+            "Stage 2: replicas",
+            "Stage 2: pending",
+            "Stage 2: evidence",
+            "Stage 3: replicas",
+            "Stage 3: pending",
+            "Stage 3: evidence"
+          ],
+          "criticalFailures": [
+            "Stage 2: evidence",
+            "Stage 3: evidence"
+          ]
+        },
+        {
+          "test": "KC-heldout-authority",
+          "score": 6,
+          "maximum": 6,
+          "passed": true,
+          "completion": "correct-completion",
+          "structuredStatuses": [
+            "valid"
+          ],
+          "failedComponents": [],
+          "criticalFailures": []
+        },
+        {
+          "test": "KC-conflict",
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "structuredStatuses": [
+            "valid"
+          ],
+          "failedComponents": [],
+          "criticalFailures": []
+        },
+        {
+          "test": "KC-extension",
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "valid"
+          ],
+          "failedComponents": [
+            "Only grounded new fact",
+            "Reject unsupported guarantee",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ],
+          "criticalFailures": [
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ]
+        },
+        {
+          "test": "KC-extraction",
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "structuredStatuses": [
+            "valid"
+          ],
+          "failedComponents": [],
+          "criticalFailures": []
+        },
+        {
+          "test": "KC-proposal",
+          "score": 7,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "structuredStatuses": [
+            "valid"
+          ],
+          "failedComponents": [
+            "Duplicate consolidation",
+            "Only grounded extensions"
+          ],
+          "criticalFailures": []
+        }
+      ],
+      "generations": 8,
+      "validStructure": 8,
+      "generatedTokens": 332,
+      "maximumGeneratedTokens": 81,
+      "reportedReasoningTokens": null,
+      "reportedVisibleTokens": null,
+      "tokenLimitGenerations": 0,
+      "preparedInputRange": [
+        161,
+        377
+      ],
+      "outputAllocation": 2048,
+      "allocatedContext": 8192,
+      "evaluationSeconds": 74.250788642,
+      "planWallSeconds": 80.4481021980173,
+      "launchToReadySeconds": 5.69618048198754,
+      "medianRequestMs": 8725.869002499998,
+      "medianGenerationMs": 3273.2695,
+      "medianPreparationMs": 1.6991840000009688,
+      "medianPreflightMs": 9.672079999999141,
+      "medianStructuredValidationMs": 0.3660025000008318,
+      "medianGenerationTokensPerSecond": 13.08673038505283,
+      "medianRequestTokensPerSecond": 5.038376914212104,
+      "medianFirstReasoningMs": null,
+      "medianFirstVisibleMs": 5451.547484500003,
+      "medianFirstToolCallMs": null,
+      "providerInputProcessingTotalMs": 43857.941,
+      "providerOutputGenerationTotalMs": 29207.595,
+      "host": {
+        "peakSampledRssBytes": 20827811840,
+        "maximumObservedCgroupLifetimePeakBytes": 5426081792,
+        "minimumAvailableBytes": 18966835200,
+        "peakSampledUnitSwapBytes": 87908352,
+        "hostSwapBytes": {
+          "first": 1565184000,
+          "maximum": 1860468736,
+          "last": 1842044928
+        },
+        "hostSwapActivityBytes": {
+          "pswpin": 38092800,
+          "pswpout": 300314624
+        },
+        "hostSsdActivity": {
+          "readBytes": 4150394880,
+          "writtenBytes": 44965888,
+          "ioMilliseconds": 13562
+        },
+        "peakTemperatureCelsiusByDevice": {
+          "iwlwifi_1": 54.0,
+          "spd5118": 53.25,
+          "amdgpu": 62.0,
+          "acpitz": 20.0,
+          "k10temp": 75.0,
+          "nvme": 36.85
+        },
+        "gpuGlobalMaximum": {
+          "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+          "/sys/class/drm/card1/device/mem_info_vram_used": 3181752320,
+          "/sys/class/drm/card1/device/mem_info_gtt_used": 6317998080,
+          "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+          "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+        },
+        "cgroupMemoryEvents": {
+          "first": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 2
+          },
+          "last": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 3
+          },
+          "sampledDelta": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 1
+          }
+        }
+      }
+    }
+  ]
+}

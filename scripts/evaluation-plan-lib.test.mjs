@@ -67,3 +67,10 @@ it("supports external extended and data-only budgets while refusing unsupported 
  delete p.execution.runtimeConfig;p.execution.runtime=["browser"];assert.equal(expandEvaluationPlan(p,["model"]).runnable,0);
  p.purpose="discovery";p.cases=["B1","B6"];assert.equal(validateEvaluationPlan(p).purpose,"discovery");p.purpose="qualification";assert.throws(()=>validateEvaluationPlan(p),/discovery/);
 });
+it('allows explicit schema references but rejects traversal, unnamed revisions and arbitrary controls',()=>{
+ const p=copy(base);p.suites=['tests'];p.purpose='discovery';p.tests={ids:['KC-extraction@1'],structuredOutput:{mode:'native-schema',schemas:{'KC-extraction@1':'fixtures/structured-output/knowledge-curation/KC-extraction.json'}}};
+ assert.ok(validateEvaluationPlan(p));
+ p.tests.structuredOutput.schemas={'KC-extraction@1':'../escape.json'};assert.throws(()=>validateEvaluationPlan(p),/safe repository/);
+ p.tests.structuredOutput.schemas={'KC-extraction':'fixtures/ok.json'};assert.throws(()=>validateEvaluationPlan(p),/identity/);
+ p.tests.structuredOutput.schemas={'KC-extraction@1':'fixtures/ok.json'};p.tests.structuredOutput.tools=['shell'];assert.throws(()=>validateEvaluationPlan(p),/unsupported key/);
+});

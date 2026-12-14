@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "string"
+    },
+    "baseRevision": {
+      "type": "number"
+    },
+    "retain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "add": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "merge": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "C1": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "C2": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "A2": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "C1",
+        "C2",
+        "A2"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "target",
+    "baseRevision",
+    "retain",
+    "add",
+    "merge",
+    "unsupported",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

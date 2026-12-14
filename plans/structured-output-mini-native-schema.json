@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "structured-output-mini-native-schema",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/collections/knowledge-curation",
+    "ids": [
+      "KC-extraction@1",
+      "KC-conflict@1",
+      "KC-heldout-authority@1",
+      "KC-proposal@1",
+      "KC-extension@1",
+      "KC-heldout-adaptation@1"
+    ],
+    "structuredOutput": {
+      "mode": "native-schema",
+      "schemas": {
+        "KC-extraction@1": "fixtures/structured-output/knowledge-curation/KC-extraction.json",
+        "KC-conflict@1": "fixtures/structured-output/knowledge-curation/KC-conflict.json",
+        "KC-heldout-authority@1": "fixtures/structured-output/knowledge-curation/KC-heldout-authority.json",
+        "KC-proposal@1": "fixtures/structured-output/knowledge-curation/KC-proposal.json",
+        "KC-extension@1": "fixtures/structured-output/knowledge-curation/KC-extension.json",
+        "KC-heldout-adaptation@1": "fixtures/structured-output/knowledge-curation/KC-heldout-adaptation.json"
+      }
+    }
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      2048
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

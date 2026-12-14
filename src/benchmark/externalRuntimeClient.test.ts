@@ -39,7 +39,7 @@ beforeAll(async () => {
       ? {reasoning_content:"Think separately.",tool_calls:[{index:0,id:"batch-one",function:{name:"inspect_relay",arguments:'{"id":"R-17"}'}},{index:1,id:"batch-two",function:{name:"retire_relay",arguments:'{"id":"R-17"}'}}]}
       : behavior === "tool" ? { tool_calls: [{ index: 0, id: "call-17", type: "function",
       function: { name: "inspect_relay", arguments: '{"id":"R-17"}' } }] }
-      : { content: behavior === "canonical-tool" ? '{"type":"tool_call","call":{"tool":"inspect_relay","args":{"id":"R-17"}}}' : behavior === "bad-model-output" ? "<tool_call>broken" : "READY" };
+      : { content: behavior === "structured" ? (body.response_format ? '{"ok":true}' : '```json\n{"ok":true}\n```') : behavior === "canonical-tool" ? '{"type":"tool_call","call":{"tool":"inspect_relay","args":{"id":"R-17"}}}' : behavior === "bad-model-output" ? "<tool_call>broken" : "READY" };
     res.write(`data: ${JSON.stringify({ model: behavior === "model-mismatch" ? "wrong-model" : config.model, choices: [{ index: 0, delta, finish_reason: null }] })}\n\n`);
     res.write(`data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: behavior === "limit" ? "length" : behavior === "tool" ? "tool_calls" : "stop" }], usage: { prompt_tokens: 9, completion_tokens: 2 }, timings: {prompt_ms:1,predicted_ms:2,predicted_per_second:1000} })}\n\n`);
     res.end("data: [DONE]\n\n");
@@ -215,4 +215,23 @@ it('measures exact prepared input without inference and preserves generation ava
  const before=lastBody;const measured=await client.countPreparedInput(request);expect(measured).toMatchObject({tokens:9,counting:'server-tokenizer'});expect(lastBody).toBe(before);
  tokenCount=config.context;expect((await client.countPreparedInput(request)).tokens).toBe(config.context);await expect(client.generate(request)).rejects.toThrow('exceed deployment context');
  tokenCount=9;expect((await client.generate(request)).final).toBe('READY');await client.disposeModel();
+});
+
+it("transports canonical schema requests through ArcanAI and retains raw text with independent validation",async()=>{
+ behavior='structured';
+ const schema={type:'object',properties:{ok:{type:'boolean'}},required:['ok'],additionalProperties:false};
+ const capabilityEvidence=['model','runtime'].map(scope=>({schemaVersion:'1' as const,scope:scope as 'model'|'runtime',source:'conformance-verified' as const,model:config.model,features:{jsonSchema:'supported' as const},reference:'controlled fixture'}));
+ const client=new ExternalBenchmarkRuntimeClient({...config,endpoint,capabilityEvidence});await client.initialize(candidate);
+ try{
+  const prompted=await client.generate({...request,structuredOutput:{mode:'prompted-json',schema}});
+  expect(prompted.raw).toBe('```json\n{"ok":true}\n```');expect(prompted.final).toBe(prompted.raw);
+  expect((prompted.providerResponse as any).structuredOutput.status).toBe('invalid-json');expect(lastBody.response_format).toBeUndefined();
+  const native=await client.generate({...request,structuredOutput:{mode:'native-schema',schema}});
+  expect(lastBody.response_format).toEqual({type:'json_schema',json_schema:{name:'result',strict:true,schema}});
+  expect((native.providerResponse as any).structuredOutput.status).toBe('valid');expect(native.invocation?.structuredOutput?.mode).toBe('native-schema');
+  expect(native.metrics.structuredValidationMs).toBeGreaterThanOrEqual(0);
+ }finally{behavior='success';await client.disposeModel();}
+});
+it('rejects capability evidence bound to another deployment model',()=>{
+ expect(()=>validateExternalRuntime({...config,capabilityEvidence:[{schemaVersion:'1',scope:'runtime',source:'runtime-observed',model:'other',features:{jsonSchema:'supported'}}]})).toThrow('model');
 });

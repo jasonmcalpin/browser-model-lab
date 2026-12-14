@@ -1,3 +1,5 @@
+import {outputForTest,type StructuredOutputSelection} from "./structured-output";
+import {structuredOutputSupport} from "../externalRuntimeRegistration";
 import { validateExternalRuntime } from "../externalRuntimeClient";
 import { groundedTask } from "./definition";
 import { initialToolConversation } from "../controlledToolLoop";
@@ -68,6 +70,7 @@ export interface TestSelection {
   difficulties?: number[];
   variants?: string[];
   inputTokens?: number;
+  structuredOutput?:StructuredOutputSelection;
 }
 export interface TestRunOptions {
   selection: TestSelection;
@@ -346,7 +349,14 @@ export async function previewTestRun(
   )
     issues.push("Selected workload exceeds trusted generation-count ceiling");
   validateOutputBudget(options.budget, options.runtime);
+  if(options.selection.structuredOutput){
+    if(options.runtime!=='external'||!options.externalRuntime)issues.push('Structured-output comparison requires a registered external runtime');
+    else {const support=structuredOutputSupport(options.externalRuntime,options.selection.structuredOutput.mode);if(support)issues.push(support);}
+    const expected=new Set(selected.map(e=>key(e.card)));
+    for(const id of Object.keys(options.selection.structuredOutput.schemas))if(!expected.has(id))issues.push('Output schema not in selected tests: '+id);
+  }
   for (const { card } of selected) {
+    if(options.selection.structuredOutput){outputForTest(options.selection.structuredOutput,card);if(card.input.kind!=='conversation')issues.push(key(card)+' structured output requires a conversation test');}
     if (!card.purposes.includes(options.purpose))
       issues.push(`${key(card)} does not support ${options.purpose}`);
     if (
@@ -402,6 +412,7 @@ export async function previewTestRun(
       required: e.required,
       maximum: e.card.scoring.maximum,
       requirements: e.card.requirements,
+      ...(options.selection.structuredOutput?{structuredOutput:outputForTest(options.selection.structuredOutput,e.card)}:{}),
       input: effectivePreview(e.card, options.selection.variants?.[0]),
     })),
   };
@@ -601,6 +612,7 @@ async function runLegacy(
   };
 }
 export async function runTestCollection(options: TestRunOptions) {
+  if(options.selection.structuredOutput)options={...options,selection:{...options.selection,structuredOutput:structuredClone(options.selection.structuredOutput)}};
   const previewed = await previewTestRun(options);
   if (!options.candidates.length) throw new Error("No selected models");
   if (
@@ -639,6 +651,7 @@ export async function runTestCollection(options: TestRunOptions) {
     settings: {
       backend: options.externalRuntime?.accelerator ?? "webgpu",
       reasoningBudgets: [options.budget],
+      ...(options.selection.structuredOutput?{structuredOutput:structuredClone(options.selection.structuredOutput)}:{}),
       ...(options.externalRuntime
         ? { allocatedContextTokens: options.externalRuntime.context }
         : {}),
@@ -663,7 +676,7 @@ export async function runTestCollection(options: TestRunOptions) {
       },
       executionDependency: packageMetadata.dependencies.arcanai,
       executionPolicy,
-      measurementRevision: "separate-preflight-events-provider-v1",
+      measurementRevision: options.selection.structuredOutput?"separate-preflight-events-provider-validation-v2":"separate-preflight-events-provider-v1",
     },
     benchmarkRevision: options.benchmarkRevision,
     dependencies: { arcanai: packageMetadata.dependencies.arcanai },
@@ -826,6 +839,7 @@ export async function runTestCollection(options: TestRunOptions) {
                     messages: structuredClone(messages),
                     maxNewTokens: options.budget,
                     workload: "direct",
+                    ...(options.selection.structuredOutput?{structuredOutput:outputForTest(options.selection.structuredOutput,card)!}:{}),
                   });
                   generations.push(r);
                   answers.push(r.final);

@@ -1,5 +1,5 @@
 import defaults from "./fixtures/external-runtime-defaults.json";
-import type { ExecutionCard, ModelPlugin, PluginExecutionRequest } from "arcanai";
+import {discoverCapabilities,type ExecutionCard,type ModelPlugin,type PluginExecutionRequest,type StructuredOutputRequest} from "arcanai";
 import { openAICompatiblePlugin, inspectOpenAICompatibleRuntime, countLlamaCppInputTokens } from "arcanai/plugins/openai-compatible";
 import type { BrowserModelCandidate, CanonicalGenerationRequest, ExternalRuntimeConfig, ModelInvocation } from "./types";
 
@@ -26,7 +26,8 @@ export const externalRuntimeRegistrations: Readonly<Record<string, ExternalRunti
         throw new Error("ADAPTER_FAILURE: card reasoning mode differs from runtime profile");
       if (request.reasoningOverride !== undefined && request.reasoningOverride !== config.inference.thinking)
         throw new Error("ADAPTER_FAILURE: request reasoning mode differs from server profile");
-      return { schemaVersion: "1.0", id: candidate.id, execution: {
+      return { schemaVersion: request.structuredOutput?"1.1":"1.0", id: candidate.id, execution: {
+        ...(request.structuredOutput?{structuredOutput:request.structuredOutput}:{}),
         plugin: "@arcanai/plugin-openai-compatible", instance: "external", model: config.model,
         options: { maxTokens: settings.maxNewTokens,
           ...(settings.temperature === undefined ? {} : { temperature: settings.temperature }),
@@ -59,3 +60,13 @@ export const externalRuntimeRegistrations: Readonly<Record<string, ExternalRunti
     },
   },
 };
+
+/** Metadata-only preview; plugin construction/discovery performs no endpoint requests. */
+export function structuredOutputSupport(config:ExternalRuntimeConfig,mode:StructuredOutputRequest['mode']):string|undefined {
+  if(mode==='prompted-json')return undefined;
+  const registration=externalRuntimeRegistrations[config.plugin??defaults.plugin]!;
+  const plugin=registration.create(config,fetch);
+  const view=discoverCapabilities({id:'external',plugin,capabilityEvidence:[...(config.capabilityEvidence??[])]},{schemaVersion:'1.0',id:'preview',execution:{plugin:plugin.id,instance:'external',model:config.model}});
+  const state=view.features[mode==='native-schema'?'jsonSchema':'jsonMode'].effective;
+  return state==='supported'?undefined:`${mode} capability is ${state} for selected model/runtime`;
+}

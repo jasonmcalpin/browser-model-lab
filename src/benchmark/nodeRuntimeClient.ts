@@ -112,6 +112,7 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   }
 
   async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    if(request.structuredOutput)throw new Error("UNSUPPORTED_EVALUATION: structured-output condition requires an external runtime");
     validateOutputBudget(request.maxNewTokens, "node");
     if (!this.modelRuntime || !this.candidate || !this.runtimeModule || !this.stoppingCriteria)
       throw new Error("Benchmark model is not initialized.");
