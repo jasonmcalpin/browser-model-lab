@@ -115,7 +115,8 @@ commands retain their existing selections and semantics.
 Dashboard verification covers deterministic filters/comparison interpretation,
 legacy/missing evidence, invalid imports, catalog projection invariance and
 reproduction, browser desktop/mobile/keyboard workflows and no-inference browsing.
-See the implementation verification report for executed results. No model benchmark
+See the [implementation verification report](worklog/2026-12-13-capability-dashboard.md)
+for executed results. No model benchmark
 campaign is rerun solely to expose existing evidence.
 
 Imported snapshots also have UI-only limits on nesting, values, profiles, evidence,
