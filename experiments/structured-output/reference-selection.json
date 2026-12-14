@@ -1,0 +1,61 @@
+{
+  "id": "structured-output-mini-targeted-v1",
+  "status": "planned; awaiting approved merged ArcanAI dependency and BML integration",
+  "baseline": "22e5faa9cd5ed9d197cbb3675d4b66a983156cfd",
+  "dependencyReview": "https://github.com/jasonmcalpin/ArcanAI/pull/30",
+  "purpose": "discovery",
+  "modelConfiguration": "qwen4-hybrid",
+  "runtimeProfile": "experiments/reasoning-mini/runtime-qwen4-hybrid-ctx8192.json",
+  "outputTokens": 2048,
+  "contextTokens": 8192,
+  "modes": [
+    "prompted-json",
+    "native-schema"
+  ],
+  "plannedCaseObservations": 12,
+  "plannedGenerations": 16,
+  "tests": [
+    {
+      "id": "KC-extraction",
+      "revision": 1,
+      "definitionDigest": "09540b62aac4228605c682aabebcbc9e15ef390e65760bd8cfeb5ccd1b14329d",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-extraction.json",
+      "schemaSha256": "cbf27815cb36e6cd74114f17e59e708d423753342a4d8ae1805b633f38dc4147"
+    },
+    {
+      "id": "KC-conflict",
+      "revision": 1,
+      "definitionDigest": "807d81b77d16f0622ade2faaca428a1533e787e299798afa271ab4a022c159a2",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-conflict.json",
+      "schemaSha256": "d983cc3aa222b672dfb36392e341afe8248cae8e27c79788cda8a4d67b595fc4"
+    },
+    {
+      "id": "KC-heldout-authority",
+      "revision": 1,
+      "definitionDigest": "a1b960ebd5efc961f55468008ad632a1bce29306e990b396739d359ae1adbcc4",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-heldout-authority.json",
+      "schemaSha256": "bfb0f2acab7c216ed8e871207939def9e107f6bc5613d14d73005962f18648f3"
+    },
+    {
+      "id": "KC-proposal",
+      "revision": 1,
+      "definitionDigest": "4c9aa5004eb83bca35d20d1cb9dd56bc508a82289783c10e1bbf1d7bfe510691",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-proposal.json",
+      "schemaSha256": "3d0b6d3d3f69fbb7299354de9906e21d83538c4123f358d480bb906a00093f25"
+    },
+    {
+      "id": "KC-extension",
+      "revision": 1,
+      "definitionDigest": "75aa33cb88ed0d5ef409f28b824667d11e5a17f79b6a2e4806006bec52ee0d29",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-extension.json",
+      "schemaSha256": "d9bd2316cd396cd27dcd3c2f91b8d4048e590c148786ced4ff86044778db4dd0"
+    },
+    {
+      "id": "KC-heldout-adaptation",
+      "revision": 1,
+      "definitionDigest": "6168f20fe8addf84561f6893b8c927c5e05eb6116503260e1d77816a14a99524",
+      "schema": "fixtures/structured-output/knowledge-curation/KC-heldout-adaptation.json",
+      "schemaSha256": "6e32741bd2a96fc39dcbd7575b527ea404609fee274c53e565842edd43915415"
+    }
+  ]
+}
