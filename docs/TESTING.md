@@ -2,7 +2,7 @@
 
 BML measures model behavior under recorded prompts, fixtures, tool grants, runtime settings and resource allocations. A passing test demonstrates the supplied case; it does not confer unrestricted tool authority or establish general competence.
 
-The [generated test inventory](TEST-INVENTORY.generated.md) lists every built-in test, its source card, revision, category, difficulty, input, expected behavior, scoring maximum, critical failures, prerequisites, requirements and gauntlet membership. Its gauntlet sections explain composition. The [authoring guide](TEST-AUTHORING.md) covers creating and running your own tests. The browser application includes **Test Builder**.
+The [generated test inventory](TEST-INVENTORY.generated.md) lists every built-in test, its source card, revision, category, difficulty, input, expected behavior, scoring maximum, critical failures, prerequisites, requirements and gauntlet membership. Its gauntlet sections explain composition. The [authoring guide](TEST-AUTHORING.md) covers creating and running your own tests. The browser application includes **Test Builder**. The [Knowledge Curation Gauntlet](KNOWLEDGE-CURATION.md) provides reusable supplied-record extraction, synthesis, revision, evidence and uncertainty scenarios.
 
 Discovery measures selected independent capabilities. Diagnostics support development and failure reproduction. Qualification requires the complete declared coverage and established prerequisite gates. Partial evidence, a custom card, or selected successful cases cannot silently grant a canonical qualification. Character samples remain human-reviewed; vision retains its image execution contract.
 

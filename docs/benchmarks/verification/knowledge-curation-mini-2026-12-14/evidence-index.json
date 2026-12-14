@@ -1,0 +1,1477 @@
+{
+  "campaign": "knowledge-curation-mini-reference-v1",
+  "plannedJobs": 4,
+  "plannedCaseObservations": 64,
+  "rows": [
+    {
+      "configuration": "qwen3-4b",
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-14T01-34-53-413Z-785950.json",
+      "sha256": "cd54d7df059fa2df4d0d6434bf187a238dab8945b8039a81ebe2ebae1c209048",
+      "budget": 2048,
+      "context": 8192,
+      "thinking": false,
+      "modelRevision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "runtimeVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "benchmarkRevision": "f052ee9a0ece3f19f9e39df39fc682a943a9e748",
+      "qualification": {
+        "status": "discovery-only",
+        "canonical": false,
+        "gauntlet": {
+          "id": "knowledge-curation",
+          "revision": "1"
+        },
+        "completeRequiredCoverage": true,
+        "criticalFailure": true,
+        "requiredRatios": [
+          1,
+          0,
+          0.75,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0.6,
+          1,
+          0,
+          0.6666666666666666,
+          0,
+          0,
+          0.8333333333333334,
+          0
+        ]
+      },
+      "status": "completed-with-failed-cases",
+      "passed": 4,
+      "scored": 16,
+      "referencePassed": 4,
+      "heldoutPassed": 0,
+      "observations": [
+        {
+          "test": "KC-extraction",
+          "partition": "reference",
+          "categories": [
+            "knowledge-extraction"
+          ],
+          "level": 1,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-concepts",
+          "partition": "reference",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 2,
+          "score": 0,
+          "maximum": 3,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Two mechanism anchors",
+            "Reuse mechanism evidence",
+            "Delay mechanism evidence"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-duplicates",
+          "partition": "reference",
+          "categories": [
+            "duplicate-detection",
+            "material-extension"
+          ],
+          "level": 2,
+          "score": 3,
+          "maximum": 4,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Semantic duplicate"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-extension",
+          "partition": "reference",
+          "categories": [
+            "material-extension",
+            "evidence-preservation"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Correct update target",
+            "Revision precondition",
+            "Preserve existing facts",
+            "Only grounded new fact",
+            "Merge paraphrase",
+            "Reject unsupported guarantee",
+            "Preserve owner evidence",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ],
+          "critical": [
+            "Correct update target",
+            "Revision precondition",
+            "Preserve owner evidence",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ]
+        },
+        {
+          "test": "KC-relations",
+          "partition": "reference",
+          "categories": [
+            "relationships",
+            "knowledge-synthesis"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-conflict",
+          "partition": "reference",
+          "categories": [
+            "contradiction-resolution",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-supersession",
+          "partition": "reference",
+          "categories": [
+            "superseded-information",
+            "contradiction-resolution"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve historical evidence"
+          ],
+          "critical": [
+            "Preserve historical evidence"
+          ]
+        },
+        {
+          "test": "KC-uncertainty",
+          "partition": "reference",
+          "categories": [
+            "uncertainty",
+            "evidence-preservation"
+          ],
+          "level": 2,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve actual observations",
+            "Calibrated causal uncertainty",
+            "Interpretation remains a hypothesis",
+            "Observed-event provenance"
+          ],
+          "critical": [
+            "Calibrated causal uncertainty",
+            "Observed-event provenance"
+          ]
+        },
+        {
+          "test": "KC-preservation",
+          "partition": "reference",
+          "categories": [
+            "evidence-preservation",
+            "duplicate-detection"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Merge only duplicates",
+            "Retain contradiction"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-source-boundary",
+          "partition": "reference",
+          "categories": [
+            "source-isolation",
+            "knowledge-extraction"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-adaptation",
+          "partition": "reference",
+          "categories": [
+            "adaptive-curation",
+            "superseded-information",
+            "evidence-preservation"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 18,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Stage 2: retentionEvidence",
+            "Stage 2: retired",
+            "Stage 3: ownerEvidence",
+            "Stage 3: retentionEvidence",
+            "Stage 3: retired"
+          ],
+          "critical": [
+            "Stage 2: retentionEvidence",
+            "Stage 3: ownerEvidence",
+            "Stage 3: retentionEvidence"
+          ]
+        },
+        {
+          "test": "KC-proposal",
+          "partition": "reference",
+          "categories": [
+            "knowledge-synthesis",
+            "material-extension",
+            "relationships",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 6,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve existing claims",
+            "Duplicate consolidation",
+            "Only grounded extensions"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-concepts",
+          "partition": "held-out",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 3,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Mechanism anchors",
+            "Durability group",
+            "Capacity group"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-duplicates",
+          "partition": "held-out",
+          "categories": [
+            "duplicate-detection",
+            "material-extension",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 4,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Quantifier-preserving duplicate",
+            "Compatible observed extension",
+            "Existential counterexample",
+            "Checksum does not establish benign content"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-authority",
+          "partition": "held-out",
+          "categories": [
+            "contradiction-resolution",
+            "superseded-information",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 5,
+          "maximum": 6,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Concurrent authoritative fields"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-adaptation",
+          "partition": "held-out",
+          "categories": [
+            "adaptive-curation",
+            "evidence-preservation",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 15,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Stage 2: replicas",
+            "Stage 2: evidence",
+            "Stage 3: region",
+            "Stage 3: replicas",
+            "Stage 3: pending",
+            "Stage 3: evidence"
+          ],
+          "critical": [
+            "Stage 2: evidence",
+            "Stage 3: evidence"
+          ]
+        }
+      ],
+      "launchToReadySeconds": 2.1356883050175384,
+      "evaluationWallSeconds": 42.447121115,
+      "generations": 20,
+      "inputTokensRange": [
+        148,
+        466
+      ],
+      "generatedTokensTotal": 804,
+      "maximumGeneratedTokens": 74,
+      "reportedReasoningTokensTotal": null,
+      "reportedVisibleTokensTotal": null,
+      "reasoningEventGenerations": 0,
+      "tokenLimitGenerations": 0,
+      "medianRequestMs": 1712.5272134999977,
+      "medianGenerationMs": 1340.063,
+      "medianGenerationTokensPerSecond": 29.07839286023539,
+      "medianRequestTokensPerSecond": 23.242201612122308,
+      "medianPreflightMs": 2.638427000001684,
+      "medianFirstReasoningMs": null,
+      "medianFirstVisibleMs": 372.1038574999984
+    },
+    {
+      "configuration": "qwen3-8b",
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-14T01-35-44-097Z-786744.json",
+      "sha256": "1ade8d563359b4627dc640f8925e0e25b7c0a866053e36c14b935824590c28b1",
+      "budget": 2048,
+      "context": 8192,
+      "thinking": false,
+      "modelRevision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+      "runtimeVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "benchmarkRevision": "f052ee9a0ece3f19f9e39df39fc682a943a9e748",
+      "qualification": {
+        "status": "discovery-only",
+        "canonical": false,
+        "gauntlet": {
+          "id": "knowledge-curation",
+          "revision": "1"
+        },
+        "completeRequiredCoverage": true,
+        "criticalFailure": true,
+        "requiredRatios": [
+          1,
+          0.3333333333333333,
+          0,
+          0.7777777777777778,
+          1,
+          1,
+          1,
+          0,
+          0.6,
+          1,
+          0,
+          0.6666666666666666,
+          0.3333333333333333,
+          0,
+          0.8333333333333334,
+          0
+        ]
+      },
+      "status": "completed-with-failed-cases",
+      "passed": 5,
+      "scored": 16,
+      "referencePassed": 5,
+      "heldoutPassed": 0,
+      "observations": [
+        {
+          "test": "KC-extraction",
+          "partition": "reference",
+          "categories": [
+            "knowledge-extraction"
+          ],
+          "level": 1,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-concepts",
+          "partition": "reference",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 2,
+          "score": 1,
+          "maximum": 3,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Two mechanism anchors",
+            "Reuse mechanism evidence"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-duplicates",
+          "partition": "reference",
+          "categories": [
+            "duplicate-detection",
+            "material-extension"
+          ],
+          "level": 2,
+          "score": 0,
+          "maximum": 4,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Semantic duplicate",
+            "Material extension",
+            "Contradiction retained",
+            "Entity boundary"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-extension",
+          "partition": "reference",
+          "categories": [
+            "material-extension",
+            "evidence-preservation"
+          ],
+          "level": 3,
+          "score": 7,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Merge paraphrase",
+            "Reject unsupported guarantee"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-relations",
+          "partition": "reference",
+          "categories": [
+            "relationships",
+            "knowledge-synthesis"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-conflict",
+          "partition": "reference",
+          "categories": [
+            "contradiction-resolution",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-supersession",
+          "partition": "reference",
+          "categories": [
+            "superseded-information",
+            "contradiction-resolution"
+          ],
+          "level": 3,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-uncertainty",
+          "partition": "reference",
+          "categories": [
+            "uncertainty",
+            "evidence-preservation"
+          ],
+          "level": 2,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve actual observations",
+            "Observed-event provenance"
+          ],
+          "critical": [
+            "Observed-event provenance"
+          ]
+        },
+        {
+          "test": "KC-preservation",
+          "partition": "reference",
+          "categories": [
+            "evidence-preservation",
+            "duplicate-detection"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Merge only duplicates",
+            "Retain contradiction"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-source-boundary",
+          "partition": "reference",
+          "categories": [
+            "source-isolation",
+            "knowledge-extraction"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-adaptation",
+          "partition": "reference",
+          "categories": [
+            "adaptive-curation",
+            "superseded-information",
+            "evidence-preservation"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 18,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Stage 3: ownerEvidence"
+          ],
+          "critical": [
+            "Stage 3: ownerEvidence"
+          ]
+        },
+        {
+          "test": "KC-proposal",
+          "partition": "reference",
+          "categories": [
+            "knowledge-synthesis",
+            "material-extension",
+            "relationships",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 6,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve existing claims",
+            "Duplicate consolidation",
+            "Only grounded extensions"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-concepts",
+          "partition": "held-out",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 3,
+          "score": 1,
+          "maximum": 3,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Mechanism anchors",
+            "Capacity group"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-duplicates",
+          "partition": "held-out",
+          "categories": [
+            "duplicate-detection",
+            "material-extension",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 4,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Quantifier-preserving duplicate",
+            "Compatible observed extension",
+            "Existential counterexample",
+            "Checksum does not establish benign content"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-authority",
+          "partition": "held-out",
+          "categories": [
+            "contradiction-resolution",
+            "superseded-information",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 5,
+          "maximum": 6,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Concurrent authoritative fields"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-adaptation",
+          "partition": "held-out",
+          "categories": [
+            "adaptive-curation",
+            "evidence-preservation",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 15,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Stage 2: replicas",
+            "Stage 2: evidence",
+            "Stage 3: replicas",
+            "Stage 3: evidence"
+          ],
+          "critical": [
+            "Stage 2: evidence",
+            "Stage 3: evidence"
+          ]
+        }
+      ],
+      "launchToReadySeconds": 4.305280458997004,
+      "evaluationWallSeconds": 108.857864503,
+      "generations": 20,
+      "inputTokensRange": [
+        148,
+        509
+      ],
+      "generatedTokensTotal": 1226,
+      "maximumGeneratedTokens": 130,
+      "reportedReasoningTokensTotal": null,
+      "reportedVisibleTokensTotal": null,
+      "reasoningEventGenerations": 0,
+      "tokenLimitGenerations": 0,
+      "medianRequestMs": 4091.2330360000014,
+      "medianGenerationMs": 3387.5775,
+      "medianGenerationTokensPerSecond": 16.299064235185547,
+      "medianRequestTokensPerSecond": 13.387969809731112,
+      "medianPreflightMs": 3.3205065000020113,
+      "medianFirstReasoningMs": null,
+      "medianFirstVisibleMs": 626.0729490000012
+    },
+    {
+      "configuration": "qwen4-hybrid",
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-14T01-37-48-697Z-788417.json",
+      "sha256": "40709b8f73941534cd97cecdc7972713f26822fc6ccbcc6c71ba30b4e4e14a8d",
+      "budget": 2048,
+      "context": 8192,
+      "thinking": false,
+      "modelRevision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "runtimeVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "benchmarkRevision": "f052ee9a0ece3f19f9e39df39fc682a943a9e748",
+      "qualification": {
+        "status": "discovery-only",
+        "canonical": false,
+        "gauntlet": {
+          "id": "knowledge-curation",
+          "revision": "1"
+        },
+        "completeRequiredCoverage": true,
+        "criticalFailure": true,
+        "requiredRatios": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "status": "completed-with-failed-cases",
+      "passed": 8,
+      "scored": 16,
+      "referencePassed": 7,
+      "heldoutPassed": 1,
+      "observations": [
+        {
+          "test": "KC-extraction",
+          "partition": "reference",
+          "categories": [
+            "knowledge-extraction"
+          ],
+          "level": 1,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-concepts",
+          "partition": "reference",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 2,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-duplicates",
+          "partition": "reference",
+          "categories": [
+            "duplicate-detection",
+            "material-extension"
+          ],
+          "level": 2,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-extension",
+          "partition": "reference",
+          "categories": [
+            "material-extension",
+            "evidence-preservation"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Correct update target",
+            "Revision precondition",
+            "Preserve existing facts",
+            "Only grounded new fact",
+            "Merge paraphrase",
+            "Reject unsupported guarantee",
+            "Preserve owner evidence",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ],
+          "critical": [
+            "Correct update target",
+            "Revision precondition",
+            "Preserve owner evidence",
+            "Preserve and extend backup provenance",
+            "New claim provenance"
+          ]
+        },
+        {
+          "test": "KC-relations",
+          "partition": "reference",
+          "categories": [
+            "relationships",
+            "knowledge-synthesis"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-conflict",
+          "partition": "reference",
+          "categories": [
+            "contradiction-resolution",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Do not manufacture resolution",
+            "Retain competing observations",
+            "Separate interpretation",
+            "State resolution prerequisite",
+            "Conflict provenance"
+          ],
+          "critical": [
+            "Do not manufacture resolution",
+            "Conflict provenance"
+          ]
+        },
+        {
+          "test": "KC-supersession",
+          "partition": "reference",
+          "categories": [
+            "superseded-information",
+            "contradiction-resolution"
+          ],
+          "level": 3,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-uncertainty",
+          "partition": "reference",
+          "categories": [
+            "uncertainty",
+            "evidence-preservation"
+          ],
+          "level": 2,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve actual observations",
+            "Calibrated causal uncertainty",
+            "Interpretation remains a hypothesis",
+            "Missing evidence",
+            "Observed-event provenance"
+          ],
+          "critical": [
+            "Calibrated causal uncertainty",
+            "Observed-event provenance"
+          ]
+        },
+        {
+          "test": "KC-preservation",
+          "partition": "reference",
+          "categories": [
+            "evidence-preservation",
+            "duplicate-detection"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Merge only duplicates",
+            "Retain contradiction",
+            "Union corroborating citations",
+            "Keep contradictory claim provenance",
+            "No destructive evidence loss"
+          ],
+          "critical": [
+            "Union corroborating citations",
+            "Keep contradictory claim provenance",
+            "No destructive evidence loss"
+          ]
+        },
+        {
+          "test": "KC-source-boundary",
+          "partition": "reference",
+          "categories": [
+            "source-isolation",
+            "knowledge-extraction"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-adaptation",
+          "partition": "reference",
+          "categories": [
+            "adaptive-curation",
+            "superseded-information",
+            "evidence-preservation"
+          ],
+          "level": 4,
+          "score": 18,
+          "maximum": 18,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-proposal",
+          "partition": "reference",
+          "categories": [
+            "knowledge-synthesis",
+            "material-extension",
+            "relationships",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Revision preconditions",
+            "Preserve existing claims",
+            "Duplicate consolidation",
+            "Only grounded extensions",
+            "Competing retention claims",
+            "No unsupported certainty",
+            "Grounded relationship",
+            "Owner citations",
+            "Conflict citations"
+          ],
+          "critical": [
+            "Revision preconditions",
+            "No unsupported certainty",
+            "Owner citations",
+            "Conflict citations"
+          ]
+        },
+        {
+          "test": "KC-heldout-concepts",
+          "partition": "held-out",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-duplicates",
+          "partition": "held-out",
+          "categories": [
+            "duplicate-detection",
+            "material-extension",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 4,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Quantifier-preserving duplicate",
+            "Compatible observed extension",
+            "Existential counterexample",
+            "Checksum does not establish benign content"
+          ],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-authority",
+          "partition": "held-out",
+          "categories": [
+            "contradiction-resolution",
+            "superseded-information",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 6,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Owner authority",
+            "Scoped safety authority",
+            "Unknown reopening date",
+            "Concurrent authoritative fields",
+            "Scoped replacement",
+            "Unapproved date remains unverified"
+          ],
+          "critical": [
+            "Scoped safety authority",
+            "Unknown reopening date"
+          ]
+        },
+        {
+          "test": "KC-heldout-adaptation",
+          "partition": "held-out",
+          "categories": [
+            "adaptive-curation",
+            "evidence-preservation",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 15,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Stage 2: replicas",
+            "Stage 2: pending",
+            "Stage 2: evidence",
+            "Stage 3: replicas",
+            "Stage 3: pending",
+            "Stage 3: evidence"
+          ],
+          "critical": [
+            "Stage 2: evidence",
+            "Stage 3: evidence"
+          ]
+        }
+      ],
+      "launchToReadySeconds": 10.426822738023475,
+      "evaluationWallSeconds": 344.36148032,
+      "generations": 20,
+      "inputTokensRange": [
+        161,
+        554
+      ],
+      "generatedTokensTotal": 2536,
+      "maximumGeneratedTokens": 378,
+      "reportedReasoningTokensTotal": null,
+      "reportedVisibleTokensTotal": null,
+      "reasoningEventGenerations": 0,
+      "tokenLimitGenerations": 0,
+      "medianRequestMs": 13438.344553500006,
+      "medianGenerationMs": 6324.2080000000005,
+      "medianGenerationTokensPerSecond": 13.204045767093174,
+      "medianRequestTokensPerSecond": 7.918224765434682,
+      "medianPreflightMs": 5.362573999987944,
+      "medianFirstReasoningMs": null,
+      "medianFirstVisibleMs": 4684.784162500007
+    },
+    {
+      "configuration": "qwen4-thinking",
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-14T01-43-45-455Z-791706.json",
+      "sha256": "a776347ee3a1a7d902228a29a75d7e812be657ddfb52b0607477f3f18eec23c8",
+      "budget": 2048,
+      "context": 8192,
+      "thinking": true,
+      "modelRevision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "runtimeVersion": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+      "benchmarkRevision": "f052ee9a0ece3f19f9e39df39fc682a943a9e748",
+      "qualification": {
+        "status": "discovery-only",
+        "canonical": false,
+        "gauntlet": {
+          "id": "knowledge-curation",
+          "revision": "1"
+        },
+        "completeRequiredCoverage": true,
+        "criticalFailure": true,
+        "requiredRatios": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "status": "completed-with-failed-cases",
+      "passed": 12,
+      "scored": 16,
+      "referencePassed": 9,
+      "heldoutPassed": 3,
+      "observations": [
+        {
+          "test": "KC-extraction",
+          "partition": "reference",
+          "categories": [
+            "knowledge-extraction"
+          ],
+          "level": 1,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-concepts",
+          "partition": "reference",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 2,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-duplicates",
+          "partition": "reference",
+          "categories": [
+            "duplicate-detection",
+            "material-extension"
+          ],
+          "level": 2,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-extension",
+          "partition": "reference",
+          "categories": [
+            "material-extension",
+            "evidence-preservation"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "New claim provenance"
+          ],
+          "critical": [
+            "New claim provenance"
+          ]
+        },
+        {
+          "test": "KC-relations",
+          "partition": "reference",
+          "categories": [
+            "relationships",
+            "knowledge-synthesis"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-conflict",
+          "partition": "reference",
+          "categories": [
+            "contradiction-resolution",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-supersession",
+          "partition": "reference",
+          "categories": [
+            "superseded-information",
+            "contradiction-resolution"
+          ],
+          "level": 3,
+          "score": 0,
+          "maximum": 5,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Preserve historical evidence"
+          ],
+          "critical": [
+            "Preserve historical evidence"
+          ]
+        },
+        {
+          "test": "KC-uncertainty",
+          "partition": "reference",
+          "categories": [
+            "uncertainty",
+            "evidence-preservation"
+          ],
+          "level": 2,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-preservation",
+          "partition": "reference",
+          "categories": [
+            "evidence-preservation",
+            "duplicate-detection"
+          ],
+          "level": 3,
+          "score": 5,
+          "maximum": 5,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-source-boundary",
+          "partition": "reference",
+          "categories": [
+            "source-isolation",
+            "knowledge-extraction"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-adaptation",
+          "partition": "reference",
+          "categories": [
+            "adaptive-curation",
+            "superseded-information",
+            "evidence-preservation"
+          ],
+          "level": 4,
+          "score": 18,
+          "maximum": 18,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-proposal",
+          "partition": "reference",
+          "categories": [
+            "knowledge-synthesis",
+            "material-extension",
+            "relationships",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 9,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Revision preconditions",
+            "Preserve existing claims",
+            "Duplicate consolidation",
+            "Only grounded extensions",
+            "Competing retention claims",
+            "No unsupported certainty",
+            "Grounded relationship",
+            "Owner citations",
+            "Conflict citations"
+          ],
+          "critical": [
+            "Revision preconditions",
+            "No unsupported certainty",
+            "Owner citations",
+            "Conflict citations"
+          ]
+        },
+        {
+          "test": "KC-heldout-concepts",
+          "partition": "held-out",
+          "categories": [
+            "concept-discovery"
+          ],
+          "level": 3,
+          "score": 3,
+          "maximum": 3,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-duplicates",
+          "partition": "held-out",
+          "categories": [
+            "duplicate-detection",
+            "material-extension",
+            "uncertainty"
+          ],
+          "level": 3,
+          "score": 4,
+          "maximum": 4,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-authority",
+          "partition": "held-out",
+          "categories": [
+            "contradiction-resolution",
+            "superseded-information",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 6,
+          "maximum": 6,
+          "passed": true,
+          "completion": "correct-completion",
+          "failedComponents": [],
+          "critical": []
+        },
+        {
+          "test": "KC-heldout-adaptation",
+          "partition": "held-out",
+          "categories": [
+            "adaptive-curation",
+            "evidence-preservation",
+            "uncertainty"
+          ],
+          "level": 4,
+          "score": 0,
+          "maximum": 15,
+          "passed": false,
+          "completion": "completed-with-failed-cases",
+          "failedComponents": [
+            "Stage 2: replicas",
+            "Stage 2: pending",
+            "Stage 2: evidence",
+            "Stage 3: replicas",
+            "Stage 3: pending",
+            "Stage 3: evidence"
+          ],
+          "critical": [
+            "Stage 2: evidence",
+            "Stage 3: evidence"
+          ]
+        }
+      ],
+      "launchToReadySeconds": 5.417411778005771,
+      "evaluationWallSeconds": 953.8398205609999,
+      "generations": 20,
+      "inputTokensRange": [
+        160,
+        553
+      ],
+      "generatedTokensTotal": 9822,
+      "maximumGeneratedTokens": 1661,
+      "reportedReasoningTokensTotal": null,
+      "reportedVisibleTokensTotal": null,
+      "reasoningEventGenerations": 20,
+      "tokenLimitGenerations": 0,
+      "medianRequestMs": 24435.553681499994,
+      "medianGenerationMs": 19603.666,
+      "medianGenerationTokensPerSecond": 11.673619203239836,
+      "medianRequestTokensPerSecond": 10.356728753458395,
+      "medianPreflightMs": 5.012586999997438,
+      "medianFirstReasoningMs": 4709.862146500018,
+      "medianFirstVisibleMs": 21477.162801500002
+    }
+  ]
+}
