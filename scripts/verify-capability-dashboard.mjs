@@ -312,6 +312,25 @@ try {
     .click();
   await page.getByTestId("observation-count").waitFor();
   check(true, "Catalog reload recovers after fetch failure");
+  // Recorded WP4 conditions remain distinct from model declarations and scores.
+  await page.getByRole("button", {name:"Reset filters",exact:true}).click();
+  if (!(await page.getByLabel("Output contract",{exact:true}).isVisible()))
+    await page.getByText("Runtime, hardware and resource conditions",{exact:true}).click();
+  await page.getByLabel("Search model, test, revision or artifact").fill("KC-conflict");
+  for (const mode of ["prompted-json","native-schema"]) {
+    await page.getByLabel("Output contract",{exact:true}).selectOption(mode);
+    const records=page.getByRole("region",{name:"Recorded observations"});
+    check((await records.getByRole("checkbox").count())===1,mode+" has one distinct recorded case condition");
+    await records.getByRole("checkbox").check();
+  }
+  check((await page.getByRole("region",{name:"Selected comparison"}).innerText()).includes("Different output contracts."),
+    "Prompted and native observations expose output-contract comparability warning");
+  await page.getByRole("region",{name:"Recorded observations"}).getByRole("button",{name:/Inspect evidence for/}).click();
+  const structuredDetails=page.getByRole("region",{name:"Evidence details"});
+  const structuredText=await structuredDetails.innerText();
+  check(structuredText.includes("native-schema")&&structuredText.includes("provider-requested")&&structuredText.includes("Structure: valid"),
+    "Evidence details separate native request, SDK structure assessment and semantic score");
+  await structuredDetails.screenshot({path:resolve(output,"structured-output.png")});
   check(proof.consoleErrors.length === 0, "No browser application errors");
 } finally {
   if (browser) await browser.close();
