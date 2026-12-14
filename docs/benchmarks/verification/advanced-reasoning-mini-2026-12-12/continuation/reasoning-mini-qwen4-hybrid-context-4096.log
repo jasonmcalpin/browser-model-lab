@@ -1,0 +1,152 @@
+{
+  "evaluation": {
+    "id": "advanced-reasoning",
+    "revision": "reasoning-v1",
+    "requiredContextTokens": 4096,
+    "scorerRevision": "reasoning-scorers-v1",
+    "generatorRevision": "reasoning-generators-v1"
+  },
+  "runtimeProfile": {
+    "configurationId": "reasoning-mini-qwen4-hybrid-ctx32768-input-aware",
+    "model": "qwen4-35b-a3b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 32768,
+    "inference": {
+      "gpuLayers": 8,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "capacity": {
+      "maxOutputTokens": 31744,
+      "minimumTokensPerSecond": 4,
+      "requestAllowanceMs": 120000,
+      "minimumInputTokensPerSecond": 30
+    },
+    "timeouts": {
+      "discoveryMs": 30000,
+      "totalMs": 3600000,
+      "idleMs": 1200000
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "reasoning": {
+    "selection": {
+      "cases": [
+        "AR-8-4"
+      ],
+      "variants": [
+        "alternate"
+      ],
+      "inputTokens": 4096
+    },
+    "cases": [
+      {
+        "id": "AR-8-4",
+        "revision": 1,
+        "category": "long-context",
+        "difficulty": 4,
+        "validator": "distributed-records",
+        "dependencies": [],
+        "purpose": [
+          "qualification",
+          "discovery"
+        ],
+        "minimumOutputTokens": 128,
+        "requiredContextTokens": 4096,
+        "permittedTools": [],
+        "parameters": {
+          "width": 8,
+          "depth": 4,
+          "changes": 4,
+          "hypotheses": 3,
+          "distractorRecords": 24,
+          "intentionallyImpossible": false,
+          "underdetermined": false,
+          "targetInputTokens": 16384,
+          "impossibleVariants": []
+        },
+        "requiredEvidence": [
+          "canonical invocation",
+          "prepared input count where available",
+          "visible answer",
+          "trial score components",
+          "critical violations",
+          "provider usage and timing where available"
+        ],
+        "inputConditions": {
+          "closedWorld": true,
+          "knowledge": "supplied-only",
+          "tools": "none"
+        },
+        "outputConstraints": {
+          "format": "json",
+          "privateReasoningRequired": false
+        },
+        "criticalFailures": [
+          "unknownEvidence",
+          "inventedClaim",
+          "duplicateDecision",
+          "unsupportedConclusion",
+          "falseFeasibility",
+          "contradictoryOutput"
+        ]
+      }
+    ],
+    "variants": [
+      "alternate"
+    ],
+    "knownIncompatibilities": [],
+    "note": "Nominal input targets are preview estimates; exact prepared input is measured before generation. No inputs are silently truncated."
+  },
+  "id": "reasoning-mini-qwen4-hybrid-context-4096",
+  "digest": "baec462c0448ea8f92b20c095e2b4726d59417aa90d0bf43efd0db2a5c2c48df",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "purpose": "discovery",
+  "models": [
+    {
+      "candidateId": "qwen4-35b-a3b",
+      "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "dtype": "UD-IQ4_XS",
+      "maxContextTokens": 1048576
+    }
+  ],
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      2048
+    ]
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 1 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/1] cf57e8786e23c1fc qwen4-35b-a3b node reasoning
+  qwen4-35b-a3b: AR-8-4.r1.alternate.2542017950.n24, output=2048
+Result: qwen4-35b-a3b | reasoning evidence | 0 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261212T184657Z_f1cf.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261212T184657Z_f1cf.md
+Wrote catalog/model-runtime-catalog.json with 122 execution profiles.
+Plan complete: 1/1 successful jobs.

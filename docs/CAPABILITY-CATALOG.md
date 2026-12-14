@@ -1,3 +1,5 @@
+> Current integrity, configuration and provenance contract: [benchmark integrity correction](BENCHMARK-INTEGRITY.md). Historical examples retain their original evaluation conditions.
+
 # Unified model capability catalog contract
 
 ## Purpose
@@ -97,3 +99,77 @@ The generated file is derived state and must not be hand-edited. Its schema is `
 ## Delivery
 
 Add a catalog export command after the schema and runtime adapter contract are validated. Keep generated catalog artifacts separate from authoritative model cards and raw benchmark evidence. This is a planned interface, not an implemented exporter.
+
+## Invalid integration evidence
+
+Catalog generator v2 reads optional schema-v1 `catalog/evidence-exclusions.json` annotations. Each exclusion names an exact raw artifact, an infrastructure/adapter/harness failure classification, and a concrete reason. Matched exclusions appear in `excludedEvidence` and do not contribute to qualifications. Raw files stay unchanged. Corrected integration runs provide replacement evidence under the existing scorers. Exclusions must not be used to hide model-quality failures.
+
+
+### Extended qualification identity (catalog v5)
+
+New `batch-evidence-v4` profiles also distinguish evaluation/scorer revisions,
+purpose, selected fixtures/tests, output allocation, runtime allocated context,
+reasoning/offload settings, dependency, action policy and measurement revision.
+Schema-17 multi-budget evidence materializes one budget view per profile; role
+projections must be recorded for that budget, otherwise they remain unqualified.
+Discovery and partial observations never grant complete qualification. External
+metadata remains provenance-limited, including when locally inspected successfully.
+
+Advanced rescoring uses `pnpm benchmark:browser-ai:rescore -- --advanced <original>`.
+It preserves originals and publishes digest-linked derived artifacts; `--verify`
+replays them without inference. Catalog generation verifies the parent digest and
+original manifest before marking its scoring superseded. Historical qualification
+is labeled with its recorded contract and is not upgraded to the active scorer.
+Actual case points and retained evidence remain inspectable in both observations.
+Repeated `--additional-cards-dir` selects existing declarative experimental cards
+without changing the active `testing` inventory. The extended Mini report and
+campaign README record exact materialization/reproduction commands and source SHA.
+
+
+### Independent reasoning evidence (catalog v6)
+
+Schema-18 `advanced-reasoning` observations use their own active scorer, generator,
+fixture/variant/partition and capability/difficulty dimensions. The legacy
+`activeScorerRevision` remains supported; `activeScorerRevisions` records the active
+contract per gauntlet. New evidence exposes case outcomes, prepared input counts,
+output usage and observed qualification coverage without inventing old production
+or advanced scores. Multi-budget artifacts remain separated by budget. Discovery,
+partial evidence and external provenance limitations retain their qualification
+restrictions. `currentQualification.gauntlets` labels observed coverage alongside
+deployment status; it does not grant autonomous authority.
+
+## Reasoning operational identity
+
+Catalog generator v7 includes runtime `capacity`, `timeouts` and declared hardware in schema 18 reasoning profiles'
+execution identity and exposes those conditions in the generated projection.
+Changing an input-processing floor or idle deadline cannot silently combine two
+reasoning conditions even when an operator reuses a configuration ID. Schema 17
+and earlier identities retain their original construction. Hardware declarations
+remain declarations, not independent deployment attestation. This is a catalog
+projection correction; it changes no fixtures, scorer results or raw artifacts.
+
+
+A reasoning observation without a completed generation reports `outputTokens: null`,
+not a measured zero. When completed generations precede a failure, their retained
+output usage remains available alongside the partial completion status.
+
+## Declarative test collections
+
+Generator v8 projects schema-19 collection evidence under `testCollection` /
+`testCollections`. Resolved card digests, scorer revisions, selected gauntlet,
+variant, budget, completion, partial credit and failures remain independently
+identifiable. Collection diagnostics and local qualifications do not grant
+canonical roles. Execution host is separate from the selected external inference
+runtime. A missing flattened protocol field can be recovered from the immutable
+candidate snapshot when present; unavailable metadata is not invented. Per-candidate runtime provenance is retained with its declared, observed, independently verified and unavailable distinctions. The
+prepublication host-metadata exclusion is documented in the authoring verification
+report. Historical raw observations are unchanged.
+
+
+## Comparison dashboard (generator v9)
+
+The read-only [dashboard](CAPABILITY-DASHBOARD.md) consumes this same materialized
+catalog. Additive observation fields retain recorded timing/token measurements,
+artifact digests, completion/failures and resolved test metadata. Case aggregates
+and generation measurements keep distinct names; qualifiers and profile identities
+are unchanged. Missing operational telemetry remains unavailable.

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "planId": "extended-qwen4-hybrid-ctx8192",
+  "planDigest": "5c732aa07c3262b0e02ca00a230f3e6bce2effc68a66ffaaa707fe21d76b2c45",
+  "startedAt": "2026-12-11T19:29:06.033Z",
+  "updatedAt": "2026-12-11T19:38:36.069Z",
+  "machine": "mini-k8-plus",
+  "sourceRevision": "8f8af802febe615c34893b9859e3bce587b86f46",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "advanced",
+      "parameters": {
+        "maxNewTokens": 1024
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "qualification",
+      "id": "f31efc8ff104ac7f"
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "advanced",
+      "parameters": {
+        "maxNewTokens": 2048
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "qualification",
+      "id": "fd9e69aaf2c46435"
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "advanced",
+      "parameters": {
+        "maxNewTokens": 4096
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "qualification",
+      "id": "491d0302d63e9751"
+    }
+  ],
+  "results": [
+    {
+      "id": "f31efc8ff104ac7f",
+      "exitCode": 0,
+      "durationMs": 234611
+    },
+    {
+      "id": "fd9e69aaf2c46435",
+      "exitCode": 0,
+      "durationMs": 168452
+    },
+    {
+      "id": "491d0302d63e9751",
+      "exitCode": 0,
+      "durationMs": 166962
+    }
+  ],
+  "status": "complete"
+}

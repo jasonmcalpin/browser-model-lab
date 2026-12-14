@@ -1,0 +1,16 @@
+
+> browser-model-lab@0.1.0 benchmark:population /home/jasonmcalpin/ai/browser-model-lab
+> node scripts/fixture-population.mjs -- --definition experiments/statistical-reliability/population-definition.json --manifest experiments/statistical-reliability/population.json --check
+
+file:///home/jasonmcalpin/ai/browser-model-lab/scripts/fixture-population.mjs:8
+if(!args.includes('--definition')||!args.includes('--manifest')||args.some(x=>x.startsWith('--')&&!['--definition','--manifest','--draw','--check'].includes(x)))throw Error('Usage: node scripts/fixture-population.mjs --definition file --manifest file [--draw|--check]');
+                                                                                                                                                                       ^
+
+Error: Usage: node scripts/fixture-population.mjs --definition file --manifest file [--draw|--check]
+    at file:///home/jasonmcalpin/ai/browser-model-lab/scripts/fixture-population.mjs:8:168
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.2
+ ELIFECYCLE  Command failed with exit code 1.

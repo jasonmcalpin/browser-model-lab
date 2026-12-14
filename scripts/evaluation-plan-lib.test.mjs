@@ -61,3 +61,16 @@ describe("declarative evaluation plans", () => {
     assert.match(expanded.jobs.find(j => j.runtime === "node").blocked.join(" "), /headful/);
   });
 });
+it("supports external extended and data-only budgets while refusing unsupported browser allocations",()=>{
+ const p=copy(base);p.execution.trials=1;p.execution.runtime=["node"];p.execution.runtimeConfig="experiments/mini-comparison/runtime-qwen3-8b.json";p.matrix={maxNewTokens:[1024,2048,4096,8192,12288,6000]};p.suites=["advanced"];
+ assert.equal(expandEvaluationPlan(p,["model"]).runnable,6);
+ delete p.execution.runtimeConfig;p.execution.runtime=["browser"];assert.equal(expandEvaluationPlan(p,["model"]).runnable,0);
+ p.purpose="discovery";p.cases=["B1","B6"];assert.equal(validateEvaluationPlan(p).purpose,"discovery");p.purpose="qualification";assert.throws(()=>validateEvaluationPlan(p),/discovery/);
+});
+it('allows explicit schema references but rejects traversal, unnamed revisions and arbitrary controls',()=>{
+ const p=copy(base);p.suites=['tests'];p.purpose='discovery';p.tests={ids:['KC-extraction@1'],structuredOutput:{mode:'native-schema',schemas:{'KC-extraction@1':'fixtures/structured-output/knowledge-curation/KC-extraction.json'}}};
+ assert.ok(validateEvaluationPlan(p));
+ p.tests.structuredOutput.schemas={'KC-extraction@1':'../escape.json'};assert.throws(()=>validateEvaluationPlan(p),/safe repository/);
+ p.tests.structuredOutput.schemas={'KC-extraction':'fixtures/ok.json'};assert.throws(()=>validateEvaluationPlan(p),/identity/);
+ p.tests.structuredOutput.schemas={'KC-extraction@1':'fixtures/ok.json'};p.tests.structuredOutput.tools=['shell'];assert.throws(()=>validateEvaluationPlan(p),/unsupported key/);
+});

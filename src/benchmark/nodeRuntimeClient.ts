@@ -1,5 +1,7 @@
+import { validateOutputBudget } from "./executionPolicy";
 import { buildModelInvocation, buildVisionInvocation, parseAdapterOutput } from "./modelAdapters";
 import { createModelRuntime, type ModelRuntime } from "./modelRuntime";
+import { createArcanAIModelExecutor, type ArcanAIModelExecutor } from "./arcanaiExecution";
 import type { BenchmarkRuntimeClient, RuntimeProgressListener } from "./runtimeClient";
 import type { BrowserModelCandidate, CanonicalGenerationRequest, GenerationMetrics, GenerationResult,
   InitializationMetrics, ModelInvocation, ModelMessage, ModelTemplateEvidence, VisionGenerationResult } from "./types";
@@ -71,8 +73,11 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   private stoppingCriteria: { interrupt(): void; reset(): void } | undefined;
   private candidate: BrowserModelCandidate | undefined;
   private cancelled = false;
+  private activeAbort: AbortController | undefined;
+  private arcanai: ArcanAIModelExecutor | undefined;
 
-  constructor(private readonly onProgress: RuntimeProgressListener = () => undefined) {}
+  constructor(private readonly onProgress: RuntimeProgressListener = () => undefined,
+    private readonly executor: "native" | "arcanai" = "arcanai") {}
 
   async initialize(candidate: BrowserModelCandidate): Promise<InitializationMetrics> {
     if (this.modelRuntime) await this.disposeModel();
@@ -91,8 +96,11 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       this.onProgress(progress.status ?? "LOADING", progress.file);
     });
     this.candidate = candidate;
-    this.stoppingCriteria = new runtime.InterruptableStoppingCriteria();
+    this.stoppingCriteria = this.modelRuntime.stoppingCriteria;
     this.cancelled = false;
+    this.arcanai = this.executor === "arcanai"
+      ? createArcanAIModelExecutor(candidate, this.modelRuntime)
+      : undefined;
     return {
       readyMs: performance.now() - started,
       templateEvidence: captureTemplateEvidence(this.modelRuntime, candidate),
@@ -104,9 +112,30 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   }
 
   async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    if(request.structuredOutput)throw new Error("UNSUPPORTED_EVALUATION: structured-output condition requires an external runtime");
+    validateOutputBudget(request.maxNewTokens, "node");
     if (!this.modelRuntime || !this.candidate || !this.runtimeModule || !this.stoppingCriteria)
       throw new Error("Benchmark model is not initialized.");
     const invocation = buildModelInvocation(this.candidate, request);
+    if (this.executor === "arcanai") {
+      if (!this.arcanai) throw new Error("ArcanAI executor is not initialized.");
+      const controller = new AbortController();
+      this.activeAbort = controller;
+      this.cancelled = false;
+      try {
+        const { raw, metrics } = await this.arcanai.generate(invocation, controller.signal);
+        if (this.cancelled) throw new Error("Generation cancelled.");
+        const extracted = parseAdapterOutput(this.candidate, raw);
+        return {
+          raw, final: extracted.final,
+          metrics: { ...metrics, ...(extracted.reasoningTokens === undefined ? {} : { reasoningTokens: extracted.reasoningTokens }) },
+          invocation,
+          ...(extracted.turn ? { turn: extracted.turn } : {})
+        };
+      } finally {
+        if (this.activeAbort === controller) this.activeAbort = undefined;
+      }
+    }
     this.stoppingCriteria.reset();
     this.cancelled = false;
     const started = performance.now();
@@ -147,6 +176,19 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       throw new Error("Benchmark model is not initialized.");
     if (!this.modelRuntime.generateVision) throw new Error("Candidate runtime does not support image input.");
     const invocation = buildVisionInvocation(this.candidate, imageUrl, prompt, maxNewTokens);
+    if (this.executor === "arcanai") {
+      if (!this.arcanai) throw new Error("ArcanAI executor is not initialized.");
+      const controller = new AbortController();
+      this.activeAbort = controller;
+      this.cancelled = false;
+      try {
+        const { raw, metrics } = await this.arcanai.generateVision(invocation, controller.signal);
+        if (this.cancelled) throw new Error("Generation cancelled.");
+        return { raw, final: raw.trim(), metrics, invocation };
+      } finally {
+        if (this.activeAbort === controller) this.activeAbort = undefined;
+      }
+    }
     this.stoppingCriteria.reset();
     this.cancelled = false;
     const started = performance.now();
@@ -178,6 +220,7 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
 
   cancel(): void {
     this.cancelled = true;
+    this.activeAbort?.abort();
     this.stoppingCriteria?.interrupt();
   }
 
@@ -186,6 +229,8 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     await this.modelRuntime?.dispose();
     this.modelRuntime = undefined;
     this.stoppingCriteria = undefined;
+    this.arcanai = undefined;
+    this.activeAbort = undefined;
     this.candidate = undefined;
     this.cancelled = false;
   }

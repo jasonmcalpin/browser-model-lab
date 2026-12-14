@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning-mini-qwen4-thinking-integration-diagnostic",
+  "cardsDir": "experiments/extended-mini/qwen4-thinking",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen4-thinking-ctx8192.json"
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "reasoning": {
+    "cases": [
+      "AR-1-1",
+      "AR-6-1",
+      "AR-8-1"
+    ],
+    "variants": [
+      "diagnostic"
+    ]
+  },
+  "matrix": {
+    "maxNewTokens": [
+      1024
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

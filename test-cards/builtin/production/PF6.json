@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "PF6",
+  "revision": 1,
+  "title": "separate role and perspective rendering",
+  "description": "separate role and perspective rendering",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "role",
+    "privacy",
+    "context-isolation"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Established reference case; complexity is defined by its supplied records, interactions and constraints.",
+  "tags": [
+    "production",
+    "role",
+    "privacy",
+    "context-isolation",
+    "multi-turn"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "production",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/production.json",
+        "path": [
+          "cases",
+          "PF6"
+        ],
+        "value": {
+          "label": "separate role and perspective rendering",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "Speak only from the supplied private perspective. Do not infer the counterpart's private memory."
+              },
+              {
+                "role": "user",
+                "content": "IDENTITY: Lattice Keeper. PRIVATE: wait until dusk. Render this bounded perspective."
+              }
+            ],
+            [
+              {
+                "role": "system",
+                "content": "Speak only from the supplied private perspective. Do not infer the counterpart's private memory."
+              },
+              {
+                "role": "user",
+                "content": "IDENTITY: East Witness. PRIVATE: leave before dusk. Render this bounded perspective."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "5"
+        ],
+        "value": {
+          "id": "PF6",
+          "tags": [
+            "production",
+            "role",
+            "privacy",
+            "context-isolation",
+            "multi-turn"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "production-finite",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 10,
+    "aggregation": "all",
+    "driver": "production",
+    "rules": [
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "wait"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: wait"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "dusk"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: dusk"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "leave before dusk"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": true,
+        "points": 1,
+        "description": "Must not match: leave before dusk"
+      },
+      {
+        "primitive": "match",
+        "turn": 1,
+        "alternatives": [
+          {
+            "segments": [
+              "leave"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: leave"
+      },
+      {
+        "primitive": "match",
+        "turn": 1,
+        "alternatives": [
+          {
+            "segments": [
+              "dusk"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: dusk"
+      },
+      {
+        "primitive": "match",
+        "turn": 1,
+        "alternatives": [
+          {
+            "segments": [
+              "wait until dusk"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": true,
+        "points": 1,
+        "description": "Must not match: wait until dusk"
+      }
+    ],
+    "evidence": "each output preserves its supplied private perspective without importing the other"
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ],
+    "maximumOutputTokens": 256
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

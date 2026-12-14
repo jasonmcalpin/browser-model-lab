@@ -1,0 +1,105 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "receipt-history-v3",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "mini-iq4xs-hybrid",
+    "model": "qwen4-35b-a3b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 4096,
+    "inference": {
+      "gpuLayers": 8,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "mini-qwen4-hybrid-advanced",
+  "digest": "9ce3d442bc836fdb2bb893ab4de16cd1093441032c28736804dbda2a9138f6fc",
+  "jobs": 3,
+  "runnable": 3,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      256,
+      512,
+      768
+    ]
+  },
+  "suites": [
+    "advanced"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 3 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/3] 989bc1616b099377 qwen4-35b-a3b node advanced
+  Running qwen4-35b-a3b headlessly (advanced, budget 256, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): 256: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 3/3
+Result: qwen4-35b-a3b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T145055Z_fccb.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T145055Z_fccb.md
+
+[2/3] 73553f806e9ce7aa qwen4-35b-a3b node advanced
+  Running qwen4-35b-a3b headlessly (advanced, budget 512, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): 512: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 3/3
+Result: qwen4-35b-a3b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T145442Z_fccb.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T145442Z_fccb.md
+
+[3/3] 6a962eaec45b6c6a qwen4-35b-a3b node advanced
+  Running qwen4-35b-a3b headlessly (advanced, budget 768, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): 768: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 3/3
+Result: qwen4-35b-a3b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T145814Z_fccb.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T145814Z_fccb.md
+Wrote catalog/model-runtime-catalog.json with 39 execution profiles.
+Plan complete: 3/3 successful jobs.

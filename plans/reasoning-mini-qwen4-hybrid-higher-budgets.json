@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning-mini-qwen4-hybrid-higher-budgets",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen4-hybrid-ctx32768.json"
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "reasoning": {
+    "categories": [
+      "constraints",
+      "synthesis",
+      "planning",
+      "adaptive"
+    ],
+    "levels": [
+      3,
+      4
+    ],
+    "variants": [
+      "heldout"
+    ]
+  },
+  "matrix": {
+    "maxNewTokens": [
+      8192,
+      12288
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

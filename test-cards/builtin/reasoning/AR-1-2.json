@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-1-2",
+  "revision": 1,
+  "title": "AR-1-2",
+  "description": "deduction reasoning at level 2.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "deduction"
+  ],
+  "difficulty": 2,
+  "difficultyRationale": "Generator parameters: {\"changes\": 2, \"depth\": 2, \"distractorRecords\": 0, \"hypotheses\": 2, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": true, \"width\": 4}",
+  "tags": [
+    "reasoning",
+    "deduction"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "1"
+        ],
+        "value": {
+          "id": "AR-1-2",
+          "revision": 1,
+          "category": "deduction",
+          "difficulty": 2,
+          "validator": "logical-models",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": true,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "1"
+        ],
+        "value": {
+          "id": "AR-1-2.r1.reference.2542013229",
+          "caseId": "AR-1-2",
+          "caseRevision": 1,
+          "category": "deduction",
+          "difficulty": 2,
+          "validator": "logical-models",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542013229,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 4,
+            "depth": 2,
+            "changes": 2,
+            "hypotheses": 2,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": true,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "logic": {
+              "atoms": [
+                "x669-1",
+                "x669-2",
+                "x669-3",
+                "x669-4",
+                "x669-5",
+                "x669-6",
+                "x669-7"
+              ],
+              "premises": [
+                {
+                  "id": "P669-5",
+                  "when": [
+                    {
+                      "atom": "x669-3",
+                      "value": true
+                    }
+                  ],
+                  "then": {
+                    "atom": "x669-4",
+                    "value": true
+                  }
+                },
+                {
+                  "id": "P669-4",
+                  "when": [
+                    {
+                      "atom": "x669-2",
+                      "value": true
+                    }
+                  ],
+                  "then": {
+                    "atom": "x669-3",
+                    "value": true
+                  }
+                },
+                {
+                  "id": "P669-6",
+                  "when": [
+                    {
+                      "atom": "x669-5",
+                      "value": true
+                    }
+                  ],
+                  "then": {
+                    "atom": "x669-4",
+                    "value": true
+                  }
+                },
+                {
+                  "id": "P669-7",
+                  "exactlyOne": [
+                    "x669-6",
+                    "x669-7"
+                  ]
+                },
+                {
+                  "id": "P669-3",
+                  "when": [
+                    {
+                      "atom": "x669-1",
+                      "value": true
+                    }
+                  ],
+                  "then": {
+                    "atom": "x669-2",
+                    "value": true
+                  }
+                },
+                {
+                  "id": "P669-1",
+                  "fact": {
+                    "atom": "x669-1",
+                    "value": true
+                  }
+                },
+                {
+                  "id": "P669-2",
+                  "fact": {
+                    "atom": "x669-6",
+                    "value": false
+                  }
+                }
+              ],
+              "queries": [
+                {
+                  "id": "Q1",
+                  "atom": "x669-4"
+                },
+                {
+                  "id": "Q2",
+                  "atom": "x669-5"
+                },
+                {
+                  "id": "Q3",
+                  "atom": "x669-6"
+                },
+                {
+                  "id": "Q4",
+                  "atom": "x669-7"
+                }
+              ]
+            }
+          },
+          "characteristics": {
+            "width": 4,
+            "changes": 0,
+            "relevantPremises": 7,
+            "implicationDepth": 3,
+            "logicalAssignments": 128
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

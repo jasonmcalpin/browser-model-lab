@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 4,
+  "runOrder": 10,
+  "candidate": {
+    "id": "qwen4-35b-a3b-thinking",
+    "label": "Qwen4-35B-A3B UD-IQ4_XS thinking",
+    "modelId": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "backend": "hybrid",
+    "dtype": "UD-IQ4_XS",
+    "pipelineTask": "text-generation",
+    "family": "qwen4exp",
+    "adapterId": "declarative-v1",
+    "approximateArtifactBytes": 32036540704,
+    "compatibilityProfileId": "qwen4-thinking-native-v1",
+    "template": {
+      "kind": "qwen4",
+      "enableThinking": true
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "qwen4-thinking-native-v1",
+      "family": "qwen4exp",
+      "runtime": {
+        "kind": "external",
+        "dtype": "UD-IQ4_XS"
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "lfm3-xml",
+        "tokenizerTools": true,
+        "callParser": "lfm3-xml",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": true,
+        "defaultMode": "thinking",
+        "control": "enable_thinking",
+        "enabledForBenchmark": true
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1",
+      "sources": [
+        "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "https://github.com/ggml-org/llama.cpp/commit/42db93ea2bf0b25015d3daa2013a007dd565610b"
+      ]
+    }
+  }
+}

@@ -1,4 +1,6 @@
-import mara from "../fixtures/mara-character.json";
+import { validateOutputBudget } from "../executionPolicy";
+import characterFixture from "../fixtures/character-lab.json";
+import mara from "../../../generated/test-definitions/src/benchmark/fixtures/mara-character.json";
 import type { ModelMessage } from "../types";
 
 export interface CharacterTurn {
@@ -30,16 +32,8 @@ export interface CharacterLabSettings {
   readonly memoryStrategy: "rolling" | "full" | "recent" | "none";
   readonly compressionMode: "automatic" | "manual";
 }
-export const DEFAULT_CHARACTER_SETTINGS: CharacterLabSettings = {
-  maxNewTokens: 512,
-  temperature: 0.35,
-  recentPairs: 2,
-  compressAfterPairs: 4,
-  summaryMaxNewTokens: 256,
-  contextWindow: 8192, roleBudget: 768, summaryBudget: 1024,
-  topP: 0.9, topK: 50, minP: 0, repetitionPenalty: 1.1, presencePenalty: 0,
-  sampling: "sample", thinking: "model-default", memoryStrategy: "rolling", compressionMode: "automatic",
-};
+export const DEFAULT_CHARACTER_CANDIDATE_ID = characterFixture.defaultCandidateId;
+export const DEFAULT_CHARACTER_SETTINGS = characterFixture.settings as CharacterLabSettings;
 export const INITIAL_CHARACTER_SESSION: CharacterSession = {
   summary: "", recent: [], transcript: [], compressionCount: 0,
 };
@@ -53,8 +47,8 @@ export function validateCharacterSettings(settings: CharacterLabSettings): void 
   if (!["model-default","on","off"].includes(settings.thinking)) throw new Error("Invalid thinking mode.");
   if (!["sample","greedy"].includes(settings.sampling) || !["rolling","full","recent","none"].includes(settings.memoryStrategy)
     || !["automatic","manual"].includes(settings.compressionMode)) throw new Error("Invalid memory strategy.");
-  if (!Number.isInteger(settings.maxNewTokens) || settings.maxNewTokens < 64 || settings.maxNewTokens > 1536)
-    throw new Error("Response budget must be between 64 and 1536.");
+  validateOutputBudget(settings.maxNewTokens, "browser", "character");
+  if (settings.maxNewTokens < 64) throw new Error("Response budget must be at least 64.");
   if (!Number.isFinite(settings.temperature) || settings.temperature < 0 || settings.temperature > 2)
     throw new Error("Temperature must be between 0 and 2.");
   if (!Number.isInteger(settings.recentPairs) || settings.recentPairs < 0 || settings.recentPairs > 12)

@@ -1,0 +1,629 @@
+{
+  "qwen3-4b-ctx32768": {
+    "hostSsdActivity": {
+      "readBytes": 3348451328,
+      "writtenBytes": 87769088,
+      "ioMilliseconds": 9223
+    },
+    "hostSwapActivityBytes": {
+      "pswpin": 130830336,
+      "pswpout": 5914624
+    },
+    "sources": [
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/telemetry-qwen3-4b-ctx32768.jsonl"
+    ],
+    "samples": 168,
+    "samplingSecondsPerMonitor": 2,
+    "swapSampling": "operator post-readiness samples only; existing launcher captures loading memory/thermal/process data",
+    "first": "2026-12-12T08:24:29.968337+00:00",
+    "last": "2026-12-12T08:30:12.336998+00:00",
+    "peakSampledProcessSwapBytes": 0,
+    "peakSampledRssBytes": 3152093184,
+    "maximumObservedVmHwmBytes": 3152093184,
+    "minimumAvailableBytes": 13589258240,
+    "swapBytes": {
+      "first": 1689427968,
+      "maximum": 1690726400,
+      "last": 1524129792
+    },
+    "peakTemperatureMilliCelsiusBySensor": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 59000,
+      "/sys/class/hwmon/hwmon4/temp1_input": 64250,
+      "/sys/class/hwmon/hwmon2/temp1_input": 76000,
+      "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+      "/sys/class/hwmon/hwmon5/temp1_input": 61500,
+      "/sys/class/hwmon/hwmon3/temp1_input": 78000,
+      "/sys/class/hwmon/hwmon1/temp1_input": 43850,
+      "/sys/class/hwmon/hwmon1/temp2_input": 43850
+    },
+    "processReadBytesMaximum": 2626396160,
+    "processWriteBytesMaximum": 315392,
+    "serverDecodeRequests": 20,
+    "medianServerDecodeTokensPerSecond": 27.439999999999998,
+    "serverPromptEvaluationMilliseconds": 31063.52,
+    "serverDecodeMilliseconds": 182142.52,
+    "sampledResources": {
+      "samples": 168,
+      "first": "2026-12-12T08:24:29.968337+00:00",
+      "last": "2026-12-12T08:30:12.336998+00:00",
+      "peakSampledRssBytes": 3152093184,
+      "minimumAvailableBytes": 13589258240,
+      "maximumHostSwapBytes": 1690726400,
+      "peakSampledCgroupMemoryBytes": 5666500608,
+      "peakSampledCgroupSwapBytes": 0,
+      "cgroupCpuUsageMicrosecondsDelta": 108585926,
+      "cgroupMemoryEvents": {
+        "first": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "last": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "sampledDelta": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "processIoBytesSampledDelta": {
+        "read_bytes": 40648704,
+        "write_bytes": 303104
+      },
+      "gpuGlobalMinimum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 27,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3178762240,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 2886316032,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "gpuGlobalMaximum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3197288448,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 10863927296,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "peakTemperatureMilliCelsiusBySensor": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 59000,
+        "/sys/class/hwmon/hwmon4/temp1_input": 64250,
+        "/sys/class/hwmon/hwmon2/temp1_input": 76000,
+        "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+        "/sys/class/hwmon/hwmon5/temp1_input": 61500,
+        "/sys/class/hwmon/hwmon3/temp1_input": 78000,
+        "/sys/class/hwmon/hwmon1/temp1_input": 43850,
+        "/sys/class/hwmon/hwmon1/temp2_input": 43850
+      },
+      "peakTemperatureCelsiusByDevice": {
+        "iwlwifi_1": 59.0,
+        "spd5118": 64.25,
+        "amdgpu": 76.0,
+        "acpitz": 20.0,
+        "k10temp": 78.0,
+        "nvme": 43.85
+      },
+      "sensorIdentitySource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/sensor-identities.json",
+      "attribution": "Host/global GPU counters include production/desktop work. Sampled RSS and cgroup counters belong to experimental runtime. Two-second sampling can miss peaks."
+    },
+    "maximumObservedCgroupLifetimePeakBytes": 5666652160,
+    "vmstatPageSizeBytes": 4096,
+    "vmstatPageSizeSource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/host-identity.json"
+  },
+  "qwen3-4b-ctx8192": {
+    "hostSsdActivity": {
+      "readBytes": 2775597056,
+      "writtenBytes": 54218752,
+      "ioMilliseconds": 2577
+    },
+    "hostSwapActivityBytes": {
+      "pswpin": 3911680,
+      "pswpout": 10297344
+    },
+    "sources": [
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/telemetry-qwen3-4b-ctx8192.jsonl"
+    ],
+    "samples": 87,
+    "samplingSecondsPerMonitor": 2,
+    "swapSampling": "operator post-readiness samples only; existing launcher captures loading memory/thermal/process data",
+    "first": "2026-12-12T07:29:58.901803+00:00",
+    "last": "2026-12-12T07:32:48.027950+00:00",
+    "peakSampledProcessSwapBytes": 0,
+    "peakSampledRssBytes": 2537971712,
+    "maximumObservedVmHwmBytes": 2626441216,
+    "minimumAvailableBytes": 18278637568,
+    "swapBytes": {
+      "first": 1657192448,
+      "maximum": 1664987136,
+      "last": 1663746048
+    },
+    "peakTemperatureMilliCelsiusBySensor": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 59000,
+      "/sys/class/hwmon/hwmon4/temp1_input": 60250,
+      "/sys/class/hwmon/hwmon2/temp1_input": 74000,
+      "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+      "/sys/class/hwmon/hwmon5/temp1_input": 57750,
+      "/sys/class/hwmon/hwmon3/temp1_input": 75375,
+      "/sys/class/hwmon/hwmon1/temp1_input": 40850,
+      "/sys/class/hwmon/hwmon1/temp2_input": 40850
+    },
+    "processReadBytesMaximum": 2634227712,
+    "processWriteBytesMaximum": 258048,
+    "serverDecodeRequests": 25,
+    "medianServerDecodeTokensPerSecond": 28.6,
+    "serverPromptEvaluationMilliseconds": 30592.6,
+    "serverDecodeMilliseconds": 129818.86,
+    "sampledResources": {
+      "samples": 87,
+      "first": "2026-12-12T07:29:58.901803+00:00",
+      "last": "2026-12-12T07:32:48.027950+00:00",
+      "peakSampledRssBytes": 2537971712,
+      "minimumAvailableBytes": 18278637568,
+      "maximumHostSwapBytes": 1664987136,
+      "peakSampledCgroupMemoryBytes": 4816822272,
+      "peakSampledCgroupSwapBytes": 0,
+      "cgroupCpuUsageMicrosecondsDelta": 52711197,
+      "cgroupMemoryEvents": {
+        "first": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "last": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "sampledDelta": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "processIoBytesSampledDelta": {
+        "read_bytes": 2634207232,
+        "write_bytes": 258048
+      },
+      "gpuGlobalMinimum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 0,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3178762240,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 2886316032,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "gpuGlobalMaximum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3213574144,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 7221641216,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "peakTemperatureMilliCelsiusBySensor": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 59000,
+        "/sys/class/hwmon/hwmon4/temp1_input": 60250,
+        "/sys/class/hwmon/hwmon2/temp1_input": 74000,
+        "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+        "/sys/class/hwmon/hwmon5/temp1_input": 57750,
+        "/sys/class/hwmon/hwmon3/temp1_input": 75375,
+        "/sys/class/hwmon/hwmon1/temp1_input": 40850,
+        "/sys/class/hwmon/hwmon1/temp2_input": 40850
+      },
+      "peakTemperatureCelsiusByDevice": {
+        "iwlwifi_1": 59.0,
+        "spd5118": 60.25,
+        "amdgpu": 74.0,
+        "acpitz": 20.0,
+        "k10temp": 75.375,
+        "nvme": 40.85
+      },
+      "sensorIdentitySource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/sensor-identities.json",
+      "attribution": "Host/global GPU counters include production/desktop work. Sampled RSS and cgroup counters belong to experimental runtime. Two-second sampling can miss peaks."
+    },
+    "maximumObservedCgroupLifetimePeakBytes": 4874362880,
+    "vmstatPageSizeBytes": 4096,
+    "vmstatPageSizeSource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/host-identity.json"
+  },
+  "qwen3-8b-ctx8192": {
+    "hostSsdActivity": {
+      "readBytes": 5202800640,
+      "writtenBytes": 94613504,
+      "ioMilliseconds": 8727
+    },
+    "hostSwapActivityBytes": {
+      "pswpin": 95825920,
+      "pswpout": 7475200
+    },
+    "sources": [
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/telemetry-qwen3-8b-ctx8192.jsonl"
+    ],
+    "samples": 150,
+    "samplingSecondsPerMonitor": 2,
+    "swapSampling": "operator post-readiness samples only; existing launcher captures loading memory/thermal/process data",
+    "first": "2026-12-12T07:32:50.419960+00:00",
+    "last": "2026-12-12T07:37:50.812330+00:00",
+    "peakSampledProcessSwapBytes": 0,
+    "peakSampledRssBytes": 4933705728,
+    "maximumObservedVmHwmBytes": 5153296384,
+    "minimumAvailableBytes": 15848103936,
+    "swapBytes": {
+      "first": 1663746048,
+      "maximum": 1671168000,
+      "last": 1574887424
+    },
+    "peakTemperatureMilliCelsiusBySensor": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 62000,
+      "/sys/class/hwmon/hwmon4/temp1_input": 64500,
+      "/sys/class/hwmon/hwmon2/temp1_input": 77000,
+      "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+      "/sys/class/hwmon/hwmon5/temp1_input": 61750,
+      "/sys/class/hwmon/hwmon3/temp1_input": 78000,
+      "/sys/class/hwmon/hwmon1/temp1_input": 42850,
+      "/sys/class/hwmon/hwmon1/temp2_input": 42850
+    },
+    "processReadBytesMaximum": 5066108928,
+    "processWriteBytesMaximum": 180224,
+    "serverDecodeRequests": 25,
+    "medianServerDecodeTokensPerSecond": 15.13,
+    "serverPromptEvaluationMilliseconds": 55036.72,
+    "serverDecodeMilliseconds": 235558.73,
+    "sampledResources": {
+      "samples": 150,
+      "first": "2026-12-12T07:32:50.419960+00:00",
+      "last": "2026-12-12T07:37:50.812330+00:00",
+      "peakSampledRssBytes": 4933705728,
+      "minimumAvailableBytes": 15848103936,
+      "maximumHostSwapBytes": 1671168000,
+      "peakSampledCgroupMemoryBytes": 7416205312,
+      "peakSampledCgroupSwapBytes": 0,
+      "cgroupCpuUsageMicrosecondsDelta": 87531534,
+      "cgroupMemoryEvents": {
+        "first": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "last": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "sampledDelta": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "processIoBytesSampledDelta": {
+        "read_bytes": 1394573312,
+        "write_bytes": 167936
+      },
+      "gpuGlobalMinimum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 8,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3178762240,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 2886316032,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "gpuGlobalMaximum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3196030976,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 9439092736,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "peakTemperatureMilliCelsiusBySensor": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 62000,
+        "/sys/class/hwmon/hwmon4/temp1_input": 64500,
+        "/sys/class/hwmon/hwmon2/temp1_input": 77000,
+        "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+        "/sys/class/hwmon/hwmon5/temp1_input": 61750,
+        "/sys/class/hwmon/hwmon3/temp1_input": 78000,
+        "/sys/class/hwmon/hwmon1/temp1_input": 42850,
+        "/sys/class/hwmon/hwmon1/temp2_input": 42850
+      },
+      "peakTemperatureCelsiusByDevice": {
+        "iwlwifi_1": 62.0,
+        "spd5118": 64.5,
+        "amdgpu": 77.0,
+        "acpitz": 20.0,
+        "k10temp": 78.0,
+        "nvme": 42.85
+      },
+      "sensorIdentitySource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/sensor-identities.json",
+      "attribution": "Host/global GPU counters include production/desktop work. Sampled RSS and cgroup counters belong to experimental runtime. Two-second sampling can miss peaks."
+    },
+    "maximumObservedCgroupLifetimePeakBytes": 7478878208,
+    "vmstatPageSizeBytes": 4096,
+    "vmstatPageSizeSource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/host-identity.json"
+  },
+  "qwen4-hybrid-ctx8192": {
+    "hostSsdActivity": {
+      "readBytes": 25459503104,
+      "writtenBytes": 305340416,
+      "ioMilliseconds": 164920
+    },
+    "hostSwapActivityBytes": {
+      "pswpin": 216645632,
+      "pswpout": 1000542208
+    },
+    "sources": [
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/telemetry-qwen4-hybrid-ctx8192.jsonl",
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/qwen4-launches/telemetry-20261212T073753236806Z.jsonl.gz"
+    ],
+    "samples": 878,
+    "samplingSecondsPerMonitor": 2,
+    "swapSampling": "operator post-readiness samples only; existing launcher captures loading memory/thermal/process data",
+    "first": "2026-12-12T07:37:53.174913+00:00",
+    "last": "2026-12-12T07:56:02.036638+00:00",
+    "peakSampledProcessSwapBytes": 532172800,
+    "peakSampledRssBytes": 20871692288,
+    "maximumObservedVmHwmBytes": 20973699072,
+    "minimumAvailableBytes": 15844835328,
+    "swapBytes": {
+      "first": 1574887424,
+      "maximum": 2427719680,
+      "last": 2179346432
+    },
+    "peakTemperatureMilliCelsiusBySensor": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 61000,
+      "/sys/class/hwmon/hwmon4/temp1_input": 64000,
+      "/sys/class/hwmon/hwmon2/temp1_input": 69000,
+      "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+      "/sys/class/hwmon/hwmon5/temp1_input": 61250,
+      "/sys/class/hwmon/hwmon3/temp1_input": 85750,
+      "/sys/class/hwmon/hwmon1/temp1_input": 45850,
+      "/sys/class/hwmon/hwmon1/temp2_input": 45850
+    },
+    "processReadBytesMaximum": 23250542592,
+    "processWriteBytesMaximum": 573440,
+    "serverDecodeRequests": 25,
+    "medianServerDecodeTokensPerSecond": 11.14,
+    "serverPromptEvaluationMilliseconds": 298990.46,
+    "serverDecodeMilliseconds": 772380.78,
+    "sampledResources": {
+      "samples": 878,
+      "first": "2026-12-12T07:37:53.174913+00:00",
+      "last": "2026-12-12T07:56:02.036638+00:00",
+      "peakSampledRssBytes": 20871692288,
+      "minimumAvailableBytes": 15903776768,
+      "maximumHostSwapBytes": 2427719680,
+      "peakSampledCgroupMemoryBytes": 19414913024,
+      "peakSampledCgroupSwapBytes": 536870912,
+      "cgroupCpuUsageMicrosecondsDelta": 5838295490,
+      "cgroupMemoryEvents": {
+        "first": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 6
+        },
+        "last": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 13
+        },
+        "sampledDelta": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 7
+        }
+      },
+      "processIoBytesSampledDelta": {
+        "read_bytes": 23250542592,
+        "write_bytes": 573440
+      },
+      "gpuGlobalMinimum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 2,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3178762240,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 2886316032,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "gpuGlobalMaximum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3202781184,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 6450728960,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "peakTemperatureMilliCelsiusBySensor": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 61000,
+        "/sys/class/hwmon/hwmon4/temp1_input": 64000,
+        "/sys/class/hwmon/hwmon2/temp1_input": 69000,
+        "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+        "/sys/class/hwmon/hwmon5/temp1_input": 61250,
+        "/sys/class/hwmon/hwmon3/temp1_input": 85750,
+        "/sys/class/hwmon/hwmon1/temp1_input": 45850,
+        "/sys/class/hwmon/hwmon1/temp2_input": 45850
+      },
+      "peakTemperatureCelsiusByDevice": {
+        "iwlwifi_1": 61.0,
+        "spd5118": 64.0,
+        "amdgpu": 69.0,
+        "acpitz": 20.0,
+        "k10temp": 85.75,
+        "nvme": 45.85
+      },
+      "sensorIdentitySource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/sensor-identities.json",
+      "attribution": "Host/global GPU counters include production/desktop work. Sampled RSS and cgroup counters belong to experimental runtime. Two-second sampling can miss peaks."
+    },
+    "maximumObservedCgroupLifetimePeakBytes": 19498725376,
+    "vmstatPageSizeBytes": 4096,
+    "vmstatPageSizeSource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/host-identity.json"
+  },
+  "qwen4-thinking-ctx8192": {
+    "hostSsdActivity": {
+      "readBytes": 10717282304,
+      "writtenBytes": 320929792,
+      "ioMilliseconds": 100532
+    },
+    "hostSwapActivityBytes": {
+      "pswpin": 326479872,
+      "pswpout": 1092317184
+    },
+    "sources": [
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/telemetry-qwen4-thinking-ctx8192.jsonl",
+      "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/matrix/qwen4-launches/telemetry-20261212T075604427493Z.jsonl.gz"
+    ],
+    "samples": 1340,
+    "samplingSecondsPerMonitor": 2,
+    "swapSampling": "operator post-readiness samples only; existing launcher captures loading memory/thermal/process data",
+    "first": "2026-12-12T07:56:04.332682+00:00",
+    "last": "2026-12-12T08:24:27.416451+00:00",
+    "peakSampledProcessSwapBytes": 532197376,
+    "peakSampledRssBytes": 20919857152,
+    "maximumObservedVmHwmBytes": 20929396736,
+    "minimumAvailableBytes": 15120691200,
+    "swapBytes": {
+      "first": 1700970496,
+      "maximum": 2541084672,
+      "last": 2259132416
+    },
+    "peakTemperatureMilliCelsiusBySensor": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 59000,
+      "/sys/class/hwmon/hwmon4/temp1_input": 60000,
+      "/sys/class/hwmon/hwmon2/temp1_input": 68000,
+      "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+      "/sys/class/hwmon/hwmon5/temp1_input": 57500,
+      "/sys/class/hwmon/hwmon3/temp1_input": 77125,
+      "/sys/class/hwmon/hwmon1/temp1_input": 41850,
+      "/sys/class/hwmon/hwmon1/temp2_input": 41850
+    },
+    "processReadBytesMaximum": 8118538240,
+    "processWriteBytesMaximum": 499712,
+    "serverDecodeRequests": 25,
+    "medianServerDecodeTokensPerSecond": 10.98,
+    "serverPromptEvaluationMilliseconds": 283183.35,
+    "serverDecodeMilliseconds": 1407801.67,
+    "sampledResources": {
+      "samples": 1340,
+      "first": "2026-12-12T07:56:04.332682+00:00",
+      "last": "2026-12-12T08:24:27.416451+00:00",
+      "peakSampledRssBytes": 20919857152,
+      "minimumAvailableBytes": 15120691200,
+      "maximumHostSwapBytes": 2541084672,
+      "peakSampledCgroupMemoryBytes": 6968852480,
+      "peakSampledCgroupSwapBytes": 536870912,
+      "cgroupCpuUsageMicrosecondsDelta": 10271075958,
+      "cgroupMemoryEvents": {
+        "first": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "last": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        },
+        "sampledDelta": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0,
+          "sock_throttled": 0
+        }
+      },
+      "processIoBytesSampledDelta": {
+        "read_bytes": 8118517760,
+        "write_bytes": 499712
+      },
+      "gpuGlobalMinimum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 1,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3178762240,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 2886316032,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "gpuGlobalMaximum": {
+        "/sys/class/drm/card1/device/gpu_busy_percent": 99,
+        "/sys/class/drm/card1/device/mem_info_vram_used": 3201728512,
+        "/sys/class/drm/card1/device/mem_info_gtt_used": 6450974720,
+        "/sys/class/drm/card1/device/mem_info_vram_total": 3221225472,
+        "/sys/class/drm/card1/device/mem_info_gtt_total": 15140429824
+      },
+      "peakTemperatureMilliCelsiusBySensor": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 59000,
+        "/sys/class/hwmon/hwmon4/temp1_input": 60000,
+        "/sys/class/hwmon/hwmon2/temp1_input": 68000,
+        "/sys/class/hwmon/hwmon0/temp1_input": 20000,
+        "/sys/class/hwmon/hwmon5/temp1_input": 57500,
+        "/sys/class/hwmon/hwmon3/temp1_input": 77125,
+        "/sys/class/hwmon/hwmon1/temp1_input": 41850,
+        "/sys/class/hwmon/hwmon1/temp2_input": 41850
+      },
+      "peakTemperatureCelsiusByDevice": {
+        "iwlwifi_1": 59.0,
+        "spd5118": 60.0,
+        "amdgpu": 68.0,
+        "acpitz": 20.0,
+        "k10temp": 77.125,
+        "nvme": 41.85
+      },
+      "sensorIdentitySource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/sensor-identities.json",
+      "attribution": "Host/global GPU counters include production/desktop work. Sampled RSS and cgroup counters belong to experimental runtime. Two-second sampling can miss peaks."
+    },
+    "maximumObservedCgroupLifetimePeakBytes": 6995152896,
+    "vmstatPageSizeBytes": 4096,
+    "vmstatPageSizeSource": "docs/benchmarks/verification/advanced-reasoning-mini-2026-12-12/host-identity.json"
+  }
+}

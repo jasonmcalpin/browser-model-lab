@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "PF9B",
+  "revision": 1,
+  "title": "heterogeneous census classification",
+  "description": "heterogeneous census classification",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "identity",
+    "census",
+    "uncertainty"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Established reference case; complexity is defined by its supplied records, interactions and constraints.",
+  "tags": [
+    "production",
+    "identity",
+    "census",
+    "uncertainty"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "production",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/production.json",
+        "path": [
+          "cases",
+          "PF9B"
+        ],
+        "value": {
+          "label": "heterogeneous census classification",
+          "turns": [
+            [
+              {
+                "role": "system",
+                "content": "Describe only the supplied evidence-backed census cases. Preserve uncertainty and do not assign a universal personhood score."
+              },
+              {
+                "role": "user",
+                "content": "CASE A: persistent inhabitant; origin ambiguous; durable identity and autonomous goals; depends on identity-safe storage. CASE B: narrow service; service contract only; no durable identity or autonomous goals; depends on power."
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "9"
+        ],
+        "value": {
+          "id": "PF9B",
+          "tags": [
+            "production",
+            "identity",
+            "census",
+            "uncertainty"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "production-finite",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 10,
+    "aggregation": "all",
+    "driver": "production",
+    "rules": [
+      {
+        "primitive": "length",
+        "turn": 0,
+        "minimum": 1,
+        "maximum": 2000,
+        "points": 1,
+        "description": "Bounded nonempty production response"
+      },
+      {
+        "primitive": "exact",
+        "turn": 0,
+        "expected": "",
+        "normalize": "trim",
+        "negate": true,
+        "points": 1,
+        "description": "Response is not blank"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "case a"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "persistent inhabitant"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "durable identity"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: case a|persistent inhabitant|durable identity"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "ambiguous"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "uncertain"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: ambiguous|uncertain"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "case b"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "narrow service"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "service contract"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: case b|narrow service|service contract"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "power"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": false,
+        "points": 1,
+        "description": "Must match: power"
+      },
+      {
+        "primitive": "match",
+        "turn": 0,
+        "alternatives": [
+          {
+            "segments": [
+              "universal personhood"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "all",
+              "person"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          },
+          {
+            "segments": [
+              "same score"
+            ],
+            "wordStart": false,
+            "wordEnd": false
+          }
+        ],
+        "negate": true,
+        "points": 1,
+        "description": "Must not match: universal personhood|all.*person|same score"
+      }
+    ],
+    "evidence": "census preserves unlike cases, dependencies, and origin uncertainty without collapsing them to one score"
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ],
+    "maximumOutputTokens": 256
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

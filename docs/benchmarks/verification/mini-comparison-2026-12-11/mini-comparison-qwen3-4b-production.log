@@ -1,0 +1,75 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "receipt-history-v3",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "mini-comparison-qwen3-4b",
+    "model": "qwen3-4b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 4096,
+    "inference": {
+      "gpuLayers": 99,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "mini-comparison-qwen3-4b-production",
+  "digest": "b780ee92f5b5c68e334bc48f2ada24a221c0539170f2fae66c8147f80a12b59e",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      256
+    ]
+  },
+  "suites": [
+    "production"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 1 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/1] 916799f5fe783cac qwen3-4b node production
+  Running qwen3-4b headlessly (production, budget all, cached, executor arcanai)
+  Qwen3-4B Q4_K_M isolated Mini: cached initialization
+  Qwen3-4B Q4_K_M isolated Mini: production fitness
+  Qwen3-4B Q4_K_M isolated Mini: warm readiness 1/3
+  Qwen3-4B Q4_K_M isolated Mini: warm readiness 2/3
+  Qwen3-4B Q4_K_M isolated Mini: warm readiness 3/3
+Result: qwen3-4b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen3-4b_mini-k8-plus-arcanai_20261211T141247Z_88c1.json
+Summary: docs/benchmarks/runs/qwen3-4b_mini-k8-plus-arcanai_20261211T141247Z_88c1.md
+Wrote catalog/model-runtime-catalog.json with 24 execution profiles.
+Plan complete: 1/1 successful jobs.

@@ -1,0 +1,77 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "batch-evidence-v4",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "extended-qwen4-hybrid-ctx16384",
+    "model": "qwen4-35b-a3b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 16384,
+    "inference": {
+      "gpuLayers": 8,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "extended-qwen4-hybrid-ctx16384",
+  "digest": "5a60d5e11f204de8ce2bb872c7dde3cc2635f6544da5a9f9913a2cc9e83f7683",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "suites": [
+    "advanced"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 1 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/1] 56c286cb1a63eb2a qwen4-35b-a3b node advanced
+  Running qwen4-35b-a3b headlessly (advanced, budget 8192, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): 8192: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS (Mini experimental): warm readiness 3/3
+Result: qwen4-35b-a3b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T194237Z_6f46.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b_mini-k8-plus-arcanai_20261211T194237Z_6f46.md
+Wrote catalog/model-runtime-catalog.json with 55 execution profiles.
+Plan complete: 1/1 successful jobs.

@@ -1,11 +1,11 @@
 export type StructuredOutputMode = "native" | "json-fallback" | "unsupported";
-export type BenchmarkReasoningBudget = 256 | 512 | 768;
+export type BenchmarkReasoningBudget = number;
 export type BudgetKey = `${BenchmarkReasoningBudget}`;
 export type BrowserAiBenchmarkTest = "production" | "advanced" | "t1" | "t2" | "vision" | "all";
 export type BrowserAiBenchmarkCacheMode = "cold" | "cached";
 export type BenchmarkWorkload = "production" | "direct" | "tool";
 export type ModelAdapterId = "declarative-v1";
-export type RuntimeKind = "pipeline" | "direct-model";
+export type RuntimeKind = "pipeline" | "direct-model" | "external";
 export type ToolSupportMode = "native-template" | "prompted-protocol" | "unknown" | "unsupported";
 export type CompatibilityQualificationState = "COMPATIBLE" | "COMPATIBLE_WITH_PROMPTED_TOOLS"
   | "NO_NATIVE_TOOL_CONTRACT" | "INVALID_INTEGRATION" | "RUNTIME_BLOCKED" | "UNSUPPORTED_RUNTIME";
@@ -17,18 +17,27 @@ export type ConstraintOwner = "MODEL" | "GAME" | "BENCHMARK" | "RUNTIME" | "HARD
 export type GenerationTermination = "EOS" | "TOKEN_LIMIT" | "STOP_SEQUENCE" | "CANCELLED" | "RUNTIME_ERROR" | "UNKNOWN";
 export type FailureClass = "model" | "adapter" | "runtime" | "benchmark" | "unknown";
 export type EnvelopeStatus = "MET" | "NOT_MET" | "UNKNOWN" | "NOT_APPLICABLE";
-export type EvalEventType = "invocation" | "model-output" | "normalized-turn" | "tool-call" | "tool-result" | "failure";
+export type EvalEventType = "invocation" | "model-output" | "normalized-turn" | "tool-call" | "tool-batch" | "tool-result" | "failure";
 export interface EvalEvent {
   readonly sequence: number;
   readonly type: EvalEventType;
   readonly data: unknown;
 }
 export interface EvalCaseDescriptor {
+  readonly fixtureRevision?: number;
   readonly id: string;
   readonly tags: readonly string[];
   readonly scorerRevision: string;
 }
 export interface EvalManifest {
+  readonly testCards?: readonly unknown[];
+  readonly purpose?: "qualification" | "discovery";
+  readonly selectedCases?: readonly string[];
+  readonly executionPolicy?: unknown;
+  readonly measurementRevision?: string;
+  readonly evaluationRevision?: string;
+  readonly evaluationDefinition?: unknown;
+  readonly executionDependency?: string;
   readonly manifestVersion: 1;
   readonly benchmarkRevision: string;
   readonly scorerRevision: string;
@@ -40,7 +49,7 @@ export interface EvalManifest {
   readonly cases: readonly EvalCaseDescriptor[];
 }
 
-export interface ModelMessage { readonly role: "system" | "user" | "assistant" | "tool"; readonly content: string; readonly name?: string }
+export interface ModelMessage { readonly role: "system" | "user" | "assistant" | "tool"; readonly content: string; readonly name?: string; readonly toolCallId?: string; readonly toolCalls?: import("arcanai").ToolCall[] }
 export interface CanonicalToolDefinition {
   readonly name: string;
   readonly description: string;
@@ -63,6 +72,7 @@ export interface CanonicalGenerationRequest {
   readonly workload: BenchmarkWorkload;
   readonly generationOverrides?: GenerationProfileSpec;
   readonly reasoningOverride?: boolean;
+  readonly structuredOutput?: import("arcanai").StructuredOutputRequest;
   readonly tools?: readonly CanonicalToolDefinition[];
 }
 export interface GenerationSettings {
@@ -91,13 +101,22 @@ export interface ModelCompatibilityProfile {
   readonly runtime: {
     readonly kind: RuntimeKind;
     readonly pipelineTask?: "text-generation" | "auto";
-    readonly modelClass?: "Qwen3_5ForConditionalGeneration" | "auto";
+    readonly modelClass?: "Qwen3_5ForConditionalGeneration" | "AutoModelForCausalLM" | "auto";
     readonly processorClass?: "AutoProcessor" | "auto";
     readonly dtype: BrowserModelCandidate["dtype"] | "auto" | Readonly<Record<string, "q4" | "fp16" | "auto">>;
     readonly minimumTransformersJs?: string;
   };
   readonly chat: {
-    readonly renderer: "tokenizer-template";
+    readonly renderer: "tokenizer-template" | "message-format";
+    readonly messageFormat?: {
+      readonly systemPrefix: string;
+      readonly userPrefix: string;
+      readonly assistantPrefix: string;
+      readonly toolPrefix: string;
+      readonly separator: string;
+      readonly generationSuffix: string;
+      readonly defaultSystemMessage?: string;
+    };
     readonly promptPlacement: PromptPlacement;
     readonly historyReasoning: "preserve" | "strip" | "template-managed" | "unknown";
     readonly userOnlyFormatting?: {
@@ -132,6 +151,7 @@ export interface ModelCompatibilityProfile {
 }
 
 export interface ModelInvocation {
+  readonly structuredOutput?: import("arcanai").StructuredOutputRequest;
   readonly messages: readonly ModelMessage[];
   readonly tokenizerEncodeOptions?: Readonly<Record<string, unknown>>;
   readonly settings: GenerationSettings;
@@ -167,12 +187,13 @@ export interface AdapterProfileReport {
 }
 
 export interface BrowserModelCandidate {
+  readonly maxContextTokens?: number;
   readonly id: string;
   readonly label: string;
   readonly modelId: string;
   readonly revision: string;
-  readonly backend: "webgpu";
-  readonly dtype: "q4f16" | "q4" | "mixed";
+  readonly backend: "webgpu" | "cpu" | "vulkan" | "hybrid";
+  readonly dtype: string;
   readonly pipelineTask: "text-generation" | "direct-model";
   readonly family: string;
   readonly adapterId: ModelAdapterId;
@@ -195,6 +216,18 @@ export interface InitializationMetrics {
   readonly bytesObserved?: number;
 }
 export interface GenerationMetrics {
+  readonly executionDeadline?: {readonly totalMs:number;readonly idleMs:number;readonly preparedInputAllowanceMs:number;readonly generationAllowanceMs:number;readonly requestAllowanceMs:number};
+  readonly requestPreparationMs?: number;
+  readonly preflightMs?: number;
+  readonly structuredValidationMs?: number;
+  readonly requestInclusiveMs?: number;
+  readonly requestInclusiveTokensPerSecond?: number;
+  readonly firstReasoningMs?: number;
+  readonly firstVisibleMs?: number;
+  readonly firstToolCallMs?: number;
+  readonly visibleOutputTokens?: number;
+  readonly inputTokens?: number;
+  readonly providerTimings?: import("arcanai").ProviderTimings;
   readonly firstTokenMs?: number;
   readonly generationMs: number;
   readonly generatedTokens: number;
@@ -220,6 +253,11 @@ export interface GenerationResult {
   readonly metrics: GenerationMetrics;
   readonly invocation?: ModelInvocation;
   readonly turn?: ModelTurn;
+  readonly toolHistoryCalls?: import("arcanai").ToolCall[];
+  readonly providerResponse?: unknown;
+  readonly contextUsage?: { readonly allocated: number; readonly required: number; readonly evaluationMinimumTokens?: number; readonly modelAdvertisedMaximum?: number;
+    readonly inputTokens?: number; readonly outputAllocation: number; readonly outputTokens: number;
+    readonly totalConsumed?: number; readonly counting: "server-tokenizer" | "provider-usage" };
 }
 
 export type ToolName = "inspect_relay" | "retire_relay" | "wikipedia_search" | "wikipedia_page";
@@ -261,7 +299,8 @@ export type FailureReason =
   | "trajectory-completion"
   | "multi-step-continuation"
   | "recovery"
-  | "token-exhaustion";
+  | "token-exhaustion"
+  | "output-compactness";
 
 export interface FailureDiagnosis {
   readonly caseId: string;
@@ -274,6 +313,7 @@ export type DiagnosticProbeId =
   | "IC1" | "IC2" | "T3" | "T4" | "T5" | "T6" | "A1" | "A2" | "A3" | "P1";
 
 export interface DiagnosticProbeCaseResult {
+  readonly validity?: ResultValidity;
   readonly id: DiagnosticProbeId;
   readonly label: string;
   readonly passed: boolean;
@@ -284,7 +324,9 @@ export interface DiagnosticProbeCaseResult {
 }
 
 export interface DiagnosticProbeResult {
-  readonly maxNewTokens: 256;
+  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted">>;
+  readonly status?: "complete" | "partial";
+  readonly maxNewTokens: number;
   readonly unscored: true;
   readonly cases: readonly DiagnosticProbeCaseResult[];
 }
@@ -390,7 +432,7 @@ export interface ProductionFitnessCaseResult {
   readonly label: string;
   readonly passed: boolean;
   readonly score: number;
-  readonly maximum: 10;
+  readonly maximum: number;
   readonly evidence: string;
   readonly validity: ResultValidity;
   readonly trialSummary: TrialSummary;
@@ -421,9 +463,11 @@ export interface CharacterRoleplaySample {
   readonly humanReviewOnly: true;
 }
 export interface ProductionFitnessResult {
+  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted">>;
+  readonly sampleFailures?: readonly { readonly id: string; readonly failure: string; readonly completedTurns: readonly unknown[]; readonly evidence?: unknown }[];
   readonly passed: boolean;
   readonly score?: number;
-  readonly maximum: 120;
+  readonly maximum: number;
   readonly cases: readonly ProductionFitnessCaseResult[];
   readonly totalGeneratedTokens: number;
   readonly medianTtftMs?: number;
@@ -471,8 +515,17 @@ export interface EfficiencyProbeResult {
 }
 
 export interface BudgetBenchmarkResult {
+  readonly diagnostics?: CandidateDiagnostics;
+  readonly tokenUsageCoverage?: "complete" | "reported-prefix";
   readonly maxNewTokens: BenchmarkReasoningBudget;
   readonly status: "complete" | "failed";
+  readonly purpose?: "qualification" | "discovery";
+  readonly selectedCases?: readonly string[];
+  readonly completionStatus?: "successful" | "completed-with-failed-cases" | "partial" | "gate-stopped" | "adapter-failure" | "resource-failure" | "harness-failure" | "cancellation" | "unsupported";
+  readonly caseStatus?: Readonly<Record<string, "complete" | "failed" | "unexecuted" | "gate-stopped" | "dependency-stopped">>;
+  readonly evidence?: readonly unknown[];
+  readonly failureLocation?: string;
+  readonly partialTrials?: readonly TrialAttempt[];
   readonly failure?: string;
   readonly failureAttribution?: FailureAttribution;
   readonly validity: ResultValidity;
@@ -482,7 +535,7 @@ export interface BudgetBenchmarkResult {
   readonly t2?: ToolBenchmarkResult & { readonly score: number };
   readonly scores: readonly ScoreBreakdown[];
   readonly qualityScore?: number;
-  readonly qualityStatus: "complete" | "stopped-after-gates";
+  readonly qualityStatus: "complete" | "stopped-after-gates" | "discovery-complete";
   readonly medianTtftMs?: number;
   readonly totalGeneratedTokens: number;
   readonly rawOutputs: Readonly<Record<string, readonly string[]>>;
@@ -490,6 +543,9 @@ export interface BudgetBenchmarkResult {
 
 export interface BenchmarkFailure extends FailureAttribution {}
 export interface CandidateBenchmarkResult {
+  readonly partialEvaluations?: readonly { readonly phase: string; readonly evidence: readonly unknown[]; readonly completedTrials?: readonly TrialAttempt[] }[];
+  readonly modelAdvertisedContextTokens?: number;
+  readonly partialProductionEvidence?: readonly unknown[];
   readonly candidateId: string;
   readonly label: string;
   readonly modelId: string;
@@ -585,17 +641,52 @@ export interface LiveWikipediaSmokeResult {
   readonly observedAt: string;
 }
 
+export interface RuntimeProvenance {
+  readonly observedAt: string;
+  readonly version: 1;
+  readonly declared: Readonly<Record<string, unknown>>;
+  readonly observed: Readonly<Record<string, unknown>>;
+  readonly independentlyVerified: Readonly<Record<string, unknown>>;
+  readonly unavailable: readonly string[];
+  readonly source: string;
+  readonly qualification: "observed-only" | "inventory-only";
+}
+
+export interface ExternalRuntimeConfig {
+  readonly endpoint: string;
+  readonly model: string;
+  readonly engine: string;
+  readonly plugin?: string;
+  readonly inspection?: "inventory" | "llama-cpp";
+  readonly capacity?: { readonly maxOutputTokens: number; readonly minimumTokensPerSecond: number; readonly minimumInputTokensPerSecond?: number; readonly requestAllowanceMs: number };
+  readonly timeouts?: { readonly discoveryMs: number; readonly totalMs: number; readonly idleMs: number };
+  readonly engineVersion: string;
+  readonly accelerator: "cpu" | "vulkan" | "hybrid";
+  readonly context: number;
+  readonly expectedObserved?: Readonly<Record<string, string | number | boolean>>;
+  readonly capabilityEvidence?: readonly import("arcanai").CapabilityEvidence[];
+  readonly deploymentEvidence?: readonly { readonly reference: string; readonly digest: string;
+    readonly description: string }[];
+  readonly configurationId: string;
+  readonly inference: Readonly<Record<string, string | number | boolean>>;
+  readonly hardware?: Readonly<Record<string, string | number>>;
+}
+
 export interface BrowserAiBenchmarkArtifact {
-  readonly schemaVersion: 13 | 14;
+  readonly schemaVersion: 13 | 14 | 15 | 16 | 17;
   readonly manifest: EvalManifest;
   readonly suite: "browser-ai-benchmark-v2";
   readonly benchmarkRevision: string;
   readonly machine: string;
   readonly generatedAt: string;
-  readonly environment: { readonly userAgent: string; readonly webgpu: boolean; readonly transformersJs: "4.3.2" };
-  readonly settings: { readonly backend: "webgpu"; readonly dtype: "candidate-defined"; readonly generationPolicy: "candidate-adapter";
-    readonly maxContextTokens: 4096; readonly g1MaxNewTokens: 16;
-    readonly productionFitnessMaxNewTokens: 256;
+  readonly environment: { readonly userAgent: string; readonly webgpu: boolean; readonly transformersJs?: "4.3.2"; readonly externalRuntime?: ExternalRuntimeConfig; readonly runtimeProvenance?: readonly RuntimeProvenance[]; readonly executor?: "native" | "arcanai" };
+  readonly settings: { readonly backend: "webgpu" | "cpu" | "vulkan" | "hybrid"; readonly dtype: "candidate-defined"; readonly generationPolicy: "candidate-adapter";
+    /** Historical suite target, not proof of an allocated browser context. */
+    readonly maxContextTokens?: number;
+    readonly requiredContextTokens?: number;
+    readonly allocatedContextTokens?: number;
+    readonly g1MaxNewTokens: number;
+    readonly productionFitnessMaxNewTokens: number;
     readonly reasoningBudgets: readonly BenchmarkReasoningBudget[] };
   readonly webGpuCapabilities?: WebGpuCapabilities;
   readonly candidates: readonly CandidateBenchmarkResult[];
@@ -603,6 +694,8 @@ export interface BrowserAiBenchmarkArtifact {
 }
 
 export interface BrowserAiBenchmarkAutomationConfig {
+  readonly purpose?: "qualification" | "discovery";
+  readonly selectedCases?: readonly string[];
   readonly candidateIds: readonly string[];
   readonly test: BrowserAiBenchmarkTest;
   readonly budgets: readonly BenchmarkReasoningBudget[];

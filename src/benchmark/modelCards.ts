@@ -1,9 +1,11 @@
+import { validateGenerationProfile as validateSettings } from "./compatibilityProfiles";
 import type { BrowserModelCandidate, ModelCompatibilityProfile } from "./types";
+import hostSelectedCardModules from "virtual:bml-model-cards";
 
 export const MODEL_CARD_SCHEMA_VERSION = 3 as const;
 
 export interface BrowserModelCard {
-  readonly schemaVersion: typeof MODEL_CARD_SCHEMA_VERSION;
+  readonly schemaVersion: typeof MODEL_CARD_SCHEMA_VERSION | 4;
   readonly default?: boolean;
   readonly runOrder?: number;
   readonly tags?: readonly string[];
@@ -39,11 +41,7 @@ function rejectExecutableContent(value: unknown, path = "card"): void {
 function validateGenerationProfile(value: unknown, label: string): void {
   const profile = object(value, label);
   onlyKeys(profile, ["doSample", "temperature", "topP", "topK", "presencePenalty", "repetitionPenalty", "minP"], label);
-  for (const [key, entry] of Object.entries(profile)) {
-    if (entry === "auto") continue;
-    if (key === "doSample" ? typeof entry !== "boolean" : typeof entry !== "number")
-      throw new Error(`${label}.${key} must be a concrete value or "auto".`);
-  }
+  validateSettings(profile as import("./types").GenerationProfileSpec, label);
 }
 function validateCompatibilityProfile(value: unknown, label: string): ModelCompatibilityProfile {
   const profile = object(value, label);
@@ -56,11 +54,21 @@ function validateCompatibilityProfile(value: unknown, label: string): ModelCompa
     onlyKeys(dtype as Record<string, unknown>, ["embed_tokens", "vision_encoder", "decoder_model_merged"], `${label}.runtime.dtype`);
 
   const chat = object(profile.chat, `${label}.chat`);
-  onlyKeys(chat, ["renderer", "promptPlacement", "historyReasoning", "userOnlyFormatting"], `${label}.chat`);
+  onlyKeys(chat, ["renderer", "promptPlacement", "historyReasoning", "userOnlyFormatting", "messageFormat"], `${label}.chat`);
   if (chat.userOnlyFormatting !== undefined) {
     const format = object(chat.userOnlyFormatting, `${label}.chat.userOnlyFormatting`);
     onlyKeys(format, ["systemTemplate", "messageTemplate", "toolTemplate", "separator"], `${label}.chat.userOnlyFormatting`);
   }
+  if (chat.messageFormat !== undefined) {
+    const format = object(chat.messageFormat, `${label}.chat.messageFormat`);
+    const required = ["systemPrefix", "userPrefix", "assistantPrefix", "toolPrefix", "separator", "generationSuffix"];
+    onlyKeys(format, [...required, "defaultSystemMessage"], `${label}.chat.messageFormat`);
+    if (required.some(key => typeof format[key] !== "string")
+      || (format.defaultSystemMessage !== undefined && typeof format.defaultSystemMessage !== "string"))
+      throw new Error(`${label}.chat.messageFormat has invalid string fields.`);
+  }
+  if (chat.renderer === "message-format" && chat.messageFormat === undefined)
+    throw new Error(`${label}.chat.messageFormat is required for custom message rendering.`);
   const tools = object(profile.tools, `${label}.tools`);
   onlyKeys(tools, ["mode", "callFormat", "callParser", "tokenizerTools", "definitionFormat", "promptedProtocol"], `${label}.tools`);
   if (tools.promptedProtocol !== undefined) {
@@ -85,7 +93,7 @@ export function parseBrowserModelCard(value: unknown, source = "model card"): Br
   rejectExecutableContent(value, source);
   const card = object(value, source);
   onlyKeys(card, ["schemaVersion", "default", "runOrder", "tags", "notes", "candidate"], source);
-  if (card.schemaVersion !== MODEL_CARD_SCHEMA_VERSION)
+  if (card.schemaVersion !== MODEL_CARD_SCHEMA_VERSION && card.schemaVersion !== 4)
     throw new Error(`${source} uses unsupported schemaVersion ${String(card.schemaVersion)}.`);
   if (card.default !== undefined && typeof card.default !== "boolean") throw new Error(`${source}.default must be boolean.`);
   if (card.runOrder !== undefined && (!Number.isInteger(card.runOrder) || Number(card.runOrder) < 0))
@@ -97,12 +105,21 @@ export function parseBrowserModelCard(value: unknown, source = "model card"): Br
   }
 
   const candidate = object(card.candidate, `${source}.candidate`);
-  onlyKeys(candidate, ["id", "label", "modelId", "revision", "backend", "dtype", "pipelineTask", "family",
+  onlyKeys(candidate, ["id", "label", "modelId", "revision", "maxContextTokens", "backend", "dtype", "pipelineTask", "family",
     "adapterId", "compatibilityProfileId", "approximateArtifactBytes", "template", "structuredOutput", "compatibilityProfile"],
     `${source}.candidate`);
   if (typeof candidate.id !== "string" || !candidate.id.trim()) throw new Error(`${source} has no candidate id.`);
+  if (candidate.maxContextTokens !== undefined && (!Number.isSafeInteger(candidate.maxContextTokens)
+    || Number(candidate.maxContextTokens) <= 0)) throw new Error(`${source}: invalid advertised model context.`);
   const template = object(candidate.template, `${source}.candidate.template`);
   onlyKeys(template, ["kind", "enableThinking"], `${source}.candidate.template`);
+  if (card.schemaVersion === 3 && (candidate.backend !== "webgpu" || !["q4f16", "q4", "q8", "mixed"].includes(String(candidate.dtype))))
+    throw new Error(`${source}: external models require schemaVersion 4.`);
+  if (card.schemaVersion === 4 && (!["cpu", "vulkan", "hybrid"].includes(String(candidate.backend))
+    || !/^[A-Za-z0-9_.-]{1,80}$/.test(String(candidate.dtype))
+    || object(candidate.compatibilityProfile, "external profile").runtime === undefined
+    || object(object(candidate.compatibilityProfile, "external profile").runtime, "external runtime").kind !== "external"))
+    throw new Error(`${source}: schemaVersion 4 requires an external backend.`);
   const compatibilityProfile = validateCompatibilityProfile(candidate.compatibilityProfile, `${source}.candidate.compatibilityProfile`);
   if (compatibilityProfile.id !== candidate.compatibilityProfileId)
     throw new Error(`${source} compatibility profile id does not match candidate.compatibilityProfileId.`);
@@ -115,7 +132,7 @@ export function parseBrowserModelCard(value: unknown, source = "model card"): Br
 
 export function loadBrowserModelCards(modules: ModelCardModuleMap): readonly BrowserModelCard[] {
   const cards = Object.entries(modules).map(([source, value]) => parseBrowserModelCard(value, source));
-  if (!cards.length) throw new Error("No active model cards were found under testing/.");
+  if (!cards.length) throw new Error("No model cards were found in the host-selected browser inventory.");
   const ids = new Set<string>();
   for (const card of cards) {
     if (ids.has(card.candidate.id)) throw new Error(`Duplicate model card candidate id: ${card.candidate.id}`);
@@ -127,7 +144,7 @@ export function loadBrowserModelCards(modules: ModelCardModuleMap): readonly Bro
     || left.candidate.id.localeCompare(right.candidate.id));
 }
 
-const activeModules = import.meta.glob("../../testing/*.json", { eager: true, import: "default" }) as ModelCardModuleMap;
-export const BROWSER_MODEL_CARDS = loadBrowserModelCards(activeModules);
+/** The Vite host resolves the selected path into the same JSON inventory used by the CLI. */
+export const BROWSER_MODEL_CARDS = loadBrowserModelCards(hostSelectedCardModules as ModelCardModuleMap);
 export const DEFAULT_BROWSER_AI_CANDIDATE_ID =
   BROWSER_MODEL_CARDS.find((card) => card.default)?.candidate.id ?? BROWSER_MODEL_CARDS[0]!.candidate.id;

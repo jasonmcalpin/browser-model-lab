@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "planId": "structured-output-mini-native-schema",
+  "planDigest": "ac6ac8586564aeb369f769b22061b2a9ae1bc0e1d8e4a9fa5a17226368eaabd9",
+  "startedAt": "2026-12-14T03:47:55.589Z",
+  "updatedAt": "2026-12-14T03:49:11.982Z",
+  "machine": "mini",
+  "sourceRevision": "9c75e1c0d8eaeff8af7b078f94900baec86fb06b",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 2048
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/collections/knowledge-curation",
+        "ids": [
+          "KC-extraction@1",
+          "KC-conflict@1",
+          "KC-heldout-authority@1",
+          "KC-proposal@1",
+          "KC-extension@1",
+          "KC-heldout-adaptation@1"
+        ],
+        "structuredOutput": {
+          "mode": "native-schema",
+          "schemas": {
+            "KC-extraction@1": "fixtures/structured-output/knowledge-curation/KC-extraction.json",
+            "KC-conflict@1": "fixtures/structured-output/knowledge-curation/KC-conflict.json",
+            "KC-heldout-authority@1": "fixtures/structured-output/knowledge-curation/KC-heldout-authority.json",
+            "KC-proposal@1": "fixtures/structured-output/knowledge-curation/KC-proposal.json",
+            "KC-extension@1": "fixtures/structured-output/knowledge-curation/KC-extension.json",
+            "KC-heldout-adaptation@1": "fixtures/structured-output/knowledge-curation/KC-heldout-adaptation.json"
+          }
+        }
+      },
+      "id": "e0de481e8feb1e4b"
+    }
+  ],
+  "results": [
+    {
+      "id": "e0de481e8feb1e4b",
+      "exitCode": 0,
+      "durationMs": 76374
+    }
+  ],
+  "status": "complete"
+}

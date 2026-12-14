@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "planId": "reliability-mini-qwen4-native-1024-population",
+  "planDigest": "75cb2d06fe8d8d8314bd27ab4ac8de7100bbf78decd741dfafdc85f24c3ca650",
+  "startedAt": "2026-12-14T05:01:52.567Z",
+  "updatedAt": "2026-12-14T05:04:36.451Z",
+  "machine": "mini",
+  "sourceRevision": "8bfd92a25a0942b6985faf3989b1065a94095e52",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 1024
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/collections/statistical-reliability",
+        "ids": [
+          "AR-WP5-level2-4@1",
+          "AR-WP5-level2-7@1",
+          "AR-WP5-level2-9@1",
+          "AR-WP5-level2-11@1",
+          "AR-WP5-level3-4@1",
+          "AR-WP5-level3-23@1",
+          "AR-WP5-level3-28@1",
+          "AR-WP5-level3-51@1"
+        ],
+        "structuredOutput": {
+          "mode": "native-schema",
+          "schemas": {
+            "AR-WP5-level2-4@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level2-7@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level2-9@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level2-11@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level3-4@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level3-23@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level3-28@1": "fixtures/structured-output/statistical-reliability/schedule.json",
+            "AR-WP5-level3-51@1": "fixtures/structured-output/statistical-reliability/schedule.json"
+          }
+        }
+      },
+      "id": "27eb064d41b81352"
+    }
+  ],
+  "results": [
+    {
+      "id": "27eb064d41b81352",
+      "exitCode": 0,
+      "durationMs": 163870
+    }
+  ],
+  "status": "complete"
+}

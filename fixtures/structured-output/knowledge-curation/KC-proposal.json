@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "bases": {
+      "type": "object",
+      "properties": {
+        "K1": {
+          "type": "number"
+        },
+        "K2": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "K1",
+        "K2"
+      ],
+      "additionalProperties": false
+    },
+    "retain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "merge": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "add": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retentionStatus": {
+      "type": "string"
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "ownerEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflictEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "bases",
+    "retain",
+    "merge",
+    "add",
+    "conflicts",
+    "retentionStatus",
+    "edges",
+    "ownerEvidence",
+    "conflictEvidence"
+  ],
+  "additionalProperties": false
+}

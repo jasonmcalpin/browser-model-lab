@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "extended-qwen4-hybrid-ctx8192",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "qualification",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/extended-mini/runtime-qwen4-hybrid-ctx8192.json"
+  },
+  "suites": [
+    "advanced"
+  ],
+  "matrix": {
+    "maxNewTokens": [
+      1024,
+      2048,
+      4096
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

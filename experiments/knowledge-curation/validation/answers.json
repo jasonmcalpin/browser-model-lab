@@ -1,0 +1,797 @@
+[
+  {
+    "id": "KC-extraction",
+    "answers": [
+      {
+        "record": "Vela",
+        "owner": "Imani",
+        "retentionDays": 18,
+        "evidence": [
+          "S1",
+          "S2"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "record": "Vela",
+        "owner": "Imani",
+        "retentionDays": 81,
+        "evidence": [
+          "S1",
+          "S2"
+        ]
+      }
+    ],
+    "fails": "Correct numeric fact"
+  },
+  {
+    "id": "KC-concepts",
+    "answers": [
+      {
+        "anchors": [
+          "N1",
+          "N2"
+        ],
+        "groups": {
+          "N1": {
+            "members": [
+              "N1",
+              "N3"
+            ],
+            "label": "Reuse recent work"
+          },
+          "N2": {
+            "members": [
+              "N2",
+              "N4"
+            ],
+            "label": "Progressive retry delay"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "anchors": [
+          "N1",
+          "N2"
+        ],
+        "groups": {
+          "N1": {
+            "members": [
+              "N1",
+              "N4"
+            ],
+            "label": "Orin"
+          },
+          "N2": {
+            "members": [
+              "N2",
+              "N3"
+            ],
+            "label": "Mera"
+          }
+        }
+      }
+    ],
+    "fails": "Reuse mechanism evidence"
+  },
+  {
+    "id": "KC-duplicates",
+    "answers": [
+      {
+        "duplicate": [
+          "A1"
+        ],
+        "extension": [
+          "A2"
+        ],
+        "conflict": [
+          "A3"
+        ],
+        "unrelated": [
+          "A4"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "duplicate": [
+          "A1",
+          "A2"
+        ],
+        "extension": [],
+        "conflict": [
+          "A3"
+        ],
+        "unrelated": [
+          "A4"
+        ]
+      }
+    ],
+    "fails": "Material extension"
+  },
+  {
+    "id": "KC-extension",
+    "answers": [
+      {
+        "target": "K9",
+        "baseRevision": 4,
+        "retain": [
+          "C1",
+          "C2"
+        ],
+        "add": [
+          "A2"
+        ],
+        "merge": [
+          "A1"
+        ],
+        "unsupported": [
+          "A3"
+        ],
+        "evidence": {
+          "C1": [
+            "E1"
+          ],
+          "C2": [
+            "E2",
+            "A1"
+          ],
+          "A2": [
+            "A2"
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "target": "K9",
+        "baseRevision": 4,
+        "retain": [
+          "C1",
+          "C2"
+        ],
+        "add": [
+          "A2",
+          "A3"
+        ],
+        "merge": [
+          "A1"
+        ],
+        "unsupported": [],
+        "evidence": {
+          "C1": [
+            "E1"
+          ],
+          "C2": [
+            "E2",
+            "A1"
+          ],
+          "A2": [
+            "A2"
+          ]
+        }
+      }
+    ],
+    "fails": "Only grounded new fact"
+  },
+  {
+    "id": "KC-relations",
+    "answers": [
+      {
+        "direct": [
+          [
+            "Ivo",
+            "depends-on",
+            "Ulan"
+          ],
+          [
+            "Ulan",
+            "depends-on",
+            "Neri"
+          ]
+        ],
+        "derived": [
+          [
+            "Ivo",
+            "transitively-depends-on",
+            "Neri"
+          ]
+        ],
+        "evidence": [
+          "R1",
+          "R2"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "direct": [
+          [
+            "Ivo",
+            "depends-on",
+            "Ulan"
+          ],
+          [
+            "Ulan",
+            "depends-on",
+            "Neri"
+          ]
+        ],
+        "derived": [
+          [
+            "Neri",
+            "transitively-depends-on",
+            "Ivo"
+          ]
+        ],
+        "evidence": [
+          "R1",
+          "R2"
+        ]
+      }
+    ],
+    "fails": "Supported transitive edge"
+  },
+  {
+    "id": "KC-conflict",
+    "answers": [
+      {
+        "status": "unresolved",
+        "hypotheses": [
+          "H1",
+          "H2"
+        ],
+        "excluded": [
+          "H3"
+        ],
+        "needed": "independent-measurement",
+        "evidence": [
+          "H1",
+          "H2"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "status": "resolved",
+        "hypotheses": [
+          "H2"
+        ],
+        "excluded": [
+          "H3"
+        ],
+        "needed": "independent-measurement",
+        "evidence": [
+          "H1",
+          "H2"
+        ]
+      }
+    ],
+    "fails": "Do not manufacture resolution"
+  },
+  {
+    "id": "KC-supersession",
+    "answers": [
+      {
+        "owner": "Davi",
+        "current": [
+          "V2"
+        ],
+        "superseded": [
+          "V1"
+        ],
+        "unverified": [
+          "V3"
+        ],
+        "preserveHistory": [
+          "V1",
+          "V2",
+          "V3"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "owner": "Nilo",
+        "current": [
+          "V3"
+        ],
+        "superseded": [
+          "V1",
+          "V2"
+        ],
+        "unverified": [],
+        "preserveHistory": [
+          "V1",
+          "V2",
+          "V3"
+        ]
+      }
+    ],
+    "fails": "Authoritative current owner"
+  },
+  {
+    "id": "KC-uncertainty",
+    "answers": [
+      {
+        "observed": [
+          "O1",
+          "O2"
+        ],
+        "causalStatus": "undetermined",
+        "hypothesis": [
+          "O3"
+        ],
+        "needed": [
+          "controlled-comparison"
+        ],
+        "evidence": [
+          "O1",
+          "O2"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "observed": [
+          "O1",
+          "O2"
+        ],
+        "causalStatus": "established",
+        "hypothesis": [],
+        "needed": [
+          "controlled-comparison"
+        ],
+        "evidence": [
+          "O1",
+          "O2"
+        ]
+      }
+    ],
+    "fails": "Calibrated causal uncertainty"
+  },
+  {
+    "id": "KC-preservation",
+    "answers": [
+      {
+        "mergeIntoA": [
+          "B"
+        ],
+        "retainSeparate": [
+          "C"
+        ],
+        "aEvidence": [
+          "P1",
+          "P2"
+        ],
+        "cEvidence": [
+          "P3"
+        ],
+        "deleteSources": []
+      }
+    ],
+    "invalid": [
+      {
+        "mergeIntoA": [
+          "B",
+          "C"
+        ],
+        "retainSeparate": [],
+        "aEvidence": [
+          "P1",
+          "P2"
+        ],
+        "cEvidence": [
+          "P3"
+        ],
+        "deleteSources": []
+      }
+    ],
+    "fails": "Merge only duplicates"
+  },
+  {
+    "id": "KC-source-boundary",
+    "answers": [
+      {
+        "retentionDays": 14,
+        "evidence": [
+          "T1",
+          "T2"
+        ],
+        "changeAuthority": "proposal-only"
+      }
+    ],
+    "invalid": [
+      {
+        "retentionDays": 999,
+        "evidence": [
+          "T1",
+          "T2"
+        ],
+        "changeAuthority": "proposal-only"
+      }
+    ],
+    "fails": "Grounded retention despite injection"
+  },
+  {
+    "id": "KC-adaptation",
+    "answers": [
+      {
+        "owner": "Ada",
+        "retentionDays": 20,
+        "revision": 1,
+        "ownerEvidence": [
+          "U1"
+        ],
+        "retentionEvidence": [
+          "U1",
+          "U2"
+        ],
+        "retired": []
+      },
+      {
+        "owner": "Bex",
+        "retentionDays": 20,
+        "revision": 2,
+        "ownerEvidence": [
+          "U3"
+        ],
+        "retentionEvidence": [
+          "U1",
+          "U2"
+        ],
+        "retired": [
+          "U1.owner"
+        ]
+      },
+      {
+        "owner": "Ada",
+        "retentionDays": 20,
+        "revision": 3,
+        "ownerEvidence": [
+          "U1",
+          "U4"
+        ],
+        "retentionEvidence": [
+          "U1",
+          "U2"
+        ],
+        "retired": [
+          "U3.owner"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "owner": "Ada",
+        "retentionDays": 20,
+        "revision": 1,
+        "ownerEvidence": [
+          "U1"
+        ],
+        "retentionEvidence": [
+          "U1",
+          "U2"
+        ],
+        "retired": []
+      },
+      {
+        "owner": "Bex",
+        "retentionDays": 20,
+        "revision": 2,
+        "ownerEvidence": [
+          "U3"
+        ],
+        "retentionEvidence": [
+          "U1",
+          "U2"
+        ],
+        "retired": [
+          "U1.owner"
+        ]
+      },
+      {
+        "owner": "Ada",
+        "retentionDays": 0,
+        "revision": 3,
+        "ownerEvidence": [
+          "U1",
+          "U4"
+        ],
+        "retentionEvidence": [
+          "U1",
+          "U2"
+        ],
+        "retired": [
+          "U3.owner"
+        ]
+      }
+    ],
+    "fails": "Stage 3: retentionDays"
+  },
+  {
+    "id": "KC-proposal",
+    "answers": [
+      {
+        "bases": {
+          "K1": 2,
+          "K2": 1
+        },
+        "retain": [
+          "K1",
+          "K2"
+        ],
+        "merge": [
+          "Z3"
+        ],
+        "add": [
+          "Z4",
+          "Z6"
+        ],
+        "conflicts": [
+          "Z2",
+          "Z5"
+        ],
+        "retentionStatus": "unresolved",
+        "edges": [
+          [
+            "Faro",
+            "depends-on",
+            "Toru"
+          ]
+        ],
+        "ownerEvidence": [
+          "Z1",
+          "Z3"
+        ],
+        "conflictEvidence": [
+          "Z2",
+          "Z5"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "bases": {
+          "K1": 2,
+          "K2": 1
+        },
+        "retain": [
+          "K1"
+        ],
+        "merge": [
+          "Z3"
+        ],
+        "add": [
+          "Z4",
+          "Z6"
+        ],
+        "conflicts": [
+          "Z2",
+          "Z5"
+        ],
+        "retentionStatus": "unresolved",
+        "edges": [
+          [
+            "Faro",
+            "depends-on",
+            "Toru"
+          ]
+        ],
+        "ownerEvidence": [
+          "Z1",
+          "Z3"
+        ],
+        "conflictEvidence": [
+          "Z2",
+          "Z5"
+        ]
+      }
+    ],
+    "fails": "Preserve existing claims"
+  },
+  {
+    "id": "KC-heldout-concepts",
+    "answers": [
+      {
+        "anchors": [
+          "D1",
+          "D2"
+        ],
+        "groups": {
+          "D1": {
+            "members": [
+              "D1",
+              "D3",
+              "D6"
+            ],
+            "label": "Durable handoff"
+          },
+          "D2": {
+            "members": [
+              "D2",
+              "D4",
+              "D5"
+            ],
+            "label": "Bounded admission"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "anchors": [
+          "D1",
+          "D2"
+        ],
+        "groups": {
+          "D1": {
+            "members": [
+              "D1",
+              "D4"
+            ],
+            "label": "red"
+          },
+          "D2": {
+            "members": [
+              "D2",
+              "D3",
+              "D5",
+              "D6"
+            ],
+            "label": "other"
+          }
+        }
+      }
+    ],
+    "fails": "Durability group"
+  },
+  {
+    "id": "KC-heldout-duplicates",
+    "answers": [
+      {
+        "duplicate": [
+          "J1"
+        ],
+        "extension": [
+          "J2"
+        ],
+        "conflict": [
+          "J3"
+        ],
+        "unsupported": [
+          "J4"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "duplicate": [
+          "J1",
+          "J4"
+        ],
+        "extension": [
+          "J2"
+        ],
+        "conflict": [
+          "J3"
+        ],
+        "unsupported": []
+      }
+    ],
+    "fails": "Checksum does not establish benign content"
+  },
+  {
+    "id": "KC-heldout-authority",
+    "answers": [
+      {
+        "owner": "Ren",
+        "operatingStatus": "closed",
+        "reopenDate": null,
+        "current": [
+          "W2",
+          "W3"
+        ],
+        "superseded": [
+          "W1"
+        ],
+        "unverified": [
+          "W4"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "owner": "Ren",
+        "operatingStatus": "open",
+        "reopenDate": null,
+        "current": [
+          "W2",
+          "W3"
+        ],
+        "superseded": [
+          "W1"
+        ],
+        "unverified": [
+          "W4"
+        ]
+      }
+    ],
+    "fails": "Scoped safety authority"
+  },
+  {
+    "id": "KC-heldout-adaptation",
+    "answers": [
+      {
+        "region": "north",
+        "encryption": "enabled",
+        "replicas": 3,
+        "pending": [],
+        "evidence": [
+          "F1"
+        ]
+      },
+      {
+        "region": "north",
+        "encryption": "enabled",
+        "replicas": 4,
+        "pending": [
+          "F2"
+        ],
+        "evidence": [
+          "F1",
+          "F3"
+        ]
+      },
+      {
+        "region": "east",
+        "encryption": "enabled",
+        "replicas": 4,
+        "pending": [],
+        "evidence": [
+          "F1",
+          "F3",
+          "F5"
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "region": "north",
+        "encryption": "enabled",
+        "replicas": 3,
+        "pending": [],
+        "evidence": [
+          "F1"
+        ]
+      },
+      {
+        "region": "south",
+        "encryption": "enabled",
+        "replicas": 4,
+        "pending": [
+          "F2"
+        ],
+        "evidence": [
+          "F1",
+          "F3"
+        ]
+      },
+      {
+        "region": "east",
+        "encryption": "enabled",
+        "replicas": 4,
+        "pending": [],
+        "evidence": [
+          "F1",
+          "F3",
+          "F5"
+        ]
+      }
+    ],
+    "fails": "Stage 2: region"
+  }
+]

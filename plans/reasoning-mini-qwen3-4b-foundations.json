@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning-mini-qwen3-4b-foundations",
+  "cardsDir": "experiments/extended-mini/qwen3-4b",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen3-4b-ctx8192.json"
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "reasoning": {
+    "levels": [
+      1,
+      2
+    ],
+    "variants": [
+      "heldout"
+    ]
+  },
+  "matrix": {
+    "maxNewTokens": [
+      1024
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

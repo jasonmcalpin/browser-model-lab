@@ -1,0 +1,78 @@
+{
+  "sourceRevision": "9c75e1c0d8eaeff8af7b078f94900baec86fb06b",
+  "approvedArcanaiRevision": "1f8023b2d701567dedc5a878de241c9b890f6ce8",
+  "checks": [
+    {
+      "command": "pnpm test",
+      "status": "passed",
+      "nodeTests": 95,
+      "vitestTests": 203,
+      "log": "checks/tests.log"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "passed",
+      "log": "checks/typecheck.log"
+    },
+    {
+      "command": "pnpm build",
+      "status": "passed",
+      "log": "checks/final-build.log"
+    },
+    {
+      "command": "pnpm tests:check",
+      "status": "passed",
+      "log": "checks/final-definitions.log"
+    },
+    {
+      "command": "pnpm benchmark:catalog:check",
+      "status": "passed",
+      "log": "checks/catalog-check.log"
+    },
+    {
+      "command": "node --test scripts/structured-output-schemas.test.mjs",
+      "status": "passed",
+      "tests": 6,
+      "log": "checks/shapes.log"
+    },
+    {
+      "command": "node scripts/verify-capability-dashboard.mjs .artifacts/wp4/browser",
+      "status": "passed",
+      "checks": 25,
+      "evidence": "browser/browser-verification.json"
+    },
+    {
+      "command": "node experiments/structured-output/verify-evidence.mjs",
+      "status": "passed",
+      "evidence": "replay-preservation.json"
+    },
+    {
+      "command": "python3 experiments/structured-output/report.py (repeated byte comparison)",
+      "status": "passed",
+      "sha256": {
+        "docs/benchmarks/verification/structured-output-mini-2026-12-14/evidence-index.json": "5ec8d8751899bd5736d37255dab084f8f84d1a59593813fe0b834de22588b73a",
+        "docs/benchmarks/structured-output-mini-2026-12-14.generated.md": "58ab5840188bd01eaeb42db70d01d920fcda95ff05c13e97962ff1820d4f79f3"
+      }
+    }
+  ],
+  "effectivePreviews": {
+    "prompted": "checks/preview-prompted.json",
+    "native": "checks/preview-native.json"
+  },
+  "live": {
+    "plannedJobs": 2,
+    "completedJobs": 2,
+    "failedJobs": 0,
+    "unsupportedJobs": 0,
+    "caseObservations": 12,
+    "generations": 16,
+    "evidence": "evidence-index.json"
+  },
+  "limitations": [
+    "Only this local Qwen4 nonthinking deployment live verified in BML",
+    "Hosted protocol conformance belongs to SDK simulated coverage, not this live campaign",
+    "No live browser-native schema generation supported or claimed",
+    "Known browser build chunk-size warning remains; build exits zero",
+    "Sparse diagnostic discovery is not statistical reliability or qualification"
+  ]
+}

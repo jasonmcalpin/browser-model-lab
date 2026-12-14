@@ -16,11 +16,12 @@
   "candidateRole": "specialist-roleplay",
   "blockers": [
     "No Transformers.js-ready ONNX weights verified for this exact checkpoint.",
-    "BML browser/Node runner currently requires supported Transformers.js ONNX model artifacts and compatible model architecture."
+    "No exact GGUF artifact/revision, Qwen3 MoE server chat template or local llama.cpp deployment has been validated for this selection."
   ],
   "futurePaths": [
-    "Evaluate original checkpoint through a supported native runtime or create and validate a compatible ONNX export.",
-    "Preserve the actual model's chat template and generation profile when promoting to an active v3 BML model card."
+    "For browser execution, validate a compatible ONNX export and schema-3 card through the existing ArcanAI migration bridge.",
+    "For external execution, select a provenance-verified GGUF artifact and quantization, validate Qwen3 MoE loading and the original chat template in llama.cpp, then author a schema-4 card in an explicitly selected experiment directory.",
+    "Configure the operator-owned loopback service and runtime JSON outside the cards directory; verify generation, turn-taking and recovery through ArcanAI before comparing character scores."
   ],
   "source": "https://huggingface.co/beyoru/Luna-7B-A4B",
   "license": "mit"

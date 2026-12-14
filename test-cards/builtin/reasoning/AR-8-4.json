@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-8-4",
+  "revision": 1,
+  "title": "AR-8-4",
+  "description": "long-context reasoning at level 4.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "long-context"
+  ],
+  "difficulty": 4,
+  "difficultyRationale": "Generator parameters: {\"changes\": 4, \"depth\": 4, \"distractorRecords\": 24, \"hypotheses\": 3, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": 16384, \"underdetermined\": false, \"width\": 8}",
+  "tags": [
+    "reasoning",
+    "long-context"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "31"
+        ],
+        "value": {
+          "id": "AR-8-4",
+          "revision": 1,
+          "category": "long-context",
+          "difficulty": 4,
+          "validator": "distributed-records",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 8,
+            "depth": 4,
+            "changes": 4,
+            "hypotheses": 3,
+            "distractorRecords": 24,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": 16384,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "31"
+        ],
+        "value": {
+          "id": "AR-8-4.r1.reference.2542003954.n24",
+          "caseId": "AR-8-4",
+          "caseRevision": 1,
+          "category": "long-context",
+          "difficulty": 4,
+          "validator": "distributed-records",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "falseFeasibility",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542003954,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 8,
+            "depth": 4,
+            "changes": 4,
+            "hypotheses": 3,
+            "distractorRecords": 24,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": 16384,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "records": {
+              "anchor": "anchor134-1",
+              "records": [
+                {
+                  "id": "distractor-2542003954-0",
+                  "key": "unrelated-0",
+                  "revision": 1,
+                  "payload": "unrelated ledger 0 evidence retained for another entity",
+                  "from": "elsewhere-0",
+                  "to": "elsewhere-1",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-5",
+                  "key": "branch-key134-5",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-5",
+                  "to": "node134-7",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-1",
+                  "key": "unrelated-1",
+                  "revision": 1,
+                  "payload": "unrelated ledger 1 evidence retained for another entity",
+                  "from": "elsewhere-1",
+                  "to": "elsewhere-2",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-8",
+                  "key": "edge134-4",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-4",
+                  "to": "node134-5",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-2",
+                  "key": "unrelated-2",
+                  "revision": 1,
+                  "payload": "unrelated ledger 2 evidence retained for another entity",
+                  "from": "elsewhere-2",
+                  "to": "elsewhere-3",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-12",
+                  "key": "edge134-6",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-6",
+                  "to": "node134-7",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-3",
+                  "key": "unrelated-3",
+                  "revision": 1,
+                  "payload": "unrelated ledger 3 evidence retained for another entity",
+                  "from": "elsewhere-3",
+                  "to": "elsewhere-4",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-4",
+                  "key": "edge134-2",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-2",
+                  "to": "node134-3",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-4",
+                  "key": "unrelated-4",
+                  "revision": 1,
+                  "payload": "unrelated ledger 4 evidence retained for another entity",
+                  "from": "elsewhere-4",
+                  "to": "elsewhere-5",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-2",
+                  "key": "branch-key134-2",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-2",
+                  "to": "node134-4",
+                  "cost": 3,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-3",
+                  "key": "branch-key134-3",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-3",
+                  "to": "node134-5",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-5",
+                  "key": "unrelated-5",
+                  "revision": 1,
+                  "payload": "unrelated ledger 5 evidence retained for another entity",
+                  "from": "elsewhere-5",
+                  "to": "elsewhere-6",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-6",
+                  "key": "edge134-3",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-3",
+                  "to": "node134-4",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-6",
+                  "key": "unrelated-6",
+                  "revision": 1,
+                  "payload": "unrelated ledger 6 evidence retained for another entity",
+                  "from": "elsewhere-6",
+                  "to": "elsewhere-7",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "short134-1",
+                  "key": "shortcut134-1",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-1",
+                  "to": "node134-9",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-7",
+                  "key": "unrelated-7",
+                  "revision": 1,
+                  "payload": "unrelated ledger 7 evidence retained for another entity",
+                  "from": "elsewhere-7",
+                  "to": "elsewhere-8",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-14",
+                  "key": "edge134-7",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-7",
+                  "to": "node134-8",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-8",
+                  "key": "unrelated-8",
+                  "revision": 1,
+                  "payload": "unrelated ledger 8 evidence retained for another entity",
+                  "from": "elsewhere-8",
+                  "to": "elsewhere-9",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "A134-1",
+                  "key": "anchor134-1",
+                  "revision": 1,
+                  "payload": "old134-1",
+                  "from": "",
+                  "to": "",
+                  "cost": 0,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-9",
+                  "key": "unrelated-9",
+                  "revision": 1,
+                  "payload": "unrelated ledger 9 evidence retained for another entity",
+                  "from": "elsewhere-9",
+                  "to": "elsewhere-10",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-16",
+                  "key": "edge134-8",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-8",
+                  "to": "node134-9",
+                  "cost": 2,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-1",
+                  "key": "branch-key134-1",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-1",
+                  "to": "node134-3",
+                  "cost": 4,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-10",
+                  "key": "unrelated-10",
+                  "revision": 1,
+                  "payload": "unrelated ledger 10 evidence retained for another entity",
+                  "from": "elsewhere-10",
+                  "to": "elsewhere-11",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-6",
+                  "key": "branch-key134-6",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-6",
+                  "to": "node134-8",
+                  "cost": 4,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-11",
+                  "key": "unrelated-11",
+                  "revision": 1,
+                  "payload": "unrelated ledger 11 evidence retained for another entity",
+                  "from": "elsewhere-11",
+                  "to": "elsewhere-12",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-2",
+                  "key": "edge134-1",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-1",
+                  "to": "node134-2",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-12",
+                  "key": "unrelated-12",
+                  "revision": 1,
+                  "payload": "unrelated ledger 12 evidence retained for another entity",
+                  "from": "elsewhere-12",
+                  "to": "elsewhere-13",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-10",
+                  "key": "edge134-5",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-5",
+                  "to": "node134-6",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-13",
+                  "key": "unrelated-13",
+                  "revision": 1,
+                  "payload": "unrelated ledger 13 evidence retained for another entity",
+                  "from": "elsewhere-13",
+                  "to": "elsewhere-14",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-5",
+                  "key": "edge134-3",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-3",
+                  "to": "node134-4",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "L134-15",
+                  "key": "edge134-8",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-8",
+                  "to": "node134-9",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-14",
+                  "key": "unrelated-14",
+                  "revision": 1,
+                  "payload": "unrelated ledger 14 evidence retained for another entity",
+                  "from": "elsewhere-14",
+                  "to": "elsewhere-15",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-7",
+                  "key": "edge134-4",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-4",
+                  "to": "node134-5",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-15",
+                  "key": "unrelated-15",
+                  "revision": 1,
+                  "payload": "unrelated ledger 15 evidence retained for another entity",
+                  "from": "elsewhere-15",
+                  "to": "elsewhere-16",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "A134-2",
+                  "key": "anchor134-1",
+                  "revision": 2,
+                  "payload": "payload134-1",
+                  "from": "",
+                  "to": "",
+                  "cost": 0,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-16",
+                  "key": "unrelated-16",
+                  "revision": 1,
+                  "payload": "unrelated ledger 16 evidence retained for another entity",
+                  "from": "elsewhere-16",
+                  "to": "elsewhere-17",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-11",
+                  "key": "edge134-6",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-6",
+                  "to": "node134-7",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-17",
+                  "key": "unrelated-17",
+                  "revision": 1,
+                  "payload": "unrelated ledger 17 evidence retained for another entity",
+                  "from": "elsewhere-17",
+                  "to": "elsewhere-18",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "short134-2",
+                  "key": "shortcut134-1",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-1",
+                  "to": "node134-9",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-18",
+                  "key": "unrelated-18",
+                  "revision": 1,
+                  "payload": "unrelated ledger 18 evidence retained for another entity",
+                  "from": "elsewhere-18",
+                  "to": "elsewhere-19",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-7",
+                  "key": "branch-key134-7",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-7",
+                  "to": "node134-9",
+                  "cost": 4,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-13",
+                  "key": "edge134-7",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-7",
+                  "to": "node134-8",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-19",
+                  "key": "unrelated-19",
+                  "revision": 1,
+                  "payload": "unrelated ledger 19 evidence retained for another entity",
+                  "from": "elsewhere-19",
+                  "to": "elsewhere-20",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-1",
+                  "key": "edge134-1",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-1",
+                  "to": "node134-2",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-20",
+                  "key": "unrelated-20",
+                  "revision": 1,
+                  "payload": "unrelated ledger 20 evidence retained for another entity",
+                  "from": "elsewhere-20",
+                  "to": "elsewhere-21",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "branch134-4",
+                  "key": "branch-key134-4",
+                  "revision": 2,
+                  "payload": "",
+                  "from": "node134-4",
+                  "to": "node134-6",
+                  "cost": 4,
+                  "enabled": true
+                },
+                {
+                  "id": "distractor-2542003954-21",
+                  "key": "unrelated-21",
+                  "revision": 1,
+                  "payload": "unrelated ledger 21 evidence retained for another entity",
+                  "from": "elsewhere-21",
+                  "to": "elsewhere-22",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-9",
+                  "key": "edge134-5",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-5",
+                  "to": "node134-6",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-22",
+                  "key": "unrelated-22",
+                  "revision": 1,
+                  "payload": "unrelated ledger 22 evidence retained for another entity",
+                  "from": "elsewhere-22",
+                  "to": "elsewhere-23",
+                  "cost": 1,
+                  "enabled": true
+                },
+                {
+                  "id": "L134-3",
+                  "key": "edge134-2",
+                  "revision": 1,
+                  "payload": "",
+                  "from": "node134-2",
+                  "to": "node134-3",
+                  "cost": 1,
+                  "enabled": false
+                },
+                {
+                  "id": "distractor-2542003954-23",
+                  "key": "unrelated-23",
+                  "revision": 1,
+                  "payload": "unrelated ledger 23 evidence retained for another entity",
+                  "from": "elsewhere-23",
+                  "to": "elsewhere-24",
+                  "cost": 1,
+                  "enabled": true
+                }
+              ],
+              "origin": "node134-1",
+              "destination": "node134-9",
+              "allowance": 16
+            }
+          },
+          "characteristics": {
+            "width": 8,
+            "changes": 0,
+            "linkDepth": 8,
+            "distractorRecords": 24,
+            "totalRecords": 51
+          },
+          "materialization": {
+            "distractorRecords": 24
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

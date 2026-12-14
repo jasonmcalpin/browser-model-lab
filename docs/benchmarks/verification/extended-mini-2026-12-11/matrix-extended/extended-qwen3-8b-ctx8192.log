@@ -1,0 +1,105 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "batch-evidence-v4",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "extended-qwen3-8b-ctx8192",
+    "model": "qwen3-8b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 8192,
+    "inference": {
+      "gpuLayers": 99,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8085"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "extended-qwen3-8b-ctx8192",
+  "digest": "38b8cb5a692f5f2f395fa4b6ce84ba6e92b5f025a7da670b1bb55780eccd314e",
+  "jobs": 3,
+  "runnable": 3,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      1024,
+      2048,
+      4096
+    ]
+  },
+  "suites": [
+    "advanced"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 3 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/3] 22be6a304c4aa6df qwen3-8b node advanced
+  Running qwen3-8b headlessly (advanced, budget 1024, cached, executor arcanai)
+  Qwen3-8B Q4_K_M isolated Mini: cached initialization
+  Qwen3-8B Q4_K_M isolated Mini: unscored token-efficiency probe
+  Qwen3-8B Q4_K_M isolated Mini: focused diagnostic probes
+  Qwen3-8B Q4_K_M isolated Mini: 1024: G2/G3, T1, and pinned T2
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 1/3
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 2/3
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 3/3
+Result: qwen3-8b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T192322Z_6f46.json
+Summary: docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T192322Z_6f46.md
+
+[2/3] 74d4e96829ac4a02 qwen3-8b node advanced
+  Running qwen3-8b headlessly (advanced, budget 2048, cached, executor arcanai)
+  Qwen3-8B Q4_K_M isolated Mini: cached initialization
+  Qwen3-8B Q4_K_M isolated Mini: unscored token-efficiency probe
+  Qwen3-8B Q4_K_M isolated Mini: focused diagnostic probes
+  Qwen3-8B Q4_K_M isolated Mini: 2048: G2/G3, T1, and pinned T2
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 1/3
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 2/3
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 3/3
+Result: qwen3-8b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T192441Z_6f46.json
+Summary: docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T192441Z_6f46.md
+
+[3/3] 186286fa4443c7db qwen3-8b node advanced
+  Running qwen3-8b headlessly (advanced, budget 4096, cached, executor arcanai)
+  Qwen3-8B Q4_K_M isolated Mini: cached initialization
+  Qwen3-8B Q4_K_M isolated Mini: unscored token-efficiency probe
+  Qwen3-8B Q4_K_M isolated Mini: focused diagnostic probes
+  Qwen3-8B Q4_K_M isolated Mini: 4096: G2/G3, T1, and pinned T2
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 1/3
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 2/3
+  Qwen3-8B Q4_K_M isolated Mini: warm readiness 3/3
+Result: qwen3-8b | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T192555Z_6f46.json
+Summary: docs/benchmarks/runs/qwen3-8b_mini-k8-plus-arcanai_20261211T192555Z_6f46.md
+Wrote catalog/model-runtime-catalog.json with 49 execution profiles.
+Plan complete: 3/3 successful jobs.

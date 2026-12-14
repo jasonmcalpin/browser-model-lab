@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "mini-qwen4-cpu-advanced",
+  "cardsDir": "experiments/qwen4-mini/cpu",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 10,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/qwen4-mini/runtime-cpu.json"
+  },
+  "suites": [
+    "advanced"
+  ],
+  "matrix": {
+    "maxNewTokens": [
+      256,
+      512,
+      768
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

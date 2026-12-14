@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "extended-qwen3-4b-ctx4096-discovery",
+  "cardsDir": "experiments/extended-mini/qwen3-4b",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/extended-mini/runtime-qwen3-4b-ctx4096.json"
+  },
+  "suites": [
+    "advanced"
+  ],
+  "matrix": {
+    "maxNewTokens": [
+      256,
+      512,
+      768
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  },
+  "cases": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+  ]
+}

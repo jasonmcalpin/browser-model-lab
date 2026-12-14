@@ -1,0 +1,77 @@
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "batch-evidence-v4",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    }
+  },
+  "runtimeProfile": {
+    "configurationId": "extended-qwen4-thinking-ctx32768",
+    "model": "qwen4-35b-a3b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 32768,
+    "inference": {
+      "gpuLayers": 8,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": true,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8084"
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "extended-qwen4-thinking-ctx32768",
+  "digest": "ef69e78a73011f2ad33fb7d5285eaeafd005760f15102bfa5a5be1d9ae0e05f5",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "machine": "mini-k8-plus",
+  "matrix": {
+    "maxNewTokens": [
+      12288
+    ]
+  },
+  "suites": [
+    "advanced"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 1 evaluations on mini-k8-plus. Details retained in benchmark artifacts.
+
+[1/1] b7bdc2f20821a9a3 qwen4-35b-a3b-thinking node advanced
+  Running qwen4-35b-a3b-thinking headlessly (advanced, budget 12288, cached, executor arcanai)
+  Qwen4-35B-A3B UD-IQ4_XS thinking: cached initialization
+  Qwen4-35B-A3B UD-IQ4_XS thinking: unscored token-efficiency probe
+  Qwen4-35B-A3B UD-IQ4_XS thinking: focused diagnostic probes
+  Qwen4-35B-A3B UD-IQ4_XS thinking: 12288: G2/G3, T1, and pinned T2
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 1/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 2/3
+  Qwen4-35B-A3B UD-IQ4_XS thinking: warm readiness 3/3
+Result: qwen4-35b-a3b-thinking | VALID | 0 failures
+Artifact: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T202158Z_6f46.json
+Summary: docs/benchmarks/runs/qwen4-35b-a3b-thinking_mini-k8-plus-arcanai_20261211T202158Z_6f46.md
+Wrote catalog/model-runtime-catalog.json with 61 execution profiles.
+Plan complete: 1/1 successful jobs.

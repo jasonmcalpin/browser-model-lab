@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "extended-qwen4-thinking-ctx32768",
+  "cardsDir": "experiments/extended-mini/qwen4-thinking",
+  "purpose": "qualification",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/extended-mini/runtime-qwen4-thinking-ctx32768.json"
+  },
+  "suites": [
+    "advanced"
+  ],
+  "matrix": {
+    "maxNewTokens": [
+      12288
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

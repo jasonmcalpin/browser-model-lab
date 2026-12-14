@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning-mini-qwen3-4b-feasible-complex",
+  "cardsDir": "experiments/extended-mini/qwen3-4b",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen3-4b-ctx32768.json"
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "reasoning": {
+    "cases": [
+      "AR-2-4",
+      "AR-5-4"
+    ],
+    "variants": [
+      "alternate"
+    ]
+  },
+  "matrix": {
+    "maxNewTokens": [
+      4096
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

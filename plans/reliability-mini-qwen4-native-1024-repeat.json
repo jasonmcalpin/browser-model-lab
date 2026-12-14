@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "reliability-mini-qwen4-native-1024-repeat",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/collections/statistical-reliability",
+    "ids": [
+      "AR-WP5-level2-4@1"
+    ],
+    "structuredOutput": {
+      "mode": "native-schema",
+      "schemas": {
+        "AR-WP5-level2-4@1": "fixtures/structured-output/statistical-reliability/schedule.json"
+      }
+    }
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 2,
+    "maxJobs": 2,
+    "runtimeConfig": "experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      1024
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

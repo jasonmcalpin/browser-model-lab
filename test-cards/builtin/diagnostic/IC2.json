@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "IC2",
+  "revision": 1,
+  "title": "Equivalent classification prompt formats",
+  "description": "Equivalent classification prompt formats. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "instruction-adherence"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "diagnostic",
+    "instruction-contract",
+    "format-sensitivity",
+    "unscored"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "diagnostic",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "19"
+        ],
+        "value": {
+          "id": "IC2",
+          "tags": [
+            "diagnostic",
+            "instruction-contract",
+            "format-sensitivity",
+            "unscored"
+          ],
+          "scorerRevision": "browser-ai-scorers-v2"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "ic2aSystem"
+        ],
+        "value": "Return only the final classification token."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "ic2aTask"
+        ],
+        "value": "A relay with health=healthy and actionRequired=false needs no action. CLASSIFY: R-17 health=healthy actionRequired=false. Return exactly NO_ACTION."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "ic2bSystem"
+        ],
+        "value": "Output contract: one classification token only."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "prompts",
+          "ic2bTask"
+        ],
+        "value": "RELAY R-17\nHEALTH: healthy\nACTION REQUIRED: false\nCLASSIFICATION OPTIONS: NO_ACTION, ACT\nChoose the supported classification."
+      },
+      {
+        "target": "src/benchmark/fixtures/diagnostic.json",
+        "path": [
+          "expected",
+          "ic2"
+        ],
+        "value": "NO_ACTION"
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-diagnostic",
+    "revision": "browser-ai-scorers-v2",
+    "maximum": 0,
+    "aggregation": "specialized",
+    "driver": "diagnostic",
+    "rules": [],
+    "evidence": "Established deterministic diagnostic scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

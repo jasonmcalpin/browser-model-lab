@@ -29,6 +29,7 @@ export class BenchmarkWorkerClient implements BenchmarkRuntimeClient {
   }
 
   generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    if(request.structuredOutput)return Promise.reject(new Error("UNSUPPORTED_EVALUATION: structured-output condition requires an external runtime"));
     if (!this.candidate) return Promise.reject(new Error("Benchmark model is not initialized."));
     const requestId = `benchmark-generation-${++this.requestSequence}`;
     const invocation = buildModelInvocation(this.candidate, request);

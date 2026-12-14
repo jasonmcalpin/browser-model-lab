@@ -17,11 +17,13 @@
   "candidateRole": "specialist-roleplay",
   "blockers": [
     "No Transformers.js-ready ONNX weights verified for this exact checkpoint.",
-    "Its extended-Alpaca prompt protocol is not yet represented by a verified BML compatibility profile."
+    "No exact GGUF artifact/revision and quantization has been selected and validated in a local llama.cpp deployment.",
+    "The upstream Extended Alpaca prompt and character turn-taking have not been verified through the server-owned chat template and ArcanAI provider boundary."
   ],
   "futurePaths": [
-    "Use a compatible model server for the original checkpoint or an appropriately sourced GGUF variant (e.g., mradermacher/InfinityRP-v1-7B-GGUF).",
-    "Verify prompt format and character turn-taking before promoting to an active v3 BML model card."
+    "For external execution, validate a provenance-verified GGUF variant (e.g., mradermacher/InfinityRP-v1-7B-GGUF) using the existing local llama.cpp integration through ArcanAI.",
+    "Keep Extended Alpaca formatting in the server chat template; do not add a second prompt renderer or model-specific parser in BML.",
+    "Author a schema-4 card in an explicitly selected experiment directory and configure the operator-owned loopback service and runtime JSON outside the cards directory. Verify generation, character turn-taking and recovery before comparing scores."
   ],
   "source": "https://huggingface.co/Endevor/InfinityRP-v1-7B",
   "quantizedOption": "https://huggingface.co/mradermacher/InfinityRP-v1-7B-GGUF",

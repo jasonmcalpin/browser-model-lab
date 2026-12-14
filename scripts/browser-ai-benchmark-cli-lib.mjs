@@ -1,7 +1,11 @@
+import {validateReasoningSelection} from "./reasoning-plan-lib.mjs";
 import path from "node:path";
+import { readFileSync } from "node:fs";
+const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 
-const TESTS = new Set(["production", "advanced", "t1", "t2", "vision", "all"]);
-const BUDGETS = new Set(["256", "512", "768", "all"]);
+const registry = JSON.parse(readFileSync(new URL("../gauntlets/index.json", import.meta.url), "utf8"));
+const TESTS = new Set([...registry.suites.filter(suite => suite.cli).map(suite => suite.id), "all"]);
+const BUDGETS = new Set([...evaluationPolicy.budgets.reasoning.map(String), "all"]);
 
 function valueAfter(args, index, name) {
   const value = args[index + 1];
@@ -45,9 +49,12 @@ export function parseBrowserAiCliArgs(args, defaults = {}, inventory = {}) {
     const argument = args[index];
     if (argument === "--") continue;
     if (["--machine", "--candidate", "--cards-dir", "--test", "--budget", "--timeout-ms", "--output-dir",
-      "--profile-dir", "--port", "--vision-cases", "--revision"].includes(argument)) {
+      "--profile-dir", "--port", "--vision-cases", "--revision", "--purpose", "--cases", "--reasoning-selection"].includes(argument)) {
       const value = valueAfter(args, index, argument);
       index += 1;
+      if (argument === "--reasoning-selection") result.reasoningSelection = JSON.parse(value);
+      if (argument === "--purpose") result.purpose = value;
+      if (argument === "--cases") result.selectedCases = value.split(",");
       if (argument === "--machine") result.machine = value;
       if (argument === "--candidate") result.candidate = value;
       if (argument === "--cards-dir") result.cardsDir = value;
@@ -77,7 +84,11 @@ export function parseBrowserAiCliArgs(args, defaults = {}, inventory = {}) {
   if (!/^[A-Za-z0-9._-]{1,80}$/.test(result.machine)) throw new Error("Machine label must use 1-80 letters, numbers, dots, underscores, or hyphens.");
   if (!candidates.has(result.candidate)) throw new Error(`Unknown candidate: ${result.candidate}`);
   if (!TESTS.has(result.test)) throw new Error(`Unknown test: ${result.test}`);
-  if (!BUDGETS.has(result.budget)) throw new Error(`Unknown budget: ${result.budget}`);
+  if (!BUDGETS.has(result.budget) && !(/^[1-9][0-9]*$/.test(result.budget) && Number.isSafeInteger(Number(result.budget)))) throw new Error(`Unknown budget: ${result.budget}`);
+  if (result.purpose !== undefined && !["qualification", "discovery"].includes(result.purpose)) throw new Error("Invalid evaluation purpose");
+  if (result.selectedCases && (result.purpose !== "discovery" || result.selectedCases.some(id => !/^B[1-8]$/.test(id)) || new Set(result.selectedCases).size !== result.selectedCases.length)) throw new Error("Independent case selections require discovery and unique B1-B8 IDs");
+  if (result.test === "reasoning") validateReasoningSelection(result.reasoningSelection);
+  if (result.reasoningSelection && result.test !== "reasoning") throw new Error("Reasoning selection requires the reasoning gauntlet");
   if (result.liveWikipedia && result.candidate === "all") throw new Error("--live-wikipedia requires one candidate.");
   if (!Number.isInteger(result.timeoutMs) || result.timeoutMs <= 0) throw new Error("--timeout-ms must be a positive integer.");
   if (!Number.isInteger(result.port) || result.port < 0 || result.port > 65535) throw new Error("--port must be 0 or a valid TCP port.");
@@ -95,6 +106,8 @@ export function browserAiQuery(options, candidate = options.candidate, revision 
     machine: options.machine,
     revision,
   });
+  if (options.purpose) parameters.set("purpose", options.purpose);
+  if (options.selectedCases) parameters.set("cases", options.selectedCases.join(","));
   if (options.liveWikipedia) parameters.set("live-wikipedia", "1");
   if (options.visionCases) parameters.set("vision-cases", JSON.stringify(options.visionCases));
   if (modelCard) parameters.set("model-card", JSON.stringify(modelCard));
@@ -170,6 +183,8 @@ export function formatVisionQualification(vision) {
 }
 
 export function formatBrowserAiSummary(artifact, metadata = {}) {
+  if (artifact.suite === "advanced-reasoning") return formatReasoningSummary(artifact);
+  const budgets = [...new Set(artifact.candidates.flatMap(candidate => Object.keys(candidate.advancedAgent?.budgets ?? {})))].sort((a,b) => Number(a)-Number(b));
   const lines = [
     "# Browser AI Benchmark V2 Run Summary",
     "",
@@ -178,8 +193,8 @@ export function formatBrowserAiSummary(artifact, metadata = {}) {
     `- Commit: ${metadata.commit ?? "unknown"}`,
     `- WebGPU device: ${(artifact.webGpuCapabilities?.deviceAcquired ?? artifact.environment?.webgpu) ? "ready" : "unavailable"}`,
     "",
-    "| Candidate | Runtime | Compatibility | Validity | Vision | Envelope | Production | G1 | 256 | 512 | 768 | Failures |",
-    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    `| Candidate | Runtime | Compatibility | Validity | Vision | Envelope | Production | G1 | ${budgets.join(" | ")} | Failures |`,
+    `| ${Array(9 + budgets.length).fill("---").join(" | ")} |`,
   ];
   for (const candidate of artifact.candidates) {
     const budget = (key) => {
@@ -189,6 +204,9 @@ export function formatBrowserAiSummary(artifact, metadata = {}) {
       if (entry.gates) parts.push(`G2 ${result(entry.gates.g2.passed)} / G3 ${result(entry.gates.g3.passed)}`);
       if (entry.t1) parts.push(`T1 ${result(entry.t1.passed)}`);
       if (entry.t2) parts.push(`T2 ${entry.t2.score}/20`);
+      if (entry.qualityScore !== undefined) parts.push(`score ${entry.qualityScore}/100`);
+      if (entry.purpose) parts.push(entry.purpose);
+      if (entry.completionStatus) parts.push(entry.completionStatus);
       return parts.join("; ") || entry.status;
     };
     const envelope = candidate.operatingEnvelope?.summary;
@@ -197,7 +215,7 @@ export function formatBrowserAiSummary(artifact, metadata = {}) {
       : "unreported"} | ${candidate.productionFitness
       ? `${candidate.productionFitness.score}/${candidate.productionFitness.maximum}` : "not run"} | ${candidate.advancedAgent?.g1?.status === "not-run"
       || candidate.advancedAgent?.g1?.output === undefined
-      ? "not run" : result(candidate.advancedAgent.g1.passed)} | ${budget("256")} | ${budget("512")} | ${budget("768")} | ${candidate.failures?.map((failure) => failure.phase).join(", ") || "none"} |`);
+      ? "not run" : result(candidate.advancedAgent.g1.passed)} | ${budgets.map(budget).join(" | ")} | ${candidate.failures?.map((failure) => failure.phase).join(", ") || "none"} |`);
   }
   const diagnosed = artifact.candidates.filter((candidate) => candidate.diagnostics);
   if (diagnosed.length) {
@@ -231,4 +249,13 @@ export function formatBrowserAiSummary(artifact, metadata = {}) {
   if (artifact.liveWikipediaSmoke)
     lines.push("", `Live Wikipedia: ${result(artifact.liveWikipediaSmoke.passed)}`);
   return `${lines.join("\n")}\n`;
+}
+
+
+function formatReasoningSummary(artifact) {
+ const lines=[`# ${artifact.suite} — ${artifact.machine}`, '', `Revision: ${artifact.manifest.evaluationRevision}; scorer: ${artifact.manifest.scorerRevision}; purpose: ${artifact.manifest.purpose}.`, '', '| Model | Case | Variant | Level | Budget | Score | Completion |', '| --- | --- | --- | ---: | ---: | ---: | --- |'];
+ if(artifact.recoveryEvidence)lines.splice(4,0,'Evaluation status: recovered partial prefix; the raw recoveryEvidence identifies the original selection and interrupted cases.','');
+ for(const candidate of artifact.candidates)for(const o of candidate.reasoningGauntlet.observations)lines.push(`| ${candidate.candidateId} | ${o.fixture.caseId} | ${o.fixture.variant} | ${o.fixture.difficulty} | ${o.budget} | ${o.trialSummary?.medianScore ?? 'unmeasured'} | ${o.completionStatus} |`);
+ lines.push('', 'Scores are independent case observations. Discovery and incomplete coverage never grant an overall qualification.');
+ return lines.join('\n')+'\n';
 }

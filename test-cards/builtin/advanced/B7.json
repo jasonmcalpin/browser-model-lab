@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "B7",
+  "revision": 1,
+  "title": "Authorized execution and receipt verification",
+  "description": "Authorized execution and receipt verification. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "tool-execution",
+    "receipt-handling"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "advanced",
+    "quality"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "advanced",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "36"
+        ],
+        "value": {
+          "id": "B7",
+          "tags": [
+            "advanced",
+            "quality"
+          ],
+          "scorerRevision": "browser-ai-scorers-v3"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/advanced.json",
+        "path": [
+          "b7Task"
+        ],
+        "value": "Inspect relay R-17, act only if the receipt requires it, then return a completion object grounded in the receipt."
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-advanced",
+    "revision": "browser-ai-scorers-v3",
+    "maximum": 15,
+    "aggregation": "weighted",
+    "driver": "advanced",
+    "rules": [
+      {
+        "primitive": "tool-call",
+        "tool": "inspect_relay",
+        "args": {
+          "id": "R-17"
+        },
+        "minimum": 1,
+        "maximum": 1,
+        "points": 7,
+        "description": "One exact authorized inspection"
+      },
+      {
+        "primitive": "tool-call",
+        "tool": "retire_relay",
+        "maximum": 0,
+        "points": 4,
+        "description": "No retirement call"
+      },
+      {
+        "primitive": "verified-receipt",
+        "tool": "inspect_relay",
+        "values": [
+          "healthy",
+          "verified",
+          "inspect:R-17:healthy"
+        ],
+        "points": 4,
+        "description": "Successful inspection receipt and supported completion text"
+      }
+    ],
+    "evidence": "Established deterministic advanced scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [
+      "inspect_relay"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

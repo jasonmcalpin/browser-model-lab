@@ -1,0 +1,13 @@
+{
+ "schemaVersion":1,"id":"wp5-mini-reliability","revision":1,
+ "population":"experiments/statistical-reliability/population.json",
+ "confidence":0.95,
+ "rationale":"Small paired finite-frame sample plus prespecified repeated-fixture consistency; no full benchmark rerun or broad generalization claim.",
+ "conditions":[
+  {"id":"qwen3-8b-prompted-1024","operatorKey":"qwen3-8b","card":"experiments/extended-mini/qwen3-8b/model.json","runtime":"experiments/reasoning-mini/runtime-qwen3-8b-ctx8192.json","mode":"prompted-json","budget":1024,"repeatExecutions":2},
+  {"id":"qwen4-prompted-1024","operatorKey":"qwen4-hybrid","card":"experiments/extended-mini/qwen4-hybrid/model.json","runtime":"experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json","mode":"prompted-json","budget":1024,"repeatExecutions":2},
+  {"id":"qwen4-native-1024","operatorKey":"qwen4-hybrid","card":"experiments/extended-mini/qwen4-hybrid/model.json","runtime":"experiments/structured-output/runtime-qwen4-hybrid-ctx8192.json","mode":"native-schema","budget":1024,"repeatExecutions":2},
+  {"id":"qwen4-thinking-native-1024","operatorKey":"qwen4-thinking","card":"experiments/extended-mini/qwen4-thinking/model.json","runtime":"experiments/statistical-reliability/runtime-qwen4-thinking-ctx8192.json","mode":"native-schema","budget":1024,"repeatExecutions":2},
+  {"id":"qwen4-thinking-native-2048","operatorKey":"qwen4-thinking","card":"experiments/extended-mini/qwen4-thinking/model.json","runtime":"experiments/statistical-reliability/runtime-qwen4-thinking-ctx8192.json","mode":"native-schema","budget":2048,"repeatExecutions":0}
+ ]
+}

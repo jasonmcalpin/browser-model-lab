@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "planId": "reasoning-mini-qwen4-hybrid-higher-budgets",
+  "planDigest": "cb1a4349d140f43062d1aa20b0af3d17cbd508bd56554f2da4f6ef7bab092cac",
+  "startedAt": "2026-12-12T17:46:22.541Z",
+  "updatedAt": "2026-12-12T18:35:41.961Z",
+  "machine": "mini-k8-plus",
+  "sourceRevision": "457c0e0e7abad1e0bdedbfd4adeccb4997bef1cf",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "categories": [
+          "constraints",
+          "synthesis",
+          "planning",
+          "adaptive"
+        ],
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "id": "b1d5872dfdf878ec"
+    },
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "reasoning",
+      "parameters": {
+        "maxNewTokens": 12288
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "reasoning": {
+        "categories": [
+          "constraints",
+          "synthesis",
+          "planning",
+          "adaptive"
+        ],
+        "levels": [
+          3,
+          4
+        ],
+        "variants": [
+          "heldout"
+        ]
+      },
+      "id": "4c183b7ae5dd06a6"
+    }
+  ],
+  "results": [
+    {
+      "id": "b1d5872dfdf878ec",
+      "exitCode": 0,
+      "durationMs": 1512621
+    },
+    {
+      "id": "4c183b7ae5dd06a6",
+      "exitCode": 0,
+      "durationMs": 1446789
+    }
+  ],
+  "status": "complete"
+}

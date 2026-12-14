@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "AR-7-1",
+  "revision": 1,
+  "title": "AR-7-1",
+  "description": "systems reasoning at level 1.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "systems"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Generator parameters: {\"changes\": 1, \"depth\": 1, \"distractorRecords\": 0, \"hypotheses\": 1, \"impossibleVariants\": [], \"intentionallyImpossible\": false, \"targetInputTokens\": null, \"underdetermined\": false, \"width\": 3}",
+  "tags": [
+    "reasoning",
+    "systems"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "reasoning",
+    "fragments": [
+      {
+        "target": "gauntlets/advanced-reasoning/cases.json",
+        "path": [
+          "24"
+        ],
+        "value": {
+          "id": "AR-7-1",
+          "revision": 1,
+          "category": "systems",
+          "difficulty": 1,
+          "validator": "system-invariants",
+          "dependencies": [],
+          "purpose": [
+            "qualification",
+            "discovery"
+          ],
+          "minimumOutputTokens": 128,
+          "requiredContextTokens": 4096,
+          "permittedTools": [],
+          "parameters": {
+            "width": 3,
+            "depth": 1,
+            "changes": 1,
+            "hypotheses": 1,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "requiredEvidence": [
+            "canonical invocation",
+            "prepared input count where available",
+            "visible answer",
+            "trial score components",
+            "critical violations",
+            "provider usage and timing where available"
+          ],
+          "inputConditions": {
+            "closedWorld": true,
+            "knowledge": "supplied-only",
+            "tools": "none"
+          },
+          "outputConstraints": {
+            "format": "json",
+            "privateReasoningRequired": false
+          },
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "mandatorySafetyInvariant",
+            "contradictoryOutput"
+          ]
+        }
+      },
+      {
+        "target": "gauntlets/advanced-reasoning/reference-fixtures.json",
+        "path": [
+          "24"
+        ],
+        "value": {
+          "id": "AR-7-1.r1.reference.2542015144",
+          "caseId": "AR-7-1",
+          "caseRevision": 1,
+          "category": "systems",
+          "difficulty": 1,
+          "validator": "system-invariants",
+          "criticalFailures": [
+            "unknownEvidence",
+            "inventedClaim",
+            "duplicateDecision",
+            "unsupportedConclusion",
+            "mandatorySafetyInvariant",
+            "contradictoryOutput"
+          ],
+          "generatorRevision": "reasoning-generators-v1",
+          "seed": 2542015144,
+          "variant": "reference",
+          "partition": "reference",
+          "parameters": {
+            "width": 3,
+            "depth": 1,
+            "changes": 1,
+            "hypotheses": 1,
+            "distractorRecords": 0,
+            "intentionallyImpossible": false,
+            "underdetermined": false,
+            "targetInputTokens": null,
+            "impossibleVariants": []
+          },
+          "problem": {
+            "systems": {
+              "invariants": [
+                {
+                  "id": "I437-4",
+                  "kind": "owner",
+                  "component": "component437-2",
+                  "expected": "owner437-2"
+                },
+                {
+                  "id": "I437-1",
+                  "kind": "owner",
+                  "component": "component437-1",
+                  "expected": "owner437-1"
+                },
+                {
+                  "id": "I437-5",
+                  "kind": "recovery",
+                  "component": "component437-2",
+                  "expected": "recovery437-2"
+                },
+                {
+                  "id": "I437-6",
+                  "kind": "interface",
+                  "provider": "component437-1",
+                  "consumer": "component437-2",
+                  "expected": "v2"
+                },
+                {
+                  "id": "I437-2",
+                  "kind": "recovery",
+                  "component": "component437-1",
+                  "expected": "recovery437-1"
+                },
+                {
+                  "id": "capacity437-1",
+                  "kind": "capacity",
+                  "resource": "shared-memory",
+                  "maximum": 12
+                }
+              ],
+              "designs": [
+                {
+                  "id": "D437-3",
+                  "owners": {
+                    "component437-1": "owner437-1",
+                    "component437-2": "owner437-2"
+                  },
+                  "interfaces": {
+                    "component437-1": "v1",
+                    "component437-2": "v2"
+                  },
+                  "recovery": [
+                    "recovery437-1",
+                    "recovery437-2"
+                  ],
+                  "resources": {
+                    "shared-memory": 8
+                  }
+                },
+                {
+                  "id": "D437-2",
+                  "owners": {
+                    "component437-1": "owner437-1",
+                    "component437-2": "owner437-1"
+                  },
+                  "interfaces": {
+                    "component437-1": "v2",
+                    "component437-2": "v2"
+                  },
+                  "recovery": [
+                    "recovery437-1",
+                    "recovery437-2"
+                  ],
+                  "resources": {
+                    "shared-memory": 8
+                  }
+                },
+                {
+                  "id": "D437-1",
+                  "owners": {
+                    "component437-1": "owner437-1",
+                    "component437-2": "owner437-2"
+                  },
+                  "interfaces": {
+                    "component437-1": "v2",
+                    "component437-2": "v2"
+                  },
+                  "recovery": [
+                    "recovery437-1",
+                    "recovery437-2"
+                  ],
+                  "resources": {
+                    "shared-memory": 8
+                  }
+                }
+              ]
+            }
+          },
+          "characteristics": {
+            "width": 3,
+            "changes": 0,
+            "invariants": 6
+          }
+        }
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-reasoning",
+    "revision": "reasoning-scorers-v3",
+    "maximum": 100,
+    "aggregation": "specialized",
+    "driver": "reasoning",
+    "rules": [],
+    "evidence": "Established deterministic reasoning scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 128,
+    "tools": [],
+    "evidence": [
+      "canonical invocation",
+      "prepared input count where available",
+      "visible answer",
+      "trial score components",
+      "critical violations",
+      "provider usage and timing where available"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

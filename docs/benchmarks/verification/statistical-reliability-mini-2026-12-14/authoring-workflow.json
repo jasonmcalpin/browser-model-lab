@@ -1,0 +1,31 @@
+{
+  "newPopulationCreatedWithoutSourceChanges": true,
+  "generatedTestIds": [
+    "AR-authoring-smoke-level2-2"
+  ],
+  "frozenPopulationReproducedSeparately": true,
+  "commands": [
+    {
+      "command": "npx --yes pnpm@10.15.0 benchmark:population -- --definition .artifacts/wp5/authoring-definition.json --manifest .artifacts/wp5/authoring-population.json --draw",
+      "exit": 0
+    },
+    {
+      "command": "npx --yes pnpm@10.15.0 benchmark:population -- --definition .artifacts/wp5/authoring-definition.json --manifest .artifacts/wp5/authoring-population.json --check",
+      "exit": 0
+    },
+    {
+      "command": "benchmark:population -- --help",
+      "exit": 0
+    },
+    {
+      "command": "benchmark:reliability -- --help",
+      "exit": 0
+    },
+    {
+      "command": "reliability output through external symbolic parent",
+      "rejected": true,
+      "externalWriteOccurred": false
+    }
+  ],
+  "temporaryCollectionCleaned": true
+}

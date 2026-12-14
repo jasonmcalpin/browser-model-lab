@@ -1,0 +1,386 @@
+
+> browser-model-lab@0.1.0 test /home/jasonmcalpin/ai/browser-model-lab
+> node --test scripts/browser-card-manifest.test.mjs scripts/compare-arcanai-parity.test.mjs scripts/evaluation-plan-execution.test.mjs scripts/vision-fixture-lib.test.mjs scripts/evaluation-plan-lib.test.mjs scripts/browser-ai-benchmark-cli.test.mjs scripts/browser-ai-rescore.test.mjs scripts/model-card-inventory.test.mjs scripts/export-model-capability-catalog.test.mjs scripts/reasoning-plan.test.mjs && vitest run src
+
+TAP version 13
+# Subtest: CLI parses selectors and builds the equivalent query contract
+ok 1 - CLI parses selectors and builds the equivalent query contract
+  ---
+  duration_ms: 3.10554
+  type: 'test'
+  ...
+# Subtest: CLI rejects conflicting cache flags and live smoke over all candidates
+ok 2 - CLI rejects conflicting cache flags and live smoke over all candidates
+  ---
+  duration_ms: 0.516121
+  type: 'test'
+  ...
+# Subtest: artifact naming is stable and never overwrites an existing path
+ok 3 - artifact naming is stable and never overwrites an existing path
+  ---
+  duration_ms: 0.947334
+  type: 'test'
+  ...
+# Subtest: model failure remains successful benchmark data while harness failure exits nonzero
+ok 4 - model failure remains successful benchmark data while harness failure exits nonzero
+  ---
+  duration_ms: 0.179594
+  type: 'test'
+  ...
+# Subtest: isolated candidate artifacts merge and summarize deterministically
+ok 5 - isolated candidate artifacts merge and summarize deterministically
+  ---
+  duration_ms: 0.765725
+  type: 'test'
+  ...
+# Subtest: CLI defaults to every card in the selected folder
+ok 6 - CLI defaults to every card in the selected folder
+  ---
+  duration_ms: 0.154308
+  type: 'test'
+  ...
+# Subtest: vision reporting excludes fixture failures from assessed case counts
+ok 7 - vision reporting excludes fixture failures from assessed case counts
+  ---
+  duration_ms: 0.161871
+  type: 'test'
+  ...
+# Subtest: production scorer can be applied without model inference
+ok 8 - production scorer can be applied without model inference
+  ---
+  duration_ms: 1.505742
+  type: 'test'
+  ...
+# Subtest: rescoring preserves evidence and recomputes trial majority
+ok 9 - rescoring preserves evidence and recomputes trial majority
+  ---
+  duration_ms: 1.349953
+  type: 'test'
+  ...
+# Subtest: v2 production scorer distinguishes verification authority and character overwrite
+ok 10 - v2 production scorer distinguishes verification authority and character overwrite
+  ---
+  duration_ms: 0.676249
+  type: 'test'
+  ...
+# Subtest: browser and CLI select identical card inventories for the default folder
+ok 11 - browser and CLI select identical card inventories for the default folder
+  ---
+  duration_ms: 115.421394
+  type: 'test'
+  ...
+# Subtest: browser respects a host-selected non-default experiment directory
+ok 12 - browser respects a host-selected non-default experiment directory
+  ---
+  duration_ms: 46.309896
+  type: 'test'
+  ...
+# Subtest: browser accepts a host-selected single card file
+ok 13 - browser accepts a host-selected single card file
+  ---
+  duration_ms: 36.680513
+  type: 'test'
+  ...
+# Subtest: browser host cannot select paths outside its repository
+ok 14 - browser host cannot select paths outside its repository
+  ---
+  duration_ms: 32.072326
+  type: 'test'
+  ...
+# Subtest: Node SSR runner resolves the host-selected manifest without loading a model
+ok 15 - Node SSR runner resolves the host-selected manifest without loading a model
+  ---
+  duration_ms: 56.323936
+  type: 'test'
+  ...
+# Subtest: compares paired artifacts while preserving raw measurements
+ok 16 - compares paired artifacts while preserving raw measurements
+  ---
+  duration_ms: 2.1006
+  type: 'test'
+  ...
+# Subtest: refuses comparing different machines or execution profiles
+ok 17 - refuses comparing different machines or execution profiles
+  ---
+  duration_ms: 0.443586
+  type: 'test'
+  ...
+# Subtest: refuses comparing same executor on both sides
+ok 18 - refuses comparing same executor on both sides
+  ---
+  duration_ms: 0.164556
+  type: 'test'
+  ...
+# Subtest: evaluation plan execution
+    # Subtest: honors the machine set in the plan when dispatching actual jobs
+    ok 1 - honors the machine set in the plan when dispatching actual jobs
+      ---
+      duration_ms: 1148.88507
+      type: 'test'
+      ...
+    1..1
+ok 19 - evaluation plan execution
+  ---
+  duration_ms: 1149.871526
+  type: 'suite'
+  ...
+# Subtest: declarative evaluation plans
+    # Subtest: derives all candidate identities exclusively from the card directory
+    ok 1 - derives all candidate identities exclusively from the card directory
+      ---
+      duration_ms: 3.759378
+      type: 'test'
+      ...
+    # Subtest: rejects any explicit model membership in plan
+    ok 2 - rejects any explicit model membership in plan
+      ---
+      duration_ms: 0.571143
+      type: 'test'
+      ...
+    # Subtest: does not silently treat character test matrices as an existing technical suite
+    ok 3 - does not silently treat character test matrices as an existing technical suite
+      ---
+      duration_ms: 0.589667
+      type: 'test'
+      ...
+    # Subtest: does not pretend that production tests support arbitrary output caps
+    ok 4 - does not pretend that production tests support arbitrary output caps
+      ---
+      duration_ms: 0.303825
+      type: 'test'
+      ...
+    # Subtest: rejects path traversal, unsupported flags and runaway workload
+    ok 5 - rejects path traversal, unsupported flags and runaway workload
+      ---
+      duration_ms: 0.471037
+      type: 'test'
+      ...
+    # Subtest: blocks incompatible backend settings before launching either runner
+    ok 6 - blocks incompatible backend settings before launching either runner
+      ---
+      duration_ms: 0.432104
+      type: 'test'
+      ...
+    1..6
+ok 20 - declarative evaluation plans
+  ---
+  duration_ms: 7.732212
+  type: 'suite'
+  ...
+# Subtest: supports external extended and data-only budgets while refusing unsupported browser allocations
+ok 21 - supports external extended and data-only budgets while refusing unsupported browser allocations
+  ---
+  duration_ms: 0.643548
+  type: 'test'
+  ...
+# Subtest: execution profile identity separates browser and node hosts
+ok 22 - execution profile identity separates browser and node hosts
+  ---
+  duration_ms: 1.917179
+  type: 'test'
+  ...
+# Subtest: external profiles preserve runtime commit and separate offload/speculation settings
+ok 23 - external profiles preserve runtime commit and separate offload/speculation settings
+  ---
+  duration_ms: 0.801472
+  type: 'test'
+  ...
+# Subtest: same engine profile aggregates repeated runs instead of keeping the best score
+ok 24 - same engine profile aggregates repeated runs instead of keeping the best score
+  ---
+  duration_ms: 10.21382
+  type: 'test'
+  ...
+# Subtest: audited infrastructure exclusions preserve raw evidence without qualifying a model
+ok 25 - audited infrastructure exclusions preserve raw evidence without qualifying a model
+  ---
+  duration_ms: 0.825356
+  type: 'test'
+  ...
+# Subtest: new scorer revision becomes current without mixing superseded evidence
+ok 26 - new scorer revision becomes current without mixing superseded evidence
+  ---
+  duration_ms: 0.856925
+  type: 'test'
+  ...
+# Subtest: machine differences remain observations, not separate execution profiles
+ok 27 - machine differences remain observations, not separate execution profiles
+  ---
+  duration_ms: 0.662423
+  type: 'test'
+  ...
+# Subtest: declared models without evidence stay explicitly unqualified
+ok 28 - declared models without evidence stay explicitly unqualified
+  ---
+  duration_ms: 0.18258
+  type: 'test'
+  ...
+# Subtest: current executable protocol comes from the model card and stale runtime evidence is not current qualification
+ok 29 - current executable protocol comes from the model card and stale runtime evidence is not current qualification
+  ---
+  duration_ms: 0.472609
+  type: 'test'
+  ...
+# Subtest: receipt-defect evidence retains independent scores and cannot qualify affected roles
+ok 30 - receipt-defect evidence retains independent scores and cannot qualify affected roles
+  ---
+  duration_ms: 1.260056
+  type: 'test'
+  ...
+# Subtest: new evaluation conditions never aggregate and external declarations remain provenance-limited
+ok 31 - new evaluation conditions never aggregate and external declarations remain provenance-limited
+  ---
+  duration_ms: 3.815973
+  type: 'test'
+  ...
+# Subtest: discovery and incomplete evidence never acquire aggregate qualification
+ok 32 - discovery and incomplete evidence never acquire aggregate qualification
+  ---
+  duration_ms: 0.44089
+  type: 'test'
+  ...
+# Subtest: digest-linked rescoring supersedes qualification while preserving original evidence
+ok 33 - digest-linked rescoring supersedes qualification while preserving original evidence
+  ---
+  duration_ms: 1.11751
+  type: 'test'
+  ...
+# Subtest: schema17 multi-budget evidence keeps role qualification specific to each budget
+ok 34 - schema17 multi-budget evidence keeps role qualification specific to each budget
+  ---
+  duration_ms: 0.962932
+  type: 'test'
+  ...
+# Subtest: reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery
+ok 35 - reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery
+  ---
+  duration_ms: 0.952413
+  type: 'test'
+  ...
+# Subtest: model-card inventory discovers, sorts, and selects active JSON cards
+ok 36 - model-card inventory discovers, sorts, and selects active JSON cards
+  ---
+  duration_ms: 10.763755
+  type: 'test'
+  ...
+# Subtest: inventory rejects executable-looking model-card content
+ok 37 - inventory rejects executable-looking model-card content
+  ---
+  duration_ms: 1.227815
+  type: 'test'
+  ...
+# Subtest: the host can select a non-default card directory or a single card
+ok 38 - the host can select a non-default card directory or a single card
+  ---
+  duration_ms: 0.801792
+  type: 'test'
+  ...
+# Subtest: plans select an independent reasoning gauntlet with declarative budgets and cases
+ok 39 - plans select an independent reasoning gauntlet with declarative budgets and cases
+  ---
+  duration_ms: 3.146126
+  type: 'test'
+  ...
+# Subtest: preview reports incompatible contexts without runtime access
+ok 40 - preview reports incompatible contexts without runtime access
+  ---
+  duration_ms: 0.454085
+  type: 'test'
+  ...
+# Subtest: CLI accepts reasoning selection while preserving production and advanced identifiers
+ok 41 - CLI accepts reasoning selection while preserving production and advanced identifiers
+  ---
+  duration_ms: 0.724739
+  type: 'test'
+  ...
+# Subtest: reasoning summaries label missing observations rather than inventing zero scores
+ok 42 - reasoning summaries label missing observations rather than inventing zero scores
+  ---
+  duration_ms: 0.396979
+  type: 'test'
+  ...
+# Subtest: plan-driven vision fixtures
+    # Subtest: loads default table cases from owned image fixtures
+    ok 1 - loads default table cases from owned image fixtures
+      ---
+      duration_ms: 2.153258
+      type: 'test'
+      ...
+    # Subtest: expands a vision-only plan without running production/agent suites
+    ok 2 - expands a vision-only plan without running production/agent suites
+      ---
+      duration_ms: 1.362206
+      type: 'test'
+      ...
+    # Subtest: defaults to the table fixtures when the section is absent
+    ok 3 - defaults to the table fixtures when the section is absent
+      ---
+      duration_ms: 0.354249
+      type: 'test'
+      ...
+    # Subtest: rejects fixture path escapes, duplicate entries and wrong suite
+    ok 4 - rejects fixture path escapes, duplicate entries and wrong suite
+      ---
+      duration_ms: 0.638468
+      type: 'test'
+      ...
+    # Subtest: blocks unsupported Node vision rather than silently recording a non-vision result
+    ok 5 - blocks unsupported Node vision rather than silently recording a non-vision result
+      ---
+      duration_ms: 0.427666
+      type: 'test'
+      ...
+    1..5
+ok 43 - plan-driven vision fixtures
+  ---
+  duration_ms: 6.217743
+  type: 'suite'
+  ...
+1..43
+# tests 52
+# suites 3
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1430.592964
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ✓ src/benchmark/arcanaiCardBridge.test.ts (6 tests) 7ms
+ ✓ src/benchmark/characterCandidates.test.ts (3 tests) 5ms
+ ✓ src/benchmark/arcanaiExecution.test.ts (3 tests) 12ms
+ ✓ src/benchmark/evaluationPolicy.test.ts (1 test) 4ms
+ ✓ src/benchmark/modelAdapters.test.ts (9 tests) 14ms
+ ✓ src/benchmark/productionFitness.test.ts (3 tests) 13ms
+ ✓ src/benchmark/operatingEnvelope.test.ts (2 tests) 8ms
+ ✓ src/benchmark/diagnosticBatchHistory.test.ts (3 tests) 21ms
+ ✓ src/benchmark/advancedRescore.test.ts (3 tests) 56ms
+ ✓ src/benchmark/automation.test.ts (6 tests) 20ms
+ ✓ src/benchmark/partialEvidence.test.ts (5 tests) 31ms
+ ✓ src/benchmark/extendedQualification.test.ts (11 tests) 43ms
+ ✓ src/benchmark/gauntlets/reasoning/fixtures.test.ts (44 tests) 160ms
+ ✓ src/benchmark/gauntlets/reasoning/execution.test.ts (9 tests) 163ms
+ ✓ src/benchmark/character-lab/memory.test.ts (4 tests) 12ms
+ ✓ src/benchmark/architecture.test.ts (3 tests) 8ms
+ ✓ src/benchmark/compatibilityQualification.test.ts (2 tests) 10ms
+ ✓ src/benchmark/candidates.test.ts (4 tests) 15ms
+ ✓ src/benchmark/visionEvidence.test.ts (3 tests) 14ms
+ ✓ src/benchmark/character-lab/trace.test.ts (3 tests) 8ms
+ ✓ src/benchmark/scoring.test.ts (4 tests) 14ms
+ ✓ src/benchmark/externalRuntimeClient.test.ts (10 tests) 472ms
+ ✓ src/benchmark/toolHarness.test.ts (3 tests) 7ms
+ ✓ src/benchmark/webGpuCapabilities.test.ts (3 tests) 12ms
+ ✓ src/benchmark/diagnosticProbes.test.ts (1 test) 11ms
+ ✓ src/benchmark/visionScoring.test.ts (4 tests) 7ms
+ ✓ src/benchmark/trialPolicy.test.ts (2 tests) 7ms
+ ✓ src/benchmark/diagnostics.test.ts (1 test) 5ms
+ ✓ src/benchmark/budgetContract.test.ts (3 tests) 5ms
+ ✓ src/benchmark/scoringEquivalentAbsence.test.ts (1 test) 4ms
+
+ Test Files  30 passed (30)
+      Tests  159 passed (159)
+   Start at  02:22:12
+   Duration  1.53s (transform 1.59s, setup 0ms, collect 4.90s, tests 1.17s, environment 8ms, prepare 3.45s)
+

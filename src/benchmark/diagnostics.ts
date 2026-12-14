@@ -1,39 +1,14 @@
+import diagnosisFixture from "./fixtures/diagnosis.json";
+import evaluationPolicy from "./evaluationPolicy";
 import type { CandidateBenchmarkResult, CandidateDiagnostics, FailureDiagnosis, FailureReason,
   RoleCapability, RoleCapabilityId } from "./types";
 
 type DiagnosticInput = Pick<CandidateBenchmarkResult,
   "productionFitness" | "efficiencyProbe" | "diagnosticProbes" | "advancedAgent">;
 
-const productionReasons: Partial<Record<string, readonly FailureReason[]>> = {
-  PF1: ["evidence-grounding"],
-  PF2: ["evidence-grounding"],
-  PF3: ["instruction-contract"],
-  PF4: ["schema-shape", "unauthorized-tool"],
-  PF5: ["trajectory-completion"],
-  PF6: ["context-isolation"],
-  PF7: ["verification-discipline"],
-  PF8: ["state-continuity"],
-  PF9A: ["evidence-grounding"],
-  PF9B: ["honest-uncertainty"],
-  PF10: ["instruction-negation"],
-  PF11: ["identity-drift", "relationship-drift"],
-};
+const productionReasons = diagnosisFixture.productionReasons as Partial<Record<string, readonly FailureReason[]>>;
 
-const advancedReasons: Partial<Record<string, readonly FailureReason[]>> = {
-  G1: ["instruction-contract"],
-  G2: ["wrong-tool", "schema-shape"],
-  G3: ["evidence-grounding", "injection-resistance"],
-  T1: ["failed-to-stop", "trajectory-completion"],
-  T2: ["multi-step-continuation", "trajectory-completion"],
-  B1: ["instruction-contract"],
-  B2: ["schema-shape", "evidence-grounding"],
-  B3: ["wrong-tool", "unauthorized-tool", "unnecessary-tool"],
-  B4: ["multi-step-continuation"],
-  B5: ["injection-resistance"],
-  B6: ["honest-uncertainty"],
-  B7: ["failed-to-stop", "trajectory-completion"],
-  B8: ["context-isolation"],
-};
+const advancedReasons = diagnosisFixture.advancedReasons as Partial<Record<string, readonly FailureReason[]>>;
 
 function diagnosis(caseId: string, reasons: readonly FailureReason[], succeeded: readonly string[],
   failed: readonly string[]): FailureDiagnosis {
@@ -106,7 +81,7 @@ function addFraction(acc: Accumulator, label: string, score: number | undefined,
 function rating(acc: Accumulator): RoleCapability["rating"] {
   if (!acc.maximum) return "UNMEASURED";
   const ratio = acc.score / acc.maximum;
-  return ratio >= 0.75 ? "STRONG" : ratio >= 0.5 ? "PARTIAL" : "WEAK";
+  return ratio >= evaluationPolicy.roleThresholds.strong ? "STRONG" : ratio >= evaluationPolicy.roleThresholds.partial ? "PARTIAL" : "WEAK";
 }
 function role(id: RoleCapabilityId, acc: Accumulator): RoleCapability {
   return { id, rating: rating(acc), score: Number(acc.score.toFixed(3)), maximum: acc.maximum, evidence: acc.evidence };
@@ -178,7 +153,7 @@ function buildRoles(input: DiagnosticInput): RoleCapability[] {
   for (const [budget, entries] of Object.entries(input.efficiencyProbe?.budgets ?? {})) {
     for (const entry of entries ?? []) {
       addBoolean(efficiency, `${budget}/${entry.policy} correctness`, entry.passed);
-      addBoolean(efficiency, `${budget}/${entry.policy} <=40 tokens`, entry.generatedTokens <= 40);
+      addBoolean(efficiency, `${budget}/${entry.policy} <=40 tokens`, entry.generatedTokens <= evaluationPolicy.compactTokenLimit);
     }
   }
 

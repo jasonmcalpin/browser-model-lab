@@ -1,3 +1,5 @@
+> Current integrity, configuration and provenance contract: [benchmark integrity correction](../docs/BENCHMARK-INTEGRITY.md). Historical examples retain their original evaluation conditions.
+
 # Model Runtime Catalog
 
 `model-runtime-catalog.json` is a generated materialized view over BML model cards and immutable benchmark artifacts.

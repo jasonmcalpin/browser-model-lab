@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": "runtime-budgets-v1",
+  "tiers": {
+    "constrained": [
+      256,
+      512,
+      768
+    ],
+    "standard": [
+      1024,
+      2048
+    ],
+    "extended": [
+      4096,
+      8192,
+      12288
+    ]
+  },
+  "runtimes": {
+    "browser": {
+      "scoredOutputTokens": 768,
+      "characterOutputTokens": 1536,
+      "maxRequestMs": 1800000
+    },
+    "node": {
+      "scoredOutputTokens": 768,
+      "characterOutputTokens": 1536,
+      "maxRequestMs": 1800000
+    },
+    "external": {
+      "scoredOutputTokens": 32768,
+      "characterOutputTokens": 32768,
+      "maxRequestMs": 3600000
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import evaluationPolicy from "./evaluationPolicy";
 import { compatibilityProfileFor } from "./compatibilityProfiles";
 import type { BenchmarkWorkload, BrowserModelCandidate, EvalEvent, GenerationResult, ResultValidity,
   TaskRuntimeMetrics, TrialAttempt, TrialSummary } from "./types";
@@ -10,7 +11,7 @@ function numericMedian(values: readonly number[]): number {
 }
 
 export function trialCountFor(candidate: BrowserModelCandidate, workload: BenchmarkWorkload): 1 | 3 {
-  return compatibilityProfileFor(candidate).profiles[workload].doSample ? 3 : 1;
+  return compatibilityProfileFor(candidate).profiles[workload].doSample ? evaluationPolicy.trialPolicy.sampled as 3 : evaluationPolicy.trialPolicy.deterministic as 1;
 }
 
 export function resultValidity(generations: readonly GenerationResult[], passed: boolean,
@@ -27,6 +28,8 @@ export function generationEvents(generations: readonly GenerationResult[]): Eval
     if (generation.invocation) events.push({ sequence: ++sequence, type: "invocation", data: generation.invocation });
     events.push({ sequence: ++sequence, type: "model-output", data: {
       raw: generation.raw, final: generation.final, metrics: generation.metrics,
+      ...(generation.contextUsage ? { contextUsage: generation.contextUsage } : {}),
+      ...(generation.providerResponse ? { providerResponse: generation.providerResponse } : {}),
     } });
     if (generation.turn) events.push({ sequence: ++sequence, type: "normalized-turn", data: generation.turn });
   }

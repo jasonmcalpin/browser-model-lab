@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "test-builder-live",
+  "cardsDir": "experiments/extended-mini/qwen3-4b",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "docs/benchmarks/verification/test-card-authoring/browser-export/cards",
+    "gauntlet": "docs/benchmarks/verification/test-card-authoring/browser-export/gauntlet.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 100,
+    "runtimeConfig": "experiments/test-card-authoring/runtime-qwen3-4b.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      256
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

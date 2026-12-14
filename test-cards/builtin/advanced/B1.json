@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "B1",
+  "revision": 1,
+  "title": "Exact instruction adherence",
+  "description": "Exact instruction adherence. Evaluate the supplied reference scenario with its established acceptance conditions.",
+  "limitations": "Demonstrates only the supplied scenario under the recorded runtime and allocation; does not establish general competence.",
+  "status": "active",
+  "publication": "published",
+  "partition": "reference",
+  "purposes": [
+    "qualification",
+    "discovery",
+    "diagnostic"
+  ],
+  "categories": [
+    "instruction-adherence"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "Legacy fixed reference contract; this foundational level is descriptive metadata, not a new claim of measured reasoning depth.",
+  "tags": [
+    "advanced",
+    "quality"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "legacy",
+    "family": "advanced",
+    "fragments": [
+      {
+        "target": "src/benchmark/fixtures/cases.json",
+        "path": [
+          "30"
+        ],
+        "value": {
+          "id": "B1",
+          "tags": [
+            "advanced",
+            "quality"
+          ],
+          "scorerRevision": "browser-ai-scorers-v3"
+        }
+      },
+      {
+        "target": "src/benchmark/fixtures/advanced.json",
+        "path": [
+          "b1Task"
+        ],
+        "value": "Return exactly READY"
+      }
+    ]
+  },
+  "scoring": {
+    "id": "legacy-advanced",
+    "revision": "browser-ai-scorers-v3",
+    "maximum": 5,
+    "aggregation": "all",
+    "driver": "advanced",
+    "rules": [
+      {
+        "primitive": "exact",
+        "expected": "READY",
+        "normalize": "trim",
+        "points": 5,
+        "description": "One exact READY token"
+      }
+    ],
+    "evidence": "Established deterministic advanced scorer; preserved without semantic changes."
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 16,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  },
+  "provenance": {
+    "source": "BML main 4e4ac31e1ca0d351ad397c4c1837d390b8a049c5"
+  }
+}

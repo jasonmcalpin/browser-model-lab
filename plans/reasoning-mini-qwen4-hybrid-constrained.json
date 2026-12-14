@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning-mini-qwen4-hybrid-constrained",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "discovery",
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 20,
+    "machine": "mini-k8-plus",
+    "runtimeConfig": "experiments/reasoning-mini/runtime-qwen4-hybrid-ctx8192.json"
+  },
+  "suites": [
+    "reasoning"
+  ],
+  "reasoning": {
+    "cases": [
+      "AR-3-2",
+      "AR-4-2",
+      "AR-5-2",
+      "AR-6-2"
+    ],
+    "variants": [
+      "heldout"
+    ]
+  },
+  "matrix": {
+    "maxNewTokens": [
+      512
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": true,
+    "directory": "docs/benchmarks/runs"
+  }
+}

@@ -22,7 +22,7 @@ test("active 4B character model uses its actual Transformers.js ONNX checkpoint"
   assert.deepEqual(card.candidate, experiment.candidate);
 });
 
-test("safetensors-only roleplay candidates stay visible as pending, not falsely executable", () => {
+test("roleplay selections remain pending until exact runtime artifacts and deployments are verified", () => {
   const inventory = loadModelCardInventory(root, "testing");
   const selected = [
     ["testing/pending/150-luna-7b-a4b-roleplay.json", "beyoru/Luna-7B-A4B"],
@@ -35,5 +35,10 @@ test("safetensors-only roleplay candidates stay visible as pending, not falsely 
     assert.equal(entry.format, "safetensors");
     assert.ok(entry.blockers.length > 0);
     assert.equal(inventory.candidateIds.includes(entry.id), false);
+    assert.throws(() => loadModelCardInventory(root, file), /Invalid model card contract/);
   }
+});
+
+test("selecting pending records explicitly fails instead of treating them as model cards", () => {
+  assert.throws(() => loadModelCardInventory(root, "testing/pending"), /Invalid model card contract/);
 });

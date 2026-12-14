@@ -1,3 +1,4 @@
+import { evaluationSelection } from "./evaluationSelection";
 import { BROWSER_AI_BENCHMARK_CANDIDATES, DEFAULT_BROWSER_AI_CANDIDATE_ID } from "./candidates";
 import { parseBrowserModelCard } from "./modelCards";
 import { BENCHMARK_REASONING_BUDGETS } from "./benchmarkRunner";
@@ -17,6 +18,8 @@ export interface ParsedBrowserAiAutomationQuery {
 }
 
 export interface BenchmarkExecutionPlan {
+  readonly purpose?: "qualification" | "discovery";
+  readonly selectedCases?: readonly string[];
   readonly production: boolean;
   readonly advanced: boolean;
   readonly t1Only: boolean;
@@ -32,7 +35,7 @@ function oneOf<T extends string>(value: string, values: ReadonlySet<T>, label: s
 
 function parseBudget(value: string | null): readonly BenchmarkReasoningBudget[] {
   if (value === null || value === "all") return BENCHMARK_REASONING_BUDGETS;
-  if (value === "256" || value === "512" || value === "768") return [Number(value) as BenchmarkReasoningBudget];
+  if (/^[1-9][0-9]*$/.test(value) && Number.isSafeInteger(Number(value))) return [Number(value)];
   throw new Error(`Invalid budget: ${value}`);
 }
 
@@ -71,10 +74,15 @@ export function parseBrowserAiAutomationQuery(search: string,
   if (liveWikipedia && selectedCandidateIds.length !== 1)
     throw new Error("Live Wikipedia smoke requires exactly one candidate.");
 
+  if (parameters.has("purpose") || parameters.has("cases")) evaluationSelection(
+    oneOf(parameters.get("purpose") ?? "qualification", new Set(["qualification", "discovery"] as const), "purpose"),
+    parameters.has("cases") ? parameters.get("cases")!.split(",") : undefined);
   return {
     autorun: parameters.get("autorun") === "1",
     ...(candidateOverride ? { candidateOverride } : {}),
     config: {
+      ...(parameters.has("purpose") ? { purpose: oneOf(parameters.get("purpose")!, new Set(["qualification", "discovery"] as const), "purpose") } : {}),
+      ...(parameters.has("cases") ? { selectedCases: parameters.get("cases")!.split(",") } : {}),
       candidateIds: selectedCandidateIds,
       test,
       budgets: parseBudget(parameters.get("budget")),
@@ -87,9 +95,11 @@ export function parseBrowserAiAutomationQuery(search: string,
   };
 }
 
-export function benchmarkExecutionPlan(config: Pick<BrowserAiBenchmarkAutomationConfig, "test" | "budgets">):
+export function benchmarkExecutionPlan(config: Pick<BrowserAiBenchmarkAutomationConfig, "test" | "budgets" | "purpose" | "selectedCases">):
 BenchmarkExecutionPlan {
   return {
+    ...(config.purpose ? { purpose: config.purpose } : {}),
+    ...(config.selectedCases ? { selectedCases: config.selectedCases } : {}),
     production: config.test === "production" || config.test === "all",
     advanced: config.test === "advanced" || config.test === "all",
     t1Only: config.test === "t1",

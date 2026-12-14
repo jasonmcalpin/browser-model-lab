@@ -1,8 +1,22 @@
 # Browser Model Lab
 
+Explore recorded evidence with the **Model comparison** browser view: [dashboard guide](docs/CAPABILITY-DASHBOARD.md).
+
+Statistical reliability: [sampling, repetition and inference](docs/STATISTICAL-RELIABILITY.md).
+
+Structured output: [evaluation workflow](docs/STRUCTURED-OUTPUT-EVALUATION.md) · [targeted Mini comparison](docs/benchmarks/structured-output-mini-2026-12-14.md).
+
+Model evaluation: [test inventory](docs/TESTING.md) · [test authoring](docs/TEST-AUTHORING.md) · browser **Test Builder**.
+
+**Execution runner:** Browser Model Lab uses [ArcanAI](https://github.com/jasonmcalpin/ArcanAI) by default for text and multimodal model execution in the browser, and for supported headless Node model execution. ArcanAI owns the underlying model loaders and preprocessing. See [integration and migration boundaries](docs/ARCANAI-INTEGRATION.md).
+
 Browser Model Lab (BML) is a browser-local model qualification harness for testing small language models under real runtime constraints and determining what each model can reliably be trusted to do.
 
 BML started as the Browser AI Benchmark inside [Code Gauntlet](https://github.com/jasonmcalpin/code-gauntlet). It is being extracted into an independent project so model runtime, compatibility, evaluation, diagnostics, recovery, and role qualification can evolve without being coupled to a game.
+
+## Configurable browser card inventory
+
+Browser, browser CLI, and Node runners use the same host-selected JSON inventory. Use `--cards-dir <folder-or-file>` for benchmark CLIs, or `BML_CARDS_DIR=<folder-or-file> pnpm dev` for the interactive browser UI. The default is `testing`. See [browser card sources](docs/BROWSER-CARD-SOURCES.md) for the loading and security contracts.
 
 ## Goals
 
@@ -65,7 +79,7 @@ The first milestone is behavioral parity: the standalone BML runner should produ
 
 ## Run locally
 
-Requirements: Node.js 22+, pnpm 10, Chrome, and a browser/device with WebGPU support for live model runs.
+Requirements: Node.js 22+ and pnpm 10. The comparison dashboard needs a modern browser; Chrome and a device with WebGPU support are required for applicable live model runs.
 
 ```sh
 pnpm install
@@ -134,11 +148,11 @@ Successful benchmark CLI runs refresh the catalog automatically. Repeated runs u
 
 See [capability catalog contract](docs/CAPABILITY-CATALOG.md).
 
-## Planned external runtime support
+## External runtime support
 
-The existing Transformers.js/WebGPU paths remain the current implemented runtimes. Future adapters for Ollama, llama.cpp, OpenAI-compatible endpoints, and other engines should produce the same canonical evidence and materialize additional execution profiles rather than creating parallel catalogs.
+The Node runner supports explicitly configured loopback llama.cpp text endpoints through ArcanAI’s OpenAI-compatible plugin. See [local llama.cpp evaluation](docs/EXTERNAL-LLAMA-CPP.md) for external cards, runtime profiles, plans, evidence and limitations. Browser and Node Transformers.js remain the defaults.
 
-See [runtime adapter contract](docs/RUNTIME-ADAPTER-CONTRACT.md).
+Broader adapters remain governed by the [runtime adapter contract](docs/RUNTIME-ADAPTER-CONTRACT.md).
 
 ## Engineering guidance
 
@@ -149,3 +163,5 @@ See [AGENTS.md](AGENTS.md) and [docs/ENGINEERING-GUIDANCE.md](docs/ENGINEERING-G
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Knowledge curation: [gauntlet contracts and workflow](docs/KNOWLEDGE-CURATION.md).

@@ -1,10 +1,11 @@
+import executionPolicy from "../executionPolicy";
 import { useEffect, useRef, useState } from "react";
 import { BROWSER_AI_BENCHMARK_CANDIDATES } from "../candidates";
 import { parseBrowserModelCard } from "../modelCards";
 import { BenchmarkWorkerClient } from "../workerClient";
 import type { BrowserModelCandidate, CanonicalGenerationRequest, InitializationMetrics, ModelMessage } from "../types";
 import { acceptCompression, characterMessages, compressionRequest, contextUsage,
-  DEFAULT_CHARACTER_SETTINGS, dueForCompression, INITIAL_CHARACTER_SESSION,
+  DEFAULT_CHARACTER_SETTINGS, DEFAULT_CHARACTER_CANDIDATE_ID, dueForCompression, INITIAL_CHARACTER_SESSION,
   recordCharacterExchange, validateCharacterSettings, type CharacterLabSettings,
   type CharacterSession } from "./memory";
 import { estimateRoleTokens, estimateSummaryTokens, requestEvidence, validateContextBudget,
@@ -13,7 +14,7 @@ import "./characterLab.css";
 
 type ImportedExperiment = { session: CharacterSession; settings?: CharacterLabSettings;
   traces?: RequestEvidence[]; model?: unknown };
-const defaultCandidate = BROWSER_AI_BENCHMARK_CANDIDATES.find(c => c.id === "lfm3-1.7b-q4f16")
+const defaultCandidate = BROWSER_AI_BENCHMARK_CANDIDATES.find(c => c.id === DEFAULT_CHARACTER_CANDIDATE_ID)
   ?? BROWSER_AI_BENCHMARK_CANDIDATES[0]!;
 const now = () => new Date().toISOString();
 function metricSeconds(ms: number | undefined): string { return ms === undefined ? "—" : (ms / 1000).toFixed(2) + "s"; }
@@ -35,7 +36,7 @@ function executionOverrides(s: CharacterLabSettings): NonNullable<CanonicalGener
   };
 }
 
-export function CharacterLab() {
+export function CharacterLab({onResidencyChange}:{onResidencyChange?:(resident:boolean)=>void} = {}) {
   const [selectedId, setSelectedId] = useState(defaultCandidate.id);
   const [customCard, setCustomCard] = useState("");
   const [candidate, setCandidate] = useState<BrowserModelCandidate | null>(null);
@@ -53,7 +54,8 @@ export function CharacterLab() {
   const client = useRef<BenchmarkWorkerClient | null>(null);
   const sequence = useRef(0);
 
-  useEffect(() => () => { client.current?.terminate(); client.current = null; }, []);
+  useEffect(()=>{onResidencyChange?.(busy||candidate!==null);},[busy,candidate,onResidencyChange]);
+  useEffect(() => () => { client.current?.terminate(); client.current = null; onResidencyChange?.(false); }, [onResidencyChange]);
   const emit = (phase: string, detail: string, durationMs?: number): TraceEvent => {
     const entry = { timestamp: now(), phase, detail,
       ...(durationMs === undefined ? {} : { durationMs }) };
@@ -227,7 +229,7 @@ export function CharacterLab() {
   const usage = contextUsage(preview, settings);
   const lastReply = [...traces].reverse().find(t => t.kind === "dialogue");
   const inputOptions = [
-    { key: "maxNewTokens", label: "Response tokens", min: 64, max: 1536, step: 64 },
+    { key: "maxNewTokens", label: "Response tokens", min: 64, max: executionPolicy.runtimes.browser.characterOutputTokens, step: 64 },
     { key: "temperature", label: "Temperature", min: 0, max: 2, step: 0.05 },
     { key: "topP", label: "Top-p", min: 0, max: 1, step: 0.05 },
     { key: "topK", label: "Top-k", min: 0, max: 200, step: 1 },
@@ -278,6 +280,11 @@ export function CharacterLab() {
     </label>
     <div className="character-lab__actions">
       <button className="ui-primary" disabled={busy} onClick={() => void load()}>LOAD / RESTART MODEL</button>
+      <button className="ui-secondary" disabled={busy||!candidate} onClick={()=>void (async()=>{
+        setBusy(true);try{await client.current?.disposeModel();setStatus("Model unloaded.");}
+        catch(error){setStatus("Unload failed: "+String(error));}
+        finally{client.current?.terminate();client.current=null;setCandidate(null);setLoadMetrics(null);setBusy(false);}
+      })()}>UNLOAD MODEL</button>
       <button className="ui-secondary" disabled={busy} onClick={clearSession}>RESET SESSION</button>
       <button className="ui-secondary" disabled={busy} onClick={() => {
         setSession(prev => ({ ...prev, recent: [] })); emit("memory", "Recent context cleared by experimenter.");
