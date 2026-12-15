@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "planId": "engineering-mini-qwen4-hybrid-selected-skills",
+  "planDigest": "cc87b721bda2b9a8f204a0a7f7f281060d11edc17a50b2c99116273188441bbf",
+  "startedAt": "2026-12-15T02:12:12.107Z",
+  "updatedAt": "2026-12-15T02:50:53.704Z",
+  "machine": "mini",
+  "sourceRevision": "64399b37adfb27225a6888ceae9c841fce1f0889",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution",
+          "ENG-comprehension"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+        "variants": [
+          "reference",
+          "refactor",
+          "retirement"
+        ],
+        "freeze": "experiments/engineering-lab/reference-manifest.json"
+      },
+      "id": "57d7b97b6f67a0e7"
+    }
+  ],
+  "results": [
+    {
+      "id": "57d7b97b6f67a0e7",
+      "exitCode": 0,
+      "durationMs": 2321589
+    }
+  ],
+  "status": "complete"
+}

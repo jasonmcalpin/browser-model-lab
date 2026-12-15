@@ -27,3 +27,9 @@ pnpm tests:check
 Repository collections under `test-cards/collections/` are included in documentation discovery without activating them. Additional operator-selected folders can be documented with `benchmark:tests docs --folder ... --output docs/NAME.generated.md`.
 
 CI checks both generated documentation and compatibility projections for staleness. Refer to [benchmark integrity](BENCHMARK-INTEGRITY.md), [advanced reasoning](ADVANCED-REASONING.md) and [the inventory architecture](TEST-CARDS.md) for specialized contracts and evidence limitations.
+
+The [engineering laboratory](ENGINEERING-LAB.md) adds independently selectable
+comprehension and persistent project-evolution fixtures. Generated inventory
+entries link their complete definitions. Engineering execution uses the existing
+Node plan workflow with a verified OS isolation boundary; browser authoring and
+catalog inspection do not execute generated code.
