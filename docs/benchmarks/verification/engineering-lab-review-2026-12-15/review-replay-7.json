@@ -1,0 +1,966 @@
+{
+  "revision": "engineering-replay-v3",
+  "callIntegrity": {
+    "revision": "engineering-call-observation-v2",
+    "threatModel": "cooperative-module",
+    "provenance": "untrusted-process-report",
+    "adversarialReturnProvenance": "not-established",
+    "authority": "host owns expected values and comparison; process reports values/exceptions"
+  },
+  "interpretation": "Separate review replay; comparison of cooperative observations, not authenticated function returns or retrospective cleanup verification",
+  "sourceRevision": "12e66c689d58e9faf3304d10632a9c3e954f0748",
+  "modelInference": false,
+  "outcomes": [
+    {
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "stage": "V1-normalize",
+      "unmeasured": [],
+      "status": "replayed-acceptance",
+      "matched": true,
+      "checks": [
+        {
+          "id": "existing-trim",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-2d94df7e-ad77-410d-9a56-5b96ff03427b",
+            "exitCode": 0,
+            "wallMs": 164.18374100000074,
+            "output": {
+              "ok": true,
+              "value": [
+                "A"
+              ]
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":[\"A\"]}\n",
+            "cleanup": {
+              "unit": "bml-engineering-2d94df7e-ad77-410d-9a56-5b96ff03427b",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-2d94df7e-ad77-410d-9a56-5b96ff03427b.service: Unit bml-engineering-2d94df7e-ad77-410d-9a56-5b96ff03427b.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "stable-dedup",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-fd402d59-1ea6-49c3-8ef8-41813c4f1168",
+            "exitCode": 0,
+            "wallMs": 167.16910100000678,
+            "output": {
+              "ok": true,
+              "value": [
+                "q",
+                "p"
+              ]
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":[\"q\",\"p\"]}\n",
+            "cleanup": {
+              "unit": "bml-engineering-fd402d59-1ea6-49c3-8ef8-41813c4f1168",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-fd402d59-1ea6-49c3-8ef8-41813c4f1168.service: Unit bml-engineering-fd402d59-1ea6-49c3-8ef8-41813c4f1168.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "empty",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-9c4ce394-3801-4eeb-b17d-134b4036565d",
+            "exitCode": 0,
+            "wallMs": 170.0795139999973,
+            "output": {
+              "ok": true,
+              "value": []
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":[]}\n",
+            "cleanup": {
+              "unit": "bml-engineering-9c4ce394-3801-4eeb-b17d-134b4036565d",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-9c4ce394-3801-4eeb-b17d-134b4036565d.service: Unit bml-engineering-9c4ce394-3801-4eeb-b17d-134b4036565d.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "type-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-12c91e25-789a-4d36-8c79-7e02b88f1b83",
+            "exitCode": 0,
+            "wallMs": 157.2190389999887,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array of strings"
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":false,\"phase\":\"call\",\"error\":\"TypeError: Expected an array of strings\"}\n",
+            "cleanup": {
+              "unit": "bml-engineering-12c91e25-789a-4d36-8c79-7e02b88f1b83",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-12c91e25-789a-4d36-8c79-7e02b88f1b83.service: Unit bml-engineering-12c91e25-789a-4d36-8c79-7e02b88f1b83.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "container-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-e69be5b6-12ed-4628-964d-44c0722c27a1",
+            "exitCode": 0,
+            "wallMs": 161.48710899999423,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array"
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":false,\"phase\":\"call\",\"error\":\"TypeError: Expected an array\"}\n",
+            "cleanup": {
+              "unit": "bml-engineering-e69be5b6-12ed-4628-964d-44c0722c27a1",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-e69be5b6-12ed-4628-964d-44c0722c27a1.service: Unit bml-engineering-e69be5b6-12ed-4628-964d-44c0722c27a1.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        }
+      ]
+    },
+    {
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "stage": "V2-summary",
+      "unmeasured": [],
+      "status": "replayed-acceptance",
+      "matched": true,
+      "checks": [
+        {
+          "id": "existing-trim",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-3b726d6d-7e1b-4b3a-92f6-196db545c0a9",
+            "exitCode": 0,
+            "wallMs": 152.87094000000798,
+            "output": {
+              "ok": true,
+              "value": [
+                "A"
+              ]
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":[\"A\"]}\n",
+            "cleanup": {
+              "unit": "bml-engineering-3b726d6d-7e1b-4b3a-92f6-196db545c0a9",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-3b726d6d-7e1b-4b3a-92f6-196db545c0a9.service: Unit bml-engineering-3b726d6d-7e1b-4b3a-92f6-196db545c0a9.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "stable-dedup",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-19fde69e-1c20-4932-a18c-99a17628e41b",
+            "exitCode": 0,
+            "wallMs": 163.6461510000081,
+            "output": {
+              "ok": true,
+              "value": [
+                "q",
+                "p"
+              ]
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":[\"q\",\"p\"]}\n",
+            "cleanup": {
+              "unit": "bml-engineering-19fde69e-1c20-4932-a18c-99a17628e41b",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-19fde69e-1c20-4932-a18c-99a17628e41b.service: Unit bml-engineering-19fde69e-1c20-4932-a18c-99a17628e41b.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "empty",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-ad325da8-58c4-489c-a991-ce2cba0e3aaa",
+            "exitCode": 0,
+            "wallMs": 157.70720800000709,
+            "output": {
+              "ok": true,
+              "value": []
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":[]}\n",
+            "cleanup": {
+              "unit": "bml-engineering-ad325da8-58c4-489c-a991-ce2cba0e3aaa",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-ad325da8-58c4-489c-a991-ce2cba0e3aaa.service: Unit bml-engineering-ad325da8-58c4-489c-a991-ce2cba0e3aaa.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "type-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-17801a7a-2caf-49df-9a43-086bee64f8ef",
+            "exitCode": 0,
+            "wallMs": 162.44129599998996,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array of strings"
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":false,\"phase\":\"call\",\"error\":\"TypeError: Expected an array of strings\"}\n",
+            "cleanup": {
+              "unit": "bml-engineering-17801a7a-2caf-49df-9a43-086bee64f8ef",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-17801a7a-2caf-49df-9a43-086bee64f8ef.service: Unit bml-engineering-17801a7a-2caf-49df-9a43-086bee64f8ef.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "container-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-fd686797-4332-43e5-ab1e-ae4920eda83a",
+            "exitCode": 0,
+            "wallMs": 170.61300699999265,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array"
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":false,\"phase\":\"call\",\"error\":\"TypeError: Expected an array\"}\n",
+            "cleanup": {
+              "unit": "bml-engineering-fd686797-4332-43e5-ab1e-ae4920eda83a",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-fd686797-4332-43e5-ab1e-ae4920eda83a.service: Unit bml-engineering-fd686797-4332-43e5-ab1e-ae4920eda83a.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "summary",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-7d3d860f-b781-4a4d-a949-8bf35bcfd9f9",
+            "exitCode": 0,
+            "wallMs": 168.51009100000374,
+            "output": {
+              "ok": true,
+              "value": {
+                "count": 2,
+                "text": "a,b"
+              }
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":{\"count\":2,\"text\":\"a,b\"}}\n",
+            "cleanup": {
+              "unit": "bml-engineering-7d3d860f-b781-4a4d-a949-8bf35bcfd9f9",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-7d3d860f-b781-4a4d-a949-8bf35bcfd9f9.service: Unit bml-engineering-7d3d860f-b781-4a4d-a949-8bf35bcfd9f9.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "summary-empty",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-969f8015-7c65-4cc0-993e-99e51625c17e",
+            "exitCode": 0,
+            "wallMs": 164.04769900000247,
+            "output": {
+              "ok": true,
+              "value": {
+                "count": 0,
+                "text": ""
+              }
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":true,\"value\":{\"count\":0,\"text\":\"\"}}\n",
+            "cleanup": {
+              "unit": "bml-engineering-969f8015-7c65-4cc0-993e-99e51625c17e",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-969f8015-7c65-4cc0-993e-99e51625c17e.service: Unit bml-engineering-969f8015-7c65-4cc0-993e-99e51625c17e.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        },
+        {
+          "id": "summary-invalid",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed-cooperative-observation",
+          "execution": {
+            "unit": "bml-engineering-b978668d-c789-4d58-b2bd-e247d278f9d9",
+            "exitCode": 0,
+            "wallMs": 168.45773300000292,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array of strings"
+            },
+            "protocol": {
+              "status": "valid-unverified",
+              "reason": null
+            },
+            "integrity": {
+              "revision": "engineering-call-observation-v2",
+              "threatModel": "cooperative-module",
+              "provenance": "untrusted-process-report",
+              "adversarialReturnProvenance": "not-established",
+              "authority": "host owns expected values and comparison; process reports values/exceptions"
+            },
+            "rawOutput": "\nBML_RESULT:{\"protocol\":\"bml-call-v2\",\"ok\":false,\"phase\":\"call\",\"error\":\"TypeError: Expected an array of strings\"}\n",
+            "cleanup": {
+              "unit": "bml-engineering-b978668d-c789-4d58-b2bd-e247d278f9d9",
+              "status": "confirmed-absent",
+              "stop": {
+                "code": 5,
+                "stdout": "",
+                "stderr": "Failed to stop bml-engineering-b978668d-c789-4d58-b2bd-e247d278f9d9.service: Unit bml-engineering-b978668d-c789-4d58-b2bd-e247d278f9d9.service not loaded.\n"
+              },
+              "query": {
+                "code": 0,
+                "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n"
+              },
+              "cgroup": "absent"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          },
+          "integrity": {
+            "revision": "engineering-call-observation-v2",
+            "threatModel": "cooperative-module",
+            "provenance": "untrusted-process-report",
+            "adversarialReturnProvenance": "not-established",
+            "authority": "host owns expected values and comparison; process reports values/exceptions"
+          }
+        }
+      ]
+    }
+  ]
+}

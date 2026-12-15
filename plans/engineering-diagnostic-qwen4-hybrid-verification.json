@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-diagnostic-qwen4-hybrid-verification",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "diagnostic",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/builtin",
+    "ids": [
+      "ENG-verification-recovery"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/none.json",
+    "variants": [
+      "reference"
+    ],
+    "freeze": "experiments/engineering-lab/failure-semantics-release-manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/engineering-lab/runtime-qwen4-prefill-ctx32768.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

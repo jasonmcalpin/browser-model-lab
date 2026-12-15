@@ -1,0 +1,529 @@
+{
+  "revision": "engineering-replay-v2",
+  "sourceRevision": "12e66c689d58e9faf3304d10632a9c3e954f0748",
+  "modelInference": false,
+  "outcomes": [
+    {
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "stage": "V1-normalize",
+      "unmeasured": [],
+      "status": "replayed-acceptance",
+      "matched": true,
+      "checks": [
+        {
+          "id": "existing-trim",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-f6b4cd5a-e83a-477f-91f3-95554a577c60",
+            "exitCode": 0,
+            "wallMs": 106.274677,
+            "output": {
+              "ok": true,
+              "value": [
+                "A"
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "stable-dedup",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-436e6b8d-994f-4a2a-a64a-759dc9602fda",
+            "exitCode": 0,
+            "wallMs": 103.18584199999998,
+            "output": {
+              "ok": true,
+              "value": [
+                "q",
+                "p"
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "empty",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-6e698f9c-5159-4e64-a7cd-9e6c5f1c8825",
+            "exitCode": 0,
+            "wallMs": 104.17344100000003,
+            "output": {
+              "ok": true,
+              "value": []
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "type-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-724693bd-e534-4e0a-a002-f6ffe4f8b774",
+            "exitCode": 0,
+            "wallMs": 99.71558799999991,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array of strings"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "container-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-181e94ae-549c-4666-a1f8-c000313c45c9",
+            "exitCode": 0,
+            "wallMs": 98.63971200000003,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "stage": "V2-summary",
+      "unmeasured": [],
+      "status": "replayed-acceptance",
+      "matched": true,
+      "checks": [
+        {
+          "id": "existing-trim",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-acb56bc0-dc94-4c3b-9713-0e6fbf14da12",
+            "exitCode": 0,
+            "wallMs": 110.87786199999994,
+            "output": {
+              "ok": true,
+              "value": [
+                "A"
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "stable-dedup",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-ed81bc0f-2211-4b28-b9ab-22ec4f3878df",
+            "exitCode": 0,
+            "wallMs": 105.3084560000002,
+            "output": {
+              "ok": true,
+              "value": [
+                "q",
+                "p"
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "empty",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-08bcdd8a-1a5f-42fa-9fa3-8dd5e769a9e2",
+            "exitCode": 0,
+            "wallMs": 99.5679120000002,
+            "output": {
+              "ok": true,
+              "value": []
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "type-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-a338e556-15f2-40cc-addc-b78ec50c5194",
+            "exitCode": 0,
+            "wallMs": 104.3525259999999,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array of strings"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "container-validation",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-6bfd39c3-3717-4819-925c-5fe33dccd37b",
+            "exitCode": 0,
+            "wallMs": 101.45297399999981,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "summary",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-42369913-8523-486f-8966-bf7dc14372e2",
+            "exitCode": 0,
+            "wallMs": 105.81598299999996,
+            "output": {
+              "ok": true,
+              "value": {
+                "count": 2,
+                "text": "a,b"
+              }
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "summary-empty",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-8700fdb7-3c22-4517-a5e5-77836f02f439",
+            "exitCode": 0,
+            "wallMs": 111.17454500000008,
+            "output": {
+              "ok": true,
+              "value": {
+                "count": 0,
+                "text": ""
+              }
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "summary-invalid",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-785dbd08-c622-4a1c-ba1f-c44f5dce9260",
+            "exitCode": 0,
+            "wallMs": 107.39168699999982,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "TypeError: Expected an array of strings"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

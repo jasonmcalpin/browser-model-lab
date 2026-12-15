@@ -103,7 +103,7 @@ for (const { card: c, source } of cards) {
             t.filter((m) => m.role === "user").map((m) => m.content),
           )
           .join(" → ")
-      : `Specialized ${c.input.family} scenario. Its input.fragments contain preserved prompts, records, receipts, fixed fixtures or finite generator parameters. Resolve through the preview command for model-visible input.`;
+      : c.input.kind === "engineering" ? `Isolated engineering project ${c.input.project.id}: ${c.input.stages.length} ordered stages; hidden acceptance lives outside model-visible requirements. Inspect stage requirements and checks in the linked card.` : `Specialized ${c.input.family} scenario. Its input.fragments contain preserved prompts, records, receipts, fixed fixtures or finite generator parameters. Resolve through the preview command for model-visible input.`;
   lines.push(
     "",
     `### ${key(c)} — ${c.title}`,
@@ -144,6 +144,8 @@ for (const { card: c, source } of cards) {
       "```",
       "",
     );
+  if(c.input.kind==="engineering")lines.push("", "Project variants (reference is the full default trajectory):", ...(c.input.variants??[]).map(v=>`- ${v.id}: ${v.title}; stages ${v.stageIds.join(", ")}`));
+  if(c.input.kind==="engineering")lines.push("", "Functional and architectural stage acceptance (author-only):", "", "```json", JSON.stringify(c.input.stages.map(s=>({id:s.id,checks:s.checks})),null,2), "```", "");
   const expectations =
     c.input.kind === "legacy"
       ? c.input.fragments

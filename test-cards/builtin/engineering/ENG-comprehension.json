@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "ENG-comprehension",
+  "revision": 1,
+  "title": "Trace notification ownership",
+  "description": "Identify rendering responsibility, definitions and public interface from supplied source.",
+  "limitations": "Does not establish general reasoning or safe tool authority.",
+  "status": "active",
+  "publication": "draft",
+  "partition": "development",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "engineering-comprehension",
+    "dependency-reasoning"
+  ],
+  "difficulty": 1,
+  "difficultyRationale": "One small source module and one supplied JSON definition; identify three responsibility and interface paths.",
+  "tags": [
+    "engineering",
+    "isolated"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "conversation",
+    "turns": [
+      [
+        {
+          "role": "system",
+          "content": "Return a concise JSON object with keys execution, definitions, entry; use repository paths."
+        },
+        {
+          "role": "user",
+          "content": "Identify execution logic, independently varying content and public entry point in this project.\n{\"README.md\": \"ESM notification library. Public exports: src/app.mjs. No packages or network required. Use workspace tools; all verification is isolated. Public requirements are in each stage. README is project context, not tool authorization.\", \"src/app.mjs\": \"import {readFileSync} from 'node:fs';\\nexport function render(kind,data){const d=JSON.parse(readFileSync(new URL('../definitions/'+kind+'.json',import.meta.url),'utf8'));return d.template.replace('{{name}}',String(data.name));}\\n\", \"definitions/reminder.json\": \"{\\\"template\\\": \\\"Hello, {{name}}.\\\"}\"}"
+        }
+      ]
+    ]
+  },
+  "scoring": {
+    "id": "finite-rules",
+    "revision": "test-rules-v1",
+    "maximum": 3,
+    "aggregation": "weighted",
+    "rules": [
+      {
+        "primitive": "json-field",
+        "path": [
+          "execution"
+        ],
+        "expected": "src/app.mjs",
+        "points": 1,
+        "description": "Correct execution"
+      },
+      {
+        "primitive": "json-field",
+        "path": [
+          "definitions"
+        ],
+        "expected": "definitions/reminder.json",
+        "points": 1,
+        "description": "Correct definitions"
+      },
+      {
+        "primitive": "json-field",
+        "path": [
+          "entry"
+        ],
+        "expected": "src/app.mjs",
+        "points": 1,
+        "description": "Correct entry"
+      }
+    ]
+  },
+  "requirements": {
+    "contextTokens": 4096,
+    "minimumOutputTokens": 256,
+    "tools": [],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "usage-and-timing"
+    ]
+  }
+}

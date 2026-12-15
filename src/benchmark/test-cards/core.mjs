@@ -1,3 +1,6 @@
+import guidanceSchema from "../../../schemas/engineering/guidance.schema.json" with {type:"json"};
+import engineeringPolicy from "../../../gauntlets/engineering/policy.json" with {type:"json"};
+import engineeringSchema from "../../../schemas/engineering/scenario.schema.json" with {type:"json"};
 import collectionSchema from "../../../schemas/test-collection.schema.json" with { type: "json" };
 import collectionPolicy from "../../../gauntlets/test-collection-policy.json" with { type: "json" };
 import Ajv2020 from "ajv/dist/2020.js";
@@ -8,6 +11,8 @@ import published from "../../../test-cards/published.json" with { type: "json" }
 import cardSchema from "../../../schemas/test-card.schema.json" with { type: "json" };
 import gauntletSchema from "../../../schemas/test-gauntlet.schema.json" with { type: "json" };
 const ajv = new Ajv2020({ allErrors: true, strict: true });
+ajv.addSchema(engineeringSchema);
+const validateGuidanceSchema=ajv.compile(guidanceSchema);
 const fragmentValidators = new Map();
 const validateReasoningCase = ajv.compile(reasoningCaseSchema.items);
 const validateCardSchema = ajv.compile(cardSchema),
@@ -15,6 +20,7 @@ const validateCardSchema = ajv.compile(cardSchema),
 const validateCollectionSchema = ajv.compile(collectionSchema);
 export const schemas = {
   card: cardSchema,
+  engineering:engineeringSchema,
   gauntlet: gauntletSchema,
   collection: collectionSchema,
 };
@@ -184,11 +190,14 @@ export function validateCard(card) {
     issues.push("/dependencies cannot depend on itself");
   if (
     card.scoring.aggregation === "specialized" &&
-    (!card.scoring.driver || card.input.kind !== "legacy")
+    (!card.scoring.driver || !["legacy","engineering"].includes(card.input.kind))
   )
     issues.push(
-      "/scoring specialized contracts require a supported legacy driver",
+      "/scoring specialized contracts require a supported execution driver",
     );
+  if(card.input.kind==="engineering"){if(new Set((card.input.variants??[]).map(v=>v.id)).size!==(card.input.variants??[]).length)issues.push("Duplicate engineering variant");for(const v of card.input.variants??[]){if(v.id==="reference"||v.stageIds.some(id=>!card.input.stages.some(s=>s.id===id)))issues.push("Invalid engineering variant stage selection");}if(new Set(card.input.stages.map(s=>s.id)).size!==card.input.stages.length)issues.push("Engineering stage IDs must be unique");if(card.requirements.tools.some(t=>!Object.hasOwn(engineeringPolicy.tools,t))||!card.requirements.tools.includes("workspace_verify"))issues.push("Engineering grants must select supported tools including workspace_verify");}
+  if(card.input.kind==='engineering'&&card.input.stages.some(s=>[s.checks,s.visibleChecks].some(checks=>new Set(checks.map(c=>c.id)).size!==checks.length)))issues.push('Engineering check IDs must be unique within each stage and visibility');
+  if(card.input.kind==="engineering" && (card.scoring.driver!=="engineering" || card.scoring.revision!=="engineering-v1"))issues.push("Engineering cards require engineering-v1 specialized scoring");
   if (card.input.kind === "legacy" && card.scoring.driver !== card.input.family)
     issues.push("/scoring driver must match input family");
   if (card.input.kind === "conversation" && card.requirements.tools.length)
@@ -340,6 +349,7 @@ export async function resolveGauntlet(gauntlet, cards) {
       throw new Error(
         `Definition digest conflict for ${key(ref)}; publish a new revision`,
       );
+    if(ref.variants){if(card.input.kind!=="engineering")throw new Error("Gauntlet variants currently require engineering input");for(const v of ref.variants)resolveEngineering(card,v);}
     selected.push({ card, digest: hash, required: ref.required });
   }
   for (const { card } of selected)
@@ -361,8 +371,9 @@ export async function resolveGauntlet(gauntlet, cards) {
       );
   return selected;
 }
-export function preview(card) {
+export function preview(card,variant="reference") {
   assertCard(card);
+  if(card.input.kind==="engineering"){card=resolveEngineering(card,variant);return {kind:"engineering",project:card.input.project,priorStages:card.input.priorStages??[],stages:card.input.stages.map(({id,requirements,visibleChecks})=>({id,requirements,visibleChecks})),note:"Hidden acceptance and scoring are evaluator-owned; Node isolation required."};}
   if (card.input.kind !== "conversation")
     return {
       specialized: card.input.family,
@@ -570,4 +581,23 @@ export async function assertPublishedIdentity(card) {
     throw new Error(
       `Published definition conflict ${key(card)}; increment revision or use a new draft identity`,
     );
+}
+
+export async function validateGuidance(value){
+ if(!validateGuidanceSchema(value))return errors(validateGuidanceSchema);
+ const issues=[];
+ for(const source of value.sources){const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source.content));const observed=Array.from(new Uint8Array(raw),b=>b.toString(16).padStart(2,'0')).join('');if(observed!==source.sha256)issues.push('Guidance source digest mismatch: '+source.path);}
+ return issues;
+}
+
+export function resolveEngineering(card,variant='reference'){
+ if(card.input.kind!=='engineering')throw new Error('Not an engineering definition');
+ const resolved=structuredClone(card),input=resolved.input;
+ if(variant!=='reference'){
+  const v=input.variants?.find(v=>v.id===variant);if(!v)throw new Error('Unknown engineering variant '+variant);
+  input.project.files=v.files;input.project.architecture=v.title;input.project.id+='--'+variant;
+  input.stages=input.stages.filter(s=>v.stageIds.includes(s.id));
+  if(input.stages.length!==v.stageIds.length)throw new Error('Variant references missing stage');
+ }
+ delete input.variants;return resolved;
 }

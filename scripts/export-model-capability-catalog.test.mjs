@@ -350,3 +350,29 @@ test('structured execution conditions remain separate identities without changin
  assert.equal(catalog.profiles.length,2);
  assert.deepEqual(new Set(catalog.profiles.map(p=>p.evidence[0].conditions.structuredOutput.mode)),new Set(['prompted-json','native-schema']));
 });
+
+
+test('engineering projections retain unknown failed-request costs and distinguish observed verification recovery',async()=>{
+ const {engineeringProjection}=await import('./engineering-evidence.mjs');
+ const verify=passed=>({call:{tool:'workspace_verify'},receipt:{ok:true,result:[{passed}]}});
+ const result={failure:{classification:'adapter-failure',message:'ADAPTER_FAILURE: example'},engineering:{stages:[{id:'example',failure:{classification:'adapter-failure',message:'ADAPTER_FAILURE: example'},loop:{assistantTurns:2,generations:[{providerResponse:{usage:{inputTokens:3,outputTokens:2}}}]},tools:[verify(false),{call:{tool:'workspace_write',args:{path:'a.mjs'}},receipt:{ok:true}},verify(true)]}]}};
+ const e=engineeringProjection(result);assert.equal(e.stages[0].costs.requests,2);assert.equal(e.stages[0].costs.completedRequests,1);assert.equal(e.stages[0].costs.inputTokens,null);assert.equal(e.stages[0].costs.completedGenerationPrefix.inputTokens,3);assert.equal(e.stages[0].verificationTrace.recoveryObserved,true);assert.equal(e.stages[0].verificationTrace.verifiedBeforeFirstWriteAttempt,true);assert.equal(e.cumulative.costs.inputTokens,null);
+});
+
+test('retained failed-request evidence contributes exact preflight and latency without inventing provider usage',async()=>{
+ const {engineeringProjection}=await import('./engineering-evidence.mjs');
+ const result={engineering:{stages:[{id:'partial',failure:{classification:'partial',message:'RESOURCE_FAILURE: timeout'},loop:{assistantTurns:2,generations:[{providerResponse:{usage:{inputTokens:3,outputTokens:2}},contextUsage:{inputTokens:3},metrics:{requestInclusiveMs:100,preflightMs:2,generationMs:20}}]}}]}};
+ const evidence=[{request:{messages:[{role:'user',content:'TASK:\nopaque wrapped task'}]},failure:{message:'RESOURCE_FAILURE: timeout',evidence:{contextUsage:{inputTokens:7},requestInclusiveMs:1000,preflightMs:3}}}];
+ const e=engineeringProjection(result,evidence);const costs=e.stages[0].costs;
+ assert.equal(costs.requests,2);assert.equal(costs.failedRequests,1);assert.equal(costs.accountingComplete,true);assert.equal(costs.preparedInputTokens,10);assert.equal(costs.requestInclusiveMs,1100);assert.equal(costs.preflightMs,5);assert.equal(costs.inputTokens,null);assert.equal(costs.outputTokens,null);assert.equal(costs.completedGenerationPrefix.outputTokens,2);assert.equal(e.failure.recorded.classification,'partial');assert.equal(e.failure.normalized.classification,'resource-failure');
+});
+
+test('explicit engineering integrity contracts cannot pool with historical process reports',()=>{
+ const old=artifact({generatedAt:'2026-12-15T00:00:00Z'});old.manifest.evaluationRevision='test-collection-v1';old.schemaVersion=20;
+ const corrected=structuredClone(old);corrected.settings.engineeringCallIntegrity={revision:'engineering-call-observation-v2',threatModel:'cooperative-module',provenance:'untrusted-process-report',adversarialReturnProvenance:'not-established'};
+ assert.notEqual(executionProfileIdentity(old,old.candidates[0]).id,executionProfileIdentity(corrected,corrected.candidates[0]).id);
+ const revised=structuredClone(corrected);revised.settings.engineeringCallIntegrity.revision='engineering-call-observation-v3';
+ assert.notEqual(executionProfileIdentity(corrected,corrected.candidates[0]).id,executionProfileIdentity(revised,revised.candidates[0]).id);
+ const catalog=buildModelRuntimeCatalog({artifacts:[{artifact:old,ref:'runs/historical.json'},{artifact:corrected,ref:'runs/corrected.json'}]});
+ assert.equal(catalog.profiles.length,2);
+});

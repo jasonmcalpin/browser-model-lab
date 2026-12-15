@@ -1,0 +1,53 @@
+{
+  "method": "Observed first/last counter differences; SSD sectors are Linux 512-byte units; swap counters are pages, not inferred SSD I/O. Process/cgroup values are maximum observed samples. No exclusive per-request attribution.",
+  "conditions": [
+    {
+      "source": "docs/benchmarks/verification/engineering-lab-mini-2026-12-15/telemetry-qwen3-8b-ctx32768.jsonl",
+      "samples": 805,
+      "scope": "host-wide counters except runtime cgroup; includes background activity",
+      "hostSwapInPages": 109,
+      "hostSwapOutPages": 141,
+      "ssdDevice": "nvme0n1",
+      "ssdReadBytes": 5581557760,
+      "ssdWriteBytes": 599822336,
+      "maximumObservedRuntimeCgroupSwapBytes": 0,
+      "maximumObservedRuntimeCgroupPeakBytes": 11762155520
+    },
+    {
+      "source": "docs/benchmarks/verification/engineering-lab-mini-2026-12-15/telemetry-qwen4-hybrid-ctx32768.jsonl",
+      "samples": 1524,
+      "scope": "host-wide counters except runtime cgroup; includes background activity",
+      "hostSwapInPages": 2412204,
+      "hostSwapOutPages": 3152514,
+      "ssdDevice": "nvme0n1",
+      "ssdReadBytes": 395967287296,
+      "ssdWriteBytes": 1421107200,
+      "maximumObservedRuntimeCgroupSwapBytes": 536870912,
+      "maximumObservedRuntimeCgroupPeakBytes": 21412679680
+    },
+    {
+      "source": "docs/benchmarks/verification/engineering-lab-diagnostic-mini-2026-12-15/telemetry-qwen3-8b-ctx32768.jsonl",
+      "samples": 25,
+      "scope": "host-wide counters except runtime cgroup; includes background activity",
+      "hostSwapInPages": 101,
+      "hostSwapOutPages": 3014,
+      "ssdDevice": "nvme0n1",
+      "ssdReadBytes": 5358571520,
+      "ssdWriteBytes": 14118912,
+      "maximumObservedRuntimeCgroupSwapBytes": 0,
+      "maximumObservedRuntimeCgroupPeakBytes": 5173587968
+    },
+    {
+      "source": "docs/benchmarks/verification/engineering-lab-diagnostic-mini-2026-12-15/telemetry-qwen4-hybrid-ctx32768.jsonl",
+      "samples": 278,
+      "scope": "host-wide counters except runtime cgroup; includes background activity",
+      "hostSwapInPages": 70813,
+      "hostSwapOutPages": 280929,
+      "ssdDevice": "nvme0n1",
+      "ssdReadBytes": 29500383232,
+      "ssdWriteBytes": 241594368,
+      "maximumObservedRuntimeCgroupSwapBytes": 536870912,
+      "maximumObservedRuntimeCgroupPeakBytes": 19983695872
+    }
+  ]
+}

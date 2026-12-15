@@ -6,7 +6,7 @@ Statistical reliability: [sampling, repetition and inference](docs/STATISTICAL-R
 
 Structured output: [evaluation workflow](docs/STRUCTURED-OUTPUT-EVALUATION.md) · [targeted Mini comparison](docs/benchmarks/structured-output-mini-2026-12-14.md).
 
-Model evaluation: [test inventory](docs/TESTING.md) · [test authoring](docs/TEST-AUTHORING.md) · browser **Test Builder**.
+Model evaluation: [test inventory](docs/TESTING.md) · [test authoring](docs/TEST-AUTHORING.md) · browser **Test Builder** · [engineering laboratory](docs/ENGINEERING-LAB.md).
 
 **Execution runner:** Browser Model Lab uses [ArcanAI](https://github.com/jasonmcalpin/ArcanAI) by default for text and multimodal model execution in the browser, and for supported headless Node model execution. ArcanAI owns the underlying model loaders and preprocessing. See [integration and migration boundaries](docs/ARCANAI-INTEGRATION.md).
 
@@ -165,3 +165,5 @@ See [AGENTS.md](AGENTS.md) and [docs/ENGINEERING-GUIDANCE.md](docs/ENGINEERING-G
 MIT. See [LICENSE](LICENSE).
 
 Knowledge curation: [gauntlet contracts and workflow](docs/KNOWLEDGE-CURATION.md).
+
+WP7 evidence: [engineering laboratory reference and diagnostic report](docs/benchmarks/engineering-lab-mini-2026-12-15.md).

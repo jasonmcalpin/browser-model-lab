@@ -95,3 +95,7 @@ pnpm benchmark:tests -- docs --folder test-cards/collections/mine --output docs/
 ```
 
 The default `docs --check` command checks built-ins and all repository collections under `test-cards/collections/`. Discovery for documentation does not activate tests.
+
+## Controlled engineering experiments
+
+See [ENGINEERING-LAB.md](ENGINEERING-LAB.md) for declarative project stages, guidance conditions, isolated Node execution, hidden acceptance boundaries, evidence replay and reference campaign limitations. Existing test-card and evidence authorities remain unchanged.

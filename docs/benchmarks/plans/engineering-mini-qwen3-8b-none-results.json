@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "planId": "engineering-mini-qwen3-8b-none",
+  "planDigest": "c19fa2e9568a5613a18c00d4505ab39989c4f13cb10d5b8e9978b41853b6ac62",
+  "startedAt": "2026-12-15T01:19:28.576Z",
+  "updatedAt": "2026-12-15T01:31:34.346Z",
+  "machine": "mini",
+  "sourceRevision": "64399b37adfb27225a6888ceae9c841fce1f0889",
+  "jobs": [
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution",
+          "ENG-comprehension"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference",
+          "defined",
+          "regression",
+          "feature",
+          "definition",
+          "refactor",
+          "retirement"
+        ],
+        "freeze": "experiments/engineering-lab/reference-manifest.json"
+      },
+      "id": "f3959a7f5b62e88c"
+    }
+  ],
+  "results": [
+    {
+      "id": "f3959a7f5b62e88c",
+      "exitCode": 0,
+      "durationMs": 725769
+    }
+  ],
+  "status": "complete"
+}

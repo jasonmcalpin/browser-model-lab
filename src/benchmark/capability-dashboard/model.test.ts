@@ -257,3 +257,11 @@ it('distinguishes output execution conditions from legacy model declarations',()
  const changed={...rows[0]!,outputMode:'prompted-json'};
  expect(comparisonWarnings([rows[0]!,changed])).toContain('Different output contracts.');
 });
+
+it('keeps engineering fixture variants and guidance independently selectable',()=>{
+ const sample=observations(parseCatalog(fixture))[0]!;
+ const paired={...sample,id:'engineering-variant-control',variant:'continuation',guidance:'selected-skills'};
+ const rows=[{...sample,variant:'reference',guidance:'none'},paired];
+ expect(filterObservations(rows,{variant:'continuation',guidance:'selected-skills'},'')).toEqual([paired]);
+ expect(filterObservations(rows,{},'continuation selected-skills')).toEqual([paired]);
+});

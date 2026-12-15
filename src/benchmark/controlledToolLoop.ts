@@ -40,12 +40,15 @@ export function initialToolConversation(task:string,tools:readonly string[],init
 
 export async function toolLoop(client: BenchmarkRuntimeClient, task: string, tools: readonly string[], mode: ToolMode,
   maxNewTokens: BenchmarkReasoningBudget, initialHistory: readonly InitialToolHistory[] = [], maxTurns = evaluationPolicy.toolMaxTurns,
-  execution: { readonly maxToolInvocations?: number; readonly signal?: AbortSignal; readonly fixture?: import("./toolHarness").FixtureEnvironment } = {}): Promise<ToolLoopResult> {
+  execution: { readonly maxToolInvocations?: number; readonly signal?: AbortSignal; readonly port?: {definitions: readonly import("./types").CanonicalToolDefinition[]; maxInvocations: number; system: string; execute: (call: ToolCall) => Promise<import("./toolHarness").ToolExecutionOutcome>}; readonly fixture?: import("./toolHarness").FixtureEnvironment } = {}): Promise<ToolLoopResult> {
   const started = performance.now();
   const calls: ToolCall[] = [];
   const receipts: ToolReceipt[] = initialHistory.map(entry => structuredClone(entry.receipt));
   const generations: GenerationResult[] = [];
   const conversation = initialToolConversation(task,tools,initialHistory);
+  if(execution.port)conversation[0]={role:"system",content:execution.port.system};
+  const invocationCeiling=execution.port?.maxInvocations??evaluationPolicy.toolExecution.maxInvocations;
+  if(!Number.isSafeInteger(invocationCeiling)||invocationCeiling<0||invocationCeiling>128)throw new Error("HARNESS_FAILURE: invalid trusted port limit");
   const events: EvalEvent[] = [];
   let eventSequence = 0;
   let toolMs = 0;
@@ -56,8 +59,8 @@ export async function toolLoop(client: BenchmarkRuntimeClient, task: string, too
   let assistantTurns = 0;
   let toolBatches = 0;
   let executedInvocations = 0;
-  const maxToolInvocations = execution.maxToolInvocations ?? Math.min(maxTurns, evaluationPolicy.toolExecution.maxInvocations);
-  if (!Number.isSafeInteger(maxTurns) || maxTurns < 1 || maxTurns > 64 || !Number.isSafeInteger(maxToolInvocations) || maxToolInvocations < 0 || maxToolInvocations > evaluationPolicy.toolExecution.maxInvocations)
+  const maxToolInvocations = execution.maxToolInvocations ?? Math.min(maxTurns, invocationCeiling);
+  if (!Number.isSafeInteger(maxTurns) || maxTurns < 1 || maxTurns > 64 || !Number.isSafeInteger(maxToolInvocations) || maxToolInvocations < 0 || maxToolInvocations > invocationCeiling)
     throw new Error("HARNESS_FAILURE: invalid case execution limits");
   const onAbort = () => client.cancel();
   execution.signal?.addEventListener("abort", onAbort, { once: true });
@@ -67,7 +70,7 @@ export async function toolLoop(client: BenchmarkRuntimeClient, task: string, too
       assistantTurns++;
       const result = await client.generate({
         messages: conversation,
-        maxNewTokens, workload: "tool", tools: toolDefinitions(tools),
+        maxNewTokens, workload: "tool", tools: execution.port?.definitions.filter(d=>tools.includes(d.name))??toolDefinitions(tools),
       });
       generations.push(result);
       if (result.invocation) events.push({ sequence: ++eventSequence, type: "invocation", data: result.invocation });
@@ -108,7 +111,9 @@ export async function toolLoop(client: BenchmarkRuntimeClient, task: string, too
         execution.signal?.throwIfAborted();
         const outcome = calls.length > maxToolInvocations
           ? { receipt: { tool: call.tool, ok: false, error: "Case tool invocation limit exceeded." }, executed: false }
-          : await executeToolWithEvidence(call, mode, tools, execution.signal, execution.fixture);
+          : execution.port ? (!tools.includes(call.tool)||!execution.port.definitions.some(d=>d.name===call.tool)
+            ? {receipt:{tool:call.tool,ok:false,error:"Tool is unknown or not granted."},executed:false}
+            : await execution.port.execute(call)) : await executeToolWithEvidence(call, mode, tools, execution.signal, execution.fixture);
         const receipt = outcome.receipt;
         if (outcome.executed) executedInvocations++;
         receipts.push(receipt);

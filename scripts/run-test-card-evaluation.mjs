@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {checkEngineeringCampaign} from "./engineering-campaign.mjs";
 import {
   readFileSync,
   mkdirSync,
@@ -31,6 +32,7 @@ export async function executeTestPlan({
   const executionJob=jobId?{id:jobId,repetition:Number(repetition)}:undefined;
   if (plan.suites.length !== 1 || plan.suites[0] !== "tests")
     throw new Error("Test-card runner requires the tests suite");
+  let frozenError,frozenCampaign;try{if(plan.tests.freeze)frozenCampaign=checkEngineeringCampaign(repositoryRoot,plan.tests.freeze,plan.id);}catch(error){if(!preview)throw error;frozenError=error.message;}
   const { selection } = loadTestSelection(plan.tests);
   const models = loadModelCardInventory(repositoryRoot, plan.cardsDir);
   const runtime = plan.execution.runtimeConfig
@@ -54,6 +56,7 @@ export async function executeTestPlan({
     ...(runtime ? { externalRuntime: runtime } : {}),
   };
   const effective = await runner.previewTestRun(conditions);
+  if(frozenError)effective.knownIncompatibilities.push(frozenError);
   if (preview) return effective;
   if (effective.knownIncompatibilities.length)
     throw new Error(
@@ -84,7 +87,7 @@ export async function executeTestPlan({
   process.on("SIGTERM", cancel);
   let artifact;
   try {
-    append({ event: "run-start", plan, sourceRevision: source, effective, ...(executionJob?{executionJob}:{}) });
+    append({ event: "run-start", ...(frozenCampaign?{engineeringCampaign:frozenCampaign}:{}),plan, sourceRevision: source, effective, ...(executionJob?{executionJob}:{}) });
     artifact = await runner.runNodeTestCollection({
       ...conditions,
       cards: models.cards,
@@ -95,7 +98,7 @@ export async function executeTestPlan({
       onEvidence: append,
       progress: console.log,
     });
-    artifact.plan = { id: plan.id, definition: plan, ...(executionJob?{executionJob}:{}) };
+    artifact.plan = { id: plan.id, definition: plan, ...(frozenCampaign?{engineeringCampaign:frozenCampaign}:{}), ...(executionJob?{executionJob}:{}) };
     artifact.evidenceJournal = {
       path: journalPath.replace(repositoryRoot + "/", ""),
       publication: "append-only durable prefix",

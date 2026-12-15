@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {engineeringProjection} from "./engineering-evidence.mjs";
 import {loadArtifacts} from "./benchmark-artifacts.mjs";
 import {projectReliabilityStudy} from "./reliability-study.mjs";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -7,7 +8,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 import { catalogMeasurements, collectionCaseMetadata, declaredHardware, reasoningScoreMaximum } from "./catalog-observation-details.mjs";
-const GENERATOR_VERSION = "model-runtime-catalog-v11";
+const GENERATOR_VERSION = "model-runtime-catalog-v12";
 const evaluationPolicy = JSON.parse(readFileSync(new URL("../generated/test-definitions/src/benchmark/fixtures/evaluation-policy.json", import.meta.url), "utf8"));
 const suiteRegistry=JSON.parse(readFileSync(new URL("../gauntlets/index.json",import.meta.url),"utf8"));
 const activeScorerRevisions=Object.fromEntries(suiteRegistry.suites.filter(s=>s.definition).map(s=>[s.contract,JSON.parse(readFileSync(new URL("../"+s.definition,import.meta.url),"utf8")).scorerRevision]));
@@ -90,7 +91,8 @@ export function executionProfileIdentity(artifact, candidate) {
       selectedCases: artifact.manifest?.selectedCases ?? null, outputBudgets: artifact.settings?.reasoningBudgets ?? [],
       executionDependency: artifact.manifest?.executionDependency ?? null, measurementRevision: artifact.manifest?.measurementRevision ?? null,
       executionPolicy: artifact.manifest?.executionPolicy ?? null, gauntletSelection: artifact.manifest?.reasoningSelection ?? null,
-      ...(artifact.settings?.structuredOutput?{structuredOutput:artifact.settings.structuredOutput}:{}) },
+      ...(artifact.settings?.structuredOutput?{structuredOutput:artifact.settings.structuredOutput}:{}),
+      ...(artifact.settings?.engineeringGuidanceDigest?{engineeringGuidanceDigest:artifact.settings.engineeringGuidanceDigest,engineeringGuidanceId:artifact.settings.engineeringGuidance.id}:{}) },
     protocol: {
       profileId: protocol,
       adapterId: candidate.adapter?.adapterId ?? null,
@@ -198,7 +200,7 @@ function observationFromArtifact(artifact, artifactRef, candidate) {
       definitions:artifact.manifest?.cases??[],
       gauntlet:artifact.gauntlet?{id:artifact.gauntlet.id,revision:artifact.gauntlet.revision}:null,
       budget:artifact.budget,
-      observations:candidate.testCollection.observations.map(o=>({testId:o.testId,testRevision:o.testRevision,definitionDigest:o.definitionDigest,scorer:o.scorer,variant:o.variant,completionStatus:o.completionStatus,passed:o.passed??null,score:o.result?.trialSummary?.medianScore??o.result?.score??o.trialSummary?.medianScore??null,wallMs:o.wallMs??null,preparedInputTokens:(o.generations??[]).flatMap(g=>g.result?.contextUsage?.inputTokens===undefined?[]:[g.result.contextUsage.inputTokens]),outputTokens:(o.generations??[]).some(g=>g.result)?(o.generations??[]).reduce((sum,g)=>sum+(g.result?.metrics?.generatedTokens??0),0):null,failure:o.failure??null})),
+      observations:candidate.testCollection.observations.map(o=>({testId:o.testId,testRevision:o.testRevision,definitionDigest:o.definitionDigest,scorer:o.scorer,variant:o.variant,...(o.result?.engineering?{engineering:engineeringProjection(o.result,o.generations??[])}:{}),completionStatus:o.completionStatus,passed:o.passed??null,score:o.result?.trialSummary?.medianScore??o.result?.score??o.trialSummary?.medianScore??null,wallMs:o.wallMs??null,preparedInputTokens:(o.generations??[]).flatMap(g=>g.result?.contextUsage?.inputTokens===undefined?[]:[g.result.contextUsage.inputTokens]),outputTokens:(o.generations??[]).some(g=>g.result)?(o.generations??[]).reduce((sum,g)=>sum+(g.result?.metrics?.generatedTokens??0),0):null,failure:o.failure??null})),
     } : null,
     affectedCases: affected,
     discoveryOnly: ["discovery","diagnostic"].includes(artifact.manifest?.purpose) || Boolean(candidate.testCollection),

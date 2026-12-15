@@ -39,3 +39,5 @@ export function partialField<T>(error: unknown, key: string): T | undefined {
   return error && typeof error === "object" && key in error
     ? structuredClone((error as Record<string, unknown>)[key]) as T : undefined;
 }
+
+export {classifyEvaluationFailure} from "./evaluationFailures.mjs";

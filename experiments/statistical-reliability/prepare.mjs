@@ -3,8 +3,10 @@ import{readFileSync,writeFileSync}from'node:fs';import{expandEvaluationPlan}from
 const check=process.argv.includes('--check');
 const emit=(p,bytes)=>{if(check){if(readFileSync(p,'utf8')!==bytes)throw Error('Stale campaign projection: '+p);}else writeFileSync(p,bytes);};
 const read=p=>JSON.parse(readFileSync(p,'utf8')),campaign=read('experiments/statistical-reliability/campaign-definition.json'),population=read(campaign.population);
+// Historical campaign identity is definition-owned, not the current SDK install.
+if(typeof campaign.executionDependency!=='string'||!/^github:jasonmcalpin\/ArcanAI#[0-9a-f]{40}$/.test(campaign.executionDependency))throw Error('Campaign requires an immutable ArcanAI executionDependency');
 const members=population.strata.flatMap(s=>s.members),repeatTest=members[0].testId;
-const study={schemaVersion:1,id:campaign.id,revision:campaign.revision,population:campaign.population,populationDigest:hash(population),executionDependency:read('package.json').dependencies.arcanai,confidence:campaign.confidence,conditions:[]};
+const study={schemaVersion:1,id:campaign.id,revision:campaign.revision,population:campaign.population,populationDigest:hash(population),executionDependency:campaign.executionDependency,confidence:campaign.confidence,conditions:[]};
 for(const c of campaign.conditions){
  const model=read(c.card).candidate,profile=read(c.runtime),plans=[];
  for(const role of c.repeatExecutions?['population','repeat']:['population']){

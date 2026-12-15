@@ -290,6 +290,35 @@ export function EvidenceDetails({ row }: { row: Observation }) {
           </table>
         </div>
       )}
+      {Boolean(row.detail.engineering) && (
+        <section aria-label="Engineering trajectory">
+          <h3>Engineering trajectory</h3>
+          <p>Call checks compare reports from the same process as submitted JavaScript. This is cooperative-module evidence; adversarial return provenance is not established. Historical per-call cleanup was not affirmatively recorded under the corrected lifecycle contract.</p>
+          <p>Guidance: {row.guidance}. Stages are correlated observations of one project, not independent trials. Token splits may be unavailable.</p>
+          <div className="dashboard-scroll">
+            <table>
+              <thead><tr>
+                <th>Stage</th><th>Completion</th><th>Functional checks</th>
+                <th>Architectural checks</th><th>Execution</th><th>Provider usage and timings</th>
+                <th>Inspection</th><th>Changed paths</th>
+              </tr></thead>
+              <tbody>{objects(object(row.detail.engineering).stages).map(s => (
+                <tr key={text(s.id)}>
+                  <td>{text(s.id)}</td><td>{text(s.completionStatus)}</td>
+                  <td>{pretty(object(s.dimensions).functional)}</td>
+                  <td>{pretty(object(s.dimensions).architectural)}</td>
+                  <td>{pretty({execution:s.execution,verification:s.verificationTrace})}</td>
+                  <td>{pretty(s.costs)}</td><td>{pretty(s.inspection)}</td><td>{pretty(s.changes)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <details><summary>Cumulative engineering observations</summary>
+            <pre>{pretty({project:object(row.detail.engineering).project,cumulative:object(row.detail.engineering).cumulative,failure:object(row.detail.engineering).failure,cleanup:object(row.detail.engineering).cleanup})}</pre>
+          </details>
+          <p>Full snapshots, invocation histories and acceptance execution are in the authoritative raw artifact linked above. File kinds are extension-based, not a general source analysis.</p>
+        </section>
+      )}
       <details>
         <summary>Case evidence, partial results and failures</summary>
         <pre>

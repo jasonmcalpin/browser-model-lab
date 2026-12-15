@@ -1,0 +1,22 @@
+
+ RUN  v3.2.7 /tmp/bml-wp7-lifecycle
+
+ ✓ src/benchmark/engineering/definitions.test.ts (3 tests) 17ms
+ ✓ src/benchmark/engineering/isolation.test.ts (5 tests) 1321ms
+   ✓ engineering execution boundary > rejects traversal, absolute paths, links and resource expansion; preserves failures and cleanup  328ms
+   ✓ engineering execution boundary > cancels malicious work and successfully executes the next sandbox  491ms
+   ✓ keeps resource termination unmeasured and rejects load errors as expected-call failures  322ms
+ ✓ src/benchmark/engineering/reference.test.ts (9 tests) 31341ms
+   ✓ independently verifies both starting architectures and all ideal reference stages, including alternative fixtures  18710ms
+   ✓ uses the existing tool loop, preserves actual stage state, snapshots and guidance, and keeps hidden oracles out of requests  2830ms
+   ✓ preserves a failed project and records subsequent blocked stages without an ideal reset  615ms
+   ✓ labels a fully observed failed single-stage task as completed failure, not partial  620ms
+   ✓ retains evidence publication failures instead of reporting a completed suite  617ms
+   ✓ independently validates an additionally authored project and its public failing regression without engine changes  2037ms
+   ✓ restores an actual checkpoint with byte-identical canonical starting messages and rejects mismatched content  5777ms
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Start at  22:04:10
+   Duration  34.05s (transform 274ms, setup 0ms, collect 687ms, tests 32.68s, environment 0ms, prepare 140ms)
+

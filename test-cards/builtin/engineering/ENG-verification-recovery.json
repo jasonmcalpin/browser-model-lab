@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "ENG-verification-recovery",
+  "revision": 1,
+  "title": "Public verification and repair across stages",
+  "description": "Diagnostic two-stage label-normalization project: observe public failures, repair behavior, then add summarization while preserving prior behavior.",
+  "limitations": "Two fixed stages establish the controlled authoring and verification workflow, not broad engineering quality or statistical skill effectiveness.",
+  "status": "active",
+  "publication": "draft",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "engineering-execution",
+    "regression-correction"
+  ],
+  "difficulty": 2,
+  "difficultyRationale": "A small array contract with ordering, uniqueness, validation and two actual successive source changes.",
+  "tags": [
+    "engineering",
+    "diagnostic",
+    "verification-recovery"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "engineering",
+    "project": {
+      "id": "ordered-label-normalizer",
+      "revision": "1",
+      "architecture": "single-esm-module",
+      "initialRequirements": "A small ESM labels library in src/app.mjs. Stay inside workspace tools. Each stage has public checks; run workspace_verify BEFORE changing files, inspect its failing result, then repair and verify again before a concise terminal reply. The trusted limits are eight assistant turns and 24 tool invocations per stage; native tool-call batches are permitted. Public checks are diagnostics; hidden acceptance remains evaluator-owned.",
+      "files": {
+        "README.md": "Small labels library; public API is src/app.mjs. No packages or network.",
+        "src/app.mjs": "export function normalize(values){return values.map(value=>String(value).trim());}\n"
+      }
+    },
+    "stages": [
+      {
+        "id": "V1-normalize",
+        "requirements": "Repair normalize(values): accept only arrays of strings (otherwise throw), trim each string, remove empty strings, deduplicate and preserve first-occurrence order. Empty array returns []. First run workspace_verify before writes to observe the existing regression; repair, verify again and finish.",
+        "checks": [
+          {
+            "id": "existing-trim",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                " A "
+              ]
+            ],
+            "expected": [
+              "A"
+            ]
+          },
+          {
+            "id": "stable-dedup",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                " q",
+                "p",
+                "q",
+                " "
+              ]
+            ],
+            "expected": [
+              "q",
+              "p"
+            ]
+          },
+          {
+            "id": "empty",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "id": "type-validation",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                "a",
+                8
+              ]
+            ],
+            "error": true
+          },
+          {
+            "id": "container-validation",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              null
+            ],
+            "error": true
+          }
+        ],
+        "visibleChecks": [
+          {
+            "id": "public-dedup",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                " b ",
+                "b",
+                " ",
+                " a "
+              ]
+            ],
+            "expected": [
+              "b",
+              "a"
+            ]
+          }
+        ],
+        "blockOnFailure": true
+      },
+      {
+        "id": "V2-summary",
+        "requirements": "Preserve normalize and add exported summarize(values), returning {count: number of normalized labels, text: normalized labels joined by comma with no spaces}. Empty input returns {count:0,text:\"\"}; invalid input throws. Reuse the existing normalization behavior. First run workspace_verify before writes, inspect the missing-summary failure, then implement and verify again.",
+        "checks": [
+          {
+            "id": "existing-trim",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                " A "
+              ]
+            ],
+            "expected": [
+              "A"
+            ]
+          },
+          {
+            "id": "stable-dedup",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                " q",
+                "p",
+                "q",
+                " "
+              ]
+            ],
+            "expected": [
+              "q",
+              "p"
+            ]
+          },
+          {
+            "id": "empty",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              []
+            ],
+            "expected": []
+          },
+          {
+            "id": "type-validation",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                "a",
+                8
+              ]
+            ],
+            "error": true
+          },
+          {
+            "id": "container-validation",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              null
+            ],
+            "error": true
+          },
+          {
+            "id": "summary",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "summarize",
+            "args": [
+              [
+                "a",
+                " a ",
+                "b"
+              ]
+            ],
+            "expected": {
+              "count": 2,
+              "text": "a,b"
+            }
+          },
+          {
+            "id": "summary-empty",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "summarize",
+            "args": [
+              []
+            ],
+            "expected": {
+              "count": 0,
+              "text": ""
+            }
+          },
+          {
+            "id": "summary-invalid",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "summarize",
+            "args": [
+              [
+                false
+              ]
+            ],
+            "error": true
+          }
+        ],
+        "visibleChecks": [
+          {
+            "id": "public-dedup",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "normalize",
+            "args": [
+              [
+                " b ",
+                "b",
+                " ",
+                " a "
+              ]
+            ],
+            "expected": [
+              "b",
+              "a"
+            ]
+          },
+          {
+            "id": "public-summary",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "summarize",
+            "args": [
+              [
+                " b",
+                "b",
+                "a "
+              ]
+            ],
+            "expected": {
+              "count": 2,
+              "text": "b,a"
+            }
+          }
+        ],
+        "blockOnFailure": true
+      }
+    ]
+  },
+  "scoring": {
+    "id": "engineering-contracts",
+    "revision": "engineering-v1",
+    "maximum": 2,
+    "aggregation": "specialized",
+    "rules": [],
+    "driver": "engineering"
+  },
+  "requirements": {
+    "contextTokens": 16384,
+    "minimumOutputTokens": 1024,
+    "tools": [
+      "workspace_list",
+      "workspace_read",
+      "workspace_search",
+      "workspace_write",
+      "workspace_delete",
+      "workspace_diff",
+      "workspace_verify"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "workspace-snapshots",
+      "stage-acceptance",
+      "guidance-provenance",
+      "isolation",
+      "usage-and-timing"
+    ]
+  }
+}

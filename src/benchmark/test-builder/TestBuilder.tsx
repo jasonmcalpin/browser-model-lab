@@ -117,7 +117,7 @@ export function TestBuilder({
           (r) => r && typeof r === "object" && typeof r.primitive === "string",
         ) &&
         shape.input &&
-        ((shape.input.kind === "legacy" &&
+        ((shape.input.kind === "engineering" && Array.isArray((shape.input as unknown as {stages:unknown[]}).stages)) || (shape.input.kind === "legacy" &&
           Array.isArray(shape.input.fragments)) ||
           (shape.input.kind === "conversation" &&
             Array.isArray(shape.input.turns) &&
@@ -767,7 +767,7 @@ export function TestBuilder({
             </label>
             <button
               className="ui-secondary"
-              disabled={!current}
+              disabled={!current||current.input.kind==="engineering"}
               onClick={() =>
                 void action(() => {
                   if (!current) return;
@@ -789,6 +789,7 @@ export function TestBuilder({
               {manual ? pretty(manual) : "No answer scored."}
             </pre>
           </fieldset>
+          {current?.input.kind==="engineering"&&<p>Engineering projects can be authored and previewed here. Execute the exported plan with the Linux CLI and its verified workspace isolation; browser execution and manual answer-only scoring do not run project acceptance.</p>}
           <fieldset disabled={disabled || busy}>
             <legend>Diagnostic execution</legend>
             <label>
@@ -839,13 +840,13 @@ export function TestBuilder({
                 value={variant}
                 onChange={(e) => setVariant(e.target.value)}
               >
-                {[
+                {(current?.input.kind==="engineering"?["reference",...(current.input.variants??[]).map(v=>v.id)]:[
                   "reference",
                   "development",
                   "held-out",
                   "alternate",
                   "diagnostic",
-                ].map((v) => (
+                ]).map((v) => (
                   <option key={v}>{v}</option>
                 ))}
               </select>

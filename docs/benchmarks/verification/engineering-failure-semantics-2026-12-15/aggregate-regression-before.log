@@ -1,0 +1,48 @@
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ❯ src/benchmark/test-cards/execution.test.ts (18 tests | 1 failed) 289ms
+   ✓ runs a newly authored card without registration, retaining definitions, digests and immutable evidence 8ms
+   ✓ preserves a failed prefix and runs the next independent case after thrown and malformed output 4ms
+   ✓ keeps token-limit telemetry without treating it as an infrastructure failure, then generates again 2ms
+   ✓ cancels safely, retains a completed observation, and succeeds in a subsequent run 3ms
+   ✓ does not activate a discovered folder or initialize an unsupported workload 1ms
+   ✓ multi-turn adaptive history contains originating state and preserves oracle separation 1ms
+   ✓ new finite generated cards are deterministic and accept independent valid witnesses 20ms
+   ✓ selected legacy tools use the same fixture executor and do not execute unrelated cases 5ms
+   ✓ local qualification requires complete required coverage and never grants canonical responsibility 4ms
+   ✓ preview shows mismatched resource conditions without loading an inference model 1ms
+   ✓ retains prior candidates and explicit unexecuted cases when client construction fails 1ms
+   ✓ retains observations and withdraws local qualification when cleanup fails 1ms
+   ✓ distinguishes the executor host from external inference selection and retains protocol identity 1ms
+   ✓ previews intrinsic long-context input targets plus reserved output before initializing a model 181ms
+   ✓ rejects unsupported structured runtimes and missing schema selections before model loading 22ms
+   ✓ keeps unavailable required cases and ratios null instead of reporting model negatives 3ms
+   ✓ records selected engineering variants as unmeasured when runtime construction fails 22ms
+   × does not label cancellation between cases as completed model failures 7ms
+     → expected 'completed-with-failed-cases' to be 'partial' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/benchmark/test-cards/execution.test.ts > does not label cancellation between cases as completed model failures
+AssertionError: expected 'completed-with-failed-cases' to be 'partial' // Object.is equality
+
+Expected: "partial"
+Received: "completed-with-failed-cases"
+
+ ❯ src/benchmark/test-cards/execution.test.ts:388:47
+    386|   expect(observations(run).map(o=>o.passed)).toEqual([true,null]);
+    387|   expect(observations(run)[1]?.completionStatus).toBe("unexecuted-canc…
+    388|   expect(run.candidates[0]!.completionStatus).toBe("partial");
+       |                                               ^
+    389| });
+    390| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  00:31:38
+   Duration  1.17s (transform 259ms, setup 0ms, collect 504ms, tests 289ms, environment 0ms, prepare 57ms)
+

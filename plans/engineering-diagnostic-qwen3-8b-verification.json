@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-diagnostic-qwen3-8b-verification",
+  "cardsDir": "experiments/extended-mini/qwen3-8b",
+  "purpose": "diagnostic",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/builtin",
+    "ids": [
+      "ENG-verification-recovery"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/none.json",
+    "variants": [
+      "reference"
+    ],
+    "freeze": "experiments/engineering-lab/failure-semantics-release-manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/extended-mini/runtime-qwen3-8b-ctx32768.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

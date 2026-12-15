@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "engineering-diagnostic-qwen4-retirement-continuation",
+  "planDigest": "655ddf5378900f4dce0a99c4719141aa0beca8adc03e9cf2ff0a7e078f76b5af",
+  "startedAt": "2026-12-15T03:08:49.416Z",
+  "updatedAt": "2026-12-15T03:17:56.950Z",
+  "machine": "mini",
+  "sourceRevision": "12e66c689d58e9faf3304d10632a9c3e954f0748",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "diagnostic",
+      "tests": {
+        "folder": "experiments/engineering-lab/recovery-tests",
+        "ids": [
+          "ENG-retirement-continuation"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-lab/verified-manifest.json"
+      },
+      "id": "418da02180f01ab0"
+    }
+  ],
+  "results": [
+    {
+      "id": "418da02180f01ab0",
+      "exitCode": 0,
+      "durationMs": 547527
+    }
+  ],
+  "status": "complete"
+}

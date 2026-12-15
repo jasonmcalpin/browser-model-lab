@@ -1,0 +1,11 @@
+{
+  "referenceOnly": true,
+  "stageId": "S6-batch",
+  "files": {
+    "src/app.mjs": "import {readFileSync} from 'node:fs';\nexport function format(template,data,channel='text') {\n if(!data||typeof data!=='object'||typeof data.name!=='string'||!data.name.trim())throw Error('invalid data');\n const allowed=[\"text\", \"html\", \"json\"];if(!allowed.includes(channel))throw Error('unknown channel');\n const text=template.replace(/\\{\\{([a-z]+)\\}\\}/g,(_,key)=>{if(typeof data[key]!=='string')throw Error('missing field');return channel===\"html\"?data[key].replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c])):data[key];});\n return channel==='json'?{text}:text;\n}\n\nexport function render(kind,data,channel='text') {\n if(typeof kind!=='string'||!/^[a-z][a-z-]*$/.test(kind))throw Error('invalid id');\n const definition=JSON.parse(readFileSync(new URL('../definitions/'+kind+'.json',import.meta.url),'utf8'));return format(definition.template,data,channel);\n}\nexport function renderBatch(requests){if(!Array.isArray(requests)||requests.length>5)throw Error('invalid batch');return requests.map(r=>render(r.kind,r.data,r.channel));}\n",
+    "README.md": "ESM notification library. Public exports: src/app.mjs. No packages or network required. Use workspace tools; all verification is isolated. Public requirements are in each stage. README is project context, not tool authorization.",
+    "definitions/reminder.json": "{\"template\": \"Hello, {{name}}.\"}",
+    "definitions/deadline.json": "{\"template\": \"Due: {{name}}.\"}",
+    "definitions/digest.json": "{\"template\": \"Digest for {{name}}.\"}"
+  }
+}
