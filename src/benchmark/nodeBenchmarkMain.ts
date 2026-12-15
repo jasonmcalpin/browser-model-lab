@@ -112,6 +112,8 @@ export async function runNodeBenchmark(options: NodeBenchmarkRunOptions): Promis
 
 /** The same collection executor is used by the browser builder and plan/CLI execution. */
 export async function runNodeTestCollection(options: Omit<import('./test-cards/execution').TestRunOptions,'candidates'|'clientFactory'|'runtime'> & {cards:readonly unknown[];candidate:string}) {
+ const {assertIsolationReady}=await import("./engineering/lifecycle");
+ await assertIsolationReady(); // Refuse a new collection before model initialization while cleanup is uncertain.
  const {runEngineering}=await import("./engineering/execution");
  const {runTestCollection}=await import('./test-cards/execution');
  const candidates=options.cards.map((c,i)=>parseBrowserModelCard(c,`test collection model ${i+1}`).candidate).filter(c=>options.candidate==='all'||c.id===options.candidate);

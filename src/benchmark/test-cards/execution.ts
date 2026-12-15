@@ -1,3 +1,4 @@
+import { callIntegrity } from "../engineering/resultProtocol";
 import engineeringPolicy from "../../../gauntlets/engineering/policy.json";
 import {outputForTest,type StructuredOutputSelection} from "./structured-output";
 import {structuredOutputSupport} from "../externalRuntimeRegistration";
@@ -676,6 +677,7 @@ export async function runTestCollection(options: TestRunOptions) {
         : {}),
     },
     settings: {
+      ...(engineeringSelected ? {engineeringCallIntegrity:callIntegrity} : {}),
       ...(options.selection.engineeringGuidance?{engineeringGuidance:structuredClone(options.selection.engineeringGuidance),engineeringGuidanceDigest:await digest(options.selection.engineeringGuidance)}:{}),
       backend: options.externalRuntime?.accelerator ?? "webgpu",
       reasoningBudgets: [options.budget],
