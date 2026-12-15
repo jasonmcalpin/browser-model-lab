@@ -2,32 +2,32 @@
 
 Generated from immutable BML raw evidence. Discovery only; no engineering qualification.
 
-| Plan | Case / variant | Completion | Passed | Stages correct / executed / planned |
-| --- | --- | --- | --- | --- |
-| engineering-mini-qwen3-8b-none | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / reference | completed-with-failed-cases | false | 3 / 9 / 9 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / defined | partial | unmeasured | 0 / 1 / 9 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / regression | partial | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / feature | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / definition | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / refactor | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-none | ENG-evolution / retirement | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / reference | completed-with-failed-cases | false | 3 / 9 / 9 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / defined | completed-with-failed-cases | false | 1 / 9 / 9 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / regression | correct-completion | true | 1 / 1 / 1 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / feature | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / definition | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / refactor | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen3-8b-selected-skills | ENG-evolution / retirement | completed-with-failed-cases | false | 0 / 1 / 1 |
-| engineering-mini-qwen4-hybrid-none | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
-| engineering-mini-qwen4-hybrid-none | ENG-evolution / reference | completed-with-failed-cases | false | 8 / 9 / 9 |
-| engineering-mini-qwen4-hybrid-none | ENG-evolution / refactor | correct-completion | true | 1 / 1 / 1 |
-| engineering-mini-qwen4-hybrid-none | ENG-evolution / retirement | correct-completion | true | 1 / 1 / 1 |
-| engineering-mini-qwen4-hybrid-selected-skills | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
-| engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / reference | partial | unmeasured | 6 / 8 / 9 |
-| engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / refactor | correct-completion | true | 1 / 1 / 1 |
-| engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / retirement | correct-completion | true | 1 / 1 / 1 |
+| Campaign | Plan | Case / variant | Completion | Passed | Stages correct / executed / planned |
+| --- | --- | --- | --- | --- | --- |
+| reference | engineering-mini-qwen3-8b-none | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / reference | completed-with-failed-cases | false | 3 / 9 / 9 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / defined | partial | unmeasured | 0 / 1 / 9 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / regression | partial | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / feature | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / definition | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / refactor | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-none | ENG-evolution / retirement | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / reference | completed-with-failed-cases | false | 3 / 9 / 9 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / defined | completed-with-failed-cases | false | 1 / 9 / 9 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / regression | correct-completion | true | 1 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / feature | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / definition | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / refactor | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen3-8b-selected-skills | ENG-evolution / retirement | completed-with-failed-cases | false | 0 / 1 / 1 |
+| reference | engineering-mini-qwen4-hybrid-none | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
+| reference | engineering-mini-qwen4-hybrid-none | ENG-evolution / reference | completed-with-failed-cases | false | 8 / 9 / 9 |
+| reference | engineering-mini-qwen4-hybrid-none | ENG-evolution / refactor | correct-completion | true | 1 / 1 / 1 |
+| reference | engineering-mini-qwen4-hybrid-none | ENG-evolution / retirement | correct-completion | true | 1 / 1 / 1 |
+| reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-comprehension / fixed | completed-with-failed-cases | false | 0 / 0 / 0 |
+| reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / reference | partial | unmeasured | 6 / 8 / 9 |
+| reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / refactor | correct-completion | true | 1 / 1 / 1 |
+| reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / retirement | correct-completion | true | 1 / 1 / 1 |
 
 Full per-stage functional, architectural and execution checks, costs, changes and provenance are in the adjacent generated JSON and linked raw artifacts.
 

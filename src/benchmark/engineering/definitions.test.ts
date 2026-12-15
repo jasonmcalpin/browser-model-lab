@@ -114,3 +114,14 @@ it("granted batches retain per-call authorization and do not bypass invocation l
   expect(loop.counts.attemptedInvocations).toBe(3);
   expect(JSON.stringify(messages[1])).toContain("toolCallId");
 });
+
+it("rejects ambiguous per-stage check identities before execution", () => {
+  const c = assertCard(structuredClone(cardData));
+  if (c.input.kind !== "engineering") throw Error("fixture");
+  c.input.stages[0]!.checks.push(
+    structuredClone(c.input.stages[0]!.checks[0]!),
+  );
+  expect(validateCard(c)).toContain(
+    "Engineering check IDs must be unique within each stage and visibility",
+  );
+});

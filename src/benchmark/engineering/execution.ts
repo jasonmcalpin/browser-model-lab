@@ -1,4 +1,4 @@
-import { partialField } from "../evaluationEvidence";
+import { partialField, classifyEvaluationFailure } from "../evaluationEvidence";
 import { digest, validateGuidance } from "../test-cards/core.mjs";
 import type { TestCard } from "../test-cards/core.mjs";
 import type { BenchmarkRuntimeClient } from "../runtimeClient";
@@ -43,6 +43,19 @@ export async function runEngineering(
   try {
     const initial = await workspace.snapshot();
     observation.initialDigest = initial.digest;
+    if (scenario.origin) {
+      observation.origin = {
+        declared: structuredClone(scenario.origin),
+        initialDigestMatchesDeclared:
+          initial.digest === scenario.origin.workspaceDigest,
+        sourceReferenceVerification:
+          "declared reference; execution verifies initial content digest only",
+      };
+      if (initial.digest !== scenario.origin.workspaceDigest)
+        throw Error(
+          "HARNESS_FAILURE: checkpoint workspace digest differs from declared origin",
+        );
+    }
     observation.sessionId = workspace.sessionRoot.split("/").at(-1);
     onEvidence?.({
       event: "engineering-workspace-created",
@@ -261,11 +274,14 @@ export async function runEngineering(
             stageId: definition.id,
             requirements: definition.requirements,
             workspaceFiles: Object.keys((await workspace.snapshot()).files),
-            priorStages: stages.slice(0, -1).map((s) => ({
-              id: s.id,
-              requirements: s.requirements,
-              completionStatus: s.completionStatus,
-            })),
+            priorStages: [
+              ...(scenario.priorStages ?? []),
+              ...stages.slice(0, -1).map((s) => ({
+                id: s.id,
+                requirements: s.requirements,
+                completionStatus: s.completionStatus,
+              })),
+            ],
             output:
               "Modify the actual workspace using granted tools, verify, then give a concise final reply.",
           }),
@@ -328,12 +344,9 @@ export async function runEngineering(
         const partial = partialField(error, "partialToolLoop");
         if (partial) stage.loop = partial;
         stage.failure = {
-          classification: signal?.aborted
-            ? "cancellation"
-            : /UNSUPPORTED_EVALUATION/.test(String(error))
-              ? "unsupported-condition"
-              : "partial",
-          message: error instanceof Error ? error.message : String(error),
+          ...classifyEvaluationFailure(error),
+          ...(signal?.aborted ? { classification: "cancellation" } : {}),
+          location: { stageId: definition.id },
         };
         stage.completionStatus = "partial";
         blocked = true;
@@ -352,23 +365,45 @@ export async function runEngineering(
     }
   } catch (error) {
     observation.failure = {
-      classification: signal?.aborted
-        ? "cancellation"
-        : /UNSUPPORTED_EVALUATION/.test(String(error))
-          ? "unsupported-condition"
-          : /RESOURCE_FAILURE/.test(String(error))
-            ? "resource-failure"
-            : "harness-failure",
-      message: error instanceof Error ? error.message : String(error),
+      ...classifyEvaluationFailure(error),
+      ...(signal?.aborted ? { classification: "cancellation" } : {}),
     };
     blocked = true;
   } finally {
-    observation.final = await workspace.snapshot();
-    observation.changes = await workspace.diff();
-    await workspace.dispose();
-    observation.cleanup = { workspaceRemoved: true };
+    try {
+      observation.final = await workspace.snapshot();
+      observation.changes = await workspace.diff();
+    } finally {
+      await workspace.dispose();
+      observation.cleanup = { workspaceRemoved: true };
+    }
   }
+  const executedStageCount = stages.filter(
+    (s) => !String(s.completionStatus).startsWith("unexecuted"),
+  ).length;
+  const failure =
+    observation.failure ?? stages.find((stage) => stage.failure)?.failure;
+  // Failed preflight still declares every planned stage without inventing measurements.
+  for (const definition of scenario.stages.slice(stages.length))
+    stages.push({
+      id: definition.id,
+      requirements: definition.requirements,
+      completionStatus:
+        "unexecuted-" +
+        String(
+          (failure as { classification?: string } | undefined)
+            ?.classification ?? "failure",
+        ),
+      before: observation.final,
+      checks: definition.checks.map((c) => ({
+        id: c.id,
+        dimension: c.dimension,
+        status: "unexecuted",
+        passed: null,
+      })),
+    });
   const complete =
+    !observation.failure &&
     stages.length === scenario.stages.length &&
     stages.every((s) =>
       [
@@ -377,16 +412,22 @@ export async function runEngineering(
         "human-review-required",
       ].includes(String(s.completionStatus)),
     );
-  const passed = complete && stages.every((s) => s.passed === true);
+  const measured =
+    complete && stages.every((s) => typeof s.passed === "boolean");
+  const passed = measured ? stages.every((s) => s.passed === true) : null;
   return {
-    passed: complete ? passed : null,
-    completionStatus: blocked
-      ? "partial"
-      : passed
-        ? "correct-completion"
-        : complete
-          ? "completed-with-failed-cases"
-          : "partial",
+    passed,
+    completionStatus:
+      !executedStageCount && failure
+        ? String((failure as { classification: string }).classification)
+        : !complete
+          ? "partial"
+          : !measured
+            ? "human-review-required"
+            : passed
+              ? "correct-completion"
+              : "completed-with-failed-cases",
+    ...(failure ? { failure } : {}),
     engineering: observation,
   };
 }

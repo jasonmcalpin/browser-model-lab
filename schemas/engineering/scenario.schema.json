@@ -418,6 +418,71 @@
           }
         }
       }
+    },
+    "priorStages": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "requirements": {
+            "type": "string",
+            "maxLength": 65536
+          },
+          "completionStatus": {
+            "type": "string",
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "id",
+          "requirements",
+          "completionStatus"
+        ]
+      }
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "type": "string",
+          "pattern": "^docs/benchmarks/runs/[A-Za-z0-9._-]+\\.json$"
+        },
+        "testId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "testRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "stageId": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "workspaceDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "artifact",
+        "testId",
+        "testRevision",
+        "variant",
+        "stageId",
+        "workspaceDigest"
+      ]
     }
   },
   "required": [

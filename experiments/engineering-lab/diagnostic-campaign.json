@@ -1,0 +1,34 @@
+{
+  "revision": "engineering-verification-recovery-v1",
+  "purpose": "diagnostic",
+  "groups": [
+    {
+      "key": "qwen3-8b",
+      "profile": "experiments/extended-mini/runtime-qwen3-8b-ctx32768.json",
+      "card": "experiments/extended-mini/qwen3-8b/model.json",
+      "context": 32768,
+      "plans": [
+        "engineering-diagnostic-qwen3-8b-verification"
+      ]
+    },
+    {
+      "key": "qwen4-hybrid",
+      "profile": "experiments/engineering-lab/runtime-qwen4-prefill-ctx32768.json",
+      "card": "experiments/extended-mini/qwen4-hybrid/model.json",
+      "context": 32768,
+      "plans": [
+        "engineering-diagnostic-qwen4-retirement-continuation",
+        "engineering-diagnostic-qwen4-hybrid-verification"
+      ]
+    }
+  ],
+  "researchUnits": {
+    "projectTrajectories": 2,
+    "stages": 4,
+    "projectFixtures": 1,
+    "independentlySampledProjects": 0,
+    "interpretation": "Two authoring/verification jobs plus one correlated exact-state timeout continuation; distinct from reference skill comparisons",
+    "checkpointContinuations": 1,
+    "continuationStages": 2
+  }
+}

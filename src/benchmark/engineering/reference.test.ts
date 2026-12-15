@@ -1,4 +1,4 @@
-import { it as test, expect } from "vitest";
+import { it as test, expect, vi } from "vitest";
 const it =
   process.env.BML_ENGINEERING_ISOLATION_TESTS === "1" ? test : test.skip;
 import { readFile, readdir } from "node:fs/promises";
@@ -33,7 +33,12 @@ it("independently verifies both starting architectures and all ideal reference s
     if (c.input.kind !== "engineering") throw Error("fixture");
     const w = await EngineeringWorkspace.create(c.input.project.files);
     try {
-      const result = await assess(w, c.input.stages[0]!.visibleChecks);
+      const result = await assess(
+        w,
+        await load(
+          "experiments/engineering-lab/reference/baseline-checks.json",
+        ),
+      );
       expect(result.every((r) => r.passed === true)).toBe(true);
     } finally {
       await w.dispose();
@@ -189,4 +194,241 @@ it("preserves a failed project and records subsequent blocked stages without an 
   expect(s[1].completionStatus).toBe("unexecuted-prerequisite-failure");
   expect(s[1].before.digest).toBe(s[0].after.digest);
   expect(result.passed).toBeNull();
+}, 30000);
+
+it("labels a fully observed failed single-stage task as completed failure, not partial", async () => {
+  const c = resolveEngineering(
+    assertCard(await load("test-cards/builtin/engineering/ENG-evolution.json")),
+    "regression",
+  );
+  const client = {
+    generate: async () => ({
+      raw: "done",
+      final: "done",
+      turn: { type: "final", answer: "done" },
+      metrics: { generatedTokens: 1, generationMs: 1, tokensPerSecond: 1 },
+    }),
+    cancel() {},
+  } as unknown as BenchmarkRuntimeClient;
+  const result = await runEngineering(c, client, 8192, undefined, undefined, {
+    schemaVersion: 1,
+    id: "none",
+    placement: "system",
+    sources: [],
+  });
+  expect(result.passed).toBe(false);
+  expect(result.completionStatus).toBe("completed-with-failed-cases");
+}, 30000);
+it("preserves adapter failure attribution and replays only measured checks after failure", async () => {
+  const c = resolveEngineering(
+    assertCard(await load("test-cards/builtin/engineering/ENG-evolution.json")),
+    "regression",
+  );
+  const client = {
+    generate: async () => {
+      throw Object.assign(new Error("ADAPTER_FAILURE: controlled failure"), {
+        evidence: { sentinel: "retained" },
+      });
+    },
+    cancel() {},
+  } as unknown as BenchmarkRuntimeClient;
+  const result = await runEngineering(c, client, 8192, undefined, undefined, {
+    schemaVersion: 1,
+    id: "none",
+    placement: "system",
+    sources: [],
+  });
+  expect(result.passed).toBeNull();
+  expect(result.completionStatus).toBe("partial");
+  expect(result.failure).toMatchObject({
+    classification: "adapter-failure",
+    evidence: { sentinel: "retained" },
+  });
+  const replay = await replayEngineeringArtifact({
+    schemaVersion: 20,
+    suite: "bml-test-collection-v1",
+    manifest: { executionPolicy: { engineering: policy } },
+    tests: [{ card: c }],
+    candidates: [
+      {
+        observations: [
+          {
+            testId: c.id,
+            testRevision: c.revision,
+            variant: "reference",
+            result,
+          },
+        ],
+      },
+    ],
+  });
+  expect(replay.outcomes[0]?.matched).toBeNull();
+  expect(replay.outcomes[0]?.status).toBe("unmeasured");
+}, 30000);
+it("retains evidence publication failures instead of reporting a completed suite", async () => {
+  const c = resolveEngineering(
+    assertCard(await load("test-cards/builtin/engineering/ENG-evolution.json")),
+    "regression",
+  );
+  const client = {
+    generate: async () => ({
+      raw: "done",
+      final: "done",
+      turn: { type: "final", answer: "done" },
+      metrics: { generatedTokens: 1, generationMs: 1, tokensPerSecond: 1 },
+    }),
+    cancel() {},
+  } as unknown as BenchmarkRuntimeClient;
+  const result = await runEngineering(
+    c,
+    client,
+    8192,
+    undefined,
+    (e) => {
+      if ((e as { event: string }).event === "engineering-stage")
+        throw Error("HARNESS_FAILURE: publication rejected");
+    },
+    { schemaVersion: 1, id: "none", placement: "system", sources: [] },
+  );
+  expect(result.passed).toBeNull();
+  expect(result.completionStatus).toBe("partial");
+  expect(result.failure).toMatchObject({ classification: "harness-failure" });
+  expect(result.engineering.cleanup).toEqual({ workspaceRemoved: true });
+}, 30000);
+
+it("records unsupported isolation as explicit unexecuted stages without inference", async () => {
+  const isolation = await import("./isolation");
+  const unavailable = vi
+    .spyOn(isolation, "inspectIsolation")
+    .mockRejectedValueOnce(
+      new Error("UNSUPPORTED_EVALUATION: controlled unavailable isolation"),
+    );
+  const generate = vi.fn();
+  const client = { generate, cancel() {} } as unknown as BenchmarkRuntimeClient;
+  try {
+    const c = resolveEngineering(
+      assertCard(
+        await load("test-cards/builtin/engineering/ENG-evolution.json"),
+      ),
+      "regression",
+    );
+    const r = await runEngineering(c, client, 8192, undefined, undefined, {
+      schemaVersion: 1,
+      id: "none",
+      placement: "system",
+      sources: [],
+    });
+    expect(generate).not.toHaveBeenCalled();
+    expect(r.completionStatus).toBe("unsupported-condition");
+    expect(r.passed).toBeNull();
+    expect(r.failure).toMatchObject({
+      classification: "unsupported-condition",
+    });
+    expect(
+      (r.engineering.stages as any[])[0].checks.every(
+        (c: any) => c.passed === null,
+      ),
+    ).toBe(true);
+    expect(r.engineering.cleanup).toEqual({ workspaceRemoved: true });
+  } finally {
+    unavailable.mockRestore();
+  }
+}, 30000);
+
+it("independently validates an additionally authored project and its public failing regression without engine changes", async () => {
+  const c = assertCard(
+    await load("test-cards/builtin/engineering/ENG-verification-recovery.json"),
+  );
+  if (c.input.kind !== "engineering") throw Error("fixture");
+  const base = await EngineeringWorkspace.create(c.input.project.files);
+  try {
+    expect(
+      (await assess(base, c.input.stages[0]!.visibleChecks)).some(
+        (c) => c.passed === false,
+      ),
+    ).toBe(true);
+  } finally {
+    await base.dispose();
+  }
+  for (const [index, file] of ["V1-normalize", "V2-summary"].entries()) {
+    const state = await load(
+      "experiments/engineering-lab/reference/" + file + ".json",
+    );
+    const w = await EngineeringWorkspace.create(state.files);
+    try {
+      expect(
+        (await assess(w, c.input.stages[index]!.checks)).every(
+          (c) => c.passed === true,
+        ),
+      ).toBe(true);
+      expect(
+        (await assess(w, c.input.stages[index]!.visibleChecks)).every(
+          (c) => c.passed === true,
+        ),
+      ).toBe(true);
+    } finally {
+      await w.dispose();
+    }
+  }
+}, 30000);
+
+it("restores an actual checkpoint with byte-identical canonical starting messages and rejects mismatched content", async () => {
+  const c = assertCard(
+    await load(
+      "experiments/engineering-lab/recovery-tests/ENG-retirement-continuation.json",
+    ),
+  );
+  if (c.input.kind !== "engineering" || !c.input.origin) throw Error("fixture");
+  const scenario = c.input;
+  const source = await load(scenario.origin!.artifact);
+  const sourceObservation = source.candidates[0].observations.find(
+    (o: any) =>
+      o.testId === scenario.origin!.testId &&
+      o.variant === scenario.origin!.variant,
+  );
+  const requestStage = (r: any) =>
+    String(r.messages.find((m: any) => m.role === "user")?.content ?? "").match(
+      /\"stageId\":\"([A-Za-z0-9_.-]+)\"/,
+    )?.[1];
+  const original = sourceObservation.generations.find(
+    (g: any) => requestStage(g.request) === "S8-retirement",
+  ).request;
+  const requests: any[] = [];
+  const client = {
+    generate: async (request: any) => {
+      requests.push(structuredClone(request));
+      return {
+        raw: "done",
+        final: "done",
+        turn: { type: "final", answer: "done" },
+        metrics: { generatedTokens: 1, generationMs: 1, tokensPerSecond: 1 },
+      };
+    },
+    cancel() {},
+  } as unknown as BenchmarkRuntimeClient;
+  const r = await runEngineering(
+    c,
+    client,
+    8192,
+    undefined,
+    undefined,
+    sourceObservation.result.engineering.guidance,
+  );
+  expect(r.engineering.initialDigest).toBe(scenario.origin!.workspaceDigest);
+  expect(requests[0]).toEqual(original);
+  expect((r.engineering.origin as any).initialDigestMatchesDeclared).toBe(true);
+  const count = requests.length;
+  scenario.origin!.workspaceDigest = "0".repeat(64);
+  const rejected = await runEngineering(
+    c,
+    client,
+    8192,
+    undefined,
+    undefined,
+    sourceObservation.result.engineering.guidance,
+  );
+  expect(requests.length).toBe(count);
+  expect(rejected.passed).toBeNull();
+  expect(rejected.failure).toMatchObject({ classification: "harness-failure" });
+  expect(rejected.engineering.cleanup).toEqual({ workspaceRemoved: true });
 }, 30000);

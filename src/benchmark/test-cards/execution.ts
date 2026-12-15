@@ -807,7 +807,7 @@ export async function runTestCollection(options: TestRunOptions) {
             if(card.input.kind==="engineering"){
               if(!options.engineeringExecutor)throw new Error("UNSUPPORTED_EVALUATION: Node engineering executor unavailable");
               const result=await options.engineeringExecutor(resolveEngineering(card,variant),runtime,options.budget,options.signal,options.onEvidence,options.selection.engineeringGuidance??{schemaVersion:1,id:"none",placement:"system",sources:[]});
-              observation.result=result;observation.passed=result.passed;observation.completionStatus=result.completionStatus;
+              observation.result=result;if(result.failure)observation.failure=result.failure;observation.passed=result.passed;observation.completionStatus=result.completionStatus;
             } else if (card.input.kind === "legacy") {
               const result = structuredClone(
                 await runLegacy(

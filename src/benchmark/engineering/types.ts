@@ -20,6 +20,19 @@ export interface EngineeringCheck {
 }
 export interface EngineeringScenario {
   kind: "engineering";
+  priorStages?: {
+    id: string;
+    requirements: string;
+    completionStatus: string;
+  }[];
+  origin?: {
+    artifact: string;
+    testId: string;
+    testRevision: number;
+    variant: string;
+    stageId: string;
+    workspaceDigest: string;
+  };
   variants?: {
     id: string;
     title: string;

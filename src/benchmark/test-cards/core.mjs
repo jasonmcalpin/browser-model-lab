@@ -193,9 +193,10 @@ export function validateCard(card) {
     (!card.scoring.driver || !["legacy","engineering"].includes(card.input.kind))
   )
     issues.push(
-      "/scoring specialized contracts require a supported legacy driver",
+      "/scoring specialized contracts require a supported execution driver",
     );
   if(card.input.kind==="engineering"){if(new Set((card.input.variants??[]).map(v=>v.id)).size!==(card.input.variants??[]).length)issues.push("Duplicate engineering variant");for(const v of card.input.variants??[]){if(v.id==="reference"||v.stageIds.some(id=>!card.input.stages.some(s=>s.id===id)))issues.push("Invalid engineering variant stage selection");}if(new Set(card.input.stages.map(s=>s.id)).size!==card.input.stages.length)issues.push("Engineering stage IDs must be unique");if(card.requirements.tools.some(t=>!Object.hasOwn(engineeringPolicy.tools,t))||!card.requirements.tools.includes("workspace_verify"))issues.push("Engineering grants must select supported tools including workspace_verify");}
+  if(card.input.kind==='engineering'&&card.input.stages.some(s=>[s.checks,s.visibleChecks].some(checks=>new Set(checks.map(c=>c.id)).size!==checks.length)))issues.push('Engineering check IDs must be unique within each stage and visibility');
   if(card.input.kind==="engineering" && (card.scoring.driver!=="engineering" || card.scoring.revision!=="engineering-v1"))issues.push("Engineering cards require engineering-v1 specialized scoring");
   if (card.input.kind === "legacy" && card.scoring.driver !== card.input.family)
     issues.push("/scoring driver must match input family");
@@ -372,7 +373,7 @@ export async function resolveGauntlet(gauntlet, cards) {
 }
 export function preview(card,variant="reference") {
   assertCard(card);
-  if(card.input.kind==="engineering"){card=resolveEngineering(card,variant);return {kind:"engineering",project:card.input.project,stages:card.input.stages.map(({id,requirements,visibleChecks})=>({id,requirements,visibleChecks})),note:"Hidden acceptance and scoring are evaluator-owned; Node isolation required."};}
+  if(card.input.kind==="engineering"){card=resolveEngineering(card,variant);return {kind:"engineering",project:card.input.project,priorStages:card.input.priorStages??[],stages:card.input.stages.map(({id,requirements,visibleChecks})=>({id,requirements,visibleChecks})),note:"Hidden acceptance and scoring are evaluator-owned; Node isolation required."};}
   if (card.input.kind !== "conversation")
     return {
       specialized: card.input.family,

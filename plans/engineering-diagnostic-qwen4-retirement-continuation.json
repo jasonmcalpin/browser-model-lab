@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-diagnostic-qwen4-retirement-continuation",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "diagnostic",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "experiments/engineering-lab/recovery-tests",
+    "ids": [
+      "ENG-retirement-continuation"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+    "variants": [
+      "reference"
+    ],
+    "freeze": "experiments/engineering-lab/verified-manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/engineering-lab/runtime-qwen4-prefill-ctx32768.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

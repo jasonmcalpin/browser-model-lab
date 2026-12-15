@@ -144,10 +144,36 @@ it("captures abandoned project evidence before recovery while refusing to delete
   }
 }, 30000);
 
-it('keeps resource termination unmeasured and rejects load errors as expected-call failures',async()=>{
- const w=await EngineeringWorkspace.create({'a.mjs':'export function flood(){console.log("x".repeat(100000));return 1;}'});
- try{
- const result=await assess(w,[{id:'bounded-output',dimension:'functional',primitive:'call',file:'a.mjs',export:'flood',args:[],expected:1},{id:'missing-export',dimension:'functional',primitive:'call',file:'a.mjs',export:'missing',args:[],error:true}]);
- expect(result[0]?.passed).toBeNull();expect(result[0]?.status).toBe('resource-or-execution-failure');expect(result[1]?.passed).toBe(false);
- }finally{await w.dispose();}
-},30000);
+it("keeps resource termination unmeasured and rejects load errors as expected-call failures", async () => {
+  const w = await EngineeringWorkspace.create({
+    "a.mjs":
+      'export function flood(){console.log("x".repeat(100000));return 1;}',
+  });
+  try {
+    const result = await assess(w, [
+      {
+        id: "bounded-output",
+        dimension: "functional",
+        primitive: "call",
+        file: "a.mjs",
+        export: "flood",
+        args: [],
+        expected: 1,
+      },
+      {
+        id: "missing-export",
+        dimension: "functional",
+        primitive: "call",
+        file: "a.mjs",
+        export: "missing",
+        args: [],
+        error: true,
+      },
+    ]);
+    expect(result[0]?.passed).toBeNull();
+    expect(result[0]?.status).toBe("resource-or-execution-failure");
+    expect(result[1]?.passed).toBe(false);
+  } finally {
+    await w.dispose();
+  }
+}, 30000);

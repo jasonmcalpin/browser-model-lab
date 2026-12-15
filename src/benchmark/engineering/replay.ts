@@ -2,7 +2,7 @@ import { assertCard, resolveEngineering } from "../test-cards/core.mjs";
 import { EngineeringWorkspace, hash } from "./workspace";
 import { assess } from "./acceptance";
 import policy from "../../../gauntlets/engineering/policy.json";
-/** Rechecks recorded project states with recorded oracles. Never generates code or replaces a failed trajectory. */
+/** Reproduce recorded measured acceptance only; missing observations never become failures. */
 export async function replayEngineeringArtifact(artifact: any) {
   if (
     artifact.schemaVersion !== 20 ||
@@ -17,9 +17,18 @@ export async function replayEngineeringArtifact(artifact: any) {
       "Replay policy differs; check out the recorded implementation revision",
     );
   const outcomes = [];
+  const verify = (snapshot: any) => {
+    if (
+      snapshot &&
+      hash({ files: snapshot.files, directories: snapshot.directories }) !==
+        snapshot.digest
+    )
+      throw Error("Workspace snapshot digest mismatch");
+  };
   for (const candidate of artifact.candidates ?? [])
     for (const observation of candidate.observations ?? []) {
-      if (!observation.result?.engineering) continue;
+      const e = observation.result?.engineering;
+      if (!e) continue;
       const definition = artifact.tests.find(
         (t: any) =>
           t.card.id === observation.testId &&
@@ -31,31 +40,40 @@ export async function replayEngineeringArtifact(artifact: any) {
       );
       if (card.input.kind !== "engineering")
         throw Error("Wrong recorded driver");
-      let previous: string | undefined;
-      for (const s of observation.result.engineering.stages) {
-        for (const snapshot of [s.before, s.after].filter(Boolean))
-          if (
-            hash({
-              files: snapshot.files,
-              directories: snapshot.directories,
-            }) !== snapshot.digest
-          )
-            throw Error("Workspace snapshot digest mismatch");
-        if (previous && s.before.digest !== previous)
+      let previous: string | undefined = e.initialDigest;
+      for (const [index, s] of e.stages.entries()) {
+        if (s.id !== card.input.stages[index]?.id)
+          throw Error("Recorded stage order differs from definition");
+        for (const snapshot of [s.before, s.after]) verify(snapshot);
+        if (previous && s.before?.digest !== previous)
           throw Error("Trajectory state chain is broken");
-        previous = s.after?.digest ?? s.before.digest;
-        if (!s.after) {
-          outcomes.push({
-            testId: card.id,
-            variant: observation.variant,
-            stage: s.id,
-            status: "unexecuted",
-            matched: null,
-          });
+        previous = s.after?.digest ?? s.before?.digest ?? previous;
+        const stage = card.input.stages[index]!;
+        const original = (s.checks ?? []).filter(
+          (c: any) => typeof c.passed === "boolean",
+        );
+        if (
+          original.some(
+            (c: any) => !stage.checks.some((check) => check.id === c.id),
+          ) ||
+          new Set(original.map((c: any) => c.id)).size !== original.length
+        )
+          throw Error("Recorded check identity differs from definition");
+        const checksToReplay = stage.checks.filter((check) =>
+          original.some((c: any) => c.id === check.id),
+        );
+        const identity = {
+          testId: card.id,
+          variant: observation.variant,
+          stage: s.id,
+          unmeasured: stage.checks
+            .filter((c) => !original.some((r: any) => r.id === c.id))
+            .map((c) => c.id),
+        };
+        if (!s.after || !checksToReplay.length) {
+          outcomes.push({ ...identity, status: "unmeasured", matched: null });
           continue;
         }
-        const stage = card.input.stages.find((stage) => stage.id === s.id);
-        if (!stage) throw Error("Recorded stage is missing");
         const workspace = await EngineeringWorkspace.create(
           s.after.files,
           s.after.directories,
@@ -63,27 +81,32 @@ export async function replayEngineeringArtifact(artifact: any) {
         try {
           const checks = await assess(
             workspace,
-            stage.checks,
+            checksToReplay,
             undefined,
             s.before.files,
           );
-          const original = (s.checks ?? []).map((c: any) => [c.id, c.passed]);
-          const replayed = checks.map((c) => [c.id, c.passed]);
+          const values = (cs: any[]) =>
+            cs
+              .map((c) => [c.id, c.passed])
+              .sort((a, b) => String(a[0]).localeCompare(String(b[0])));
           outcomes.push({
-            testId: card.id,
-            variant: observation.variant,
-            stage: s.id,
+            ...identity,
             status: "replayed-acceptance",
-            matched: JSON.stringify(original) === JSON.stringify(replayed),
+            matched:
+              JSON.stringify(values(original)) ===
+              JSON.stringify(values(checks)),
             checks,
           });
         } finally {
           await workspace.dispose();
         }
       }
+      verify(e.final);
+      if (e.final && previous && e.final.digest !== previous)
+        throw Error("Final workspace differs from stage chain");
     }
   return {
-    revision: "engineering-replay-v1",
+    revision: "engineering-replay-v2",
     sourceRevision: artifact.benchmarkRevision,
     modelInference: false,
     outcomes,

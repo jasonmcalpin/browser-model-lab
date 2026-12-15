@@ -1,13 +1,21 @@
 /** Reproducible projection over authoritative test-collection artifacts; no scoring authority. */
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { engineeringCampaigns } from "../../scripts/engineering-campaign.mjs";
 import { engineeringProjection } from "../../scripts/engineering-evidence.mjs";
 import { executionConsistency } from "../../src/benchmark/statistics/intervals.mjs";
 const root = path.resolve(import.meta.dirname, "../..");
 const read = (p) => JSON.parse(readFileSync(path.join(root, p), "utf8"));
-const campaign = read("experiments/engineering-lab/campaign.json");
-const plans = campaign.groups.flatMap((g) => g.plans);
+const campaigns = engineeringCampaigns(root),
+  campaign = campaigns[0].definition;
+const planSources = new Map(
+  campaigns.flatMap((c) =>
+    c.definition.groups.flatMap((g) => g.plans.map((id) => [id, c])),
+  ),
+);
+const plans = [...planSources.keys()];
 const artifacts = readdirSync(path.join(root, "docs/benchmarks/runs"))
+  .sort()
   .filter((f) => f.startsWith("test-collection-") && f.endsWith(".json"))
   .map((f) => ({
     file: "docs/benchmarks/runs/" + f,
@@ -19,17 +27,20 @@ const rows = artifacts.flatMap(({ file, data }) =>
     c.observations.map((o) => ({
       artifact: file,
       plan: data.plan.id,
+      campaignKind: planSources.get(data.plan.id).kind,
+      evaluationPurpose: data.purpose,
       model: c.candidateId,
       testId: o.testId,
       variant: o.variant,
       completionStatus: o.completionStatus,
       passed: o.passed ?? null,
-      engineering: engineeringProjection(o.result),
+      engineering: engineeringProjection(o.result, o.generations ?? []),
     })),
   ),
 );
 const conditions = plans.map((plan) => ({
   plan,
+  campaignKind: planSources.get(plan).kind,
   artifacts: artifacts
     .filter((a) => a.data.plan.id === plan)
     .map((a) => a.file),
@@ -62,9 +73,9 @@ const telemetry = [];
 const directory =
   "docs/benchmarks/verification/engineering-lab-mini-2026-12-15";
 if (existsSync(path.join(root, directory)))
-  for (const file of readdirSync(path.join(root, directory)).filter(
-    (f) => f.startsWith("telemetry-") && f.endsWith(".jsonl"),
-  )) {
+  for (const file of readdirSync(path.join(root, directory))
+    .sort()
+    .filter((f) => f.startsWith("telemetry-") && f.endsWith(".jsonl"))) {
     const samples = readFileSync(path.join(root, directory, file), "utf8")
       .trim()
       .split("\n")
@@ -105,7 +116,13 @@ if (existsSync(path.join(root, directory)))
     });
   }
 const summary = {
-  schemaVersion: 1,
+  schemaVersion: 2,
+  diagnosticResearchUnits: campaigns
+    .filter((c) => c.kind === "diagnostic")
+    .map((c) => ({
+      revision: c.definition.revision,
+      ...c.definition.researchUnits,
+    })),
   campaignRevision: campaign.revision,
   researchUnits: campaign.researchUnits,
   conditions,
@@ -126,11 +143,11 @@ const markdown = [
   "",
   "Generated from immutable BML raw evidence. Discovery only; no engineering qualification.",
   "",
-  "| Plan | Case / variant | Completion | Passed | Stages correct / executed / planned |",
-  "| --- | --- | --- | --- | --- |",
+  "| Campaign | Plan | Case / variant | Completion | Passed | Stages correct / executed / planned |",
+  "| --- | --- | --- | --- | --- | --- |",
   ...rows.map((r) => {
     const stages = r.engineering?.stages ?? [];
-    return `| ${r.plan} | ${r.testId} / ${r.variant} | ${r.completionStatus} | ${r.passed ?? "unmeasured"} | ${stages.filter((s) => s.passed === true).length} / ${stages.filter((s) => s.completionStatus !== "unexecuted-prerequisite-failure").length} / ${stages.length} |`;
+    return `| ${r.campaignKind} | ${r.plan} | ${r.testId} / ${r.variant} | ${r.completionStatus} | ${r.passed ?? "unmeasured"} | ${stages.filter((s) => s.passed === true).length} / ${stages.filter((s) => s.completionStatus !== "unexecuted-prerequisite-failure").length} / ${stages.length} |`;
   }),
   "",
   "Full per-stage functional, architectural and execution checks, costs, changes and provenance are in the adjacent generated JSON and linked raw artifacts.",

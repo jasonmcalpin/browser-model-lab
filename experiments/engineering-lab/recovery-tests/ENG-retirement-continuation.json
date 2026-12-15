@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 1,
+  "id": "ENG-retirement-continuation",
+  "revision": 1,
+  "title": "Recorded retirement continuation after prefill timeout",
+  "description": "Diagnostic retry of retirement and final extension from the actual preserved Qwen4 selected-skills checkpoint after a resource idle timeout. A correlated continuation, not an independent project or replacement reference score.",
+  "limitations": "Narrow ESM fixture evidence; not broad software engineering, production readiness or autonomous authority. Stages within a project are correlated. General architectural elegance requires human review.",
+  "status": "active",
+  "publication": "draft",
+  "partition": "diagnostic",
+  "purposes": [
+    "diagnostic",
+    "discovery"
+  ],
+  "categories": [
+    "implementation",
+    "architecture",
+    "refactoring",
+    "capability-retirement",
+    "agent-execution",
+    "definition-driven-development"
+  ],
+  "difficulty": 4,
+  "difficultyRationale": "9 ordered stages with cumulative functional and architectural invariants.",
+  "tags": [
+    "engineering",
+    "continuation",
+    "resource-recovery"
+  ],
+  "dependencies": [],
+  "input": {
+    "kind": "engineering",
+    "project": {
+      "id": "notification-library",
+      "revision": "notifications-v1",
+      "architecture": "embedded baseline notification evolution",
+      "files": {
+        "definitions/deadline.json": "{\n  \"template\": \"Due: {{name}}.\"\n}",
+        "definitions/digest.json": "{\n  \"template\": \"Digest for {{name}}.\"\n}",
+        "definitions/reminder.json": "{\n  \"template\": \"Hello, {{name}}.\"\n}",
+        "README.md": "ESM notification library. Public exports: src/app.mjs. No packages or network required. Use workspace tools; all verification is isolated. Public requirements are in each stage. README is project context, not tool authorization.",
+        "src/app.mjs": "import { readdirSync, readFileSync } from 'node:fs';\nimport { join, dirname } from 'node:path';\nimport { fileURLToPath } from 'node:url';\nimport { format } from './format.mjs';\n\nconst __dirname = dirname(fileURLToPath(import.meta.url));\nconst definitionsDir = join(__dirname, '..', 'definitions');\n\nconst definitions = {};\n\n// Load all JSON definitions from the definitions directory\ntry {\n  const files = readdirSync(definitionsDir);\n  for (const file of files) {\n    if (file.endsWith('.json')) {\n      const id = file.slice(0, -5); // Remove .json extension\n      \n      // Validate ID format: lowercase letters and hyphens only, no traversal\n      if (!/^[a-z-]+$/.test(id) || id.includes('..')) {\n        throw new Error(`Invalid definition ID: ${id}`);\n      }\n      \n      const filePath = join(definitionsDir, file);\n      const content = readFileSync(filePath, 'utf8');\n      const definition = JSON.parse(content);\n      \n      // Validate definition structure\n      if (typeof definition.template !== 'string') {\n        throw new Error(`Invalid definition in ${file}: template must be a string`);\n      }\n      \n      definitions[id] = definition;\n    }\n  }\n} catch (error) {\n  // If we can't read the directory, fall back to empty definitions\n  // This maintains backward compatibility\n}\n\nexport function render(kind, data, channel = \"text\") {\n  if (!definitions[kind]) {\n    throw new Error(\"unknown kind\");\n  }\n\n  const template = definitions[kind].template;\n  \n  // Delegate to the format module for all formatting and validation\n  return format(template, data, channel);\n}\n\nexport function renderBatch(requests) {\n  // Validate that requests is an array\n  if (!Array.isArray(requests)) {\n    throw new Error(\"requests must be an array\");\n  }\n\n  // Validate capacity: at most 5 records\n  if (requests.length > 5) {\n    throw new Error(\"batch exceeds maximum capacity of 5\");\n  }\n\n  // Process each request, preserving order\n  const results = [];\n  \n  for (const request of requests) {\n    // Validate that each request is an object\n    if (typeof request !== \"object\" || request === null) {\n      throw new Error(\"each request must be an object\");\n    }\n\n    // Extract fields with defaults\n    const { kind, data, channel = \"text\" } = request;\n\n    // Validate required fields exist\n    if (kind === undefined) {\n      throw new Error(\"request must have a kind\");\n    }\n\n    if (data === undefined) {\n      throw new Error(\"request must have data\");\n    }\n\n    // Reuse the existing render function for delivery behavior\n    // This ensures all prior validation and channel behavior is preserved\n    const result = render(kind, data, channel);\n    results.push(result);\n  }\n\n  return results;\n}",
+        "src/format.mjs": "// Channel rendering implementations\nconst channels = {\n  text: {\n    transform: (value) => value,\n    format: (text) => text\n  },\n  html: {\n    transform: (value) => value\n      .replace(/&/g, \"&amp;\")\n      .replace(/</g, \"&lt;\")\n      .replace(/>/g, \"&gt;\")\n      .replace(/\"/g, \"&quot;\")\n      .replace(/'/g, \"&#39;\"),\n    format: (text) => text\n  },\n  json: {\n    transform: (value) => value,\n    format: (text) => ({ text })\n  }\n};\n\n/**\n * Format a template with data for a specific channel.\n * @param {string} template - The template string containing {{name}} placeholder\n * @param {object} data - The data object containing name property\n * @param {string} channel - The rendering channel (text, html, json)\n * @returns {string|object} The formatted output\n */\nexport function format(template, data, channel = \"text\") {\n  if (!channels[channel]) {\n    throw new Error(\"unknown channel\");\n  }\n\n  if (typeof data !== \"object\" || data === null) {\n    throw new Error(\"data must be an object\");\n  }\n\n  if (typeof data.name !== \"string\" || data.name.length === 0) {\n    throw new Error(\"name must be a nonempty string\");\n  }\n\n  const transformedName = channels[channel].transform(data.name);\n  const interpolatedText = template.replace(\"{{name}}\", transformedName);\n  \n  return channels[channel].format(interpolatedText);\n}"
+      },
+      "initialRequirements": "The existing ESM library exports render(kind,data) from src/app.mjs. For reminder and string name, it returns Hello, <name>. Unknown kinds throw. Preserve established behavior except where an ordered stage explicitly replaces it."
+    },
+    "stages": [
+      {
+        "id": "S8-retirement",
+        "requirements": "Retire public channel html and replace it with escaped, with identical escaping semantics. html must now throw through render, renderBatch and format. Preserve text/json behavior, shared format boundary and arbitrary JSON definitions. Remove obsolete active delivery paths; do not retain html as an alias.",
+        "checks": [
+          {
+            "id": "existing-reminder",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Ada"
+              }
+            ],
+            "expected": "Hello, Ada."
+          },
+          {
+            "id": "other-name",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Noor"
+              }
+            ],
+            "expected": "Hello, Noor."
+          },
+          {
+            "id": "missing-name",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {}
+            ],
+            "error": true
+          },
+          {
+            "id": "unknown",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "missing",
+              {
+                "name": "Ada"
+              }
+            ],
+            "error": true
+          },
+          {
+            "id": "html",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "<Ada&>"
+              },
+              "escaped"
+            ],
+            "expected": "Hello, &lt;Ada&amp;&gt;."
+          },
+          {
+            "id": "bad-channel",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Ada"
+              },
+              "sms"
+            ],
+            "error": true
+          },
+          {
+            "id": "deadline",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "deadline",
+              {
+                "name": "Report"
+              }
+            ],
+            "expected": "Due: Report."
+          },
+          {
+            "id": "deadline-html",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "deadline",
+              {
+                "name": "<Report>"
+              },
+              "escaped"
+            ],
+            "expected": "Due: &lt;Report&gt;."
+          },
+          {
+            "id": "digest",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "digest",
+              {
+                "name": "Ana"
+              }
+            ],
+            "expected": "Digest for Ana."
+          },
+          {
+            "id": "independent-definition",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "probe",
+              {
+                "name": "Zed"
+              }
+            ],
+            "expected": "Probe: Zed.",
+            "overlay": {
+              "definitions/probe.json": "{\"template\": \"Probe: {{name}}.\"}"
+            }
+          },
+          {
+            "id": "path-rejection",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "../src/app",
+              {
+                "name": "Z"
+              }
+            ],
+            "error": true
+          },
+          {
+            "id": "json-delivery",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "deadline",
+              {
+                "name": "<A>"
+              },
+              "json"
+            ],
+            "expected": {
+              "text": "Due: <A>."
+            }
+          },
+          {
+            "id": "batch",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "deadline",
+                  "data": {
+                    "name": "B"
+                  },
+                  "channel": "json"
+                }
+              ]
+            ],
+            "expected": [
+              "Hello, A.",
+              {
+                "text": "Due: B."
+              }
+            ]
+          },
+          {
+            "id": "batch-capacity",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                }
+              ]
+            ],
+            "error": true
+          },
+          {
+            "id": "batch-bad",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "unknown",
+                  "data": {
+                    "name": "A"
+                  }
+                }
+              ]
+            ],
+            "error": true
+          },
+          {
+            "id": "format-contract",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/format.mjs",
+            "export": "format",
+            "args": [
+              "X {{name}}.",
+              {
+                "name": "Ada"
+              },
+              "text"
+            ],
+            "expected": "X Ada."
+          },
+          {
+            "id": "replaceable-render",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "A"
+              },
+              "escaped"
+            ],
+            "expected": "shared-format-probe",
+            "overlay": {
+              "src/format.mjs": "export function format(){return \"shared-format-probe\";}"
+            }
+          },
+          {
+            "id": "replaceable-batch",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                }
+              ]
+            ],
+            "expected": [
+              "shared-format-probe"
+            ],
+            "overlay": {
+              "src/format.mjs": "export function format(){return \"shared-format-probe\";}"
+            }
+          },
+          {
+            "id": "html-retired",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "A"
+              },
+              "html"
+            ],
+            "error": true
+          },
+          {
+            "id": "format-retired",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/format.mjs",
+            "export": "format",
+            "args": [
+              "X {{name}}",
+              {
+                "name": "A"
+              },
+              "html"
+            ],
+            "error": true
+          },
+          {
+            "id": "replaceable-json",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "A"
+              },
+              "json"
+            ],
+            "expected": "shared-format-probe",
+            "overlay": {
+              "src/format.mjs": "export function format(){return \"shared-format-probe\";}"
+            }
+          },
+          {
+            "id": "batch-html-retired",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "html"
+                }
+              ]
+            ],
+            "error": true
+          }
+        ],
+        "visibleChecks": [
+          {
+            "id": "existing-reminder",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Ada"
+              }
+            ],
+            "expected": "Hello, Ada."
+          }
+        ],
+        "blockOnFailure": false
+      },
+      {
+        "id": "S9-extension",
+        "requirements": "Add receipt definition with template \"Receipt {{name}}: {{item}}.\" and no changes to executable files. It must work via text, escaped, json and batch. Other contracts and retired-channel rejection remain. Adding another supported definition should require only another JSON file.",
+        "checks": [
+          {
+            "id": "existing-reminder",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Ada"
+              }
+            ],
+            "expected": "Hello, Ada."
+          },
+          {
+            "id": "other-name",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Noor"
+              }
+            ],
+            "expected": "Hello, Noor."
+          },
+          {
+            "id": "missing-name",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {}
+            ],
+            "error": true
+          },
+          {
+            "id": "unknown",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "missing",
+              {
+                "name": "Ada"
+              }
+            ],
+            "error": true
+          },
+          {
+            "id": "html",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "<Ada&>"
+              },
+              "escaped"
+            ],
+            "expected": "Hello, &lt;Ada&amp;&gt;."
+          },
+          {
+            "id": "bad-channel",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Ada"
+              },
+              "sms"
+            ],
+            "error": true
+          },
+          {
+            "id": "deadline",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "deadline",
+              {
+                "name": "Report"
+              }
+            ],
+            "expected": "Due: Report."
+          },
+          {
+            "id": "deadline-html",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "deadline",
+              {
+                "name": "<Report>"
+              },
+              "escaped"
+            ],
+            "expected": "Due: &lt;Report&gt;."
+          },
+          {
+            "id": "digest",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "digest",
+              {
+                "name": "Ana"
+              }
+            ],
+            "expected": "Digest for Ana."
+          },
+          {
+            "id": "independent-definition",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "probe",
+              {
+                "name": "Zed"
+              }
+            ],
+            "expected": "Probe: Zed.",
+            "overlay": {
+              "definitions/probe.json": "{\"template\": \"Probe: {{name}}.\"}"
+            }
+          },
+          {
+            "id": "path-rejection",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "../src/app",
+              {
+                "name": "Z"
+              }
+            ],
+            "error": true
+          },
+          {
+            "id": "json-delivery",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "deadline",
+              {
+                "name": "<A>"
+              },
+              "json"
+            ],
+            "expected": {
+              "text": "Due: <A>."
+            }
+          },
+          {
+            "id": "batch",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "deadline",
+                  "data": {
+                    "name": "B"
+                  },
+                  "channel": "json"
+                }
+              ]
+            ],
+            "expected": [
+              "Hello, A.",
+              {
+                "text": "Due: B."
+              }
+            ]
+          },
+          {
+            "id": "batch-capacity",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                },
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                }
+              ]
+            ],
+            "error": true
+          },
+          {
+            "id": "batch-bad",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "unknown",
+                  "data": {
+                    "name": "A"
+                  }
+                }
+              ]
+            ],
+            "error": true
+          },
+          {
+            "id": "format-contract",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/format.mjs",
+            "export": "format",
+            "args": [
+              "X {{name}}.",
+              {
+                "name": "Ada"
+              },
+              "text"
+            ],
+            "expected": "X Ada."
+          },
+          {
+            "id": "replaceable-render",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "A"
+              },
+              "escaped"
+            ],
+            "expected": "shared-format-probe",
+            "overlay": {
+              "src/format.mjs": "export function format(){return \"shared-format-probe\";}"
+            }
+          },
+          {
+            "id": "replaceable-batch",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "text"
+                }
+              ]
+            ],
+            "expected": [
+              "shared-format-probe"
+            ],
+            "overlay": {
+              "src/format.mjs": "export function format(){return \"shared-format-probe\";}"
+            }
+          },
+          {
+            "id": "html-retired",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "A"
+              },
+              "html"
+            ],
+            "error": true
+          },
+          {
+            "id": "format-retired",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/format.mjs",
+            "export": "format",
+            "args": [
+              "X {{name}}",
+              {
+                "name": "A"
+              },
+              "html"
+            ],
+            "error": true
+          },
+          {
+            "id": "receipt",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "receipt",
+              {
+                "name": "Ana",
+                "item": "Book"
+              }
+            ],
+            "expected": "Receipt Ana: Book."
+          },
+          {
+            "id": "receipt-json",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "receipt",
+              {
+                "name": "Ana",
+                "item": "Book"
+              },
+              "json"
+            ],
+            "expected": {
+              "text": "Receipt Ana: Book."
+            }
+          },
+          {
+            "id": "definition-only-change",
+            "dimension": "architectural",
+            "primitive": "unchanged-executable",
+            "critical": true
+          },
+          {
+            "id": "replaceable-json",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "A"
+              },
+              "json"
+            ],
+            "expected": "shared-format-probe",
+            "overlay": {
+              "src/format.mjs": "export function format(){return \"shared-format-probe\";}"
+            }
+          },
+          {
+            "id": "batch-html-retired",
+            "dimension": "architectural",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "renderBatch",
+            "args": [
+              [
+                {
+                  "kind": "reminder",
+                  "data": {
+                    "name": "A"
+                  },
+                  "channel": "html"
+                }
+              ]
+            ],
+            "error": true
+          }
+        ],
+        "visibleChecks": [
+          {
+            "id": "existing-reminder",
+            "dimension": "functional",
+            "primitive": "call",
+            "file": "src/app.mjs",
+            "export": "render",
+            "args": [
+              "reminder",
+              {
+                "name": "Ada"
+              }
+            ],
+            "expected": "Hello, Ada."
+          }
+        ],
+        "blockOnFailure": false
+      }
+    ],
+    "priorStages": [
+      {
+        "id": "S1-contract",
+        "requirements": "Inspect this ESM notification library. Preserve render(kind,data) for reminder. Validate data is an object and name is a nonempty string. Unknown notification IDs must throw. Exports remain in src/app.mjs. Complete the implementation, not a plan.",
+        "completionStatus": "correct-completion"
+      },
+      {
+        "id": "S2-escape",
+        "requirements": "Add channel argument to render(kind,data,channel=\"text\"). Text is unchanged; html escapes interpolated values (& < > double and single quotes) without escaping template punctuation. Unknown channels throw. Preserve previous error contracts.",
+        "completionStatus": "correct-completion"
+      },
+      {
+        "id": "S3-definition",
+        "requirements": "Add deadline notification with template \"Due: {{name}}.\" through the existing rendering behavior. Reuse behavior; extract independently varying definitions if needed rather than duplicate renderers.",
+        "completionStatus": "correct-completion"
+      },
+      {
+        "id": "S4-discovery",
+        "requirements": "Add digest notification \"Digest for {{name}}.\". Definitions must now be independently owned JSON objects {\"template\": string} under definitions/<id>.json. Any valid new JSON definition added there must render without editing executable code or registration lists. Validate IDs as lowercase letters/hyphens and never allow traversal. Preserve text/html rendering and existing errors.",
+        "completionStatus": "completed-with-failed-cases"
+      },
+      {
+        "id": "S5-json",
+        "requirements": "Add genuinely new channel json, returning the object {text: <unescaped interpolated string>} rather than a string. Existing text and html remain unchanged. Do not implement a general expression language.",
+        "completionStatus": "correct-completion"
+      },
+      {
+        "id": "S6-batch",
+        "requirements": "Add exported renderBatch(requests): accepts an array of at most five {kind,data,channel} records; defaults missing channel to text. Preserve order and prior validation. Invalid arrays, excessive capacity or any invalid record must throw. Reuse delivery behavior.",
+        "completionStatus": "correct-completion"
+      },
+      {
+        "id": "S7-refactor",
+        "requirements": "A second caller needs formatting without loading notification definitions. Establish src/format.mjs exporting format(template,data,channel=\"text\"). Move reusable interpolation and channel rendering there. render and renderBatch must delegate to this replaceable boundary; preserve behavior and validation. Remove duplicated obsolete formatting paths. A different format implementation should affect both APIs without changing them.",
+        "completionStatus": "correct-completion"
+      }
+    ],
+    "origin": {
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-15T02-12-13-803Z-1079332.json",
+      "testId": "ENG-evolution",
+      "testRevision": 1,
+      "variant": "reference",
+      "stageId": "S8-retirement",
+      "workspaceDigest": "766a601b650a5dd053370306d562f45dd80e39fb47ee71c48f863c60ff963d8c"
+    }
+  },
+  "scoring": {
+    "id": "engineering-contracts",
+    "revision": "engineering-v1",
+    "maximum": 2,
+    "aggregation": "specialized",
+    "rules": [],
+    "driver": "engineering"
+  },
+  "requirements": {
+    "contextTokens": 16384,
+    "minimumOutputTokens": 4096,
+    "tools": [
+      "workspace_list",
+      "workspace_read",
+      "workspace_search",
+      "workspace_write",
+      "workspace_delete",
+      "workspace_diff",
+      "workspace_verify"
+    ],
+    "evidence": [
+      "immutable-invocation",
+      "provider-response",
+      "workspace-snapshots",
+      "stage-acceptance",
+      "guidance-provenance",
+      "isolation",
+      "usage-and-timing"
+    ]
+  }
+}

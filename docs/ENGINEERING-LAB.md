@@ -147,3 +147,56 @@ outcomes. Functional checks, architecture invariants and execution discipline
 are independent. Human review remains necessary for broader design quality,
 maintainability, security and production readiness. No autonomous authority,
 production routing or WP8 implementation follows from a passing observation.
+
+## Recorded continuations and diagnostic campaigns
+
+The original reference campaign is preserved at commit `64399b3` and
+`reference-manifest.json`. Reproduce that historical execution from that commit.
+Current plans select a separately published `verified-manifest.json`; the freeze
+command derives the common filename from the selected plans and refuses to
+replace an existing manifest. Associated diagnostic campaigns are explicit data
+references in `campaign.json`, with distinct plan identities and purposes. They
+are not additions silently counted as original reference observations.
+
+An engineering scenario may supply bounded `priorStages` and a declared `origin`
+for a recorded continuation. Its initial files must hash to the declared workspace
+digest before inference. The driver records that comparison; it does not claim to
+independently authenticate the referenced source artifact. Separate verification
+compares the saved source state, stage ledger, guidance and initial canonical
+request. No ideal implementation is substituted. Continued stages remain
+correlated with their source trajectory, not independent project samples.
+
+The reference Qwen4 selected-skills trajectory encountered a 120-second idle
+boundary during prompt processing. Its 3923-token prepared request fit the 32K
+context; the runtime subsequently generated successfully. The dedicated
+`runtime-qwen4-prefill-ctx32768.json` keeps model/deployment/sampling unchanged,
+records a conservative 10 input tokens/second allowance, and permits 900 seconds
+of idle time within the existing one-hour total policy ceiling. Cancellation and
+host guards remain active. This is a separately identified operational condition,
+not a silent baseline timeout increase.
+
+The diagnostic campaign selects an actual-state retirement continuation and a
+new two-stage labels project on each model. The labels project is authored entirely
+as another Test Card using existing primitives and tools. Stage-specific public
+checks expose a known regression and missing feature before repair. An unscored
+trace projection reports whether verification failed before a write attempt and
+later passed after a write; it does not grant qualification or replace hidden
+functional acceptance.
+
+The reference notification scenarios intentionally expose only a baseline public
+smoke check. Their prior-stage completion status supplies coarse acceptance
+feedback, including hidden-check effects; hidden definitions and expected values
+remain inaccessible to the model. These feedback conditions constrain conclusions
+about verification strategy. The diagnostic's richer public feedback is a different
+condition, not a replacement score for the reference campaign.
+
+Post-campaign corrections separate fully completed failures from partial runs,
+retain explicit failure causes/locations and unexecuted stages, and preserve
+publication failures. Replay v2 compares only originally measured checks and
+verifies the recorded initial/final state chain. Derived failure normalization is
+labeled separately from retained raw classifications. Failed-request preparation,
+input accounting and latency are projected when retained evidence supplies them;
+missing usage is not inferred. Complete-request usage and failed-request evidence
+remain distinguishable. A draft comprehension rationale was corrected without
+changing its model-visible prompt or scoring; raw definitions retain their original
+digests and snapshots.
