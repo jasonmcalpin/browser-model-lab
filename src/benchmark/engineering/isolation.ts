@@ -263,7 +263,7 @@ export async function isolatedCall(
       exitCode: code,
       wallMs: performance.now() - started,
       output: report.output,
-      protocol: { status: report.status, reason: report.reason },
+      protocol: { status: report.status, reason: report.reason, ...("error" in report ? {error:report.error} : {}) },
       integrity: callIntegrity,
       rawOutput: output,
       cleanup: null,

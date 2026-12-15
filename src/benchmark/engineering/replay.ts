@@ -107,7 +107,7 @@ export async function replayEngineeringArtifact(artifact: any) {
         throw Error("Final workspace differs from stage chain");
     }
   return {
-    revision: "engineering-replay-v3",
+    revision: "engineering-replay-v4",
     callIntegrity,
     interpretation: "Separate review replay; comparison of cooperative observations, not authenticated function returns or retrospective cleanup verification",
     sourceRevision: artifact.benchmarkRevision,

@@ -290,7 +290,7 @@ it("retains prior candidates and explicit unexecuted cases when client construct
         observations: Record<string, unknown>[];
       }
     ).observations[0],
-  ).toMatchObject({ completionStatus: "unexecuted-initialization-failure" });
+  ).toMatchObject({ completionStatus: "unexecuted-initialization-failure", passed:null, variant:"fixed" });
 });
 it("retains observations and withdraws local qualification when cleanup fails", async () => {
   const { client, options } = setup();
@@ -342,4 +342,37 @@ it('rejects unsupported structured runtimes and missing schema selections before
  expect(client.initialize).not.toHaveBeenCalled();
  options.selection.structuredOutput.schemas={};
  await expect(previewTestRun(options)).rejects.toThrow('missing output schema');
+});
+
+it("keeps unavailable required cases and ratios null instead of reporting model negatives", async()=>{
+  const {client,options}=setup();
+  const card=options.selection.cards[0]!;
+  options.purpose="qualification";
+  options.selection.cards=options.selection.cards.map(c=>({...c,purposes:[...c.purposes,"qualification" as const]}));
+  options.selection.gauntlet={schemaVersion:1,id:"failure-boundary",revision:"1",title:"Failure boundary",purpose:"Test incomplete evidence",tests:[{id:card.id,revision:card.revision,required:true}],qualification:{minimumRatio:1,categories:card.categories,difficulties:[card.difficulty],allowCriticalFailures:false}};
+  vi.mocked(client.generate).mockRejectedValueOnce(Object.assign(new Error("RESOURCE_FAILURE: evaluator input unavailable"),{code:"EIO"}));
+  const run=await runTestCollection(options);
+  expect(observations(run)[0]?.passed).toBeNull();
+  expect(run.candidates[0]!.qualification).toMatchObject({status:"insufficient-coverage",completeRequiredCoverage:false,requiredRatios:[null]});
+  const next=await runTestCollection(options);
+  expect(observations(next)[0]?.passed).toBe(true);
+  expect(next.candidates[0]!.qualification).toMatchObject({status:"local-qualified-observation",requiredRatios:[1]});
+  options.clientFactory=()=>{throw Error("RESOURCE_FAILURE: unavailable runtime")};
+  const unavailable=await runTestCollection(options);
+  expect(observations(unavailable)[0]?.passed).toBeNull();
+  expect(unavailable.candidates[0]!.qualification).toMatchObject({status:"insufficient-coverage"});
+});
+
+it("records selected engineering variants as unmeasured when runtime construction fails", async()=>{
+  const definition=(await import("../../../test-cards/builtin/engineering/ENG-evolution.json")).default;
+  const {options}=setup([assertCard(definition)]);
+  options.runtime="external";options.budget=8192;
+  options.externalRuntime=(await import("../../../experiments/engineering-lab/runtime-qwen4-prefill-ctx32768.json")).default as import("../types").ExternalRuntimeConfig;
+  options.selection.variants=["regression","retirement"];
+  options.clientFactory=()=>{throw Error("RESOURCE_FAILURE: runtime unavailable")};
+  const r=await runTestCollection(options);
+  expect(observations(r).map(o=>({variant:o.variant,passed:o.passed,status:o.completionStatus}))).toEqual([
+    {variant:"regression",passed:null,status:"unexecuted-initialization-failure"},
+    {variant:"retirement",passed:null,status:"unexecuted-initialization-failure"},
+  ]);
 });

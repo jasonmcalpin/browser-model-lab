@@ -741,9 +741,11 @@ export async function runTestCollection(options: TestRunOptions) {
       qualification: {
         status:
           options.purpose === "qualification"
-            ? "local-only-unqualified"
+            ? "insufficient-coverage"
             : "discovery-only",
         canonical: false,
+        completeRequiredCoverage: false,
+        requiredRatios: selected.filter((entry)=>entry.required).map(()=>null),
       },
     };
     artifact.candidates.push(candidateResult);
@@ -754,11 +756,9 @@ export async function runTestCollection(options: TestRunOptions) {
       candidateResult.failure = classifyReasoningFailure(error);
       candidateResult.completionStatus = "initialization-failure";
       for (const { card, digest: hash } of selected)
-        observations.push({
-          testId: card.id,
-          testRevision: card.revision,
-          definitionDigest: hash,
-          completionStatus: "unexecuted-initialization-failure",
+        for (const variant of testVariants(card,options.selection)) observations.push({
+          testId: card.id, testRevision: card.revision, definitionDigest: hash, variant,
+          passed: null, completionStatus: "unexecuted-initialization-failure",
         });
       candidateResult.testCollection = {
         observations,
@@ -782,6 +782,7 @@ export async function runTestCollection(options: TestRunOptions) {
             scorer: { id: card.scoring.id, revision: card.scoring.revision },
             variant,
             completionStatus: "unexecuted",
+            passed: null,
           };
           observations.push(observation);
           if (options.signal?.aborted) {
@@ -947,34 +948,24 @@ export async function runTestCollection(options: TestRunOptions) {
                   [
                     "correct-completion",
                     "completed-with-failed-cases",
-                  ].includes(String(o.completionStatus)),
+                  ].includes(String(o.completionStatus)) && typeof o.passed === "boolean",
                 ),
           );
       const ratios = required.map(({ card }) => {
         const cases = observations.filter(
           (o) => o.testId === card.id && o.testRevision === card.revision,
         );
-        return cases.length
-          ? Math.min(
-              ...cases.map((o) => {
-                const r = o.result as
-                  | { score?: number; trialSummary?: { medianScore: number } }
-                  | undefined;
-                const summary = o.trialSummary as
-                  | { medianScore: number }
-                  | undefined;
-                const score =
-                  r?.score ??
-                  r?.trialSummary?.medianScore ??
-                  summary?.medianScore;
-                return card.scoring.maximum > 0 && score !== undefined
-                  ? score / card.scoring.maximum
-                  : o.passed === true
-                    ? 1
-                    : 0;
-              }),
-            )
-          : 0;
+        if (!cases.length || cases.some((o) => typeof o.passed !== "boolean" ||
+          !["correct-completion","completed-with-failed-cases"].includes(String(o.completionStatus)))) return null;
+        const measuredRatios = cases.map((o) => {
+          const r = o.result as {score?:number;trialSummary?:{medianScore:number}} | undefined;
+          const summary = o.trialSummary as {medianScore:number} | undefined;
+          const score = r?.score ?? r?.trialSummary?.medianScore ?? summary?.medianScore;
+          return card.scoring.maximum > 0 && score !== undefined
+            ? (Number.isFinite(score) ? score / card.scoring.maximum : null)
+            : o.passed === true ? 1 : 0;
+        });
+        return measuredRatios.some((r)=>r===null) ? null : Math.min(...measuredRatios as number[]);
       });
       const critical = observations.some((o) => {
         const r = o.result as
@@ -995,7 +986,7 @@ export async function runTestCollection(options: TestRunOptions) {
         complete &&
         !critical &&
         required.length > 0 &&
-        ratios.every((r) => r >= (gauntlet?.qualification.minimumRatio ?? 1));
+        ratios.every((r) => r !== null && r >= (gauntlet?.qualification.minimumRatio ?? 1));
       candidateResult.qualification = {
         status:
           options.purpose !== "qualification"
@@ -1026,10 +1017,7 @@ export async function runTestCollection(options: TestRunOptions) {
           : "completed-with-failed-cases";
     } catch (error) {
       for (const { card, digest: hash } of selected)
-        for (const variant of card.input.kind === "legacy" &&
-        card.input.family === "reasoning"
-          ? (options.selection.variants ?? ["reference"])
-          : ["fixed"]) {
+        for (const variant of testVariants(card,options.selection)) {
           if (
             !observations.some(
               (o) =>
@@ -1045,6 +1033,7 @@ export async function runTestCollection(options: TestRunOptions) {
               scorer: { id: card.scoring.id, revision: card.scoring.revision },
               variant,
               completionStatus: "unexecuted-initialization-failure",
+              passed: null,
             });
         }
       candidateResult.failure = classifyReasoningFailure(error);

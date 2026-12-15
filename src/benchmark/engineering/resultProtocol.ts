@@ -1,6 +1,7 @@
 /** This validates syntax, not the authorship of a report from an untrusted process. */
 export const callIntegrity = {
-  revision: "engineering-call-observation-v2",
+  revision: "engineering-call-observation-v3",
+  failureSemantics: "measured-predicates-only",
   threatModel: "cooperative-module",
   provenance: "untrusted-process-report",
   adversarialReturnProvenance: "not-established",
@@ -50,8 +51,9 @@ export function parseCallReport(output: string) {
       output: report,
       reason: null,
     };
-  } catch {
+  } catch (error) {
     return {
+      error: {name:error instanceof Error ? error.name : typeof error,message:error instanceof Error ? error.message.slice(0,4096) : String(error).slice(0,4096)},
       status: "invalid" as const,
       reason: "Invalid or ambiguous result protocol",
       output: null,

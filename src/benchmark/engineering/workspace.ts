@@ -27,6 +27,41 @@ export const hash = (v: unknown) =>
   createHash("sha256")
     .update(typeof v === "string" ? v : JSON.stringify(v))
     .digest("hex");
+/** Only observed filesystem facts produce this type; message prefixes never establish a violation. */
+export class WorkspaceInvariantViolation extends Error {
+  readonly classification = "workspace-invariant-violation";
+  constructor(
+    readonly rule: string,
+    readonly path: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = "WorkspaceInvariantViolation";
+  }
+}
+export function assertWorkspacePath(
+  relative: unknown,
+): asserts relative is string {
+  if (
+    typeof relative !== "string" ||
+    !relative ||
+    relative.length > 160 ||
+    relative.includes("\\") ||
+    relative.startsWith("/") ||
+    relative.split("/").length > policy.maxPathDepth ||
+    relative
+      .split("/")
+      .some(
+        (x) =>
+          !x ||
+          x === "." ||
+          x === ".." ||
+          ["__proto__", "constructor", "prototype"].includes(x),
+      ) ||
+    !/^[-A-Za-z0-9_. /]+$/.test(relative)
+  )
+    throw Error("DENIED: invalid workspace path");
+}
 /** Sequential tools only. Untrusted execution receives a read-only bind of this tree. */
 export class EngineeringWorkspace {
   private constructor(
@@ -63,30 +98,20 @@ export class EngineeringWorkspace {
       for (const [p, c] of Object.entries(files)) await w.write(p, c);
       return w;
     } catch (error) {
-      await rm(session, { recursive: true, force: true });
+      try {
+        await rm(session, { recursive: true, force: true });
+      } catch (cleanup) {
+        throw new AggregateError(
+          [error, cleanup],
+          "Workspace creation and cleanup failed",
+          { cause: error },
+        );
+      }
       throw error;
     }
   }
   async file(relative: string, create = false) {
-    if (
-      typeof relative !== "string" ||
-      !relative ||
-      relative.length > 160 ||
-      relative.includes("\\") ||
-      relative.startsWith("/") ||
-      relative.split("/").length > policy.maxPathDepth ||
-      relative
-        .split("/")
-        .some(
-          (x) =>
-            !x ||
-            x === "." ||
-            x === ".." ||
-            ["__proto__", "constructor", "prototype"].includes(x),
-        ) ||
-      !/^[-A-Za-z0-9_. /]+$/.test(relative)
-    )
-      throw Error("DENIED: invalid workspace path");
+    assertWorkspacePath(relative);
     let current = this.root;
     const parts = relative.split("/");
     for (let i = 0; i < parts.length; i++) {
@@ -94,9 +119,17 @@ export class EngineeringWorkspace {
       try {
         const stat = await lstat(current);
         if (stat.isSymbolicLink() || (stat.nlink > 1 && !stat.isDirectory()))
-          throw Error("DENIED: linked workspace path");
+          throw new WorkspaceInvariantViolation(
+            "linked-path",
+            relative,
+            "DENIED: linked workspace path",
+          );
         if (i < parts.length - 1 && !stat.isDirectory())
-          throw Error("DENIED: parent is not a directory");
+          throw new WorkspaceInvariantViolation(
+            "non-directory-parent",
+            relative,
+            "DENIED: parent is not a directory",
+          );
       } catch (e) {
         if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
         if (i < parts.length - 1 && create) {
@@ -119,7 +152,11 @@ export class EngineeringWorkspace {
       ).sort((a, b) => a.name.localeCompare(b.name))) {
         const rel = dir ? dir + "/" + e.name : e.name;
         if (e.isSymbolicLink() || (!e.isFile() && !e.isDirectory()))
-          throw Error("DENIED: special workspace node");
+          throw new WorkspaceInvariantViolation(
+            "special-node",
+            rel,
+            "DENIED: special workspace node",
+          );
         if (e.isDirectory()) {
           directories.push(rel);
           if (directories.length > policy.maxDirectories)

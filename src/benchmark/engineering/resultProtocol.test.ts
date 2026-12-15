@@ -29,3 +29,7 @@ it("validates report shape and ambiguity without inventing authorship", () => {
     ).status,
   ).toBe("valid-unverified");
 });
+
+it("retains original parser error details without turning malformed protocol into a model verdict",()=>{
+  expect(parseCallReport('BML_RESULT:{broken\n')).toMatchObject({status:"invalid",output:null,error:{name:"SyntaxError"}});
+});

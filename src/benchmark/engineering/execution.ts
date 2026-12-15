@@ -6,6 +6,7 @@ import type { CanonicalToolDefinition, ToolCall } from "../types";
 import type { EngineeringScenario, GuidanceCondition } from "./types";
 import { toolLoop } from "../controlledToolLoop";
 import { EngineeringWorkspace, hash } from "./workspace";
+import { acceptanceFailure, errorDetails } from "./acceptanceFailure";
 import { assess } from "./acceptance";
 import { inspectIsolation, isolatedCall } from "./isolation";
 import { assertIsolationReady } from "./lifecycle";
@@ -41,8 +42,22 @@ export async function runEngineering(
     ...(guidance.placement === "workspace"
       ? { "AGENTS.md": guidance.sources.map((s) => s.content).join("\n\n") }
       : {}),
-  });
+  }).catch((cause) => { throw Object.assign(new Error("HARNESS_FAILURE: engineering workspace initialization failed",{cause}),
+    {evidence:{initializationFailure:acceptanceFailure(cause,"create-workspace",card.id)}}); });
   let blocked = false;
+  const verificationDiagnostics = (checks: Record<string,any>[]) => checks.map((c) => ({
+    id:c.id,passed:c.passed,status:c.status,
+    ...(c.failure?{failure:c.failure}:{}), ...(c.secondaryFailures?{secondaryFailures:c.secondaryFailures}:{}),
+    ...(c.invariantViolation?{invariantViolation:c.invariantViolation}:{}),
+    ...(c.execution?{protocol:c.execution.protocol,diagnostic:c.execution.diagnostic}:{}),
+  }));
+  const retainFailure = (target: Record<string, unknown>, error: unknown, operation: string) => {
+    const failure = {...acceptanceFailure(error,operation,card.id),message:errorDetails(error).message};
+    if (target.failure) {
+      const secondary = (target.secondaryFailures ??= []) as unknown[];
+      secondary.push(failure);
+    } else target.failure = failure;
+  };
   try {
     const initial = await workspace.snapshot();
     observation.initialDigest = initial.digest;
@@ -135,6 +150,7 @@ export async function runEngineering(
           let result: unknown,
             ok = false,
             executed = false;
+          let fatal: unknown, fatalError = false, verification: unknown;
           try {
             signal?.throwIfAborted();
             await assertIsolationReady();
@@ -211,11 +227,14 @@ export async function runEngineering(
                   (stage.before as { files: Record<string, string> }).files,
                 );
                 break;
-              case "workspace_verify":
+              case "workspace_verify": {
                 verifies++;
-                result = (
-                  await assess(workspace, definition.visibleChecks, signal)
-                ).map((c) => ({
+                const checks = await assess(workspace, definition.visibleChecks, signal).catch((error) => {
+                  verification = {checks:verificationDiagnostics(partialField(error,"partialAcceptance") ?? []),failure:acceptanceFailure(error,"visible-verification",definition.id)};
+                  throw error;
+                });
+                verification = {checks:verificationDiagnostics(checks)};
+                result = checks.map((c) => ({
                   id: c.id,
                   status: c.status,
                   passed: c.passed,
@@ -228,6 +247,7 @@ export async function runEngineering(
                     : {}),
                 }));
                 break;
+              }
               default:
                 throw Error("DENIED: unsupported workspace tool");
             }
@@ -239,9 +259,8 @@ export async function runEngineering(
               );
             ok = true;
           } catch (error) {
-            signal?.throwIfAborted();
-            if (error && typeof error === "object" && "recoveryDirectory" in error) throw error;
-            result = error instanceof Error ? error.message : String(error);
+            if (signal?.aborted || (error && typeof error === "object" && "recoveryDirectory" in error)) { fatalError = true; fatal = error; }
+            result = errorDetails(error).message;
           }
           const receipt = ok
             ? { tool: call.tool, ok, result }
@@ -252,14 +271,20 @@ export async function runEngineering(
             receipt: structuredClone(receipt),
             executed,
             wallMs: performance.now() - begun,
+            ...(verification ? {verification} : {}),
           };
           toolEntries.push(evidence);
-          onEvidence?.({
+          try { onEvidence?.({
             event: "engineering-tool",
             testId: card.id,
             stageId: definition.id,
             ...evidence,
-          });
+          }); } catch (publication) {
+            if (!fatalError) throw publication;
+            throw Object.assign(new Error(String(errorDetails(fatal).message),{cause:fatal}),
+              {evidence:{primaryFailure:errorDetails(fatal),publicationFailure:errorDetails(publication)}});
+          }
+          if (fatalError) throw fatal;
           return { receipt, executed };
         };
         const system = [
@@ -325,7 +350,9 @@ export async function runEngineering(
           (stage.before as { files: Record<string, string> }).files,
         ).catch((error) => {
           const completed = partialField(error, "partialAcceptance");
-          if (completed) stage.checks = completed;
+          if (completed) stage.checks = definition.checks.map((check) =>
+            (completed as {id:string}[]).find((result) => result.id === check.id) ??
+            {id:check.id,dimension:check.dimension,primitive:check.primitive,passed:null,status:"unexecuted"});
           throw error;
         });
         stage.acceptanceMs = performance.now() - acceptanceStarted;
@@ -352,19 +379,26 @@ export async function runEngineering(
       } catch (error) {
         const partial = partialField(error, "partialToolLoop");
         if (partial) stage.loop = partial;
+        const original = errorDetails(error);
         stage.failure = {
-          ...classifyEvaluationFailure(error),
+          ...classifyEvaluationFailure({message:original.message,...(original.evidence !== undefined ? {evidence:original.evidence} : {})}),
+          original,
           ...(signal?.aborted ? { classification: "cancellation" } : {}),
           location: { stageId: definition.id },
         };
+        stage.passed = null;
         stage.completionStatus = "partial";
         blocked = true;
       } finally {
         stage.wallMs = performance.now() - stageStarted;
-        stage.after = await workspace.snapshot();
-        stage.changes = await workspace.diff(
-          (stage.before as { files: Record<string, string> }).files,
-        );
+        try {
+          stage.after = await workspace.snapshot();
+          stage.changes = await workspace.diff((stage.before as {files:Record<string,string>}).files);
+        } catch (error) {
+          retainFailure(stage,error,"capture-stage-state");
+          stage.after ??= null; stage.changes ??= null;
+          stage.passed = null; stage.completionStatus = "partial"; blocked = true;
+        }
         onEvidence?.({
           event: "engineering-stage",
           testId: card.id,
@@ -373,18 +407,33 @@ export async function runEngineering(
       }
     }
   } catch (error) {
-    observation.failure = {
-      ...classifyEvaluationFailure(error),
-      ...(signal?.aborted ? { classification: "cancellation" } : {}),
-    };
+    const original = errorDetails(error);
+    const failure = {...classifyEvaluationFailure({message:original.message,...(original.evidence !== undefined ? {evidence:original.evidence} : {})}),original,...(signal?.aborted ? {classification:"cancellation"} : {})};
+    const prior = observation.failure ?? stages.find((s)=>s.failure)?.failure;
+    if (prior) {
+      observation.failure = prior;
+      (observation.secondaryFailures ??= [] as unknown[]);
+      (observation.secondaryFailures as unknown[]).push(failure);
+    } else observation.failure = failure;
     blocked = true;
   } finally {
+    observation.failure ??= stages.find((stage)=>stage.failure)?.failure;
     try {
       observation.final = await workspace.snapshot();
       observation.changes = await workspace.diff();
-    } finally {
+    } catch (error) {
+      retainFailure(observation,error,"capture-final-state");
+      observation.final ??= null; observation.changes ??= null;
+      blocked = true;
+    }
+    try {
       await workspace.dispose();
       observation.cleanup = { workspaceRemoved: true };
+    } catch (error) {
+      const failure = acceptanceFailure(error,"dispose-workspace",card.id);
+      observation.cleanup = {workspaceRemoved:false,status:"unresolved",failure};
+      retainFailure(observation,error,"dispose-workspace");
+      blocked = true;
     }
   }
   const executedStageCount = stages.filter(

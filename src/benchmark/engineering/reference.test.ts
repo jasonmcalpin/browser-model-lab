@@ -432,3 +432,68 @@ it("restores an actual checkpoint with byte-identical canonical starting message
   expect(rejected.failure).toMatchObject({ classification: "harness-failure" });
   expect(rejected.engineering.cleanup).toEqual({ workspaceRemoved: true });
 }, 30000);
+
+it("keeps evaluator failures partial at the trajectory boundary and preserves unexecuted checks", async () => {
+  const acceptance=await import("./acceptance");
+  const c=resolveEngineering(assertCard(await load("test-cards/builtin/engineering/ENG-evolution.json")),"regression");
+  if(c.input.kind!=="engineering")throw Error("fixture");
+  const stage=c.input.stages[0]!;
+  const error=Object.assign(new Error("evaluator storage unavailable"),{code:"EIO",partialAcceptance:[
+    {id:stage.checks[0]!.id,dimension:stage.checks[0]!.dimension,passed:true,status:"passed"},
+    {id:stage.checks[1]!.id,dimension:stage.checks[1]!.dimension,passed:null,status:"infrastructure-failure",failure:{original:{code:"EIO"}}},
+  ]});
+  const mock=vi.spyOn(acceptance,"assess").mockRejectedValueOnce(error);
+  const client={generate:async()=>({raw:"done",final:"done",turn:{type:"final",answer:"done"},metrics:{generatedTokens:1,generationMs:1,tokensPerSecond:1}}),cancel(){}} as unknown as BenchmarkRuntimeClient;
+  const guidance={schemaVersion:1 as const,id:"none",placement:"system" as const,sources:[]};
+  try {
+    const r=await runEngineering(c,client,8192,undefined,undefined,guidance);
+    expect(r.passed).toBeNull();expect(r.completionStatus).toBe("partial");
+    const observed=(r.engineering.stages as any[])[0];
+    expect(observed.passed).toBeNull();
+    expect(observed.checks).toHaveLength(stage.checks.length);
+    expect(observed.checks[0].passed).toBe(true);expect(observed.checks[1].passed).toBeNull();
+    expect(observed.checks.slice(2).every((check:any)=>check.passed===null&&check.status==="unexecuted")).toBe(true);
+  } finally {mock.mockRestore();}
+  const next=await runEngineering(c,client,8192,undefined,undefined,guidance);
+  expect(next.passed).toBe(false);expect(next.completionStatus).toBe("completed-with-failed-cases");
+},30000);
+
+it("retains the original execution error when stage/final capture and workspace cleanup also fail", async()=>{
+  const c=resolveEngineering(assertCard(await load("test-cards/builtin/engineering/ENG-evolution.json")),"regression");
+  const actualCreate=EngineeringWorkspace.create.bind(EngineeringWorkspace);
+  let subject:EngineeringWorkspace|undefined;
+  const create=vi.spyOn(EngineeringWorkspace,"create").mockImplementation(async(files,dirs)=>{
+    const w=await actualCreate(files,dirs);if(Object.hasOwn(files,"src/app.mjs"))subject=w;return w;
+  });
+  let snapshot:ReturnType<typeof vi.spyOn>|undefined, dispose:ReturnType<typeof vi.spyOn>|undefined;
+  const client={generate:async()=>{
+    snapshot=vi.spyOn(subject!,"snapshot").mockRejectedValueOnce(Object.assign(new Error("stage snapshot failed"),{code:"EIO"})).mockRejectedValueOnce(Object.assign(new Error("final snapshot failed"),{code:"ETIMEDOUT"}));
+    dispose=vi.spyOn(subject!,"dispose").mockRejectedValueOnce(Object.assign(new Error("workspace cleanup failed"),{code:"EACCES"}));
+    throw Object.assign(new Error("ADAPTER_FAILURE: original execution error"),{evidence:{original:"retained"}});
+  },cancel(){}} as unknown as BenchmarkRuntimeClient;
+  try {
+    const r=await runEngineering(c,client,8192,undefined,undefined,{schemaVersion:1,id:"none",placement:"system",sources:[]});
+    expect(r.passed).toBeNull();expect(r.completionStatus).toBe("partial");
+    expect(r.failure).toMatchObject({classification:"adapter-failure",message:"ADAPTER_FAILURE: original execution error"});
+    const e=r.engineering as any;
+    expect(e.stages[0].secondaryFailures[0].original).toMatchObject({code:"EIO",message:"stage snapshot failed"});
+    expect(e.secondaryFailures.map((f:any)=>f.original.code)).toEqual(["ETIMEDOUT","EACCES"]);
+    expect(e.cleanup).toMatchObject({workspaceRemoved:false,status:"unresolved"});
+    expect(e.final).toBeNull();expect(e.stages[0].after).toBeNull();
+  } finally {create.mockRestore();snapshot?.mockRestore();dispose?.mockRestore();await subject?.dispose();}
+},30000);
+
+it("retains visible verification diagnostics privately without leaking them into the model receipt", async()=>{
+  const acceptance=await import("./acceptance");
+  const c=resolveEngineering(assertCard(await load("test-cards/builtin/engineering/ENG-evolution.json")),"regression");
+  const mock=vi.spyOn(acceptance,"assess").mockResolvedValueOnce([{id:"public-read",dimension:"functional",primitive:"file",passed:null,status:"infrastructure-failure",failure:{classification:"infrastructure-failure",operation:"snapshot",checkId:"public-read",original:{code:"EIO",stack:"operator-only-stack",message:"storage unavailable"}}}] as any);
+  let turns=0;
+  const client={generate:async()=>turns++===0?{raw:"verify",final:"verify",toolHistoryCalls:[{id:"public-verification",name:"workspace_verify",arguments:{}}],metrics:{generatedTokens:1,generationMs:1,tokensPerSecond:1}}:{raw:"done",final:"done",turn:{type:"final",answer:"done"},metrics:{generatedTokens:1,generationMs:1,tokensPerSecond:1}},cancel(){}} as unknown as BenchmarkRuntimeClient;
+  try {
+    const r=await runEngineering(c,client,8192,undefined,undefined,{schemaVersion:1,id:"none",placement:"system",sources:[]});
+    const tool=(r.engineering.stages as any[])[0].tools[0];
+    expect(tool.verification.checks[0].failure.original).toMatchObject({code:"EIO",stack:"operator-only-stack"});
+    expect(JSON.stringify(tool.receipt)).not.toContain("operator-only-stack");
+    expect(tool.receipt.result[0].passed).toBeNull();
+  } finally {mock.mockRestore();}
+},30000);

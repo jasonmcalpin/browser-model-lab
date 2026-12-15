@@ -371,6 +371,8 @@ test('explicit engineering integrity contracts cannot pool with historical proce
  const old=artifact({generatedAt:'2026-12-15T00:00:00Z'});old.manifest.evaluationRevision='test-collection-v1';old.schemaVersion=20;
  const corrected=structuredClone(old);corrected.settings.engineeringCallIntegrity={revision:'engineering-call-observation-v2',threatModel:'cooperative-module',provenance:'untrusted-process-report',adversarialReturnProvenance:'not-established'};
  assert.notEqual(executionProfileIdentity(old,old.candidates[0]).id,executionProfileIdentity(corrected,corrected.candidates[0]).id);
+ const revised=structuredClone(corrected);revised.settings.engineeringCallIntegrity.revision='engineering-call-observation-v3';
+ assert.notEqual(executionProfileIdentity(corrected,corrected.candidates[0]).id,executionProfileIdentity(revised,revised.candidates[0]).id);
  const catalog=buildModelRuntimeCatalog({artifacts:[{artifact:old,ref:'runs/historical.json'},{artifact:corrected,ref:'runs/corrected.json'}]});
  assert.equal(catalog.profiles.length,2);
 });
