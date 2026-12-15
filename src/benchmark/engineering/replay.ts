@@ -1,6 +1,7 @@
 import { assertCard, resolveEngineering } from "../test-cards/core.mjs";
 import { EngineeringWorkspace, hash } from "./workspace";
 import { assess } from "./acceptance";
+import { callIntegrity } from "./resultProtocol";
 import policy from "../../../gauntlets/engineering/policy.json";
 /** Reproduce recorded measured acceptance only; missing observations never become failures. */
 export async function replayEngineeringArtifact(artifact: any) {
@@ -106,7 +107,9 @@ export async function replayEngineeringArtifact(artifact: any) {
         throw Error("Final workspace differs from stage chain");
     }
   return {
-    revision: "engineering-replay-v2",
+    revision: "engineering-replay-v3",
+    callIntegrity,
+    interpretation: "Separate review replay; comparison of cooperative observations, not authenticated function returns or retrospective cleanup verification",
     sourceRevision: artifact.benchmarkRevision,
     modelInference: false,
     outcomes,

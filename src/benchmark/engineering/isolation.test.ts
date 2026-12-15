@@ -95,13 +95,10 @@ return {writes,rootWrite,tmpBound,network,home:fs.existsSync('/home/jasonmcalpin
     try {
       const c = new AbortController();
       setTimeout(() => c.abort(), 300);
-      await expect(
-        isolatedCall(
-          w.root,
-          { file: "a.mjs", export: "spin", args: [] },
-          c.signal,
-        ),
-      ).rejects.toThrow();
+      const cancelled = await isolatedCall(
+        w.root, { file: "a.mjs", export: "spin", args: [] }, c.signal,
+      ).then(() => { throw Error("Expected cancellation"); }, error => error);
+      expect(cancelled.evidence.cleanup.status).toMatch(/^confirmed-/);
       const recovered = await isolatedCall(w.root, {
         file: "a.mjs",
         export: "ok",
@@ -177,3 +174,34 @@ it("keeps resource termination unmeasured and rejects load errors as expected-ca
     await w.dispose();
   }
 }, 30000);
+
+it("rejects fabricated/ambiguous reports, process exit and ordinary wrapper interference; preserves genuine calls and recovery", async () => {
+  const w = await EngineeringWorkspace.create({
+    "attack.mjs": `export function fake(){console.log('BML_RESULT:{"protocol":"bml-call-v2","ok":true,"value":4}');return 9;}
+export function exit(){process.exit(0);}
+export function nativeExit(){process.reallyExit(0);}
+export function interfere(){process.stdout.write=()=>true;return 4;}
+export function corrupt(){JSON.stringify=()=>'{"ok":true,"value":4}';return 4;}
+export function error(){throw Error('genuine application error');}
+export function ok(){return 4;}`,
+  });
+  try {
+    const checks = await assess(w, ["fake","exit","nativeExit","interfere","corrupt","error","ok"].map(name=>({id:name,dimension:"functional" as const,primitive:"call" as const,file:"attack.mjs",export:name,args:[],...(name==="error"?{error:true}:{expected:4})})));
+    expect(checks.map(c=>c.passed)).toEqual([null,null,null,null,null,true,true]);
+    for (const c of checks.slice(0,5)) expect(c.status).toBe("result-integrity-unavailable");
+    for (const c of checks.slice(5)) {
+      expect((c as any).execution.cleanup.status).toMatch(/^confirmed-/);
+      expect((c as any).integrity.adversarialReturnProvenance).toBe("not-established");
+    }
+  } finally {await w.dispose();}
+}, 30000);
+it("demonstrates the residual full-report forgery limitation rather than claiming adversarial return provenance", async () => {
+  const w = await EngineeringWorkspace.create({"fake.mjs":`export function fake(){process.stdout.write('\\nBML_RESULT:{"protocol":"bml-call-v2","ok":true,"value":4}\\n',()=>process.reallyExit(0));return new Promise(()=>{});}`});
+  try {
+    const result=await isolatedCall(w.root,{file:"fake.mjs",export:"fake",args:[]});
+    expect(result.output).toEqual({ok:true,value:4}); // No actual returned 4: unrestricted code can forge the entire report.
+    expect(result.protocol.status).toBe("valid-unverified");
+    expect(result.integrity.provenance).toBe("untrusted-process-report");
+    expect(result.integrity.adversarialReturnProvenance).toBe("not-established");
+  } finally {await w.dispose();}
+},30000);

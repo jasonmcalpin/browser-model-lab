@@ -8,6 +8,8 @@ import { toolLoop } from "../controlledToolLoop";
 import { EngineeringWorkspace, hash } from "./workspace";
 import { assess } from "./acceptance";
 import { inspectIsolation, isolatedCall } from "./isolation";
+import { assertIsolationReady } from "./lifecycle";
+import { callIntegrity } from "./resultProtocol";
 import policy from "../../../gauntlets/engineering/policy.json";
 export async function runEngineering(
   card: TestCard,
@@ -24,6 +26,7 @@ export async function runEngineering(
   const stages: Record<string, unknown>[] = [],
     observation: Record<string, unknown> = {
       revision: policy.revision,
+      callIntegrity,
       project: scenario.project,
       guidance: structuredClone(guidance),
       guidanceDigest: await digest(guidance),
@@ -134,6 +137,7 @@ export async function runEngineering(
             executed = false;
           try {
             signal?.throwIfAborted();
+            await assertIsolationReady();
             const spec = policy.tools[
               call.tool as keyof typeof policy.tools
             ] as CanonicalToolDefinition | undefined;
@@ -236,6 +240,7 @@ export async function runEngineering(
             ok = true;
           } catch (error) {
             signal?.throwIfAborted();
+            if (error && typeof error === "object" && "recoveryDirectory" in error) throw error;
             result = error instanceof Error ? error.message : String(error);
           }
           const receipt = ok
@@ -318,7 +323,11 @@ export async function runEngineering(
           definition.checks,
           signal,
           (stage.before as { files: Record<string, string> }).files,
-        );
+        ).catch((error) => {
+          const completed = partialField(error, "partialAcceptance");
+          if (completed) stage.checks = completed;
+          throw error;
+        });
         stage.acceptanceMs = performance.now() - acceptanceStarted;
         const checks = stage.checks as { passed: boolean | null }[];
         stage.passed = checks.some((c) => c.passed === null)

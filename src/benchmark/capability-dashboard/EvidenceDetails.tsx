@@ -293,6 +293,7 @@ export function EvidenceDetails({ row }: { row: Observation }) {
       {Boolean(row.detail.engineering) && (
         <section aria-label="Engineering trajectory">
           <h3>Engineering trajectory</h3>
+          <p>Call checks compare reports from the same process as submitted JavaScript. This is cooperative-module evidence; adversarial return provenance is not established. Historical per-call cleanup was not affirmatively recorded under the corrected lifecycle contract.</p>
           <p>Guidance: {row.guidance}. Stages are correlated observations of one project, not independent trials. Token splits may be unavailable.</p>
           <div className="dashboard-scroll">
             <table>

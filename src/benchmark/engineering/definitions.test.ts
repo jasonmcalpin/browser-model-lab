@@ -125,3 +125,9 @@ it("rejects ambiguous per-stage check identities before execution", () => {
     "Engineering check IDs must be unique within each stage and visibility",
   );
 });
+
+it("refuses engineering qualification when adversarial result provenance is unavailable", async () => {
+  const card = assertCard(cardData);
+  const result = await previewTestRun({selection:{cards:[card],ids:[card.id]},budget:512,purpose:"qualification",runtime:"node"});
+  expect(JSON.stringify(result)).toContain("cooperative-only result provenance");
+});

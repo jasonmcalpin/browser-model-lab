@@ -6,6 +6,16 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import policy from "../../../gauntlets/engineering/policy.json";
 import runner from "./sandbox-runner.mjs?raw";
+import { callIntegrity, parseCallReport } from "./resultProtocol";
+import {
+  acquireIsolationLease,
+  assertIsolationReady,
+  control,
+  durableJson,
+  finishIsolationLease,
+  isolationLeaseDirectory,
+  terminateSandbox,
+} from "./lifecycle";
 const exec = promisify(execFile);
 /** Linux namespace boundary + kernel resource ceilings. No host-root, HOME, socket or oracle mount. */
 export async function isolatedCall(
@@ -18,6 +28,7 @@ export async function isolatedCall(
       "UNSUPPORTED_EVALUATION: engineering execution requires Linux bubblewrap and user systemd",
     );
   signal?.throwIfAborted();
+  await assertIsolationReady();
   if (
     !input.file ||
     input.file.startsWith("/") ||
@@ -33,6 +44,13 @@ export async function isolatedCall(
   const wrapper = path.join(temporary, "runner.mjs");
   await writeFile(wrapper, runner);
   const unit = "bml-engineering-" + randomUUID();
+  let lease;
+  try {
+    lease = await acquireIsolationLease(unit, temporary, workspace);
+  } catch (error) {
+    await rm(temporary, { recursive: true, force: true });
+    throw error;
+  }
   const started = performance.now();
   const args = [
     "--user",
@@ -115,15 +133,25 @@ export async function isolatedCall(
     limited = false,
     receivedBytes = 0;
   let kernelLimits: Record<string, string> | undefined;
-  const stop = () =>
-    exec("systemctl", ["--user", "stop", unit], { timeout: 15000 }).catch(
-      () => undefined,
-    );
+  let group: string | undefined;
+  let preparation: Promise<void> | undefined;
+  let requestedStop: Promise<unknown> | undefined;
+  let execution: any;
+  let failure: unknown;
+  let launcherClosed: Promise<void> | undefined;
+  let launcherSettled = false;
+  const stop = () => (requestedStop ??= control(["stop", unit]));
   try {
     const code = await new Promise<number>((resolve, reject) => {
       const child = spawn("systemd-run", args, {
         stdio: ["pipe", "pipe", "pipe"],
       });
+      launcherClosed = new Promise<void>((done) =>
+        child.once("close", () => {
+          launcherSettled = true;
+          done();
+        }),
+      );
       const abort = () => {
         void stop();
         child.kill("SIGTERM");
@@ -166,9 +194,9 @@ export async function isolatedCall(
       child.stdin.on("error", () => {});
       // The trusted wrapper blocks on stdin. Do not release untrusted imports until
       // the actual kernel cgroup ceilings (not just unit declarations) are verified.
-      void (async () => {
+      preparation = (async () => {
         try {
-          let group = "";
+          group = "";
           for (let attempt = 0; attempt < 30 && !group; attempt++) {
             group = await exec(
               "systemctl",
@@ -212,6 +240,15 @@ export async function isolatedCall(
               "UNSUPPORTED_EVALUATION: kernel resource ceilings differ",
             );
           signal?.throwIfAborted();
+          await durableJson(path.join(isolationLeaseDirectory, "lease.json"), {
+            ...lease,
+            group,
+          });
+          signal?.throwIfAborted();
+          if (child.exitCode !== null || child.signalCode !== null)
+            throw Error(
+              "RESOURCE_FAILURE: sandbox closed before request release",
+            );
           child.stdin.end(JSON.stringify(input));
         } catch (error) {
           abort();
@@ -220,18 +257,16 @@ export async function isolatedCall(
       })();
     });
     signal?.throwIfAborted();
-    let result: unknown;
-    try {
-      const lines = output
-        .split("\n")
-        .filter((s) => s.startsWith("BML_RESULT:"));
-      if (lines.length === 1) result = JSON.parse(lines[0]!.slice(11));
-    } catch {}
-    return {
+    const report = parseCallReport(output);
+    execution = {
       unit,
       exitCode: code,
       wallMs: performance.now() - started,
-      output: result ?? null,
+      output: report.output,
+      protocol: { status: report.status, reason: report.reason },
+      integrity: callIntegrity,
+      rawOutput: output,
+      cleanup: null,
       diagnostic: errors,
       limited,
       kernelLimits,
@@ -243,24 +278,56 @@ export async function isolatedCall(
           "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection",
       },
     };
+  } catch (error) {
+    failure = error;
+    throw error;
   } finally {
-    await stop();
-    await rm(temporary, { recursive: true, force: true });
-    const state = await exec("systemctl", ["--user", "is-active", unit], {
-      timeout: 10000,
-    })
-      .then((r) => r.stdout.trim())
-      .catch((e) => String(e.stdout ?? "").trim());
-    if (["active", "activating", "deactivating"].includes(state))
-      throw Error("RESOURCE_FAILURE: experimental sandbox unit did not stop");
+    // Settle request preparation and earlier stop attempts before obtaining fresh affirmative state.
+    await preparation?.catch(() => undefined);
+    await requestedStop;
+    if (launcherClosed)
+      await Promise.race([
+        launcherClosed,
+        new Promise((resolve) => setTimeout(resolve, 1000)),
+      ]);
+    const cleanup = await terminateSandbox(unit, control, group);
+    // Absence is insufficient while a launch request may still be in flight.
+    if (!launcherSettled || (!group && !execution)) cleanup.status = "unknown";
+    if (execution) execution.cleanup = cleanup;
+    if (failure && typeof failure === "object") {
+      try {
+        Object.assign(failure, { evidence: { cleanup } });
+      } catch {
+        /* Nonextensible caller cancellation reason; retained lease still enforces safety. */
+      }
+    }
+    try {
+      await finishIsolationLease(
+        { ...lease, ...(group ? { group } : {}) },
+        cleanup,
+      );
+    } catch (error) {
+      if (error && typeof error === "object" && "evidence" in error)
+        Object.assign(error, {
+          evidence: {
+            ...(error.evidence as object),
+            execution: execution ?? null,
+            originalFailure: failure ? String(failure) : null,
+          },
+        });
+      throw error;
+    }
   }
+  return execution;
 }
 export async function inspectIsolation() {
+  await assertIsolationReady();
   const [bubblewrap, systemd] = await Promise.all([
     exec("bwrap", ["--version"]),
     exec("systemd-run", ["--version"]),
   ]);
   return {
+    callIntegrity,
     bubblewrap: bubblewrap.stdout.trim(),
     systemd: systemd.stdout.split("\n")[0],
     platform: process.platform,

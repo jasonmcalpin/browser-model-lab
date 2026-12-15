@@ -373,6 +373,7 @@ export async function previewTestRun(
     for(const id of Object.keys(options.selection.structuredOutput.schemas))if(!expected.has(id))issues.push('Output schema not in selected tests: '+id);
   }
   for (const { card } of selected) {
+    if(card.input.kind==="engineering"&&options.purpose==="qualification")issues.push(key(card)+" engineering calls have cooperative-only result provenance; qualification is unsupported");
     if(card.input.kind==="engineering"&&options.runtime==="browser")issues.push(key(card)+" requires authorized Node workspace isolation");
     if(options.selection.structuredOutput){outputForTest(options.selection.structuredOutput,card);if(card.input.kind!=='conversation'&&!(card.input.kind==='legacy'&&card.input.family==='reasoning'))issues.push(key(card)+' structured output requires conversation or reasoning tests');}
     if (!card.purposes.includes(options.purpose))

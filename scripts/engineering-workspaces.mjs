@@ -11,7 +11,8 @@ const bundle = await buildNodeRunner(
   "testing",
   path.join(root, ".artifacts/engineering-recovery"),
 );
-const { EngineeringWorkspace } = await import(pathToFileURL(bundle).href);
+const { EngineeringWorkspace, recoverIsolation } = await import(pathToFileURL(bundle).href);
+await recoverIsolation(path.join(root, "docs/benchmarks/runs"));
 console.log(
   JSON.stringify(
     await EngineeringWorkspace.recoverAbandoned(

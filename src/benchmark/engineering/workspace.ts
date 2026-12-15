@@ -21,6 +21,7 @@ const startToken = (text: string) =>
     .slice(text.lastIndexOf(")") + 1)
     .trim()
     .split(/\s+/)[19];
+import { assertIsolationReady } from "./lifecycle";
 import policy from "../../../gauntlets/engineering/policy.json";
 export const hash = (v: unknown) =>
   createHash("sha256")
@@ -195,6 +196,7 @@ export class EngineeringWorkspace {
     await rm(this.sessionRoot, { recursive: true, force: true });
   }
   static async recoverAbandoned(evidenceDirectory: string) {
+    await assertIsolationReady();
     const active = await exec(
       "systemctl",
       [

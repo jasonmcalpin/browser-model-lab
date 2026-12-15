@@ -247,6 +247,7 @@ export function engineeringProjection(result, generationEvidence = []) {
       ),
     },
     revision: e.revision,
+    ...(e.callIntegrity ? { callIntegrity: e.callIntegrity } : {}),
     project: {
       id: e.project?.id,
       revision: e.project?.revision,

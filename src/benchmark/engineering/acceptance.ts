@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { EngineeringWorkspace } from "./workspace";
 import { isolatedCall } from "./isolation";
+import { callIntegrity } from "./resultProtocol";
 import type { EngineeringCheck } from "./types";
 /** Expected values and checks stay in this host evaluator, never inside the execution namespace. */
 export async function assess(
@@ -62,6 +63,20 @@ export async function assess(
           });
           continue;
         }
+        const protocol = (execution as Awaited<ReturnType<typeof isolatedCall>>)
+          .protocol;
+        if (protocol.status !== "valid-unverified") {
+          results.push({
+            id: check.id,
+            dimension: check.dimension,
+            primitive: check.primitive,
+            passed: null,
+            status: "result-integrity-unavailable",
+            integrity: callIntegrity,
+            execution,
+          });
+          continue;
+        }
         passed =
           (execution as { exitCode: number }).exitCode === 0 &&
           !!out &&
@@ -88,11 +103,30 @@ export async function assess(
         primitive: check.primitive,
         critical: check.critical ?? false,
         passed,
-        status: passed ? "passed" : "failed",
-        ...(execution ? { execution } : {}),
+        status: execution
+          ? passed
+            ? "passed-cooperative-observation"
+            : "failed-cooperative-observation"
+          : passed
+            ? "passed"
+            : "failed",
+        ...(execution ? { execution, integrity: callIntegrity } : {}),
       });
     } catch (e) {
       signal?.throwIfAborted();
+      if (e && typeof e === "object" && "recoveryDirectory" in e) {
+        results.push({
+          id: check.id,
+          dimension: check.dimension,
+          primitive: check.primitive,
+          passed: null,
+          status: "sandbox-cleanup-unresolved",
+          error: String(e),
+          ...("evidence" in e ? { evidence: e.evidence } : {}),
+        });
+        Object.assign(e, { partialAcceptance: results });
+        throw e;
+      }
       results.push({
         id: check.id,
         dimension: check.dimension,

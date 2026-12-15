@@ -126,3 +126,5 @@ export {scoreGeneration} from './gauntlets/reasoning/validators';
 export {EngineeringWorkspace} from './engineering/workspace';
 
 export {replayEngineeringArtifact} from './engineering/replay';
+
+export {recoverIsolation} from './engineering/lifecycle';
