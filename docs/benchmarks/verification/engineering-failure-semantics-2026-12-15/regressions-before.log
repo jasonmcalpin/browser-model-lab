@@ -1,0 +1,65 @@
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ❯ src/benchmark/engineering/acceptance.test.ts (4 tests | 3 failed) 16ms
+   ✓ preserves completed checks and stops acceptance when sandbox cleanup is uncertain 7ms
+   × does not score evaluator I/O or unknown exceptions as demonstrated violations 4ms
+     → expected false to be null
+   × keeps missing baselines and unsupported/malformed predicates unmeasured 1ms
+     → expected false to be null
+   × retains evaluator and overlay cleanup causes without losing completed checks 3ms
+     → Cannot read properties of undefined (reading 'map')
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/benchmark/engineering/acceptance.test.ts > does not score evaluator I/O or unknown exceptions as demonstrated violations
+AssertionError: expected false to be null
+
+- Expected: 
+null
+
++ Received: 
+false
+
+ ❯ src/benchmark/engineering/acceptance.test.ts:26:28
+     24|       const mock=vi.spyOn(w,"snapshot").mockRejectedValueOnce(error);
+     25|       const r=await assess(w,[{id:"file",dimension:"functional",primit…
+     26|       expect(r[0]?.passed).toBeNull();
+       |                            ^
+     27|       expect((r[0] as any).failure.original).toMatchObject({name:error…
+     28|       if("code" in error) expect((r[0] as any).failure.original).toMat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/benchmark/engineering/acceptance.test.ts > keeps missing baselines and unsupported/malformed predicates unmeasured
+AssertionError: expected false to be null
+
+- Expected: 
+null
+
++ Received: 
+false
+
+ ❯ src/benchmark/engineering/acceptance.test.ts:43:28
+     41|     ]) {
+     42|       const r=await assess(w,[check as any]);
+     43|       expect(r[0]?.passed).toBeNull();
+       |                            ^
+     44|       expect((r[0] as any).failure.classification).toBe("evaluator-fai…
+     45|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/benchmark/engineering/acceptance.test.ts > retains evaluator and overlay cleanup causes without losing completed checks
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ src/benchmark/engineering/acceptance.test.ts:58:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  23:54:28
+   Duration  448ms (transform 68ms, setup 0ms, collect 71ms, tests 16ms, environment 0ms, prepare 59ms)
+

@@ -18,6 +18,13 @@ records corrected parsing, explicit integrity limits, fail-closed cleanup and
 saved-state replay. The comparative findings below retain this narrower scope;
 no adversarial engineering qualification is supported.
 
+The subsequent [failure-semantics audit](verification/engineering-failure-semantics-2026-12-15/README.md)
+identifies historical loader-only negatives separately from measured functional
+mismatches and saved-state entry-file absence. The original scores below remain
+as recorded; they are not replacement scores under the corrected v3 acceptance
+contract. Unknown functional measurements must not be interpreted as zeros or
+independent demonstrated failures. No model campaign was repeated.
+
 ## Frozen design and ownership
 
 Implementation commit `36f110e`, frozen campaign publication `64399b3`.

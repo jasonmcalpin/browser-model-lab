@@ -156,7 +156,7 @@ production routing or WP8 implementation follows from a passing observation.
 
 The original reference campaign is preserved at commit `64399b3` and
 `reference-manifest.json`. Reproduce that historical execution from that commit.
-The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `review-current-manifest.json`; the freeze
+The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `failure-semantics-manifest.json`; the freeze
 command derives the common filename from the selected plans and refuses to
 replace an existing manifest. Associated diagnostic campaigns are explicit data
 references in `campaign.json`, with distinct plan identities and purposes. They
@@ -220,7 +220,7 @@ comparison and scoring remain host-owned and inaccessible in the sandbox, but
 that does not authenticate the reported value. Host-side file/digest checks retain
 their separate authority.
 
-`engineering-call-observation-v2` records `cooperative-module`,
+The current `engineering-call-observation-v3` records `cooperative-module`,
 `untrusted-process-report` and `adversarialReturnProvenance: not-established`.
 Passing/failing calls are labeled cooperative observations. This is useful for
 ordinary implementation experiments; it cannot establish correctness against a
@@ -299,3 +299,54 @@ which participate in existing catalog identity. Corrected future observations
 cannot silently pool with historical process reports. The Node collection entry
 checks the cleanup gate before candidate selection/model initialization, in
 addition to per-tool and per-sandbox checks.
+
+
+## Failure-semantics audit
+
+The authoring audit follows engineering-guidelines `785536ac8eca3bc79b1a0a6e002fdeb89e9ef6f6`
+and its failure-semantics skill. Original model guidance remains pinned to the
+original experimental revision; it was not silently updated. Contract v3 retains
+the cooperative-process trust limit and adds `failureSemantics: measured-predicates-only`.
+The existing settings-based catalog identity separates future v3 evidence from
+historical reports. No model prompts, test definitions, expected values, budgets,
+scoring thresholds or authorization grants changed.
+
+A negative predicate result requires a completed observation: a missing required
+file, a measured content/baseline mismatch or a cooperative return/contract/call
+report contradicting the required behavior. Required entry-file absence is
+checked from a successful host snapshot before execution. A load or serialization
+failure alone cannot establish a functional answer and remains unmeasured.
+Expected application exceptions still require reported call-phase exceptions;
+load/contract/serialization errors never satisfy that expectation.
+
+Unexpected evaluator exceptions, filesystem failures, invalid or incomplete
+predicate definitions, missing baselines and unknown failures yield `passed: null`.
+There is no catch-all negative default. A typed workspace invariant observation
+retains its rule/path and its own workspace scope; it does not assert that an
+unmeasured, unrelated functional predicate failed. This keeps observed invariant
+violations distinct from evaluator, infrastructure and unknown failures.
+
+Failure diagnostics preserve original name, message, code, declared classification,
+reported retryability, stack, cause/aggregate details and authorized evidence
+separately from normalization. Limits are explicit: four cause levels, 32 distinct
+records, eight aggregate members, bounded strings and 8 KiB encoded evidence.
+Unavailable/truncated diagnostics are labeled, not replaced with successful or
+empty results. These are local acceptance diagnostics, not a new error framework.
+
+Completed predicates survive cancellation or probe-disposal failures. Original and
+secondary errors stay separate; later stage/final snapshot or workspace disposal
+failures do not replace the original execution failure. Unavailable snapshots are
+null, workspace cleanup is not reported successful when disposal failed, and
+trajectory completion remains partial/unmeasured. Valid per-check observations
+remain inspectable. Unexecuted checks/variants and incomplete qualification ratios
+are null, with insufficient coverage rather than a negative model qualification.
+
+Visible verification retains bounded operational diagnostics in the existing
+private tool evidence. Model receipts retain their public result contract and do
+not receive private stack/cause diagnostics or oracle answers. New Node collection
+entry and sandbox cleanup gates remain unchanged and fail closed as previously
+verified. There are no automatic retries, fallback providers or new tools.
+
+See the [separate failure-semantics audit and targeted saved-state replay](benchmarks/verification/engineering-failure-semantics-2026-12-15/README.md).
+Historical raw artifacts, scores, catalog profiles and manifests remain unchanged.
+Replay differences are verification observations under v3, not replacement scores.
