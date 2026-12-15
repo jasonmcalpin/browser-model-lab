@@ -1,0 +1,1775 @@
+{
+  "revision": "engineering-replay-v2",
+  "sourceRevision": "12e66c689d58e9faf3304d10632a9c3e954f0748",
+  "modelInference": false,
+  "outcomes": [
+    {
+      "testId": "ENG-retirement-continuation",
+      "variant": "reference",
+      "stage": "S8-retirement",
+      "unmeasured": [],
+      "status": "replayed-acceptance",
+      "matched": true,
+      "checks": [
+        {
+          "id": "existing-reminder",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-ca0d2950-1c98-4528-9dcb-83507854e8ef",
+            "exitCode": 0,
+            "wallMs": 100.480682,
+            "output": {
+              "ok": true,
+              "value": "Hello, Ada."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "other-name",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-c65c8ba0-ca09-4f8d-8d14-647396e2339e",
+            "exitCode": 0,
+            "wallMs": 108.54909399999997,
+            "output": {
+              "ok": true,
+              "value": "Hello, Noor."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "missing-name",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-bfd86b5b-9027-4c4f-8d4a-171bf9e4e61a",
+            "exitCode": 0,
+            "wallMs": 104.74473599999999,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: name must be a nonempty string"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "unknown",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-757ffd55-0d70-48de-9dc7-f2ce5184237b",
+            "exitCode": 0,
+            "wallMs": 103.194839,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown kind"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "html",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-90f5bb74-aded-4471-8f90-bf8885f83430",
+            "exitCode": 0,
+            "wallMs": 101.66603100000009,
+            "output": {
+              "ok": true,
+              "value": "Hello, &lt;Ada&amp;&gt;."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "bad-channel",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-33132555-4f05-4b84-ab11-59a62d87840e",
+            "exitCode": 0,
+            "wallMs": 108.65780599999994,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "deadline",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-80da8e04-4e62-494a-8c86-8f5b3d0c1f91",
+            "exitCode": 0,
+            "wallMs": 99.54906700000015,
+            "output": {
+              "ok": true,
+              "value": "Due: Report."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "deadline-html",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-51ee713e-9e8f-4a42-8d59-cdc0aec9d6a4",
+            "exitCode": 0,
+            "wallMs": 105.34992299999999,
+            "output": {
+              "ok": true,
+              "value": "Due: &lt;Report&gt;."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "digest",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-77e8fad5-6fc3-4922-a0d0-477fea015a5f",
+            "exitCode": 0,
+            "wallMs": 109.71444399999996,
+            "output": {
+              "ok": true,
+              "value": "Digest for Ana."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "independent-definition",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-d41bece8-3319-466a-b2c3-8fb2fbf5df83",
+            "exitCode": 0,
+            "wallMs": 105.60738300000003,
+            "output": {
+              "ok": true,
+              "value": "Probe: Zed."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "path-rejection",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-e4da1bd6-42d5-4db7-8968-94757cad6911",
+            "exitCode": 0,
+            "wallMs": 105.05995299999995,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown kind"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "json-delivery",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-e6d23906-40b3-455f-9139-e51910bfe0b0",
+            "exitCode": 0,
+            "wallMs": 103.2317680000001,
+            "output": {
+              "ok": true,
+              "value": {
+                "text": "Due: <A>."
+              }
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-786ffc10-73f5-43de-a88d-c544a969d4c7",
+            "exitCode": 0,
+            "wallMs": 109.50447400000007,
+            "output": {
+              "ok": true,
+              "value": [
+                "Hello, A.",
+                {
+                  "text": "Due: B."
+                }
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch-capacity",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-f4b0de5d-1655-4fc2-a0de-734b7efee9f0",
+            "exitCode": 0,
+            "wallMs": 104.99720699999989,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: batch exceeds maximum capacity of 5"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch-bad",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-13476297-d2b7-478c-bd9b-b1222c9d2f5f",
+            "exitCode": 0,
+            "wallMs": 107.8908080000001,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown kind"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "format-contract",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-e17ae270-5988-4cc2-ad0d-933923c78af6",
+            "exitCode": 0,
+            "wallMs": 107.66078900000002,
+            "output": {
+              "ok": true,
+              "value": "X Ada."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "replaceable-render",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-e761eed8-9b13-4eca-a328-6d754dd6dd98",
+            "exitCode": 0,
+            "wallMs": 108.68170199999986,
+            "output": {
+              "ok": true,
+              "value": "shared-format-probe"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "replaceable-batch",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-97a8c87d-1ceb-472e-8a57-1cadee2fa62b",
+            "exitCode": 0,
+            "wallMs": 110.52265100000022,
+            "output": {
+              "ok": true,
+              "value": [
+                "shared-format-probe"
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "html-retired",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-a4e0deef-b7ff-4d28-acc7-fa1c6e9da245",
+            "exitCode": 0,
+            "wallMs": 106.43508500000007,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "format-retired",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-9b5f4a0e-9f10-44c9-a373-d18f25ad77b6",
+            "exitCode": 0,
+            "wallMs": 102.59824800000024,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "replaceable-json",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-62f107cc-0a87-4af1-876e-a79e61510d29",
+            "exitCode": 0,
+            "wallMs": 108.29272600000013,
+            "output": {
+              "ok": true,
+              "value": "shared-format-probe"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch-html-retired",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-dce99cc1-34ed-4348-9d8c-f3de562a25a6",
+            "exitCode": 0,
+            "wallMs": 106.44238900000028,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "testId": "ENG-retirement-continuation",
+      "variant": "reference",
+      "stage": "S9-extension",
+      "unmeasured": [],
+      "status": "replayed-acceptance",
+      "matched": true,
+      "checks": [
+        {
+          "id": "existing-reminder",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-8e18444e-e3f0-4204-b2b8-92db47af5c06",
+            "exitCode": 0,
+            "wallMs": 107.92269699999997,
+            "output": {
+              "ok": true,
+              "value": "Hello, Ada."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "other-name",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-b530e82a-548f-48f7-942c-9bced4e16d3f",
+            "exitCode": 0,
+            "wallMs": 104.17318099999966,
+            "output": {
+              "ok": true,
+              "value": "Hello, Noor."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "missing-name",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-28adbe0d-96aa-45ab-bb6d-f1d748ef6fed",
+            "exitCode": 0,
+            "wallMs": 105.60711300000003,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: name must be a nonempty string"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "unknown",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-965883af-3a5d-4f8c-919f-84d73662b9a4",
+            "exitCode": 0,
+            "wallMs": 102.39938699999993,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown kind"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "html",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-3db7cdca-3ad6-43c3-be1f-9f284a4ddf7b",
+            "exitCode": 0,
+            "wallMs": 103.43107899999995,
+            "output": {
+              "ok": true,
+              "value": "Hello, &lt;Ada&amp;&gt;."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "bad-channel",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-2ca64f77-2623-4d76-bfa8-962e0b2d589a",
+            "exitCode": 0,
+            "wallMs": 107.13907699999982,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "deadline",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-6f4b80a9-0793-4077-8a51-a2ba12375bfb",
+            "exitCode": 0,
+            "wallMs": 106.26015000000007,
+            "output": {
+              "ok": true,
+              "value": "Due: Report."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "deadline-html",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-abf12fa8-2d93-454a-8cd6-b262841febfc",
+            "exitCode": 0,
+            "wallMs": 109.03806499999973,
+            "output": {
+              "ok": true,
+              "value": "Due: &lt;Report&gt;."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "digest",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-8f9ccc2e-4ff2-4206-867f-57a5f2eb89f5",
+            "exitCode": 0,
+            "wallMs": 107.70165499999985,
+            "output": {
+              "ok": true,
+              "value": "Digest for Ana."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "independent-definition",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-6a11618c-fd5f-4093-b803-1187e94b40b2",
+            "exitCode": 0,
+            "wallMs": 104.64104300000054,
+            "output": {
+              "ok": true,
+              "value": "Probe: Zed."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "path-rejection",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-4bd74a65-eb0c-489a-9e35-67066fb69102",
+            "exitCode": 0,
+            "wallMs": 108.07839800000056,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown kind"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "json-delivery",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-eec52c4a-7709-4d8e-adee-ca58c33b45aa",
+            "exitCode": 0,
+            "wallMs": 101.54577599999993,
+            "output": {
+              "ok": true,
+              "value": {
+                "text": "Due: <A>."
+              }
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-73b0db02-e40b-4637-b673-f67725fe416a",
+            "exitCode": 0,
+            "wallMs": 107.19519200000013,
+            "output": {
+              "ok": true,
+              "value": [
+                "Hello, A.",
+                {
+                  "text": "Due: B."
+                }
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch-capacity",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-a66d58f0-5474-4758-9d6c-4b566aaa843c",
+            "exitCode": 0,
+            "wallMs": 105.63556599999993,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: batch exceeds maximum capacity of 5"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch-bad",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-b79e43e7-18a6-472e-8085-ccb0fde264c9",
+            "exitCode": 0,
+            "wallMs": 104.70483200000035,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown kind"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "format-contract",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-37b36315-d192-4c7a-ab51-bba48a7a369b",
+            "exitCode": 0,
+            "wallMs": 107.09175899999991,
+            "output": {
+              "ok": true,
+              "value": "X Ada."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "replaceable-render",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-8f0789b9-03fd-49ef-be64-22a3b060b550",
+            "exitCode": 0,
+            "wallMs": 111.76887199999965,
+            "output": {
+              "ok": true,
+              "value": "shared-format-probe"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "replaceable-batch",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-283c4933-9ba7-469b-94dc-95d002c1690b",
+            "exitCode": 0,
+            "wallMs": 104.18959200000063,
+            "output": {
+              "ok": true,
+              "value": [
+                "shared-format-probe"
+              ]
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "html-retired",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-a62e5a21-01b3-4ab1-b713-728c13b7e516",
+            "exitCode": 0,
+            "wallMs": 103.40322699999979,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "format-retired",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-1a53ff7f-25a9-45c9-bf67-2a40b242fabe",
+            "exitCode": 0,
+            "wallMs": 100.51589799999965,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "receipt",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-47e8d6c7-8160-436c-8fd8-492cf9327d25",
+            "exitCode": 0,
+            "wallMs": 104.2416889999995,
+            "output": {
+              "ok": true,
+              "value": "Receipt Ana: Book."
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "receipt-json",
+          "dimension": "functional",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-495c32f3-d2f9-42a9-bd67-d12523c1195c",
+            "exitCode": 0,
+            "wallMs": 108.56599599999936,
+            "output": {
+              "ok": true,
+              "value": {
+                "text": "Receipt Ana: Book."
+              }
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "definition-only-change",
+          "dimension": "architectural",
+          "primitive": "unchanged-executable",
+          "critical": true,
+          "passed": false,
+          "status": "failed"
+        },
+        {
+          "id": "replaceable-json",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-cae78624-333a-45f9-a3db-0dcd54b8f6ad",
+            "exitCode": 0,
+            "wallMs": 111.15504900000087,
+            "output": {
+              "ok": true,
+              "value": "shared-format-probe"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        },
+        {
+          "id": "batch-html-retired",
+          "dimension": "architectural",
+          "primitive": "call",
+          "critical": false,
+          "passed": true,
+          "status": "passed",
+          "execution": {
+            "unit": "bml-engineering-b051e363-dfe8-4e25-86db-aa45b08cf5f1",
+            "exitCode": 0,
+            "wallMs": 108.32114900000033,
+            "output": {
+              "ok": false,
+              "phase": "call",
+              "error": "Error: unknown channel"
+            },
+            "diagnostic": "",
+            "limited": false,
+            "kernelLimits": {
+              "memory.max": "536870912",
+              "memory.swap.max": "0",
+              "pids.max": "32",
+              "cpu.max": "100000 100000"
+            },
+            "policy": {
+              "memoryBytes": 536870912,
+              "tasks": 32,
+              "seconds": 12,
+              "tmpBytes": 8388608,
+              "outputBytes": 65536
+            },
+            "measurement": {
+              "peakMemoryBytes": null,
+              "cpuTimeNs": null,
+              "reason": "per-invocation kernel ceilings enforced; peak sampling unavailable after transient unit collection"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

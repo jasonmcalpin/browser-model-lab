@@ -29,7 +29,7 @@ are preserved, never updated during inference. Cache reuse and fixed order are
 explicit confounds; model, guidance and starting-architecture conditions remain
 separate in raw evidence and catalog identity.
 
-Planned: four jobs, six complete nine-stage trajectories, fourteen isolated
+The frozen reference design planned four jobs, six complete nine-stage trajectories, fourteen isolated
 engineering tasks and four comprehension conditions. The intended maximum is
 72 stage/case observations. Stages in the same trajectory are correlated; no
 independently sampled project population exists. The WP5 execution-consistency
@@ -68,7 +68,7 @@ without interpreting fewer files or lines as architectural superiority.
 The [laboratory contract](../../ENGINEERING-LAB.md) records architecture,
 requirements, finite primitives, prerequisites, CLI/replay and UI limitations.
 Software tests, typecheck, production build, generated inventory and catalog
-reproduction pass. Dedicated Linux isolation verification passes ten checks,
+reproduction pass. Dedicated Linux isolation verification passes 17 tests,
 including both ideal starting architectures/all stages, real state continuity,
 failed prerequisites, oracle-free requests, expected-call/load-error separation,
 output limits, host filesystem/network rejection, cancellation/recovery and
@@ -134,6 +134,8 @@ the generated data rather than treating this count as an intelligence score.
 | --- | --- | --- | --- | --- | --- |
 | Qwen3-8B / none | 3 / 9 | 56 | 105958 | 5422 | 11877 |
 | Qwen3-8B / selected skills | 3 / 9 | 53 | 152769 | 4833 | 11349 |
+| Qwen4 / none | 8 / 9 | 48 | 101537 | 6692 | 16023 |
+| Qwen4 / selected skills | 6 / 8 (one partial; S9 unexecuted) | 40 of 41 attempted | unavailable total | unavailable total | 18543 |
 
 The guided Qwen3-8B embedded trajectory used fewer generated tokens and more
 reported input tokens without improving complete-stage success count. Its
@@ -159,3 +161,159 @@ complete placeholder-language specification. Broader architectural conclusions
 need fixtures that explicitly distinguish a new template instance from a genuinely
 new interpolation capability. The observed failure and unchanged-file result are
 retained without weakening the final requirement or rescoring earlier work.
+
+
+## Completed campaign and failure accounting
+
+All four reference jobs and all three separately frozen diagnostic jobs were
+attempted and published. Reference coverage is **72 planned observations: 62
+completed, one partial and nine unexecuted** (including four completed
+comprehension controls). Diagnostics add six planned stages: five completed and
+one unexecuted. Combined coverage is 78 planned, 67 completed, one partial and ten
+unexecuted. Completed includes incorrect solutions. No engineering qualification
+was granted; every condition is discovery or explicitly diagnostic evidence.
+
+All four comprehension responses failed the intentional exact path-valued JSON
+contract, often placing semantically relevant paths inside prose. This is evidence
+of output-contract failure, not proof of absent code comprehension. No native
+assistant-output JSON schema was requested. Native tool argument schemas do not
+establish native enforcement of the final answer contract.
+
+Qwen3-8B passed S1–S3 on the embedded trajectory in both guidance conditions, but
+failed the independent-definition extension probe at S4. Later stages preserve
+those defects. The unguided external-definition baseline failed its first
+prerequisite, blocking eight stages; the guided baseline passed that prerequisite
+and executed all nine, with only S1 passing completely. Both isolated refactoring
+and retirement failed. A shared-format check can pass inside a trajectory while
+other inherited checks fail: broad inability to refactor is not established.
+
+Qwen4 without additional guidance passed eight embedded stages, plus both isolated
+refactoring and retirement tasks. At S9 it added a receipt definition without
+changing executable files, yet left `{{item}}` uninterpolated. The architecture
+accepted a new definition while its behavior remained insufficient. This is a
+concrete distinction between extensibility and correctness.
+
+Guided Qwen4 passed six complete embedded stages. S4 passed functional and
+architectural checks but did not produce a terminal reply within eight assistant
+turns. S8 then hit the SDK's 120-second idle timeout after only read operations;
+its before/after project digests match. S9 was unexecuted. Subsequent independent
+refactor and retirement tasks succeeded through the same runtime/client, providing
+live recovery evidence. The timeout is an execution/resource observation, not an
+incorrect retirement implementation. Failed-request token usage is unavailable;
+its exact prepared input and elapsed request time survive independently.
+
+One original completed, failed single-stage regression observation was labeled
+`partial` by the v1 producer. Its raw artifact remains unchanged. The producer and
+shared failure projection were corrected afterward, with focused regression tests.
+Derived failure classifications are explicitly separate from recorded labels.
+Other partial trajectories retain genuine blocked or missing observations. Replay
+compares only measured checks; it never turns unexecuted checks into failures.
+
+## Supplemental authoring, recovery and continuation
+
+The diagnostic campaign was frozen at `12e66c6` after inspecting the reference
+failure. It cannot replace reference observations or support a prespecified skill
+effect claim. A newly authored labels project uses the same declarative engine,
+with two dependent stages, publicly failing checks and hidden type-validation
+checks. Qwen3-8B repaired the visible regression but accepted numeric values where
+strings were required; its second stage was blocked. Qwen4 repaired the public
+failures and passed both stages. This supplies live failure-recovery and
+additional-domain authoring evidence without a challenge-specific execution branch.
+
+The exact-state Qwen4 continuation restores the original seven-stage ledger and
+workspace digest `766a601b650a5dd053370306d562f45dd80e39fb47ee71c48f863c60ff963d8c`.
+An independent verifier checks the source bytes, guidance, canonical starting
+messages, model/runtime controls and unchanged acceptance contract. The retry
+uses an explicitly different operational profile: 900-second idle timeout and
+10 input tokens/second preparation assumption, preserving bounded total deadlines,
+cancellation and host guards. Its two stages took 550.35 seconds. Retirement
+passed functional/architectural checks; both stages still lacked terminal replies
+at eight turns. The final extension passed functional checks after editing
+executable formatting, violating its definition-only condition. No successful
+full trajectory is fabricated.
+
+This is a new stage attempt with a fresh turn allowance, changed timeout and cache
+history, not an independent trajectory sample or proof that timeout alone caused
+improvement. The original failure remains authoritative. The additional labels
+jobs took 33.18 seconds (8B) and 116.13 seconds (Qwen4). Source, snapshots and
+unexecuted work remain inspectable in the generated observations.
+
+## Efficiency and operational cost
+
+Embedded trajectory wall times were 513.07 seconds (8B/no guidance), 482.53 (8B/
+skills), 1074.73 (Qwen4/no guidance) and 1782.50 (Qwen4/skills, partial). Aggregate
+provider generation throughput where fully measurable was 12.99, 12.41 and 11.02
+tokens/second respectively. Guided Qwen4 has no valid full-trajectory generation
+rate because failed-request generation time and usage are unavailable. Its exact
+prepared-input total is 136361 tokens; this is not substituted for provider usage.
+
+Cumulative repeated reads / byte-identical repeated reads were 9/2, 8/2, 29/21 and
+22/15 respectively. These describe observed inspection behavior, not an objective
+count of unnecessary operations. Detailed per-stage requests, changes, failed
+tools, public verification, acceptance time and preflight overhead are projected
+in the adjacent JSON. Standalone guidance-token and tool-output-token splits are
+unavailable. No reasoning/visible token split is invented.
+
+Complete reference jobs took 728.48, 979.29, 1445.03 and 2325.37 seconds in that
+order. These include different case selections and blocked work, so they are not
+equivalent-workload model throughput comparisons. Launch-to-ready observations
+were 9.78 seconds for 8B and 9.43 seconds for Qwen4, including launcher/guard
+work and warm OS caches, not independent cold model-loading times. Largest actual
+prepared input was 6152 tokens and largest generated response 1047 tokens.
+Allocated 32K context and 8192 output were not densely consumed. Minimum adequate
+budgets, dense long-context behavior and thinking-mode engineering remain unmeasured.
+
+| Reference runtime group | Minimum host available | Maximum observed process VmHWM | Maximum host swap resident | CPU / GPU maximum |
+| --- | --- | --- | --- | --- |
+| Qwen3-8B | 5.791 GiB | 6.898 GiB | 1.129 GiB | 87.125 / 76.0 °C |
+| Qwen4 | 10.449 GiB | 19.827 GiB | 3.152 GiB | 85.75 / 66.0 °C |
+
+These are host-sample/process metrics, not interchangeable memory definitions.
+Runtime cgroup peak observations were 10.95 GiB (8B) and 19.94 GiB (Qwen4),
+including charged cache; Qwen4 runtime cgroup swap reached its 512 MiB ceiling.
+Host swap is zram and grew materially during Qwen4 operation. Host-wide counter
+deltas recorded approximately 2.41 million swap-in and 3.15 million swap-out pages
+for that group, plus 395.97 GB SSD reads and 1.42 GB writes. These include background
+activity and model paging; zram pages are not inferred SSD traffic. The smaller
+8B group recorded 5.58 GB SSD reads and 0.60 GB writes. See the
+[raw-counter summary](verification/engineering-lab-mini-2026-12-15/host-io-summary.json).
+No model-exclusive SSD attribution or absence of contention is claimed.
+
+No host guard stopped a configuration and no OOM was observed. This does not
+establish sustained production latency or absence of paging pressure. Heavy
+experimental models ran sequentially with existing production services resident.
+Production PIDs, arguments, health and original operational files were preserved;
+experimental services are stopped. No routing, model installation or runtime
+installation changes were made.
+
+## Reproduction, verification and remaining research
+
+The original `64399b3` reference freeze, `12e66c6` diagnostic freeze and final
+`5dcdc99` release freeze are retained separately. Later lifecycle, replay and UI
+corrections do not relabel which source produced live observations. The final
+release plans point to `release-manifest.json` for future runs; original plans,
+requests and definitions remain in immutable evidence. Content digests establish
+recorded bytes, not independently verified remote deployment identity.
+
+Final verification passed **108 Node tests, 214 Vitest tests**, typecheck and
+production build. Default CI explicitly skips 14 Linux prerequisite-dependent
+tests; a dedicated Mini run passed all 17 isolation tests. Real browser checks
+passed 25 dashboard assertions and 15 engineering authoring/inspection assertions,
+including CLI validation of browser export without inference. Replay matched all
+63 measured engineering stage states, preserved 11 unmeasured states and found
+zero mismatches; the four comprehension controls are separate from workspace
+replay. Frozen membership tamper probes were rejected. Catalog/report/inventory
+freshness checks pass. All 245 historical catalog profiles remain identical and
+no historical raw run was modified or deleted; seven new conditions produce
+seven new profiles. Verification outputs and commands are in the
+[evidence directory](verification/engineering-lab-mini-2026-12-15/README.md).
+
+Measured capability is narrow: Qwen4 more often satisfied these notification
+library invariants, at greater latency, memory and paging cost. Selected skills
+produced mixed outcomes and extra input overhead; these data do not establish a
+causal quality or cost benefit. No condition demonstrates an entirely successful
+nine-stage trajectory. Named boundary checks support inspectable architecture
+findings, not broad maintainability or autonomous coding authority. More project
+domains, independent fixtures, repeated paired trials, randomized ordering, explicit
+placeholder-language contracts, richer public feedback and thinking-mode
+conditions remain separate research questions. WP8 is not begun.

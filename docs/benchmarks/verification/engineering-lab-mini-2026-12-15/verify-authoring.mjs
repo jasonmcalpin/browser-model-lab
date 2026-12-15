@@ -29,6 +29,7 @@ try{
  check((await records.innerText()).includes('Variant reference'),'Observation rows expose variant identity');
  await records.getByRole('button',{name:/Inspect evidence for/}).click();const trajectory=page.getByRole('region',{name:'Engineering trajectory'});await trajectory.waitFor();
  check((await trajectory.innerText()).includes('terminalReply'),'Engineering details expose independent execution criteria');
+ await trajectory.getByText('Cumulative engineering observations',{exact:true}).click();
  check((await trajectory.innerText()).includes('resource-failure')||(await page.getByRole('region',{name:'Evidence details'}).innerText()).includes('RESOURCE_FAILURE'),'Partial resource evidence remains inspectable');
  await page.setViewportSize({width:390,height:844});
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Engineering tables contain mobile overflow');
