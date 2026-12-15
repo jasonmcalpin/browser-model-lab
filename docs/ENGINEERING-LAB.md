@@ -81,7 +81,7 @@ with user-namespace disabling, user systemd and writable delegated cgroup v2
 controllers. Missing prerequisites fail explicitly; there is no unsafe fallback.
 The representative Mini boundary is bubblewrap 0.12.0 with user/mount/PID/network/
 IPC/UTS isolation, dropped capabilities and disabled nested user namespaces.
-Only the project, trusted wrapper, Node binary and system runtime libraries are
+Only the project, protocol wrapper, Node binary and system runtime libraries are
 read-only mounted. `/home`, credentials, host sockets, oracle files and network
 interfaces are absent. `/tmp` is an 8 MiB private tmpfs. Root and workspace are
 read-only during execution. Host-controlled file tools alone modify project data.
@@ -89,7 +89,9 @@ read-only during execution. Host-controlled file tools alone modify project data
 Each invocation runs in a transient user service. Before releasing stdin that
 allows generated code to load, the parent verifies actual kernel ceilings:
 512 MiB memory, no swap, 32 tasks and one CPU quota. A 12-second runtime ceiling,
-output bound, supervisor deadline and cancellation stop the entire cgroup.
+output bound, supervisor deadline and cancellation trigger termination requests.
+Cleanup succeeds only after affirmative unit/cgroup verification; unavailable or
+failed termination retains the execution gate as described below.
 Workspace ceilings bound files, directories, depth, bytes and tool operations.
 Paths reject traversal, symlinks, hardlinks and special nodes. No arbitrary shell,
 network tool, package installation or evaluator access is exposed.
