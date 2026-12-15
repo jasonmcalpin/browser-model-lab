@@ -28,6 +28,9 @@ Generated from immutable BML raw evidence. Discovery only; no engineering qualif
 | reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / reference | partial | unmeasured | 6 / 8 / 9 |
 | reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / refactor | correct-completion | true | 1 / 1 / 1 |
 | reference | engineering-mini-qwen4-hybrid-selected-skills | ENG-evolution / retirement | correct-completion | true | 1 / 1 / 1 |
+| diagnostic | engineering-diagnostic-qwen3-8b-verification | ENG-verification-recovery / reference | partial | unmeasured | 0 / 1 / 2 |
+| diagnostic | engineering-diagnostic-qwen4-retirement-continuation | ENG-retirement-continuation / reference | completed-with-failed-cases | false | 0 / 2 / 2 |
+| diagnostic | engineering-diagnostic-qwen4-hybrid-verification | ENG-verification-recovery / reference | correct-completion | true | 2 / 2 / 2 |
 
 Full per-stage functional, architectural and execution checks, costs, changes and provenance are in the adjacent generated JSON and linked raw artifacts.
 

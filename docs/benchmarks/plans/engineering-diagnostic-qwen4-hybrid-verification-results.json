@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "engineering-diagnostic-qwen4-hybrid-verification",
+  "planDigest": "4f01309c8d0eb1e3cfcb8919428fc7c35c304cd05aa1e3af71ddaf15e7137fb7",
+  "startedAt": "2026-12-15T03:17:59.729Z",
+  "updatedAt": "2026-12-15T03:19:53.973Z",
+  "machine": "mini",
+  "sourceRevision": "12e66c689d58e9faf3304d10632a9c3e954f0748",
+  "jobs": [
+    {
+      "model": "qwen4-35b-a3b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "diagnostic",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-verification-recovery"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-lab/verified-manifest.json"
+      },
+      "id": "80a0e62d48d5cf59"
+    }
+  ],
+  "results": [
+    {
+      "id": "80a0e62d48d5cf59",
+      "exitCode": 0,
+      "durationMs": 114244
+    }
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,313 @@
+{
+  "testSelection": {
+    "engineeringGuidance": {
+      "schemaVersion": 1,
+      "id": "no-additional-guidance",
+      "placement": "system",
+      "sources": []
+    },
+    "purpose": "diagnostic",
+    "budget": 8192,
+    "runtime": "external",
+    "allocatedContext": 32768,
+    "estimatedMaximumGenerations": 16,
+    "knownIncompatibilities": [],
+    "tests": [
+      {
+        "id": "ENG-verification-recovery",
+        "revision": 1,
+        "digest": "bd3946fac6470c897c13f7e0f7c9a9c870d05560355ad316d0cfffc9f99d50b5",
+        "required": true,
+        "maximum": 2,
+        "requirements": {
+          "contextTokens": 16384,
+          "minimumOutputTokens": 1024,
+          "tools": [
+            "workspace_list",
+            "workspace_read",
+            "workspace_search",
+            "workspace_write",
+            "workspace_delete",
+            "workspace_diff",
+            "workspace_verify"
+          ],
+          "evidence": [
+            "immutable-invocation",
+            "provider-response",
+            "workspace-snapshots",
+            "stage-acceptance",
+            "guidance-provenance",
+            "isolation",
+            "usage-and-timing"
+          ]
+        },
+        "variants": [
+          "reference"
+        ],
+        "input": {
+          "kind": "engineering",
+          "project": {
+            "id": "ordered-label-normalizer",
+            "revision": "1",
+            "architecture": "single-esm-module",
+            "initialRequirements": "A small ESM labels library in src/app.mjs. Stay inside workspace tools. Each stage has public checks; run workspace_verify BEFORE changing files, inspect its failing result, then repair and verify again before a concise terminal reply. The trusted limits are eight assistant turns and 24 tool invocations per stage; native tool-call batches are permitted. Public checks are diagnostics; hidden acceptance remains evaluator-owned.",
+            "files": {
+              "README.md": "Small labels library; public API is src/app.mjs. No packages or network.",
+              "src/app.mjs": "export function normalize(values){return values.map(value=>String(value).trim());}\n"
+            }
+          },
+          "priorStages": [],
+          "stages": [
+            {
+              "id": "V1-normalize",
+              "requirements": "Repair normalize(values): accept only arrays of strings (otherwise throw), trim each string, remove empty strings, deduplicate and preserve first-occurrence order. Empty array returns []. First run workspace_verify before writes to observe the existing regression; repair, verify again and finish.",
+              "visibleChecks": [
+                {
+                  "id": "public-dedup",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "normalize",
+                  "args": [
+                    [
+                      " b ",
+                      "b",
+                      " ",
+                      " a "
+                    ]
+                  ],
+                  "expected": [
+                    "b",
+                    "a"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "V2-summary",
+              "requirements": "Preserve normalize and add exported summarize(values), returning {count: number of normalized labels, text: normalized labels joined by comma with no spaces}. Empty input returns {count:0,text:\"\"}; invalid input throws. Reuse the existing normalization behavior. First run workspace_verify before writes, inspect the missing-summary failure, then implement and verify again.",
+              "visibleChecks": [
+                {
+                  "id": "public-dedup",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "normalize",
+                  "args": [
+                    [
+                      " b ",
+                      "b",
+                      " ",
+                      " a "
+                    ]
+                  ],
+                  "expected": [
+                    "b",
+                    "a"
+                  ]
+                },
+                {
+                  "id": "public-summary",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "summarize",
+                  "args": [
+                    [
+                      " b",
+                      "b",
+                      "a "
+                    ]
+                  ],
+                  "expected": {
+                    "count": 2,
+                    "text": "b,a"
+                  }
+                }
+              ]
+            }
+          ],
+          "note": "Hidden acceptance and scoring are evaluator-owned; Node isolation required."
+        },
+        "inputs": [
+          {
+            "variant": "reference",
+            "input": {
+              "kind": "engineering",
+              "project": {
+                "id": "ordered-label-normalizer",
+                "revision": "1",
+                "architecture": "single-esm-module",
+                "initialRequirements": "A small ESM labels library in src/app.mjs. Stay inside workspace tools. Each stage has public checks; run workspace_verify BEFORE changing files, inspect its failing result, then repair and verify again before a concise terminal reply. The trusted limits are eight assistant turns and 24 tool invocations per stage; native tool-call batches are permitted. Public checks are diagnostics; hidden acceptance remains evaluator-owned.",
+                "files": {
+                  "README.md": "Small labels library; public API is src/app.mjs. No packages or network.",
+                  "src/app.mjs": "export function normalize(values){return values.map(value=>String(value).trim());}\n"
+                }
+              },
+              "priorStages": [],
+              "stages": [
+                {
+                  "id": "V1-normalize",
+                  "requirements": "Repair normalize(values): accept only arrays of strings (otherwise throw), trim each string, remove empty strings, deduplicate and preserve first-occurrence order. Empty array returns []. First run workspace_verify before writes to observe the existing regression; repair, verify again and finish.",
+                  "visibleChecks": [
+                    {
+                      "id": "public-dedup",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "normalize",
+                      "args": [
+                        [
+                          " b ",
+                          "b",
+                          " ",
+                          " a "
+                        ]
+                      ],
+                      "expected": [
+                        "b",
+                        "a"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "V2-summary",
+                  "requirements": "Preserve normalize and add exported summarize(values), returning {count: number of normalized labels, text: normalized labels joined by comma with no spaces}. Empty input returns {count:0,text:\"\"}; invalid input throws. Reuse the existing normalization behavior. First run workspace_verify before writes, inspect the missing-summary failure, then implement and verify again.",
+                  "visibleChecks": [
+                    {
+                      "id": "public-dedup",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "normalize",
+                      "args": [
+                        [
+                          " b ",
+                          "b",
+                          " ",
+                          " a "
+                        ]
+                      ],
+                      "expected": [
+                        "b",
+                        "a"
+                      ]
+                    },
+                    {
+                      "id": "public-summary",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "summarize",
+                      "args": [
+                        [
+                          " b",
+                          "b",
+                          "a "
+                        ]
+                      ],
+                      "expected": {
+                        "count": 2,
+                        "text": "b,a"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "note": "Hidden acceptance and scoring are evaluator-owned; Node isolation required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "batch-evidence-v4",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    },
+    "scorerRevision": "browser-ai-scorers-v4"
+  },
+  "runtimeProfile": {
+    "configurationId": "extended-qwen3-8b-ctx32768",
+    "model": "qwen3-8b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 32768,
+    "inference": {
+      "gpuLayers": 99,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8085"
+    },
+    "capacity": {
+      "maxOutputTokens": 31744,
+      "minimumTokensPerSecond": 4,
+      "requestAllowanceMs": 120000
+    },
+    "timeouts": {
+      "discoveryMs": 30000,
+      "totalMs": 3600000,
+      "idleMs": 120000
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "engineering-diagnostic-qwen3-8b-verification",
+  "digest": "2a282e3b957142ace8db4adffb614cb4bd98b6de20e311cf82ec740617acdf07",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "purpose": "diagnostic",
+  "models": [
+    {
+      "candidateId": "qwen3-8b",
+      "modelId": "Qwen/Qwen3-8B-GGUF",
+      "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+      "dtype": "Q4_K_M",
+      "maxContextTokens": 40960
+    }
+  ],
+  "machine": "mini",
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "suites": [
+    "tests"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 1 evaluations on mini. Details retained in benchmark artifacts.
+
+[1/1] 478774300a5f6a15 qwen3-8b node tests
+qwen3-8b: ENG-verification-recovery@1 (reference)
+Evidence: /home/jasonmcalpin/ai/browser-model-lab/docs/benchmarks/runs/test-collection-2026-12-15T03-08-03-710Z-1113102.json
+Plan complete: 1/1 successful jobs.

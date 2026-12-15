@@ -149,3 +149,13 @@ not a general semantic detector of executable content, duplication or complexity
 The unchanged-executable predicate covers the declared JavaScript/TypeScript file
 extensions. Inspect actual source snapshots before making broader architectural
 claims, particularly for projects introducing interpreters or embedded code.
+
+Interpret the final extension as a forward-adaptability probe under an explicit
+no-executable-change constraint. Earlier tasks primarily exercised `{{name}}`.
+The final `{{item}}` variation exposes the accumulated implementation's limits,
+but does not by itself establish that every earlier minimal design decision was
+incorrect. The scenario's “any valid definition” language is less precise than a
+complete placeholder-language specification. Broader architectural conclusions
+need fixtures that explicitly distinguish a new template instance from a genuinely
+new interpolation capability. The observed failure and unchanged-file result are
+retained without weakening the final requirement or rescoring earlier work.

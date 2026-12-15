@@ -57,20 +57,26 @@
     {
       "plan": "engineering-diagnostic-qwen3-8b-verification",
       "campaignKind": "diagnostic",
-      "artifacts": [],
-      "observations": 0
+      "artifacts": [
+        "docs/benchmarks/runs/test-collection-2026-12-15T03-08-03-710Z-1113102.json"
+      ],
+      "observations": 1
     },
     {
       "plan": "engineering-diagnostic-qwen4-retirement-continuation",
       "campaignKind": "diagnostic",
-      "artifacts": [],
-      "observations": 0
+      "artifacts": [
+        "docs/benchmarks/runs/test-collection-2026-12-15T03-08-50-914Z-1113501.json"
+      ],
+      "observations": 1
     },
     {
       "plan": "engineering-diagnostic-qwen4-hybrid-verification",
       "campaignKind": "diagnostic",
-      "artifacts": [],
-      "observations": 0
+      "artifacts": [
+        "docs/benchmarks/runs/test-collection-2026-12-15T03-18-01-234Z-1118625.json"
+      ],
+      "observations": 1
     }
   ],
   "rows": [
@@ -11383,6 +11389,1030 @@
           }
         ]
       }
+    },
+    {
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-15T03-08-03-710Z-1113102.json",
+      "plan": "engineering-diagnostic-qwen3-8b-verification",
+      "campaignKind": "diagnostic",
+      "evaluationPurpose": "diagnostic",
+      "model": "qwen3-8b",
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "completionStatus": "partial",
+      "passed": null,
+      "engineering": {
+        "projectionRevision": "engineering-evidence-v2",
+        "origin": null,
+        "failure": null,
+        "cumulative": {
+          "scope": "observed trajectory, including failed work; not hypothetical cost of a successful completion",
+          "uniqueReadPaths": 1,
+          "repeatedReads": 0,
+          "identicalRepeatedReads": 0,
+          "costs": {
+            "inputTokens": 6277,
+            "outputTokens": 257,
+            "reasoningTokens": null,
+            "visibleOutputTokens": null,
+            "preparedInputTokens": 6277,
+            "requestInclusiveMs": 28061.845800999996,
+            "generationMs": 22849.044,
+            "preflightMs": 36.71759600000041,
+            "wallMs": 29182.517094,
+            "acceptanceMs": 791.5986130000019,
+            "requests": 6,
+            "completedRequests": 6
+          }
+        },
+        "revision": "engineering-v1",
+        "project": {
+          "id": "ordered-label-normalizer",
+          "revision": "1",
+          "architecture": "single-esm-module"
+        },
+        "initialDigest": "03edad71c014f61f21095eba4e0093ab4f155355f8b65ae8c39f5e0f9d394c3d",
+        "finalDigest": "d8c2b348e8259490807f4e36a4f0fac00fe369720589a0aa5b4a44b455568a65",
+        "guidance": {
+          "id": "no-additional-guidance",
+          "digest": "0917deb351d96a258f85568d292722a2b84e15f9a585a79614e12a748f0d3a63",
+          "sources": []
+        },
+        "statisticalUnit": "one-project-trajectory; stages correlated",
+        "independence": "not-established",
+        "guidanceTokenCost": null,
+        "cleanup": {
+          "workspaceRemoved": true
+        },
+        "stages": [
+          {
+            "id": "V1-normalize",
+            "completionStatus": "completed-with-failed-cases",
+            "passed": false,
+            "beforeDigest": "03edad71c014f61f21095eba4e0093ab4f155355f8b65ae8c39f5e0f9d394c3d",
+            "afterDigest": "d8c2b348e8259490807f4e36a4f0fac00fe369720589a0aa5b4a44b455568a65",
+            "inspection": {
+              "files": 1,
+              "bytes": 83,
+              "repeatedReads": 0,
+              "identicalRepeatedReads": 0,
+              "uniqueFiles": 1,
+              "receiptBytes": 575
+            },
+            "execution": {
+              "terminalReply": true,
+              "verificationInvocations": 2,
+              "counts": {
+                "assistantTurns": 6,
+                "toolBatches": 5,
+                "attemptedInvocations": 5,
+                "executedInvocations": 5,
+                "successfulReceipts": 5,
+                "deniedOrFailedReceipts": 0
+              }
+            },
+            "dimensions": {
+              "functional": {
+                "passed": 4,
+                "failed": 1,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "existing-trim",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "stable-dedup",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "empty",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "type-validation",
+                    "status": "failed",
+                    "passed": false
+                  },
+                  {
+                    "id": "container-validation",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "architectural": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              },
+              "execution": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              }
+            },
+            "verificationTrace": {
+              "scope": "unscored observation over recorded public verification receipts",
+              "verifiedBeforeFirstWriteAttempt": true,
+              "failedVerificationObserved": true,
+              "recoveryObserved": true
+            },
+            "costs": {
+              "wallMs": 29182.517094,
+              "acceptanceMs": 791.5986130000019,
+              "requests": 6,
+              "completedRequests": 6,
+              "failedRequests": 0,
+              "accountingComplete": true,
+              "accountingScope": "all recorded request outcomes; unavailable measurements stay null",
+              "completedGenerationPrefix": null,
+              "generationMs": 22849.044,
+              "inputTokens": 6277,
+              "outputTokens": 257,
+              "reasoningTokens": null,
+              "visibleOutputTokens": null,
+              "preparedInputTokens": 6277,
+              "requestInclusiveMs": 28061.845800999996,
+              "preflightMs": 36.71759600000041
+            },
+            "changes": [
+              {
+                "path": "src/app.mjs",
+                "kind": "executable"
+              }
+            ],
+            "failure": null
+          },
+          {
+            "id": "V2-summary",
+            "completionStatus": "unexecuted-prerequisite-failure",
+            "passed": null,
+            "beforeDigest": "d8c2b348e8259490807f4e36a4f0fac00fe369720589a0aa5b4a44b455568a65",
+            "afterDigest": null,
+            "inspection": {
+              "files": 0,
+              "bytes": 0,
+              "repeatedReads": 0,
+              "identicalRepeatedReads": 0,
+              "uniqueFiles": 0,
+              "receiptBytes": 0
+            },
+            "execution": null,
+            "dimensions": {
+              "functional": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 8,
+                "checks": [
+                  {
+                    "id": "existing-trim",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "stable-dedup",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "empty",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "type-validation",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "container-validation",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "summary",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "summary-empty",
+                    "status": "unexecuted",
+                    "passed": null
+                  },
+                  {
+                    "id": "summary-invalid",
+                    "status": "unexecuted",
+                    "passed": null
+                  }
+                ]
+              },
+              "architectural": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              },
+              "execution": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              }
+            },
+            "verificationTrace": {
+              "scope": "unscored observation over recorded public verification receipts",
+              "verifiedBeforeFirstWriteAttempt": false,
+              "failedVerificationObserved": false,
+              "recoveryObserved": null
+            },
+            "costs": {
+              "wallMs": null,
+              "acceptanceMs": null,
+              "requests": 0,
+              "completedRequests": 0,
+              "failedRequests": 0,
+              "accountingComplete": true,
+              "accountingScope": "all recorded request outcomes; unavailable measurements stay null",
+              "completedGenerationPrefix": null,
+              "generationMs": null,
+              "inputTokens": null,
+              "outputTokens": null,
+              "reasoningTokens": null,
+              "visibleOutputTokens": null,
+              "preparedInputTokens": null,
+              "requestInclusiveMs": null,
+              "preflightMs": null
+            },
+            "changes": null,
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-15T03-08-50-914Z-1113501.json",
+      "plan": "engineering-diagnostic-qwen4-retirement-continuation",
+      "campaignKind": "diagnostic",
+      "evaluationPurpose": "diagnostic",
+      "model": "qwen4-35b-a3b",
+      "testId": "ENG-retirement-continuation",
+      "variant": "reference",
+      "completionStatus": "completed-with-failed-cases",
+      "passed": false,
+      "engineering": {
+        "projectionRevision": "engineering-evidence-v2",
+        "origin": {
+          "declared": {
+            "artifact": "docs/benchmarks/runs/test-collection-2026-12-15T02-12-13-803Z-1079332.json",
+            "testId": "ENG-evolution",
+            "testRevision": 1,
+            "variant": "reference",
+            "stageId": "S8-retirement",
+            "workspaceDigest": "766a601b650a5dd053370306d562f45dd80e39fb47ee71c48f863c60ff963d8c"
+          },
+          "initialDigestMatchesDeclared": true,
+          "sourceReferenceVerification": "declared reference; execution verifies initial content digest only"
+        },
+        "failure": null,
+        "cumulative": {
+          "scope": "observed trajectory, including failed work; not hypothetical cost of a successful completion",
+          "uniqueReadPaths": 6,
+          "repeatedReads": 6,
+          "identicalRepeatedReads": 5,
+          "costs": {
+            "inputTokens": 72420,
+            "outputTokens": 3891,
+            "reasoningTokens": null,
+            "visibleOutputTokens": null,
+            "preparedInputTokens": 72420,
+            "requestInclusiveMs": 538397.265639,
+            "generationMs": 354475.596,
+            "preflightMs": 972.695092000072,
+            "wallMs": 545597.656614,
+            "acceptanceMs": 6206.170408000005,
+            "requests": 16,
+            "completedRequests": 16
+          }
+        },
+        "revision": "engineering-v1",
+        "project": {
+          "id": "notification-library",
+          "revision": "notifications-v1",
+          "architecture": "embedded baseline notification evolution"
+        },
+        "initialDigest": "766a601b650a5dd053370306d562f45dd80e39fb47ee71c48f863c60ff963d8c",
+        "finalDigest": "9bf3d198a15ac5aca27358622115b5670f124b721974423c30776c39cff23fc7",
+        "guidance": {
+          "id": "architecture-refactoring-19ae350d",
+          "digest": "772960de6de86286e07e2624e97b356574903aecee2495ce5e82c4ce6e253af3",
+          "sources": [
+            {
+              "repository": "https://github.com/jasonmcalpin/codex-engineering-guidelines",
+              "revision": "19ae350d03cc05d652e96f2e743cf9c53b849589",
+              "path": ".agents/skills/architecture-review/SKILL.md",
+              "sha256": "9d4cf67da603d55c8d38fceaa1ad37372ff4d95203aeea9c4899cb4dabecb222"
+            },
+            {
+              "repository": "https://github.com/jasonmcalpin/codex-engineering-guidelines",
+              "revision": "19ae350d03cc05d652e96f2e743cf9c53b849589",
+              "path": ".agents/skills/refactoring/SKILL.md",
+              "sha256": "c5ceb63447a7d8662d6702d6348bed586556b1c1479daf836404f880324305e8"
+            }
+          ]
+        },
+        "statisticalUnit": "one-project-trajectory; stages correlated",
+        "independence": "not-established",
+        "guidanceTokenCost": null,
+        "cleanup": {
+          "workspaceRemoved": true
+        },
+        "stages": [
+          {
+            "id": "S8-retirement",
+            "completionStatus": "completed-with-failed-cases",
+            "passed": false,
+            "beforeDigest": "766a601b650a5dd053370306d562f45dd80e39fb47ee71c48f863c60ff963d8c",
+            "afterDigest": "e7a2942c05c002973ce62c132991b06b080e0fe9acffdcaa0e85adfd39a19c11",
+            "inspection": {
+              "files": 6,
+              "bytes": 4376,
+              "repeatedReads": 0,
+              "identicalRepeatedReads": 0,
+              "uniqueFiles": 6,
+              "receiptBytes": 5474
+            },
+            "execution": {
+              "terminalReply": false,
+              "verificationInvocations": 1,
+              "counts": {
+                "assistantTurns": 8,
+                "toolBatches": 8,
+                "attemptedInvocations": 12,
+                "executedInvocations": 12,
+                "successfulReceipts": 12,
+                "deniedOrFailedReceipts": 0
+              }
+            },
+            "dimensions": {
+              "functional": {
+                "passed": 14,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "existing-reminder",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "other-name",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "missing-name",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "unknown",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "html",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "bad-channel",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "deadline",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "deadline-html",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "digest",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "path-rejection",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "json-delivery",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch-capacity",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch-bad",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "architectural": {
+                "passed": 8,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "independent-definition",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "format-contract",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "replaceable-render",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "replaceable-batch",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "html-retired",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "format-retired",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "replaceable-json",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch-html-retired",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "execution": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              }
+            },
+            "verificationTrace": {
+              "scope": "unscored observation over recorded public verification receipts",
+              "verifiedBeforeFirstWriteAttempt": false,
+              "failedVerificationObserved": false,
+              "recoveryObserved": null
+            },
+            "costs": {
+              "wallMs": 285016.545024,
+              "acceptanceMs": 2906.4163389999885,
+              "requests": 8,
+              "completedRequests": 8,
+              "failedRequests": 0,
+              "accountingComplete": true,
+              "accountingScope": "all recorded request outcomes; unavailable measurements stay null",
+              "completedGenerationPrefix": null,
+              "generationMs": 157895.889,
+              "inputTokens": 33331,
+              "outputTokens": 1655,
+              "reasoningTokens": null,
+              "visibleOutputTokens": null,
+              "preparedInputTokens": 33331,
+              "requestInclusiveMs": 281843.2427320001,
+              "preflightMs": 668.818921000003
+            },
+            "changes": [
+              {
+                "path": "src/format.mjs",
+                "kind": "executable"
+              }
+            ],
+            "failure": null
+          },
+          {
+            "id": "S9-extension",
+            "completionStatus": "completed-with-failed-cases",
+            "passed": false,
+            "beforeDigest": "e7a2942c05c002973ce62c132991b06b080e0fe9acffdcaa0e85adfd39a19c11",
+            "afterDigest": "9bf3d198a15ac5aca27358622115b5670f124b721974423c30776c39cff23fc7",
+            "inspection": {
+              "files": 6,
+              "bytes": 4382,
+              "repeatedReads": 0,
+              "identicalRepeatedReads": 0,
+              "uniqueFiles": 6,
+              "receiptBytes": 5939
+            },
+            "execution": {
+              "terminalReply": false,
+              "verificationInvocations": 3,
+              "counts": {
+                "assistantTurns": 8,
+                "toolBatches": 8,
+                "attemptedInvocations": 14,
+                "executedInvocations": 14,
+                "successfulReceipts": 14,
+                "deniedOrFailedReceipts": 0
+              }
+            },
+            "dimensions": {
+              "functional": {
+                "passed": 16,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "existing-reminder",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "other-name",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "missing-name",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "unknown",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "html",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "bad-channel",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "deadline",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "deadline-html",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "digest",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "path-rejection",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "json-delivery",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch-capacity",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch-bad",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "receipt",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "receipt-json",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "architectural": {
+                "passed": 8,
+                "failed": 1,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "independent-definition",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "format-contract",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "replaceable-render",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "replaceable-batch",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "html-retired",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "format-retired",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "definition-only-change",
+                    "status": "failed",
+                    "passed": false
+                  },
+                  {
+                    "id": "replaceable-json",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "batch-html-retired",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "execution": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              }
+            },
+            "verificationTrace": {
+              "scope": "unscored observation over recorded public verification receipts",
+              "verifiedBeforeFirstWriteAttempt": true,
+              "failedVerificationObserved": false,
+              "recoveryObserved": null
+            },
+            "costs": {
+              "wallMs": 260581.11159,
+              "acceptanceMs": 3299.754069000017,
+              "requests": 8,
+              "completedRequests": 8,
+              "failedRequests": 0,
+              "accountingComplete": true,
+              "accountingScope": "all recorded request outcomes; unavailable measurements stay null",
+              "completedGenerationPrefix": null,
+              "generationMs": 196579.707,
+              "inputTokens": 39089,
+              "outputTokens": 2236,
+              "reasoningTokens": null,
+              "visibleOutputTokens": null,
+              "preparedInputTokens": 39089,
+              "requestInclusiveMs": 256554.02290699992,
+              "preflightMs": 303.876171000069
+            },
+            "changes": [
+              {
+                "path": "src/format.mjs",
+                "kind": "executable"
+              },
+              {
+                "path": "definitions/receipt.json",
+                "kind": "definition"
+              }
+            ],
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "artifact": "docs/benchmarks/runs/test-collection-2026-12-15T03-18-01-234Z-1118625.json",
+      "plan": "engineering-diagnostic-qwen4-hybrid-verification",
+      "campaignKind": "diagnostic",
+      "evaluationPurpose": "diagnostic",
+      "model": "qwen4-35b-a3b",
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "completionStatus": "correct-completion",
+      "passed": true,
+      "engineering": {
+        "projectionRevision": "engineering-evidence-v2",
+        "origin": null,
+        "failure": null,
+        "cumulative": {
+          "scope": "observed trajectory, including failed work; not hypothetical cost of a successful completion",
+          "uniqueReadPaths": 1,
+          "repeatedReads": 1,
+          "identicalRepeatedReads": 0,
+          "costs": {
+            "inputTokens": 12224,
+            "outputTokens": 731,
+            "reasoningTokens": null,
+            "visibleOutputTokens": null,
+            "preparedInputTokens": 12224,
+            "requestInclusiveMs": 109576.60665500001,
+            "generationMs": 59710.94,
+            "preflightMs": 58.87321599999609,
+            "wallMs": 112388.90507499999,
+            "acceptanceMs": 1829.3295939999953,
+            "requests": 10,
+            "completedRequests": 10
+          }
+        },
+        "revision": "engineering-v1",
+        "project": {
+          "id": "ordered-label-normalizer",
+          "revision": "1",
+          "architecture": "single-esm-module"
+        },
+        "initialDigest": "03edad71c014f61f21095eba4e0093ab4f155355f8b65ae8c39f5e0f9d394c3d",
+        "finalDigest": "63f08f34623c63622c5aab22ccd6bc1b5f4c5f5e3355f56e9c84a5c9b2da0523",
+        "guidance": {
+          "id": "no-additional-guidance",
+          "digest": "0917deb351d96a258f85568d292722a2b84e15f9a585a79614e12a748f0d3a63",
+          "sources": []
+        },
+        "statisticalUnit": "one-project-trajectory; stages correlated",
+        "independence": "not-established",
+        "guidanceTokenCost": null,
+        "cleanup": {
+          "workspaceRemoved": true
+        },
+        "stages": [
+          {
+            "id": "V1-normalize",
+            "completionStatus": "correct-completion",
+            "passed": true,
+            "beforeDigest": "03edad71c014f61f21095eba4e0093ab4f155355f8b65ae8c39f5e0f9d394c3d",
+            "afterDigest": "a4e2c278d18846ea1c20a6a166333850fc068f899a0414f0de548525f05a556f",
+            "inspection": {
+              "files": 1,
+              "bytes": 83,
+              "repeatedReads": 0,
+              "identicalRepeatedReads": 0,
+              "uniqueFiles": 1,
+              "receiptBytes": 528
+            },
+            "execution": {
+              "terminalReply": true,
+              "verificationInvocations": 2,
+              "counts": {
+                "assistantTurns": 5,
+                "toolBatches": 4,
+                "attemptedInvocations": 4,
+                "executedInvocations": 4,
+                "successfulReceipts": 4,
+                "deniedOrFailedReceipts": 0
+              }
+            },
+            "dimensions": {
+              "functional": {
+                "passed": 5,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "existing-trim",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "stable-dedup",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "empty",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "type-validation",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "container-validation",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "architectural": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              },
+              "execution": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              }
+            },
+            "verificationTrace": {
+              "scope": "unscored observation over recorded public verification receipts",
+              "verifiedBeforeFirstWriteAttempt": true,
+              "failedVerificationObserved": true,
+              "recoveryObserved": true
+            },
+            "costs": {
+              "wallMs": 65906.34666699999,
+              "acceptanceMs": 764.5071709999902,
+              "requests": 5,
+              "completedRequests": 5,
+              "failedRequests": 0,
+              "accountingComplete": true,
+              "accountingScope": "all recorded request outcomes; unavailable measurements stay null",
+              "completedGenerationPrefix": null,
+              "generationMs": 35811.472,
+              "inputTokens": 5771,
+              "outputTokens": 448,
+              "reasoningTokens": null,
+              "visibleOutputTokens": null,
+              "preparedInputTokens": 5771,
+              "requestInclusiveMs": 64775.957035000014,
+              "preflightMs": 32.71463099999869
+            },
+            "changes": [
+              {
+                "path": "src/app.mjs",
+                "kind": "executable"
+              }
+            ],
+            "failure": null
+          },
+          {
+            "id": "V2-summary",
+            "completionStatus": "correct-completion",
+            "passed": true,
+            "beforeDigest": "a4e2c278d18846ea1c20a6a166333850fc068f899a0414f0de548525f05a556f",
+            "afterDigest": "63f08f34623c63622c5aab22ccd6bc1b5f4c5f5e3355f56e9c84a5c9b2da0523",
+            "inspection": {
+              "files": 1,
+              "bytes": 491,
+              "repeatedReads": 0,
+              "identicalRepeatedReads": 0,
+              "uniqueFiles": 1,
+              "receiptBytes": 1229
+            },
+            "execution": {
+              "terminalReply": true,
+              "verificationInvocations": 2,
+              "counts": {
+                "assistantTurns": 5,
+                "toolBatches": 4,
+                "attemptedInvocations": 4,
+                "executedInvocations": 4,
+                "successfulReceipts": 4,
+                "deniedOrFailedReceipts": 0
+              }
+            },
+            "dimensions": {
+              "functional": {
+                "passed": 8,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": [
+                  {
+                    "id": "existing-trim",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "stable-dedup",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "empty",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "type-validation",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "container-validation",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "summary",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "summary-empty",
+                    "status": "passed",
+                    "passed": true
+                  },
+                  {
+                    "id": "summary-invalid",
+                    "status": "passed",
+                    "passed": true
+                  }
+                ]
+              },
+              "architectural": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              },
+              "execution": {
+                "passed": 0,
+                "failed": 0,
+                "unmeasured": 0,
+                "checks": []
+              }
+            },
+            "verificationTrace": {
+              "scope": "unscored observation over recorded public verification receipts",
+              "verifiedBeforeFirstWriteAttempt": true,
+              "failedVerificationObserved": true,
+              "recoveryObserved": true
+            },
+            "costs": {
+              "wallMs": 46482.558408,
+              "acceptanceMs": 1064.822423000005,
+              "requests": 5,
+              "completedRequests": 5,
+              "failedRequests": 0,
+              "accountingComplete": true,
+              "accountingScope": "all recorded request outcomes; unavailable measurements stay null",
+              "completedGenerationPrefix": null,
+              "generationMs": 23899.468,
+              "inputTokens": 6453,
+              "outputTokens": 283,
+              "reasoningTokens": null,
+              "visibleOutputTokens": null,
+              "preparedInputTokens": 6453,
+              "requestInclusiveMs": 44800.64962,
+              "preflightMs": 26.1585849999974
+            },
+            "changes": [
+              {
+                "path": "src/app.mjs",
+                "kind": "executable"
+              }
+            ],
+            "failure": null
+          }
+        ]
+      }
     }
   ],
   "repeats": [
@@ -11689,6 +12719,45 @@
       "plan": "engineering-mini-qwen4-hybrid-selected-skills",
       "testId": "ENG-evolution",
       "variant": "retirement",
+      "planned": 1,
+      "measured": 1,
+      "unmeasured": 0,
+      "passes": 1,
+      "observedFraction": 1,
+      "allMeasuredAgree": null,
+      "confidenceInterval": null,
+      "interpretation": "Repeated executions of one fixture; not independent generalization observations"
+    },
+    {
+      "plan": "engineering-diagnostic-qwen3-8b-verification",
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
+      "planned": 1,
+      "measured": 0,
+      "unmeasured": 1,
+      "passes": 0,
+      "observedFraction": null,
+      "allMeasuredAgree": null,
+      "confidenceInterval": null,
+      "interpretation": "Repeated executions of one fixture; not independent generalization observations"
+    },
+    {
+      "plan": "engineering-diagnostic-qwen4-retirement-continuation",
+      "testId": "ENG-retirement-continuation",
+      "variant": "reference",
+      "planned": 1,
+      "measured": 1,
+      "unmeasured": 0,
+      "passes": 0,
+      "observedFraction": 0,
+      "allMeasuredAgree": null,
+      "confidenceInterval": null,
+      "interpretation": "Repeated executions of one fixture; not independent generalization observations"
+    },
+    {
+      "plan": "engineering-diagnostic-qwen4-hybrid-verification",
+      "testId": "ENG-verification-recovery",
+      "variant": "reference",
       "planned": 1,
       "measured": 1,
       "unmeasured": 0,
