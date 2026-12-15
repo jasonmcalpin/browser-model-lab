@@ -30,7 +30,8 @@ price population is introduced.
 
 ## Verification
 
-- `npm exec --yes --package=pnpm@10.15.0 -- pnpm test`: 111 Node tests and 233
+- `npm exec --yes --package=pnpm@10.15.0 -- pnpm test` plus the separate
+  `node --test scripts/cost-evidence-schemas.test.mjs`: 111 Node tests and 233
   Vitest tests pass. Nineteen existing OS-specific tests remain explicitly skipped.
   The two new schema tests exercise all cost kinds, explicit zero/null, required
   provenance and distinct usage/estimate/charge records.
@@ -44,6 +45,13 @@ price population is introduced.
 - The separate ArcanAI PR verifies live interpretation against Pi's actual package/
   session APIs, deterministic provider services, five cost conditions, partial task
   totals, same-task budget/preference changes and unknown-cost rejection.
+
+An initial CI run failed at the unchanged WP7 freeze check because registering
+these tests in package.json modified a frozen input. Restored package.json byte for
+byte and registered the new tests in their own cost-contract CI workflow. The
+freeze and original report now reproduce; no old manifest was rewritten or check
+weakened. The original main test command remains 109 Node +233 Vitest; the separate
+new schema command contributes two additional Node tests.
 
 ## Dependencies, limitations and delivery
 
