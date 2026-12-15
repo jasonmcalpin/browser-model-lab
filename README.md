@@ -165,3 +165,5 @@ See [AGENTS.md](AGENTS.md) and [docs/ENGINEERING-GUIDANCE.md](docs/ENGINEERING-G
 MIT. See [LICENSE](LICENSE).
 
 Knowledge curation: [gauntlet contracts and workflow](docs/KNOWLEDGE-CURATION.md).
+
+WP7 evidence: [engineering laboratory reference and diagnostic report](docs/benchmarks/engineering-lab-mini-2026-12-15.md).

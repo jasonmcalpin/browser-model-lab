@@ -152,7 +152,7 @@ production routing or WP8 implementation follows from a passing observation.
 
 The original reference campaign is preserved at commit `64399b3` and
 `reference-manifest.json`. Reproduce that historical execution from that commit.
-Current plans select a separately published `verified-manifest.json`; the freeze
+The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `release-manifest.json`; the freeze
 command derives the common filename from the selected plans and refuses to
 replace an existing manifest. Associated diagnostic campaigns are explicit data
 references in `campaign.json`, with distinct plan identities and purposes. They
@@ -200,3 +200,5 @@ missing usage is not inferred. Complete-request usage and failed-request evidenc
 remain distinguishable. A draft comprehension rationale was corrected without
 changing its model-visible prompt or scoring; raw definitions retain their original
 digests and snapshots.
+
+The final presentation-only variant/guidance changes have their own release snapshot. They were verified through browser and consumer checks; model observations retain the earlier execution revisions. No model scores were redefined by this UI change.
