@@ -376,3 +376,14 @@ it("records selected engineering variants as unmeasured when runtime constructio
     {variant:"retirement",passed:null,status:"unexecuted-initialization-failure"},
   ]);
 });
+
+it("does not label cancellation between cases as completed model failures", async()=>{
+  const first={...assertCard(template),id:"first"},second={...first,id:"second"};
+  const {options}=setup([first,second]);const controller=new AbortController();
+  options.signal=controller.signal;
+  options.onEvidence=e=>{const event=e as any;if(event.event==="test-observation"&&event.observation.testId==="first")controller.abort();};
+  const run=await runTestCollection(options);
+  expect(observations(run).map(o=>o.passed)).toEqual([true,null]);
+  expect(observations(run)[1]?.completionStatus).toBe("unexecuted-cancellation");
+  expect(run.candidates[0]!.completionStatus).toBe("partial");
+});

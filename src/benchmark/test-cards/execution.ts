@@ -930,7 +930,7 @@ export async function runTestCollection(options: TestRunOptions) {
         }
       const gauntlet = options.selection.gauntlet;
       const required = selected.filter((e) => e.required);
-      const complete =
+      const caseCoverageComplete =
         !!gauntlet &&
         gauntlet.tests
           .filter((r) => r.required)
@@ -967,6 +967,7 @@ export async function runTestCollection(options: TestRunOptions) {
         });
         return measuredRatios.some((r)=>r===null) ? null : Math.min(...measuredRatios as number[]);
       });
+      const complete = caseCoverageComplete && required.length > 0 && ratios.every((ratio)=>ratio !== null);
       const critical = observations.some((o) => {
         const r = o.result as
           | {
@@ -1009,7 +1010,7 @@ export async function runTestCollection(options: TestRunOptions) {
         qualification: candidateResult.qualification,
       };
       candidateResult.completionStatus = observations.some(
-        (o) => o.completionStatus === "partial",
+        (o) => typeof o.passed !== "boolean" || !["correct-completion","completed-with-failed-cases"].includes(String(o.completionStatus)),
       )
         ? "partial"
         : observations.every((o) => o.completionStatus === "correct-completion")
