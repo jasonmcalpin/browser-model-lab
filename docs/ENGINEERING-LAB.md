@@ -156,7 +156,7 @@ production routing or WP8 implementation follows from a passing observation.
 
 The original reference campaign is preserved at commit `64399b3` and
 `reference-manifest.json`. Reproduce that historical execution from that commit.
-The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `failure-semantics-manifest.json`; the freeze
+The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `failure-semantics-release-manifest.json`; the freeze
 command derives the common filename from the selected plans and refuses to
 replace an existing manifest. Associated diagnostic campaigns are explicit data
 references in `campaign.json`, with distinct plan identities and purposes. They
@@ -350,3 +350,10 @@ verified. There are no automatic retries, fallback providers or new tools.
 See the [separate failure-semantics audit and targeted saved-state replay](benchmarks/verification/engineering-failure-semantics-2026-12-15/README.md).
 Historical raw artifacts, scores, catalog profiles and manifests remain unchanged.
 Replay differences are verification observations under v3, not replacement scores.
+
+
+At the collection boundary, any unexecuted, cancelled or otherwise unmeasured case
+makes completion partial rather than “completed with failed cases.” Qualification
+coverage also requires measured required ratios. A successful case followed by
+cancellation retains the success and a null unexecuted case; neither becomes a
+model failure. The release freeze records this consumer correction separately.

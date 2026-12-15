@@ -43,9 +43,9 @@ and subsequent valid execution. Negative results still require measured evidence
 
 Executed final checks:
 
-- `pnpm test`: **109 Node and 232 Vitest tests passed**, 19 OS-dependent tests explicitly skipped by default. `software-tests.log`.
+- `pnpm test`: final release **109 Node and 233 Vitest tests passed**, 19 OS-dependent tests explicitly skipped by default. `release-software-tests.log`; initial 232-test audit evidence remains in `software-tests.log`.
 - `pnpm test:engineering-isolation`: **38 passed** on the Mini, including consumer-level compound failure, private-diagnostic and subsequent execution checks. `isolation-tests.log`.
-- `pnpm typecheck`, `pnpm build`: passed. Existing chunk-size warning retained.
+- `pnpm typecheck`, `pnpm build`: passed on the release source, `release-typecheck.log` / `release-build.log`. Existing chunk-size warning retained.
 - `pnpm tests:check`: 74 cards / 12 compatibility projections unchanged.
 - `node scripts/engineering-campaign.mjs --check`: active failure-semantics source freeze matches.
 - Existing historical WP5 preparation, capability catalog and engineering report checks reproduce unchanged data.
@@ -97,3 +97,20 @@ reports or retrospectively verify original cleanup.
 
 Production state and cleanup are checked separately in `operational-preservation.json`.
 Both PRs remain unmerged. WP8 was not begun.
+
+
+## Final collection completion audit
+
+`aggregate-regression-before.log` reproduces cancellation between cases being
+labeled completed-with-failed-cases despite outcomes `[true, null]`. The consumer
+now records partial completion, preserves both observations and requires measured
+ratios for complete qualification coverage. This affects metadata for incomplete
+runs; no historical score or artifact was edited.
+
+The final active freeze is `failure-semantics-release-manifest.json`. The prior
+`failure-semantics-manifest.json` retains the acceptance audit source. Engineering
+acceptance, diagnostics, workspace, isolation and replay modules are unchanged
+after the saved-state/38-test verification; `release-source-equivalence.json`
+checks their byte equivalence. Fresh comprehensive release tests cover the
+changed collection boundary. Replaying the same projects or repeating the model
+campaign is unnecessary for this final consumer-only correction.
