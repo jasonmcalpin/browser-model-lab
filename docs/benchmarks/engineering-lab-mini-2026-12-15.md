@@ -317,3 +317,13 @@ findings, not broad maintainability or autonomous coding authority. More project
 domains, independent fixtures, repeated paired trials, randomized ordering, explicit
 placeholder-language contracts, richer public feedback and thinking-mode
 conditions remain separate research questions. WP8 is not begun.
+
+
+Final-head CI initially exposed a historical WP5 preparation defect: its generated
+study inherited the current package dependency instead of the historical campaign
+revision. The preparation input now explicitly owns the immutable dependency
+already recorded by WP5. The historical study reproduces byte for byte against
+main, with a missing pin rejected. No prior study, score, fixture or raw result
+was regenerated. This correction is outside the frozen engineering execution
+inputs; their release check remains unchanged. CI also independently confirms
+ordinary dependency-store installation and the installed SDK public import.

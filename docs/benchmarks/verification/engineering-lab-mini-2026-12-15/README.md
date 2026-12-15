@@ -46,3 +46,10 @@ reference campaign. Historical producer labels remain intact. Replay v2 compares
 only bool-measured original checks and verifies workspace digest continuity;
 null/unexecuted checks remain unavailable. Fresh verification timing/UUIDs need
 not match original invocation timing. No model inference occurs during replay.
+
+
+`historical-study-reproduction.json` records the final CI-discovered WP5
+preparation correction: historical dependency identity is campaign-definition
+owned rather than derived from the current package installation. Original study
+bytes remain identical to main, missing pins fail explicitly, and engineering
+freeze/catalog checks still pass. No historical evaluation was repeated.
