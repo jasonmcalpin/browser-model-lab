@@ -5,6 +5,19 @@ notification library. It measures named functional and architectural properties,
 execution discipline and observed costs. It does not qualify a production coding
 agent or establish general software-engineering ability.
 
+## Review qualification of the evidence
+
+Call acceptance reports in the original campaign came from the same process as
+submitted JavaScript. They establish conditional cooperative-program observations,
+not authenticated return values against adversarial protocol manipulation.
+Expected values/scoring stayed evaluator-owned, but that alone does not prove
+report authorship. Historical per-call cleanup also lacked affirmative state
+records under the corrected lifecycle contract. Raw artifacts and scores remain
+unchanged. The [separate review verification](verification/engineering-lab-review-2026-12-15/README.md)
+records corrected parsing, explicit integrity limits, fail-closed cleanup and
+saved-state replay. The comparative findings below retain this narrower scope;
+no adversarial engineering qualification is supported.
+
 ## Frozen design and ownership
 
 Implementation commit `36f110e`, frozen campaign publication `64399b3`.

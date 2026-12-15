@@ -21,7 +21,9 @@ Acceptance requires actual state continuity, oracle isolation, bounded operation
 authoring without source registration, immutable guidance, preserved failed
 trajectories, separate functional/architectural/execution dimensions, unavailable
 measurements retained as null, and reproducible evidence projections. Failures in
-one trajectory must not erase completed cases. Discovery grants no qualification.
+one trajectory must not erase completed cases. Discovery grants no qualification. Call checks are cooperative-process observations,
+not authenticated function-return evidence. Engineering qualification is explicitly
+unsupported under this execution model; see the result-integrity contract below.
 
 ## Definitions and workflow
 
@@ -152,7 +154,7 @@ production routing or WP8 implementation follows from a passing observation.
 
 The original reference campaign is preserved at commit `64399b3` and
 `reference-manifest.json`. Reproduce that historical execution from that commit.
-The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `release-manifest.json`; the freeze
+The diagnostic source is preserved by `verified-manifest.json` at `12e66c6`. Current release plans select `review-current-manifest.json`; the freeze
 command derives the common filename from the selected plans and refuses to
 replace an existing manifest. Associated diagnostic campaigns are explicit data
 references in `campaign.json`, with distinct plan identities and purposes. They
@@ -202,3 +204,96 @@ changing its model-visible prompt or scoring; raw definitions retain their origi
 digests and snapshots.
 
 The final presentation-only variant/guidance changes have their own release snapshot. They were verified through browser and consumer checks; model observations retain the earlier execution revisions. No model scores were redefined by this UI change.
+
+
+## Review correction: result integrity and threat model
+
+The operating-system sandbox treats project code as hostile for host containment.
+Acceptance has a different, narrower trust model: the project must cooperate with
+the function-call protocol. The wrapper and imported JavaScript share one Node
+process. Submitted code can affect globals, process termination and stdout.
+Therefore a syntactically valid report is **not authenticated evidence of a
+function return or application exception**. Expected values, hidden checks,
+comparison and scoring remain host-owned and inaccessible in the sandbox, but
+that does not authenticate the reported value. Host-side file/digest checks retain
+their separate authority.
+
+`engineering-call-observation-v2` records `cooperative-module`,
+`untrusted-process-report` and `adversarialReturnProvenance: not-established`.
+Passing/failing calls are labeled cooperative observations. This is useful for
+ordinary implementation experiments; it cannot establish correctness against a
+subject intentionally manipulating the result protocol. Qualification requests
+containing engineering scenarios are rejected before inference. Discovery never
+authorizes deployment or autonomous execution.
+
+The runner captures its ordinary output/serialization functions, guards ordinary
+`process.exit` and detects selected wrapper mutations. The host strictly validates
+one canonical, schema-shaped result record. Duplicate, malformed, ambiguous or
+detected-interference records are unmeasured (`result-integrity-unavailable`), not
+zero scores or successful expected exceptions. Nonzero/resource-limited runs
+remain unmeasured. Only reported call-phase exceptions can satisfy an expected
+application-exception check; load/contract/serialization failures cannot.
+
+These defenses reject common counterfeits and accidental interference; they are
+not a JavaScript security compartment. A negative OS test deliberately fabricates
+a complete valid report and terminates through `process.reallyExit`. The host can
+observe the claimed value but cannot establish that it was returned. The test
+asserts this unverified provenance explicitly. A different marker, random secret
+or file descriptor in the same process would not repair that boundary. Complete
+adversarial return provenance needs a separately reviewed restricted execution
+model/runtime; it is not claimed or implemented here.
+
+## Review correction: affirmative cleanup and recovery
+
+Cleanup records distinguish `confirmed-terminated`, `confirmed-absent`,
+`failed-termination` and `unknown`. A stop error is retained separately, even when
+a later affirmative query establishes absence. State validation requires recognized
+systemd load/active/substate fields, zero MainPID and an empty/absent recorded
+cgroup. Empty output, unrecognized states, unavailable queries and populated or
+uninspectable cgroups never establish cleanup. An unsettled launch cannot be
+cleared merely because a unit is not yet visible.
+
+A private, fsynced lease is published before launch. It retains the unit, owner
+PID/start identity, runner/workspace paths, observed cgroup and cleanup evidence.
+The fixed per-user lease directory prevents concurrent controlled executions.
+Uncertain cleanup retains that lease and runner resources, propagates a fatal
+resource failure, preserves completed acceptance observations and blocks subsequent
+engineering tools/isolated execution. Abort and output/deadline failures still
+require affirmative cleanup. Successful results include that cleanup record;
+cancellation errors retain it where the caller's error object permits attachment.
+
+Use the existing recovery command:
+
+```sh
+node scripts/engineering-workspaces.mjs --recover
+```
+
+It first recovers the isolation lease, then abandoned workspaces. It refuses a
+live running owner; an explicit cleanup-uncertain lease or dead owner can be
+reconciled. A separate recovery gate serializes operators independently of the
+launch lease lifetime. Recovery records are fsynced into the existing benchmark
+run directory before the execution gate is released. Failed/unknown termination
+leaves the lease and evidence in place. An unavailable state query is a blocker,
+not permission to delete resources or start another experiment.
+
+A crash during recovery can leave the separate `-recovering` directory and a possibly incomplete
+owner record. Automatic stale-lock removal is intentionally unsupported: inspect
+recorded PID/start identity, unit/cgroup state and retained evidence before an
+operator clears it. An incomplete/malformed lease likewise requires operator
+reconciliation. Do not delete either gate to bypass unavailable cleanup evidence.
+These are fail-closed prerequisites, not new production resource orchestration.
+
+The original reference, diagnostic and release manifests remain unchanged. The
+intermediate review manifest and final `review-final-manifest.json` separately
+record correction source. Saved-state replay v3 produces new verification files,
+not replacement model observations or scores. Reproducing an old pass under the
+corrected runner establishes the same cooperative observation; it cannot prove
+that the old process reported honestly or that old cleanup was affirmed. See the
+[review verification](benchmarks/verification/engineering-lab-review-2026-12-15/README.md).
+
+
+New collection artifacts also record the integrity contract in effective settings,
+which participate in existing catalog identity. Corrected future observations
+cannot silently pool with historical process reports. The Node collection entry
+checks the cleanup gate before candidate selection/model initialization, in
+addition to per-tool and per-sandbox checks.
