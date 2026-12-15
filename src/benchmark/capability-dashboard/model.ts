@@ -149,6 +149,8 @@ export interface Observation {
 }
 export type FilterKey =
   | "model"
+  | "variant"
+  | "guidance"
   | "configuration"
   | "dtype"
   | "protocol"
@@ -441,6 +443,8 @@ export function filterObservations(
           row.model,
           row.revision,
           row.caseId,
+          row.variant,
+          row.guidance,
           row.category,
           row.hardware,
           row.dtype,

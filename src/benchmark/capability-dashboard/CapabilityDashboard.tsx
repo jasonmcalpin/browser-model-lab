@@ -314,6 +314,7 @@ export function CapabilityDashboard() {
                         </td>
                         <td>
                           {row.caseId}
+                          <small>Variant {row.variant} · Guidance {row.guidance}</small>
                           <small>
                             {row.category} ·{" "}
                             {row.difficulty === "Unknown"
@@ -359,7 +360,7 @@ export function CapabilityDashboard() {
                         <td>
                           <button
                             className="ui-secondary"
-                            aria-label={`Inspect evidence for ${row.model} ${row.caseId} budget ${row.budget}`}
+                            aria-label={`Inspect evidence for ${row.model} ${row.caseId} variant ${row.variant} budget ${row.budget}`}
                             onClick={() => setInspect(row.id)}
                           >
                             Inspect evidence
