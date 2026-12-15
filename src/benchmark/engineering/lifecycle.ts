@@ -96,7 +96,9 @@ export async function terminateSandbox(
   const observedGroup = values.ControlGroup;
   const cgroup =
     group || observedGroup
-      ? await groupEmpty(group || observedGroup!).catch(() => "unknown" as const)
+      ? await groupEmpty(group || observedGroup!).catch(
+          () => "unknown" as const,
+        )
       : "absent";
   let status: CleanupEvidence["status"] = "unknown";
   if (
@@ -154,12 +156,16 @@ export function cleanupConfirmed(e: CleanupEvidence) {
 export async function assertIsolationReady(
   directory = isolationLeaseDirectory,
 ) {
-  try {
-    await lstat(directory);
-  } catch (e: any) {
-    if (e.code === "ENOENT") return;
-    throw e;
+  let blocked = false;
+  for (const target of [directory, directory + "-recovering"]) {
+    try {
+      await lstat(target);
+      blocked = true;
+    } catch (e: any) {
+      if (e.code !== "ENOENT") throw e;
+    }
   }
+  if (!blocked) return;
   throw Object.assign(
     new Error(
       "RESOURCE_FAILURE: sandbox cleanup/ownership unresolved; recover lease at " +
@@ -231,6 +237,25 @@ export async function recoverIsolation(
   evidenceDirectory: string,
   directory = isolationLeaseDirectory,
   command: Control = control,
+) {
+  const lock = directory + "-recovering";
+  // Separate from the launch lease lifetime: two recoverers must never release a newer execution's gate.
+  await mkdir(lock, { mode: 0o700 });
+  try {
+    await durableJson(path.join(lock, "owner.json"), {
+      ownerPid: process.pid,
+      ownerStart: startToken(await readFile("/proc/self/stat", "utf8")),
+      operation: "sandbox-recovery",
+    });
+    return await recoverLeasedIsolation(evidenceDirectory, directory, command);
+  } finally {
+    await rm(lock, { recursive: true });
+  }
+}
+async function recoverLeasedIsolation(
+  evidenceDirectory: string,
+  directory: string,
+  command: Control,
 ) {
   try {
     await lstat(directory);

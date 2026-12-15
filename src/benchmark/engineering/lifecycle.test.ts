@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { mkdtemp, readFile, rm, lstat } from "node:fs/promises";
+import { mkdtemp, readFile, rm, lstat, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
@@ -80,7 +80,14 @@ it("checks cgroup emptiness and rejects unavailable or changed cgroup observatio
     );
     expect(cleanupConfirmed(e)).toBe(false);
   }
-  const unavailable = await terminateSandbox(unit, command(state()), "/owned", async () => { throw Error("cgroup access unavailable"); });
+  const unavailable = await terminateSandbox(
+    unit,
+    command(state()),
+    "/owned",
+    async () => {
+      throw Error("cgroup access unavailable");
+    },
+  );
   expect(unavailable.status).toBe("unknown");
   const changed = await terminateSandbox(
     unit,
@@ -148,5 +155,22 @@ it("blocks subsequent execution and preserves recovery information until confirm
   } finally {
     await rm(parent, { recursive: true, force: true });
     await rm(temporary, { recursive: true, force: true });
+  }
+});
+
+it("refuses execution and concurrent recovery while an operator recovery owns the separate gate", async () => {
+  const parent = await mkdtemp(path.join(tmpdir(), "bml-recovery-lock-test-")),
+    directory = path.join(parent, "gate");
+  try {
+    await mkdir(directory + "-recovering", { mode: 0o700 });
+    await expect(assertIsolationReady(directory)).rejects.toThrow("unresolved");
+    await expect(
+      recoverIsolation(parent, directory, command(state())),
+    ).rejects.toThrow();
+    await expect(lstat(directory + "-recovering")).resolves.toBeDefined();
+    await rm(directory + "-recovering", { recursive: true });
+    await expect(assertIsolationReady(directory)).resolves.toBeUndefined();
+  } finally {
+    await rm(parent, { recursive: true, force: true });
   }
 });
