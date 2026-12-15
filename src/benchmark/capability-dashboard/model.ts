@@ -130,6 +130,7 @@ export interface Observation {
   inputTarget: string;
   thinking: string;
   outputMode:string;
+  guidance:string;
   purpose: string;
   contract: string;
   evidenceState: string;
@@ -228,6 +229,7 @@ export function observations(catalog: Catalog): Observation[] {
               ? "Enabled"
               : "Disabled"
             : "Unknown",
+        guidance:text(object(profile.evaluation).engineeringGuidanceId,"Not applicable"),
         outputMode:text(object(object(evidence.conditions).structuredOutput).mode),
         purpose: text(evidence.purpose),
         contract: text(evidence.scoringContractStatus),
@@ -496,6 +498,7 @@ export function comparisonWarnings(rows: Observation[]): string[] {
     ["evidenceState", "evidence states"],
     ["thinking", "reasoning modes"],
     ["outputMode","output contracts"],
+    ["guidance","engineering guidance conditions"],
     ["machine", "machines"],
     ["hardware", "declared hardware"],
     ["host", "execution hosts"],
@@ -533,6 +536,7 @@ export function comparisonWarnings(rows: Observation[]): string[] {
     );
   const identity = rows.map((r) =>
     snapshot([
+      object(r.profile.evaluation).engineeringGuidanceDigest,
       object(r.profile.evaluation).executionDependency,
       object(r.profile.evaluation).measurementRevision,
       object(r.profile.evaluation).executionPolicy,

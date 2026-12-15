@@ -51,6 +51,7 @@ export interface TestCard {
   tags: string[];
   dependencies: { id: string; revision: number }[];
   input:
+    | import("../engineering/types").EngineeringScenario
     | {
         kind: "conversation";
         history?: boolean;
@@ -76,6 +77,7 @@ export interface TestCard {
     aggregation: "all" | "weighted" | "human-review" | "specialized";
     rules: Rule[];
     driver?:
+      | "engineering"
       | "production"
       | "advanced"
       | "diagnostic"
@@ -99,7 +101,7 @@ export interface TestGauntlet {
   revision: string;
   title: string;
   purpose: string;
-  tests: { id: string; revision: number; digest?: string; required: boolean }[];
+  tests: { id: string; revision: number; digest?: string; required: boolean; variants?:string[] }[];
   qualification: {
     minimumRatio: number;
     categories: string[];
@@ -130,7 +132,7 @@ export function resolveGauntlet(
   g: unknown,
   cards: TestCard[],
 ): Promise<{ card: TestCard; digest: string; required: boolean }[]>;
-export function preview(card: TestCard): unknown;
+export function preview(card: TestCard,variant?:string): unknown;
 export function scoreAnswer(
   card: TestCard,
   answers: string | string[],
@@ -142,3 +144,7 @@ export function scoreAnswer(
 ): CardScore;
 
 export function assertPublishedIdentity(card: TestCard): Promise<void>;
+
+export function validateGuidance(value:unknown):Promise<string[]>;
+
+export function resolveEngineering(card:TestCard,variant?:string):TestCard;

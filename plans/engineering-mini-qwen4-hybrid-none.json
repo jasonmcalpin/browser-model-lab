@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-mini-qwen4-hybrid-none",
+  "cardsDir": "experiments/extended-mini/qwen4-hybrid",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/builtin",
+    "ids": [
+      "ENG-evolution",
+      "ENG-comprehension"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/none.json",
+    "variants": [
+      "reference",
+      "refactor",
+      "retirement"
+    ],
+    "freeze": "experiments/engineering-lab/reference-manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/extended-mini/runtime-qwen4-hybrid-ctx32768.json"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

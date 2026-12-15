@@ -73,6 +73,7 @@ export function Comparison({
               ["Output budget", (r: Observation) => allocation(r.budget)],
               ["Context", (r: Observation) => allocation(r.context)],
               ["Difficulty", (r: Observation) => r.difficulty],
+              ["Engineering guidance",(r:Observation)=>r.guidance],
               [
                 "Purpose / scorer",
                 (r: Observation) => r.purpose + " / " + r.scorer,

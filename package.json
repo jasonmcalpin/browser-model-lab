@@ -25,12 +25,15 @@
     "benchmark:catalog:check": "node scripts/export-model-capability-catalog.mjs --additional-cards-dir experiments/mini-comparison/qwen3-4b --check",
     "dashboard:verify": "node scripts/verify-capability-dashboard.mjs",
     "benchmark:population": "node scripts/fixture-population.mjs",
-    "benchmark:reliability": "node scripts/reliability-study.mjs"
+    "benchmark:reliability": "node scripts/reliability-study.mjs",
+    "test:engineering-isolation": "BML_ENGINEERING_ISOLATION_TESTS=1 vitest run src/benchmark/engineering --fileParallelism false",
+    "benchmark:engineering:replay": "node scripts/replay-engineering.mjs",
+    "benchmark:engineering:freeze": "node scripts/engineering-campaign.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
     "ajv": "8.20.0",
-    "arcanai": "github:jasonmcalpin/ArcanAI#1f8023b2d701567dedc5a878de241c9b890f6ce8",
+    "arcanai": "github:jasonmcalpin/ArcanAI#eb72f913a91f71f34afebc4ca33e48db53538e4b",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

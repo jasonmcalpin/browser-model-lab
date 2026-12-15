@@ -63,7 +63,7 @@ export function validateEvaluationPlan(value) {
   }
   if(p.tests!==undefined) {
     if(p.suites.length!==1||p.suites[0]!=="tests")fail("test-card selections require only the tests suite");
-    object(p.tests,"tests");onlyKeys(p.tests,["folder","gauntlet","ids","categories","difficulties","variants","inputTokens","structuredOutput"],"tests");
+    object(p.tests,"tests");onlyKeys(p.tests,["folder","gauntlet","ids","categories","difficulties","variants","inputTokens","structuredOutput","guidance","freeze"],"tests");
     if(p.tests.folder!==undefined && (typeof p.tests.folder!=="string"||path.isAbsolute(p.tests.folder)||p.tests.folder.split(/[\\/]/).includes("..")))fail("tests.folder must be repository-relative");
     if(p.tests.gauntlet!==undefined&&!safeFixturePath(p.tests.gauntlet))fail("tests.gauntlet must be repository-relative JSON");
     for(const k of ["ids","categories","variants"])if(p.tests[k]!==undefined&&(!Array.isArray(p.tests[k])||!p.tests[k].length||p.tests[k].some(v=>typeof v!=="string"||!v.trim())||new Set(p.tests[k]).size!==p.tests[k].length))fail("tests."+k+" must be unique nonempty strings");
@@ -74,6 +74,8 @@ export function validateEvaluationPlan(value) {
       object(c.schemas,"structuredOutput.schemas");
       if(!Object.keys(c.schemas).length||Object.entries(c.schemas).some(([id,p])=>!/^[-A-Za-z0-9._]+@[1-9][0-9]*$/.test(id)||!safeFixturePath(p)))fail("structured schemas require identity@revision and safe repository JSON paths");
     }
+    if(p.tests.freeze!==undefined&&!safeFixturePath(p.tests.freeze))fail("tests.freeze requires safe repository JSON");
+    if(p.tests.guidance!==undefined&&!safeFixturePath(p.tests.guidance))fail("tests.guidance requires safe repository JSON");
     if(p.tests.inputTokens!==undefined)integer(p.tests.inputTokens,128,262144,"tests.inputTokens");
     if(!p.tests.gauntlet&&!p.tests.ids?.length&&!p.tests.categories?.length&&!p.tests.difficulties?.length)fail("explicit test selection required; folder discovery does not activate tests");
   } else if(p.suites?.includes("tests"))fail("tests suite requires declarative tests selection");

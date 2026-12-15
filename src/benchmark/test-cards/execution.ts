@@ -1,3 +1,4 @@
+import engineeringPolicy from "../../../gauntlets/engineering/policy.json";
 import {outputForTest,type StructuredOutputSelection} from "./structured-output";
 import {structuredOutputSupport} from "../externalRuntimeRegistration";
 import { validateExternalRuntime } from "../externalRuntimeClient";
@@ -6,6 +7,8 @@ import { initialToolConversation } from "../controlledToolLoop";
 import collectionPolicy from "../../../gauntlets/test-collection-policy.json";
 import {
   assertCard,
+  validateGuidance,
+  resolveEngineering,
   assertPublishedIdentity,
   digest,
   key,
@@ -72,6 +75,7 @@ export interface TestSelection {
   variants?: string[];
   inputTokens?: number;
   structuredOutput?:StructuredOutputSelection;
+  engineeringGuidance?:import("../engineering/types").GuidanceCondition;
 }
 export interface TestRunOptions {
   selection: TestSelection;
@@ -86,6 +90,7 @@ export interface TestRunOptions {
   signal?: AbortSignal;
   onEvidence?: (entry: unknown) => void;
   progress?: (message: string) => void;
+  engineeringExecutor?:typeof import("../engineering/execution").runEngineering;
 }
 function fragment(card: TestCard, suffix: string): unknown {
   return card.input.kind === "legacy"
@@ -146,7 +151,7 @@ export function reasoningFixture(
 }
 export function effectivePreview(card: TestCard, variant = "reference") {
   assertCard(card);
-  if (card.input.kind === "conversation") return preview(card);
+  if (card.input.kind === "conversation"||card.input.kind === "engineering") return preview(card,variant);
   const family = card.input.family;
   if (family === "production")
     return (fragment(card, "/production.json") as { turns: unknown }).turns;
@@ -290,6 +295,7 @@ export async function selectTests(selection: TestSelection) {
   return ordered;
 }
 function generationCeiling(card: TestCard, variants: readonly string[]) {
+  if(card.input.kind==="engineering")return variants.reduce((n,v)=>n+(resolveEngineering(card,v).input as import("../engineering/types").EngineeringScenario).stages.length*engineeringPolicy.maxTurns,0);
   if (card.input.kind === "conversation") return card.input.turns.length * 3;
   const family = card.input.family;
   if (family === "reasoning")
@@ -326,6 +332,15 @@ function generationCeiling(card: TestCard, variants: readonly string[]) {
     return policy.cases[meta.id].maxTurns * 3;
   return Math.max(2, policy.toolMaxTurns) * 3;
 }
+function testVariants(card:TestCard,selection:TestSelection):string[]{
+ if(card.input.kind==='engineering'){
+  const allowed=selection.gauntlet?.tests.find(r=>key(r)===key(card))?.variants;
+  const selected=selection.variants??allowed??['reference'];
+  if(allowed&&selected.some(v=>!allowed.includes(v)))throw Error('Selected variant is outside gauntlet membership');
+  for(const v of selected)resolveEngineering(card,v);return selected;
+ }
+ return card.input.kind==='legacy'&&card.input.family==='reasoning'?(selection.variants??['reference']):['fixed'];
+}
 export async function previewTestRun(
   options: Pick<
     TestRunOptions,
@@ -335,6 +350,7 @@ export async function previewTestRun(
   if (options.externalRuntime) validateExternalRuntime(options.externalRuntime);
   const selected = await selectTests(options.selection),
     issues: string[] = [];
+  if(options.selection.engineeringGuidance)issues.push(...await validateGuidance(options.selection.engineeringGuidance));
   if (selected.length > collectionPolicy.limits.maxSelectedTests)
     issues.push(
       `Selected cases exceed trusted collection limit ${collectionPolicy.limits.maxSelectedTests}`,
@@ -342,7 +358,7 @@ export async function previewTestRun(
   const estimatedMaximumGenerations = selected.reduce(
     (sum, e) =>
       sum +
-      generationCeiling(e.card, options.selection.variants ?? ["reference"]),
+      generationCeiling(e.card, testVariants(e.card,options.selection)),
     0,
   );
   if (
@@ -357,6 +373,7 @@ export async function previewTestRun(
     for(const id of Object.keys(options.selection.structuredOutput.schemas))if(!expected.has(id))issues.push('Output schema not in selected tests: '+id);
   }
   for (const { card } of selected) {
+    if(card.input.kind==="engineering"&&options.runtime==="browser")issues.push(key(card)+" requires authorized Node workspace isolation");
     if(options.selection.structuredOutput){outputForTest(options.selection.structuredOutput,card);if(card.input.kind!=='conversation'&&!(card.input.kind==='legacy'&&card.input.family==='reasoning'))issues.push(key(card)+' structured output requires conversation or reasoning tests');}
     if (!card.purposes.includes(options.purpose))
       issues.push(`${key(card)} does not support ${options.purpose}`);
@@ -399,6 +416,7 @@ export async function previewTestRun(
       }
   }
   return {
+    ...(options.selection.engineeringGuidance?{engineeringGuidance:options.selection.engineeringGuidance}:{}),
     purpose: options.purpose,
     budget: options.budget,
     runtime: options.runtime,
@@ -414,7 +432,9 @@ export async function previewTestRun(
       maximum: e.card.scoring.maximum,
       requirements: e.card.requirements,
       ...(options.selection.structuredOutput?{structuredOutput:outputForTest(options.selection.structuredOutput,e.card)}:{}),
-      input: effectivePreview(e.card, options.selection.variants?.[0]),
+      variants:testVariants(e.card,options.selection),
+      input:effectivePreview(e.card,testVariants(e.card,options.selection)[0]),
+      ...(e.card.input.kind==="engineering"?{inputs:testVariants(e.card,options.selection).map(v=>({variant:v,input:effectivePreview(e.card,v)}))}:{}),
     })),
   };
 }
@@ -616,6 +636,9 @@ async function runLegacy(
   };
 }
 export async function runTestCollection(options: TestRunOptions) {
+  const selected=await selectTests(options.selection);
+  const engineeringSelected=selected.some(e=>e.card.input.kind==="engineering");
+  if(engineeringSelected&&!options.selection.engineeringGuidance)options={...options,selection:{...options.selection,engineeringGuidance:{schemaVersion:1,id:"none",placement:"system",sources:[]}}};
   if(options.selection.structuredOutput)options={...options,selection:{...options.selection,structuredOutput:structuredClone(options.selection.structuredOutput)}};
   const previewed = await previewTestRun(options);
   if (!options.candidates.length) throw new Error("No selected models");
@@ -630,14 +653,13 @@ export async function runTestCollection(options: TestRunOptions) {
     throw new Error(
       `UNSUPPORTED_EVALUATION: ${previewed.knownIncompatibilities.join("; ")}`,
     );
-  const selected = await selectTests(options.selection),
-    started = performance.now();
+  const started = performance.now();
   const host =
     typeof process !== "undefined" && Boolean(process.versions?.node)
       ? "node"
       : "browser";
   const artifact = {
-    schemaVersion: 19,
+    schemaVersion: engineeringSelected?20:19,
     suite: "bml-test-collection-v1",
     generatedAt: new Date().toISOString(),
     environment: {
@@ -653,6 +675,7 @@ export async function runTestCollection(options: TestRunOptions) {
         : {}),
     },
     settings: {
+      ...(options.selection.engineeringGuidance?{engineeringGuidance:structuredClone(options.selection.engineeringGuidance),engineeringGuidanceDigest:await digest(options.selection.engineeringGuidance)}:{}),
       backend: options.externalRuntime?.accelerator ?? "webgpu",
       reasoningBudgets: [options.budget],
       ...(options.selection.structuredOutput?{structuredOutput:structuredClone(options.selection.structuredOutput)}:{}),
@@ -679,7 +702,7 @@ export async function runTestCollection(options: TestRunOptions) {
         inputTokens: options.selection.inputTokens ?? null,
       },
       executionDependency: packageMetadata.dependencies.arcanai,
-      executionPolicy,
+      executionPolicy:engineeringSelected?{...executionPolicy,engineering:engineeringPolicy}:executionPolicy,
       measurementRevision: options.selection.structuredOutput?"separate-preflight-events-provider-validation-v2":"separate-preflight-events-provider-v1",
     },
     benchmarkRevision: options.benchmarkRevision,
@@ -748,10 +771,7 @@ export async function runTestCollection(options: TestRunOptions) {
       if (options.signal?.aborted) throw new Error("CANCELLED");
       candidateResult.initialization = await client.initialize(candidate);
       for (const { card, digest: hash } of selected)
-        for (const variant of card.input.kind === "legacy" &&
-        card.input.family === "reasoning"
-          ? (options.selection.variants ?? ["reference"])
-          : ["fixed"]) {
+        for (const variant of testVariants(card,options.selection)) {
           const observation: Record<string, unknown> = {
             testId: card.id,
             testRevision: card.revision,
@@ -784,7 +804,11 @@ export async function runTestCollection(options: TestRunOptions) {
           const caseStarted = performance.now(),
             generationStart = journal.generations.length;
           try {
-            if (card.input.kind === "legacy") {
+            if(card.input.kind==="engineering"){
+              if(!options.engineeringExecutor)throw new Error("UNSUPPORTED_EVALUATION: Node engineering executor unavailable");
+              const result=await options.engineeringExecutor(resolveEngineering(card,variant),runtime,options.budget,options.signal,options.onEvidence,options.selection.engineeringGuidance??{schemaVersion:1,id:"none",placement:"system",sources:[]});
+              observation.result=result;observation.passed=result.passed;observation.completionStatus=result.completionStatus;
+            } else if (card.input.kind === "legacy") {
               const result = structuredClone(
                 await runLegacy(
                   card,

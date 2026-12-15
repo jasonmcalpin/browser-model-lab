@@ -25,7 +25,7 @@ export const PRODUCTION_FITNESS_CASES: readonly CaseSpec[] = testInventory
   .filter(entry=>entry.canonical)
   .map(entry => entry.card)
   .filter(card => card.input.kind === "legacy" && card.input.family === "production")
-  .sort((a,b) => Number(a.input.fragments.find(f=>f.target.endsWith("/cases.json"))!.path[0])-Number(b.input.fragments.find(f=>f.target.endsWith("/cases.json"))!.path[0]))
+  .sort((a,b) => Number(a.input.fragments?.find(f=>f.target.endsWith("/cases.json"))!.path[0])-Number(b.input.fragments?.find(f=>f.target.endsWith("/cases.json"))!.path[0]))
   .map(raw => {
     const card = assertCard(raw);
     const entry = card.input.kind === "legacy" ? card.input.fragments.find(f => f.target.endsWith("/production.json")) : undefined;

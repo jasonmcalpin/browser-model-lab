@@ -30,6 +30,7 @@ export function loadTestSelection(settings, { root = repositoryRoot } = {}) {
         .filter((k) => settings[k] !== undefined)
         .map((k) => [k, settings[k]]),
     ),
+    ...(settings.guidance?{engineeringGuidance:readBoundedJson(root,settings.guidance)}:{}),
     ...(settings.structuredOutput?{structuredOutput:{mode:settings.structuredOutput.mode,schemas:Object.fromEntries(Object.entries(settings.structuredOutput.schemas).map(([id,path])=>{
       const schema=readBoundedJson(root,path);validateStructuredOutput({mode:settings.structuredOutput.mode,schema});return[id,schema];
     }))}}:{}),

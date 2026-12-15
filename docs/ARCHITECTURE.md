@@ -73,3 +73,7 @@ and task views do not persist another catalog or score models. The exporter owns
 additive measurement projections; the browser owns presentation and comparison
 limitations. Dashboard navigation never instantiates a model runtime or benchmark
 worker. See [the dashboard contract](CAPABILITY-DASHBOARD.md).
+
+## Controlled engineering experiments
+
+See [ENGINEERING-LAB.md](ENGINEERING-LAB.md) for declarative project stages, guidance conditions, isolated Node execution, hidden acceptance boundaries, evidence replay and reference campaign limitations. Existing test-card and evidence authorities remain unchanged.
