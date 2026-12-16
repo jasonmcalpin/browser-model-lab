@@ -30,6 +30,9 @@ Hosted API model runs require an explicit API model identifier, execution surfac
 
 ## Token usage, pricing, and task-cost evidence
 
+The optional version-1 [pricing and task-cost interchange contracts](COST-EVIDENCE.md)
+now have public schemas. They do not populate or rewrite historical cost evidence.
+
 Every benchmark result should record input, output, cached-input, reasoning, and other billable token categories when exposed, together with provider-reported totals, request count, elapsed time, runtime/model/deployment identity, and collection method. Missing categories are unknown, not zero. Locally measured token counts are estimates unless validated against the runtime tokenizer; do not compare estimated and provider-billed tokens as if identical.
 
 Record pricing separately from measurements: pricing source, currency, effective date/version, input/output/cache rates, minimum charges if applicable, and whether a request was covered by a subscription or prepaid quota. Never infer marginal API cost from a ChatGPT subscription. Derived cost includes an explicit formula and pricing snapshot; local inference should report hardware, energy and resource measurements separately rather than pretend it has API token charges.
