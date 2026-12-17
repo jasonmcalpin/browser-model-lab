@@ -1,0 +1,15 @@
+{
+  "revision": "supplemental-gpu-timeout-guard-v1",
+  "kernelPatterns": [
+    "ring .*timeout",
+    "GPU reset begin",
+    "device wedged"
+  ],
+  "productionUnits": [
+    "ai-gateway.service",
+    "taro-mcp.service",
+    "llama-server.service",
+    "ollama.service"
+  ],
+  "faultDisposition": "Stop the current experimental job on the first new kernel GPU fault; block remaining ONNX conditions. Larger established external conditions may continue only after a successful production inference availability check. An external-model fault or unavailable production/cleanup blocks all remaining work."
+}
