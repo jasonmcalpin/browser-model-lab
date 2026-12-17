@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-gguf-granite4-1b-none",
+  "planDigest": "7dc510cbe108f9271192839c6d055b455f8db705a4866d558d5b9e82f046bc4f",
+  "startedAt": "2026-12-17T07:00:51.684Z",
+  "updatedAt": "2026-12-17T07:01:03.637Z",
+  "machine": "mini",
+  "sourceRevision": "6c1b76ef6950d30257fe413d76a85b0477955a8d",
+  "jobs": [
+    {
+      "model": "gguf-granite4-1b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental-gguf/manifest.json"
+      },
+      "id": "c74490f4915a4440"
+    }
+  ],
+  "results": [
+    {
+      "id": "c74490f4915a4440",
+      "exitCode": 0,
+      "durationMs": 11952
+    }
+  ],
+  "status": "complete"
+}
