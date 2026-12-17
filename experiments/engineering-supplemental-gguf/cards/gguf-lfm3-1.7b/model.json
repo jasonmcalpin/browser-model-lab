@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 4,
+  "runOrder": 10,
+  "candidate": {
+    "id": "gguf-lfm3-1.7b",
+    "label": "LFM3 1.7B Q4_K_M supplemental Mini",
+    "modelId": "LiquidAI/LFM3-1.7B-GGUF",
+    "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+    "backend": "hybrid",
+    "dtype": "Q4_K_M",
+    "pipelineTask": "text-generation",
+    "family": "lfm3",
+    "adapterId": "declarative-v1",
+    "compatibilityProfileId": "gguf-lfm3-1.7b-native-off-v1",
+    "template": {
+      "kind": "hf-chat-template"
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "gguf-lfm3-1.7b-native-off-v1",
+      "family": "lfm3",
+      "runtime": {
+        "kind": "external",
+        "dtype": "Q4_K_M"
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "lfm3-xml",
+        "tokenizerTools": true,
+        "callParser": "lfm3-xml",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": true,
+        "defaultMode": "thinking",
+        "control": "enable_thinking",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1",
+      "sources": [
+        "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/tree/cd0c74c575b5c416f3011b5b4c298077f26ca8c2"
+      ]
+    },
+    "approximateArtifactBytes": 1099627808,
+    "maxContextTokens": 262144
+  },
+  "default": false
+}
