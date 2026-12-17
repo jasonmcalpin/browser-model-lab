@@ -1,0 +1,15 @@
+{
+  "revision": "gguf-native-gpu-guard-v1",
+  "kernelPatterns": [
+    "ring .*timeout",
+    "GPU reset begin",
+    "device wedged"
+  ],
+  "productionUnits": [
+    "ai-gateway.service",
+    "taro-mcp.service",
+    "llama-server.service",
+    "ollama.service"
+  ],
+  "faultDisposition": "Stop native job on any new kernel GPU fault and leave all remaining native conditions unexecuted. Changed production service state, unknown cleanup or unavailable monitoring also block execution."
+}
