@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 3,
+  "default": false,
+  "runOrder": 140,
+  "candidate": {
+    "id": "qwen3-4b-q4f16-character",
+    "label": "Qwen3 4B q4f16 \u2014 character candidate supplemental Node ONNX",
+    "modelId": "onnx-community/Qwen3-4B-ONNX",
+    "revision": "ca652ef636e8b121ff4a1607c37ab578cb866987",
+    "backend": "webgpu",
+    "dtype": "q4f16",
+    "pipelineTask": "text-generation",
+    "family": "qwen3",
+    "adapterId": "declarative-v1",
+    "approximateArtifactBytes": 2837000000,
+    "compatibilityProfileId": "qwen3-4b-nonthinking-v1-engineering-onnx-budgeted-v1",
+    "template": {
+      "kind": "qwen3",
+      "enableThinking": false
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "qwen3-4b-nonthinking-v1-engineering-onnx-budgeted-v1",
+      "family": "qwen3",
+      "runtime": {
+        "kind": "pipeline",
+        "pipelineTask": "text-generation",
+        "dtype": "q4f16",
+        "contextTokens": 32768
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": true,
+        "defaultMode": "thinking",
+        "control": "enable_thinking",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1"
+    },
+    "maxContextTokens": 40960
+  },
+  "tags": [
+    "chat",
+    "character",
+    "roleplay-evaluation",
+    "text-generation",
+    "onnx",
+    "webgpu"
+  ],
+  "notes": [
+    "General conversational baseline for comparison with roleplay-specialized models.",
+    "Uses the existing Qwen3 non-thinking compatibility profile; WebGPU loading and performance remain unverified for this 4B candidate."
+  ]
+}

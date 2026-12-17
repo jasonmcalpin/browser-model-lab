@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-supplemental-onnx-qwen3-1.7b-q4f16-selected-skills",
+  "planDigest": "5245e8a92e7fb5ee905288a886e0e6e50a62d3bc995b796c7ec334194d08cdc1",
+  "startedAt": "2026-12-17T05:00:08.896Z",
+  "updatedAt": "2026-12-17T05:01:58.060Z",
+  "machine": "mini",
+  "sourceRevision": "adbe86fa7c4a0ba6d917fb48e0eab698e41605d4",
+  "jobs": [
+    {
+      "model": "qwen3-1.7b-q4f16",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental/manifest.json"
+      },
+      "id": "0f9895ec19fc09cf"
+    }
+  ],
+  "results": [
+    {
+      "id": "0f9895ec19fc09cf",
+      "exitCode": 0,
+      "durationMs": 109163
+    }
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 3,
+  "runOrder": 130,
+  "candidate": {
+    "id": "bonsai-1.7b-q4",
+    "label": "Bonsai 1.7B q4 supplemental Node ONNX",
+    "modelId": "onnx-community/Bonsai-1.7B-ONNX",
+    "revision": "89d9efdafdad2249a8c8f1568ecf2f1707866d31",
+    "backend": "webgpu",
+    "dtype": "q4",
+    "pipelineTask": "text-generation",
+    "family": "bonsai-qwen3",
+    "adapterId": "declarative-v1",
+    "compatibilityProfileId": "bonsai-native-tools-v1-engineering-onnx-budgeted-v1",
+    "template": {
+      "kind": "hf-chat-template"
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "bonsai-native-tools-v1-engineering-onnx-budgeted-v1",
+      "family": "bonsai-qwen3",
+      "runtime": {
+        "kind": "pipeline",
+        "pipelineTask": "text-generation",
+        "dtype": "q4",
+        "contextTokens": 32768
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": true,
+        "defaultMode": "non-thinking",
+        "control": "template-managed",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1"
+    },
+    "maxContextTokens": 32768
+  },
+  "default": false
+}

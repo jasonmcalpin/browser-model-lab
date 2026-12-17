@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "runOrder": 10,
+  "candidate": {
+    "id": "gguf-llama32-1b",
+    "label": "Llama 3.2 1B Instruct Q4_K_M supplemental Mini",
+    "modelId": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+    "revision": "067b946cf014b7c697f3654f621d577a3e3afd1c",
+    "backend": "hybrid",
+    "dtype": "Q4_K_M",
+    "pipelineTask": "text-generation",
+    "family": "llama3.2",
+    "adapterId": "declarative-v1",
+    "compatibilityProfileId": "gguf-llama32-1b-native-off-v1",
+    "template": {
+      "kind": "hf-chat-template"
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "gguf-llama32-1b-native-off-v1",
+      "family": "llama3.2",
+      "runtime": {
+        "kind": "external",
+        "dtype": "Q4_K_M"
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": false,
+        "defaultMode": "non-thinking",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1",
+      "sources": [
+        "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/tree/067b946cf014b7c697f3654f621d577a3e3afd1c"
+      ]
+    },
+    "approximateArtifactBytes": 807694464,
+    "maxContextTokens": 131072
+  },
+  "default": false
+}

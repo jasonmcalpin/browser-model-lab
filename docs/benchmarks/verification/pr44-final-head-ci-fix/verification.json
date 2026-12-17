@@ -1,0 +1,148 @@
+{
+  "baselineHead": "1ac542da1715fcb5b5eb7c80eb6001f6ba1d705d",
+  "checks": [
+    {
+      "check": "catalog-before",
+      "exitCode": 1,
+      "log": "catalog-before.log.gz",
+      "expectedFailure": true
+    },
+    {
+      "check": "catalog-after",
+      "exitCode": 0,
+      "log": "catalog-after.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "frozen-install",
+      "exitCode": 0,
+      "log": "frozen-install.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "tests-check",
+      "exitCode": 0,
+      "log": "tests-check.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "population",
+      "exitCode": 0,
+      "log": "population.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "reliability",
+      "exitCode": 0,
+      "log": "reliability.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "historical-current-tree-before",
+      "exitCode": 1,
+      "log": "historical-current-tree-before.log.gz",
+      "expectedFailure": true
+    },
+    {
+      "check": "historical-freeze",
+      "exitCode": 0,
+      "log": "historical-freeze.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "historical-verifier-tests",
+      "exitCode": 0,
+      "log": "historical-verifier-tests.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "historical-projection",
+      "exitCode": 0,
+      "log": "historical-projection.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "supplemental-projection",
+      "exitCode": 0,
+      "log": "supplemental-projection.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "gguf-projection",
+      "exitCode": 0,
+      "log": "gguf-projection.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "native-projection",
+      "exitCode": 0,
+      "log": "native-projection.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "projection-invariants",
+      "exitCode": 0,
+      "log": "projection-invariants.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "typecheck",
+      "exitCode": 0,
+      "log": "typecheck.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "tests",
+      "exitCode": 0,
+      "log": "tests.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "isolation",
+      "exitCode": 0,
+      "log": "isolation.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "cost-contracts",
+      "exitCode": 0,
+      "log": "cost-contracts.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "build",
+      "exitCode": 0,
+      "log": "build.log.gz",
+      "expectedFailure": false
+    },
+    {
+      "check": "vite-smoke",
+      "exitCode": 0,
+      "log": "vite-smoke.log.gz",
+      "expectedFailure": false
+    }
+  ],
+  "currentFreezeChecks": "current-freezes.json",
+  "preservation": "preservation.json",
+  "dependencyReproducibility": "sdk-reproducibility.json",
+  "tests": {
+    "node": 110,
+    "vitest": 235,
+    "defaultOsSkipped": 19,
+    "dedicatedOs": 38,
+    "historicalVerifier": 5,
+    "costContracts": 2
+  },
+  "productionServicesUnchanged": true,
+  "productionBefore": "Id=ai-gateway.service\nActiveState=active\nSubState=running\nMainPID=3535\n\nId=taro-mcp.service\nActiveState=active\nSubState=running\nMainPID=1398\n\nId=llama-server.service\nActiveState=active\nSubState=running\nMainPID=1272\n\nId=ollama.service\nActiveState=active\nSubState=running\nMainPID=1395\n",
+  "productionAfter": "Id=ai-gateway.service\nActiveState=active\nSubState=running\nMainPID=3535\n\nId=taro-mcp.service\nActiveState=active\nSubState=running\nMainPID=1398\n\nId=llama-server.service\nActiveState=active\nSubState=running\nMainPID=1272\n\nId=ollama.service\nActiveState=active\nSubState=running\nMainPID=1395\n",
+  "experimentalUnits": "Id=bml-engineering-supplemental-model.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n\nId=bml-engineering-supplemental-job.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n",
+  "modelInferenceRun": false,
+  "onnxInferenceRun": false,
+  "isolatedDependencyInstallCleanup": {
+    "worktreeRemoved": true,
+    "temporaryStoreRemoved": true
+  },
+  "verifiedHistoryScriptSha256": "4a5e41a837b5e5d647839886a1d01de49688be08a746841123fe3e93f1e68e24",
+  "verifiedHistoryTestsSha256": "18976a83ee14a6f682f1421c9ab2210934e30ccc505628c314cdab0c38e52873"
+}

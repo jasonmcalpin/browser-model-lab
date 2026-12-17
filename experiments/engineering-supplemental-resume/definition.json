@@ -1,0 +1,84 @@
+{
+  "revision": "engineering-supplemental-operator-recovery-v1",
+  "createdAt": "2026-12-17T05:17:24.106315+00:00",
+  "campaign": "experiments/engineering-supplemental/campaign.json",
+  "originalFreeze": "experiments/engineering-supplemental/manifest.json",
+  "originalOperations": "docs/benchmarks/verification/engineering-supplemental-2026-12-16/operations.json",
+  "originalOperationsSha256": "0fdea4a5f038ca8e7e2f672db2ed33923c2fa2e44a09a7e13af632230f8c9a80",
+  "interruptedPlans": [
+    "eng-supplemental-onnx-qwen35-0.8b-multimodal-none"
+  ],
+  "reason": "Pause to investigate Gemma3 WebGPU device loss and kernel GPU ring timeout; production inference confirmed available and experimental units absent. Resume only previously unattempted conditions. Never retry the interrupted condition or overwrite original evidence.",
+  "groups": [
+    {
+      "key": "onnx-qwen35-0.8b-multimodal",
+      "plans": [
+        "eng-supplemental-onnx-qwen35-0.8b-multimodal-selected-skills"
+      ]
+    },
+    {
+      "key": "onnx-qwen35-2b-q4f16",
+      "plans": [
+        "eng-supplemental-onnx-qwen35-2b-q4f16-none",
+        "eng-supplemental-onnx-qwen35-2b-q4f16-selected-skills"
+      ]
+    },
+    {
+      "key": "onnx-llama32-1b-instruct-q4f16",
+      "plans": [
+        "eng-supplemental-onnx-llama32-1b-instruct-q4f16-none",
+        "eng-supplemental-onnx-llama32-1b-instruct-q4f16-selected-skills"
+      ]
+    },
+    {
+      "key": "onnx-granite4-1b-q4f16",
+      "plans": [
+        "eng-supplemental-onnx-granite4-1b-q4f16-none",
+        "eng-supplemental-onnx-granite4-1b-q4f16-selected-skills"
+      ]
+    },
+    {
+      "key": "onnx-lfm3-1.7b-q4f16",
+      "plans": [
+        "eng-supplemental-onnx-lfm3-1.7b-q4f16-none",
+        "eng-supplemental-onnx-lfm3-1.7b-q4f16-selected-skills"
+      ]
+    },
+    {
+      "key": "onnx-bonsai-1.7b-q4",
+      "plans": [
+        "eng-supplemental-onnx-bonsai-1.7b-q4-none",
+        "eng-supplemental-onnx-bonsai-1.7b-q4-selected-skills"
+      ]
+    },
+    {
+      "key": "onnx-qwen3-4b-q4f16-character",
+      "plans": [
+        "eng-supplemental-onnx-qwen3-4b-q4f16-character-none",
+        "eng-supplemental-onnx-qwen3-4b-q4f16-character-selected-skills"
+      ]
+    },
+    {
+      "key": "qwen3-4b",
+      "plans": [
+        "eng-supplemental-qwen3-4b-none",
+        "eng-supplemental-qwen3-4b-selected-skills"
+      ]
+    },
+    {
+      "key": "qwen3-8b",
+      "plans": [
+        "eng-supplemental-qwen3-8b-none",
+        "eng-supplemental-qwen3-8b-selected-skills"
+      ]
+    },
+    {
+      "key": "qwen4-35b-a3b",
+      "plans": [
+        "eng-supplemental-qwen4-35b-a3b-none",
+        "eng-supplemental-qwen4-35b-a3b-selected-skills"
+      ]
+    }
+  ],
+  "guard": "guard.json"
+}

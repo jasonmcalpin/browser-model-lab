@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-supplemental-onnx-gemma3-1b-it-q4-none",
+  "planDigest": "c1575decd92e7d916a9fda61f79b7be784808ff0e30ef17699489f5502cc4090",
+  "startedAt": "2026-12-17T05:02:05.063Z",
+  "updatedAt": "2026-12-17T05:02:55.389Z",
+  "machine": "mini",
+  "sourceRevision": "adbe86fa7c4a0ba6d917fb48e0eab698e41605d4",
+  "jobs": [
+    {
+      "model": "gemma3-1b-it-q4",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental/manifest.json"
+      },
+      "id": "001a61301b746478"
+    }
+  ],
+  "results": [
+    {
+      "id": "001a61301b746478",
+      "exitCode": 0,
+      "durationMs": 50325
+    }
+  ],
+  "status": "complete"
+}

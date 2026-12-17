@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "eng-supplemental-onnx-granite4-1b-q4f16-selected-skills-output4096",
+  "cardsDir": "experiments/engineering-supplemental/cards/onnx-granite4-1b-q4f16",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/builtin",
+    "ids": [
+      "ENG-evolution"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+    "variants": [
+      "reference"
+    ],
+    "freeze": "experiments/engineering-supplemental/manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "machine": "mini"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      4096
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

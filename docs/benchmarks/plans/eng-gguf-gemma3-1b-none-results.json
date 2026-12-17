@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-gguf-gemma3-1b-none",
+  "planDigest": "97d710b14a02d640e63f7a432c702a59e41daac54d8457a77d1b7449d6a82ce5",
+  "startedAt": "2026-12-17T06:57:56.748Z",
+  "updatedAt": "2026-12-17T06:58:02.885Z",
+  "machine": "mini",
+  "sourceRevision": "6c1b76ef6950d30257fe413d76a85b0477955a8d",
+  "jobs": [
+    {
+      "model": "gguf-gemma3-1b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental-gguf/manifest.json"
+      },
+      "id": "c488c7c76eb82010"
+    }
+  ],
+  "results": [
+    {
+      "id": "c488c7c76eb82010",
+      "exitCode": 0,
+      "durationMs": 6136
+    }
+  ],
+  "status": "complete"
+}

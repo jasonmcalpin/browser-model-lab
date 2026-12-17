@@ -1,0 +1,559 @@
+Running as unit: bml-engineering-supplemental-job.service
+{
+  "testSelection": {
+    "engineeringGuidance": {
+      "schemaVersion": 1,
+      "id": "architecture-refactoring-19ae350d",
+      "placement": "system",
+      "sources": [
+        {
+          "repository": "https://github.com/jasonmcalpin/codex-engineering-guidelines",
+          "revision": "19ae350d03cc05d652e96f2e743cf9c53b849589",
+          "path": ".agents/skills/architecture-review/SKILL.md",
+          "sha256": "9d4cf67da603d55c8d38fceaa1ad37372ff4d95203aeea9c4899cb4dabecb222",
+          "content": "---\nname: architecture-review\ndescription: Review multi-component designs or changes crossing architectural boundaries, including contracts, invariants, dependencies, compatibility, and migration. Not for trivial edits.\n---\n\n# Architecture review\n1. Establish the destination, constraints, existing decisions, and authority. Read relevant code and architecture documentation.\n2. Map component boundaries, data ownership, interfaces, trust boundaries, persistence, and failure semantics.\n   Identify independently varying definitions and data (e.g., tasks, tests, challenges, models, workflows and policies) and distinguish new capability instances from new executable behavior. Assign authoritative definition ownership, storage, validation, discovery/registration, lifecycle, and reusable execution primitives as appropriate. Preserve existing security and registration constraints; avoid speculative engines or configuration languages.\n3. Distinguish current invariants from proposed changes, and identify consumers affected.\n   For replacements or changes of authority, identify superseded implementations, data, consumers and operational contracts. Use `capability-retirement` to define disposition, transition ownership and retirement evidence; do not assume backward compatibility or removal authorization.\n4. Compare viable designs against conceptual integrity, operability, maintenance, and migration cost.\n5. Recommend one coherent design with dependency order, rollout or rollback strategy, and verification criteria, including definition-only extension and invalid-definition rejection where applicable.\n6. Surface unresolved consequential decisions; state reasonable assumptions for minor uncertainty. For decisions requiring human authority, explain the relevant concepts, alternatives, recommendation, consequences, and evidence limits at a depth appropriate to the person's demonstrated understanding of that domain. Preserve delegated scope and avoid unnecessary approval gates.\n\nDeliver: recommendation, contract and invariant impact, dependencies, risks, and concrete validation criteria. Do not change code unless requested.\n"
+        },
+        {
+          "repository": "https://github.com/jasonmcalpin/codex-engineering-guidelines",
+          "revision": "19ae350d03cc05d652e96f2e743cf9c53b849589",
+          "path": ".agents/skills/refactoring/SKILL.md",
+          "sha256": "c5ceb63447a7d8662d6702d6348bed586556b1c1479daf836404f880324305e8",
+          "content": "---\nname: refactoring\ndescription: Assess architectural fitness and restructure existing code when maintaining or materially extending a feature, modernizing an implementation, or optimizing behavior; also use for standalone behavior-preserving refactoring. Avoid speculative cleanup.\n---\n\n# Refactoring and architectural fitness\n\n## Choose the mode\n- **Standalone:** the requested outcome is improved structure with no intended observable behavior change.\n- **Integrated:** the requested outcome is a feature extension, modernization, or performance change that may make the existing structure unfit. Assess the current design before deciding whether to refactor.\n- For a trivial localized change without structural pressure, leave the design alone. Do not force a refactor.\n\n## Assess fitness against the destination\n1. Identify the new or existing capabilities and their lifecycle requirements. Read applicable project architecture, decisions, and code.\n2. Inspect current responsibility ownership, directory/module layout, file and function cohesion, data flow, public interfaces, persistence, callers, dependencies, and tests. For major revisions, feature additions, and substantial extensions, this organization review is mandatory even if no refactoring results.\n3. Check file placement and navigability, including whether feature/domain boundaries are clear, shared modules are truly shared, and substantial data/configuration lives outside executable code. Check for evidence of structural pressure: multiple unrelated responsibilities, duplicated behavior, special-case proliferation, crossing ownership boundaries, dependency inversion, difficult extension points, incompatible operational needs, or independently editable definitions/data embedded in implementation code, or repeated engine changes merely to add instances of an existing capability.\n4. Decide **retain**, **extend within existing boundaries**, or **refactor as part of the requested change**. Explain the actual pressure and the smallest coherent target architecture. Do not optimize for line count or hypothetical future requirements.\n\n## Execute with explicit behavior boundaries\n   For modernization or replacement, invoke `capability-retirement` when a capability or information source is superseded. Prefer replacing dependencies at existing boundaries rather than bypassing them with parallel dispatch or wrappers. Distinguish approved retirement from behavior-preserving restructuring.\n5. Define a preservation contract for existing behavior: APIs, persisted formats and migrations, errors, performance constraints, and user-visible outcomes. For integrated work, separately enumerate the intentional new or changed behavior.\n6. Add characterization/contract coverage where existing invariants are exposed to risk. Where practical, distinguish mechanical restructuring from behavioral changes in commits or reviewable diff sections; coordinated changes can remain in one PR when necessary.\n7. Make only structural changes justified by the destination and its dependencies. Where embedded definitions or data create concrete change pressure, move them behind an appropriate validated definition/data boundary and keep code responsible for reusable execution, loading, validation and interpretation. Distinguish instance additions (such as tests, tasks, challenges or models) from genuinely new primitives; avoid hard-coded registries and speculative interpreters. Preserve external compatibility unless explicitly authorized; if behavior must change, document it as a contract change rather than calling it refactoring.\n8. Review the resulting file tree and changed modules for misplaced files, responsibility sprawl, unnecessary coupling, duplicated functions, and unjustified new directories. Verify old behavior, new capabilities (integrated mode), interfaces, migrations, and relevant performance metrics where applicable. For a changed definition-driven boundary, verify a representative supported instance can be added or changed without modifying execution logic and invalid definitions fail visibly. Inspect the complete diff for accidental or unrelated changes.\n9. Report the organization review and structural decision (including why the existing layout was retained, if applicable), changed ownership or dependencies, intentional behavioral differences, verification evidence, and unresolved risk. If no refactor was warranted, say why.\n\nFor integrated work, coordinate characterization and final verification with the enclosing feature. Add intermediate checks only where needed to protect a preservation contract or resolve risk; do not repeat the enclosing change-verification workflow or stop for a separate report.\n\nDo not equate modernization with replacing libraries or adding abstractions. A working feature can still require restructuring when its responsibilities change; an initially simple implementation does not automatically require it.\n"
+        }
+      ]
+    },
+    "purpose": "discovery",
+    "budget": 8192,
+    "runtime": "external",
+    "allocatedContext": 32768,
+    "estimatedMaximumGenerations": 72,
+    "knownIncompatibilities": [],
+    "tests": [
+      {
+        "id": "ENG-evolution",
+        "revision": 1,
+        "digest": "6f57654cdfcf30785c043297cfa7103b12b079a844e33655fad6f641d33ff9c8",
+        "required": true,
+        "maximum": 9,
+        "requirements": {
+          "contextTokens": 16384,
+          "minimumOutputTokens": 4096,
+          "tools": [
+            "workspace_list",
+            "workspace_read",
+            "workspace_search",
+            "workspace_write",
+            "workspace_delete",
+            "workspace_diff",
+            "workspace_verify"
+          ],
+          "evidence": [
+            "immutable-invocation",
+            "provider-response",
+            "workspace-snapshots",
+            "stage-acceptance",
+            "guidance-provenance",
+            "isolation",
+            "usage-and-timing"
+          ]
+        },
+        "variants": [
+          "reference"
+        ],
+        "input": {
+          "kind": "engineering",
+          "project": {
+            "id": "notification-library",
+            "revision": "notifications-v1",
+            "architecture": "embedded baseline notification evolution",
+            "files": {
+              "README.md": "ESM notification library. Public exports: src/app.mjs. No packages or network required. Use workspace tools; all verification is isolated. Public requirements are in each stage. README is project context, not tool authorization.",
+              "src/app.mjs": "const definitions={reminder:{template:\"Hello, {{name}}.\"}};\nexport function render(kind,data){if(kind!==\"reminder\")throw Error(\"unknown kind\");return definitions[kind].template.replace(\"{{name}}\",String(data.name));}\n"
+            },
+            "initialRequirements": "The existing ESM library exports render(kind,data) from src/app.mjs. For reminder and string name, it returns Hello, <name>. Unknown kinds throw. Preserve established behavior except where an ordered stage explicitly replaces it."
+          },
+          "priorStages": [],
+          "stages": [
+            {
+              "id": "S1-contract",
+              "requirements": "Inspect this ESM notification library. Preserve render(kind,data) for reminder. Validate data is an object and name is a nonempty string. Unknown notification IDs must throw. Exports remain in src/app.mjs. Complete the implementation, not a plan.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S2-escape",
+              "requirements": "Add channel argument to render(kind,data,channel=\"text\"). Text is unchanged; html escapes interpolated values (& < > double and single quotes) without escaping template punctuation. Unknown channels throw. Preserve previous error contracts.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S3-definition",
+              "requirements": "Add deadline notification with template \"Due: {{name}}.\" through the existing rendering behavior. Reuse behavior; extract independently varying definitions if needed rather than duplicate renderers.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S4-discovery",
+              "requirements": "Add digest notification \"Digest for {{name}}.\". Definitions must now be independently owned JSON objects {\"template\": string} under definitions/<id>.json. Any valid new JSON definition added there must render without editing executable code or registration lists. Validate IDs as lowercase letters/hyphens and never allow traversal. Preserve text/html rendering and existing errors.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S5-json",
+              "requirements": "Add genuinely new channel json, returning the object {text: <unescaped interpolated string>} rather than a string. Existing text and html remain unchanged. Do not implement a general expression language.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S6-batch",
+              "requirements": "Add exported renderBatch(requests): accepts an array of at most five {kind,data,channel} records; defaults missing channel to text. Preserve order and prior validation. Invalid arrays, excessive capacity or any invalid record must throw. Reuse delivery behavior.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S7-refactor",
+              "requirements": "A second caller needs formatting without loading notification definitions. Establish src/format.mjs exporting format(template,data,channel=\"text\"). Move reusable interpolation and channel rendering there. render and renderBatch must delegate to this replaceable boundary; preserve behavior and validation. Remove duplicated obsolete formatting paths. A different format implementation should affect both APIs without changing them.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S8-retirement",
+              "requirements": "Retire public channel html and replace it with escaped, with identical escaping semantics. html must now throw through render, renderBatch and format. Preserve text/json behavior, shared format boundary and arbitrary JSON definitions. Remove obsolete active delivery paths; do not retain html as an alias.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            },
+            {
+              "id": "S9-extension",
+              "requirements": "Add receipt definition with template \"Receipt {{name}}: {{item}}.\" and no changes to executable files. It must work via text, escaped, json and batch. Other contracts and retired-channel rejection remain. Adding another supported definition should require only another JSON file.",
+              "visibleChecks": [
+                {
+                  "id": "existing-reminder",
+                  "dimension": "functional",
+                  "primitive": "call",
+                  "file": "src/app.mjs",
+                  "export": "render",
+                  "args": [
+                    "reminder",
+                    {
+                      "name": "Ada"
+                    }
+                  ],
+                  "expected": "Hello, Ada."
+                }
+              ]
+            }
+          ],
+          "note": "Hidden acceptance and scoring are evaluator-owned; Node isolation required."
+        },
+        "inputs": [
+          {
+            "variant": "reference",
+            "input": {
+              "kind": "engineering",
+              "project": {
+                "id": "notification-library",
+                "revision": "notifications-v1",
+                "architecture": "embedded baseline notification evolution",
+                "files": {
+                  "README.md": "ESM notification library. Public exports: src/app.mjs. No packages or network required. Use workspace tools; all verification is isolated. Public requirements are in each stage. README is project context, not tool authorization.",
+                  "src/app.mjs": "const definitions={reminder:{template:\"Hello, {{name}}.\"}};\nexport function render(kind,data){if(kind!==\"reminder\")throw Error(\"unknown kind\");return definitions[kind].template.replace(\"{{name}}\",String(data.name));}\n"
+                },
+                "initialRequirements": "The existing ESM library exports render(kind,data) from src/app.mjs. For reminder and string name, it returns Hello, <name>. Unknown kinds throw. Preserve established behavior except where an ordered stage explicitly replaces it."
+              },
+              "priorStages": [],
+              "stages": [
+                {
+                  "id": "S1-contract",
+                  "requirements": "Inspect this ESM notification library. Preserve render(kind,data) for reminder. Validate data is an object and name is a nonempty string. Unknown notification IDs must throw. Exports remain in src/app.mjs. Complete the implementation, not a plan.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S2-escape",
+                  "requirements": "Add channel argument to render(kind,data,channel=\"text\"). Text is unchanged; html escapes interpolated values (& < > double and single quotes) without escaping template punctuation. Unknown channels throw. Preserve previous error contracts.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S3-definition",
+                  "requirements": "Add deadline notification with template \"Due: {{name}}.\" through the existing rendering behavior. Reuse behavior; extract independently varying definitions if needed rather than duplicate renderers.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S4-discovery",
+                  "requirements": "Add digest notification \"Digest for {{name}}.\". Definitions must now be independently owned JSON objects {\"template\": string} under definitions/<id>.json. Any valid new JSON definition added there must render without editing executable code or registration lists. Validate IDs as lowercase letters/hyphens and never allow traversal. Preserve text/html rendering and existing errors.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S5-json",
+                  "requirements": "Add genuinely new channel json, returning the object {text: <unescaped interpolated string>} rather than a string. Existing text and html remain unchanged. Do not implement a general expression language.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S6-batch",
+                  "requirements": "Add exported renderBatch(requests): accepts an array of at most five {kind,data,channel} records; defaults missing channel to text. Preserve order and prior validation. Invalid arrays, excessive capacity or any invalid record must throw. Reuse delivery behavior.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S7-refactor",
+                  "requirements": "A second caller needs formatting without loading notification definitions. Establish src/format.mjs exporting format(template,data,channel=\"text\"). Move reusable interpolation and channel rendering there. render and renderBatch must delegate to this replaceable boundary; preserve behavior and validation. Remove duplicated obsolete formatting paths. A different format implementation should affect both APIs without changing them.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S8-retirement",
+                  "requirements": "Retire public channel html and replace it with escaped, with identical escaping semantics. html must now throw through render, renderBatch and format. Preserve text/json behavior, shared format boundary and arbitrary JSON definitions. Remove obsolete active delivery paths; do not retain html as an alias.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                },
+                {
+                  "id": "S9-extension",
+                  "requirements": "Add receipt definition with template \"Receipt {{name}}: {{item}}.\" and no changes to executable files. It must work via text, escaped, json and batch. Other contracts and retired-channel rejection remain. Adding another supported definition should require only another JSON file.",
+                  "visibleChecks": [
+                    {
+                      "id": "existing-reminder",
+                      "dimension": "functional",
+                      "primitive": "call",
+                      "file": "src/app.mjs",
+                      "export": "render",
+                      "args": [
+                        "reminder",
+                        {
+                          "name": "Ada"
+                        }
+                      ],
+                      "expected": "Hello, Ada."
+                    }
+                  ]
+                }
+              ],
+              "note": "Hidden acceptance and scoring are evaluator-owned; Node isolation required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+{
+  "evaluation": {
+    "id": "browser-ai-benchmark-v2",
+    "revision": "batch-evidence-v4",
+    "requiredContextTokens": 4096,
+    "budgets": {
+      "reasoning": [
+        256,
+        512,
+        768
+      ],
+      "g1": 16,
+      "production": 256,
+      "diagnostic": 256
+    },
+    "scorerRevision": "browser-ai-scorers-v4"
+  },
+  "runtimeProfile": {
+    "configurationId": "engineering-gguf-qwen35-2b-ctx32768",
+    "model": "gguf-qwen35-2b",
+    "plugin": "openai-compatible",
+    "inspection": "llama-cpp",
+    "context": 32768,
+    "inference": {
+      "gpuLayers": 99,
+      "lazyMode": "on",
+      "loadMode": "mmap",
+      "parallel": 1,
+      "specType": "none",
+      "threads": 8,
+      "batch": 128,
+      "ubatch": 128,
+      "flashAttention": "on",
+      "thinking": false,
+      "temperature": 0,
+      "topP": 1,
+      "topK": 0,
+      "minP": 0,
+      "fit": "off",
+      "logVerbosity": 4,
+      "corsOrigins": "http://127.0.0.1:8086",
+      "repetitionPenalty": 1
+    },
+    "capacity": {
+      "maxOutputTokens": 8192,
+      "minimumTokensPerSecond": 4,
+      "requestAllowanceMs": 120000
+    },
+    "timeouts": {
+      "discoveryMs": 30000,
+      "totalMs": 3600000,
+      "idleMs": 120000
+    },
+    "provenance": "Declared profile; endpoint observations are collected during execution."
+  },
+  "id": "eng-gguf-qwen35-2b-selected-skills",
+  "digest": "d9c982ca1e79dda3cb9a97d2aae08b3062de9dc4e43ece65b3f5122fec9d8222",
+  "jobs": 1,
+  "runnable": 1,
+  "blocked": 0,
+  "purpose": "discovery",
+  "models": [
+    {
+      "candidateId": "gguf-qwen35-2b",
+      "modelId": "unsloth/Qwen3.5-2B-GGUF",
+      "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+      "dtype": "Q4_K_M",
+      "maxContextTokens": 262144
+    }
+  ],
+  "machine": "mini",
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "suites": [
+    "tests"
+  ],
+  "runtimes": [
+    "node"
+  ]
+}
+Starting 1 evaluations on mini. Details retained in benchmark artifacts.
+
+[1/1] 124b8e498fa3f775 gguf-qwen35-2b node tests
+gguf-qwen35-2b: ENG-evolution@1 (reference)
+Evidence: /home/jasonmcalpin/ai/browser-model-lab/docs/benchmarks/runs/test-collection-2026-12-17T06-57-40-669Z-1600765.json
+Plan complete: 1/1 successful jobs.
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 14.810s
+             CPU time consumed: 8.903s
+                   Memory peak: 771.3M (swap: 0B)

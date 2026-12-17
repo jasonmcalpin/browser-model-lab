@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-supplemental-qwen3-8b-none",
+  "planDigest": "a81a515b0b46442746ec5e0d19fcba3fb8b05d81a5e43662dc1d3a93ab4ea500",
+  "startedAt": "2026-12-17T05:26:02.376Z",
+  "updatedAt": "2026-12-17T05:34:39.032Z",
+  "machine": "mini",
+  "sourceRevision": "7f18486e4bd119b014f77f6d46c60961d8040d44",
+  "jobs": [
+    {
+      "model": "qwen3-8b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental/manifest.json"
+      },
+      "id": "a3c9f7c317262e6c"
+    }
+  ],
+  "results": [
+    {
+      "id": "a3c9f7c317262e6c",
+      "exitCode": 0,
+      "durationMs": 516655
+    }
+  ],
+  "status": "complete"
+}

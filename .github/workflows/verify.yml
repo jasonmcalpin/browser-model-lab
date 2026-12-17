@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Historical freezes are verified against their recorded commits.
       - uses: pnpm/action-setup@v4
         with:
           version: 10.15.0
@@ -27,8 +29,17 @@ jobs:
       - run: pnpm benchmark:catalog:check
       - name: Verify frozen engineering campaign inputs and evidence projection
         run: |
-          node scripts/engineering-campaign.mjs --check
+          node --test scripts/verify-frozen-engineering-history.test.mjs
+          node scripts/verify-frozen-engineering-history.mjs --manifest experiments/engineering-lab/failure-semantics-release-manifest.json
+          node scripts/engineering-campaign.mjs --campaign experiments/engineering-supplemental/campaign.json --check
+          node scripts/engineering-campaign.mjs --campaign experiments/engineering-supplemental-resume/definition.json --check
+          node scripts/engineering-campaign.mjs --campaign experiments/engineering-supplemental-gguf/campaign.json --check
+          node scripts/engineering-campaign.mjs --campaign experiments/engineering-supplemental-gemma4/campaign.json --check
           node experiments/engineering-lab/report.mjs --check
+          node experiments/engineering-supplemental-analysis/report.mjs --check
+          node experiments/engineering-supplemental-gguf/report.mjs --check
+          node experiments/engineering-supplemental-gemma4/report.mjs --check
+          node experiments/engineering-supplemental-analysis/verify.mjs
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 4,
+  "runOrder": 10,
+  "candidate": {
+    "id": "gguf-qwen35-2b",
+    "label": "Qwen3.5-2B Q4_K_M supplemental Mini",
+    "modelId": "unsloth/Qwen3.5-2B-GGUF",
+    "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "backend": "hybrid",
+    "dtype": "Q4_K_M",
+    "pipelineTask": "text-generation",
+    "family": "qwen3.5",
+    "adapterId": "declarative-v1",
+    "compatibilityProfileId": "gguf-qwen35-2b-native-off-v1",
+    "template": {
+      "kind": "hf-chat-template"
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "gguf-qwen35-2b-native-off-v1",
+      "family": "qwen3.5",
+      "runtime": {
+        "kind": "external",
+        "dtype": "Q4_K_M"
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": true,
+        "defaultMode": "non-thinking",
+        "control": "template-managed",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1",
+      "visionProfile": {
+        "doSample": true,
+        "temperature": 0.7,
+        "topP": 0.8,
+        "topK": 20,
+        "minP": 0,
+        "presencePenalty": 1.5,
+        "repetitionPenalty": 1
+      },
+      "sources": [
+        "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/f6d5376be1edb4d416d56da11e5397a961aca8ae"
+      ]
+    },
+    "approximateArtifactBytes": 1280835840,
+    "maxContextTokens": 262144
+  },
+  "default": false
+}

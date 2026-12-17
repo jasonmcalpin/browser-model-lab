@@ -9,10 +9,14 @@ Do not hand-edit the catalog.
 Regenerate it with:
 
 ```sh
-pnpm benchmark:catalog:materialize
+pnpm benchmark:catalog:materialize -- --additional-cards-dir experiments/mini-comparison/qwen3-4b
 ```
 
-Successful browser and Node benchmark CLI runs regenerate it automatically.
+Successful browser and Node benchmark CLI runs normally regenerate it automatically.
+Plans with `output.publishCatalog: false` deliberately leave this global view untouched.
+After adding their raw artifacts, run the materialization command above before
+`pnpm benchmark:catalog:check`; it uses the same card selection as CI.
+This refreshes derived state only and does not rerun inference or rescore evidence.
 
 The catalog contains one record per effective execution profile:
 

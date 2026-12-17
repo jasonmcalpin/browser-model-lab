@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-gguf-qwen35-2b-none",
+  "planDigest": "3a4263e05aeea15c848e1e062e88747ce0217a042de62e0a59d274cb5e1f83f1",
+  "startedAt": "2026-12-17T06:57:22.435Z",
+  "updatedAt": "2026-12-17T06:57:32.589Z",
+  "machine": "mini",
+  "sourceRevision": "6c1b76ef6950d30257fe413d76a85b0477955a8d",
+  "jobs": [
+    {
+      "model": "gguf-qwen35-2b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/none.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental-gguf/manifest.json"
+      },
+      "id": "fb1b634fd005819c"
+    }
+  ],
+  "results": [
+    {
+      "id": "fb1b634fd005819c",
+      "exitCode": 0,
+      "durationMs": 10154
+    }
+  ],
+  "status": "complete"
+}

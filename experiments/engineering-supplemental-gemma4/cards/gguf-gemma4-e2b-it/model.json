@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 4,
+  "runOrder": 10,
+  "candidate": {
+    "id": "gguf-gemma4-e2b-it",
+    "label": "Gemma4 E2B instruction family Q4_0 supplemental Mini",
+    "modelId": "ggml-org/gemma-4-E2B-it-GGUF",
+    "revision": "2a8538c2e2d4687953a86c422c7c623cfd022880",
+    "backend": "hybrid",
+    "dtype": "Q4_0",
+    "pipelineTask": "text-generation",
+    "family": "gemma4",
+    "adapterId": "declarative-v1",
+    "compatibilityProfileId": "gguf-gemma4-e2b-it-native-off-v1",
+    "template": {
+      "kind": "hf-chat-template"
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "gguf-gemma4-e2b-it-native-off-v1",
+      "family": "gemma4",
+      "runtime": {
+        "kind": "external",
+        "dtype": "Q4_0"
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "template-managed",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": "unknown",
+        "defaultMode": "unknown",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1",
+      "sources": [
+        "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/tree/2a8538c2e2d4687953a86c422c7c623cfd022880"
+      ]
+    },
+    "approximateArtifactBytes": 2841481184,
+    "maxContextTokens": 131072
+  },
+  "default": false
+}

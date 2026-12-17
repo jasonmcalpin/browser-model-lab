@@ -1,0 +1,142 @@
+{
+  "observedAt": "2026-12-17T07:22:58.854408+00:00",
+  "purpose": "Unscored final production availability and affirmative experimental cleanup",
+  "priorValidationAttempt": {
+    "status": "assertion-failed-before-evidence-publication",
+    "unpersistedResponse": null,
+    "scoredInference": false
+  },
+  "experimentalUnits": {
+    "argv": [
+      "systemctl",
+      "--user",
+      "show",
+      "bml-engineering-supplemental-model.service",
+      "bml-engineering-supplemental-job.service",
+      "qwen4-mini.service",
+      "--property=Id,LoadState,ActiveState,SubState,MainPID,ControlGroup"
+    ],
+    "exitCode": 0,
+    "stdout": "Id=bml-engineering-supplemental-model.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n\nId=bml-engineering-supplemental-job.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n\nId=qwen4-mini.service\nLoadState=loaded\nActiveState=inactive\nSubState=dead\nMainPID=0\nControlGroup=\n",
+    "stderr": ""
+  },
+  "productionUnits": {
+    "argv": [
+      "systemctl",
+      "show",
+      "ai-gateway.service",
+      "taro-mcp.service",
+      "llama-server.service",
+      "ollama.service",
+      "--property=Id,ActiveState,SubState,MainPID"
+    ],
+    "exitCode": 0,
+    "stdout": "Id=ai-gateway.service\nActiveState=active\nSubState=running\nMainPID=3535\n\nId=taro-mcp.service\nActiveState=active\nSubState=running\nMainPID=1398\n\nId=llama-server.service\nActiveState=active\nSubState=running\nMainPID=1272\n\nId=ollama.service\nActiveState=active\nSubState=running\nMainPID=1395\n",
+    "stderr": ""
+  },
+  "modelProcesses": {
+    "argv": [
+      "ps",
+      "-C",
+      "llama-server",
+      "-C",
+      "ollama",
+      "-o",
+      "pid,comm,args"
+    ],
+    "exitCode": 0,
+    "stdout": "    PID COMMAND         COMMAND\n   1272 llama-server    /usr/local/bin/llama-server -hf Qwen/Qwen3-4B-GGUF:Q4_K_M -ngl 99 -c 16384 --alias local-fast --host 127.0.0.1 --port 8080\n   1395 ollama          /usr/local/bin/ollama serve\n",
+    "stderr": ""
+  },
+  "sandboxRecovery": {
+    "argv": [
+      "node",
+      "scripts/engineering-workspaces.mjs",
+      "--recover"
+    ],
+    "exitCode": 0,
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/health",
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:3100/status",
+      "body": {
+        "status": "ready",
+        "decisionHost": "ready",
+        "chatDelegationContract": "chat-project-delegation-v2",
+        "aiGatewayCommit": "4fb8e56",
+        "taroCommit": "87db05e",
+        "releaseId": "20261201T153343Z-4fb8e56-87db05e",
+        "deploymentProfile": "sql",
+        "registeredToolCount": 56,
+        "catalogContract": "knowledge-workspace-sql-v7"
+      }
+    }
+  ],
+  "productionGeneration": {
+    "unscored": true,
+    "request": {
+      "model": "local-fast",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply with OK."
+        }
+      ],
+      "temperature": 0,
+      "max_tokens": 8,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "OK."
+          }
+        }
+      ],
+      "created": 1797492179,
+      "model": "local-fast",
+      "system_fingerprint": "b10517-dc72703fc",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 16,
+        "total_tokens": 19,
+        "prompt_tokens_details": {
+          "cached_tokens": 15
+        }
+      },
+      "id": "chatcmpl-b1JlHCSPcJXrWx3B5MsdHb144DrvSFON",
+      "timings": {
+        "cache_n": 15,
+        "prompt_n": 1,
+        "prompt_ms": 46.655,
+        "prompt_per_token_ms": 46.655,
+        "prompt_per_second": 21.43392991104919,
+        "predicted_n": 3,
+        "predicted_ms": 85.378,
+        "predicted_per_token_ms": 42.689,
+        "predicted_per_second": 23.42523835180023
+      }
+    }
+  },
+  "productionIdentitiesUnchanged": true,
+  "experimentalUnitsStopped": true,
+  "generationText": "OK.",
+  "generationSucceeded": true,
+  "passed": true
+}

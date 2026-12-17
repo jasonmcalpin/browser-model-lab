@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: strict pipeline counts prepared inputs, preserves template controls and rejects overflow before generation
+not ok 1 - strict pipeline counts prepared inputs, preserves template controls and rejects overflow before generation
+  ---
+  duration_ms: 2.332813
+  type: 'test'
+  location: '/tmp/bml-arcanai-onnx/plugins/transformersjs/test/budget-runtime.test.mjs:17:47'
+  failureType: 'testCodeFailure'
+  error: 'loaded.runtime.countPreparedInput is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/bml-arcanai-onnx/plugins/transformersjs/test/budget-runtime.test.mjs:19:36)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: strict direct-model counts prepared inputs, preserves template controls and rejects overflow before generation
+not ok 2 - strict direct-model counts prepared inputs, preserves template controls and rejects overflow before generation
+  ---
+  duration_ms: 0.532942
+  type: 'test'
+  location: '/tmp/bml-arcanai-onnx/plugins/transformersjs/test/budget-runtime.test.mjs:17:47'
+  failureType: 'testCodeFailure'
+  error: 'loaded.runtime.countPreparedInput is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/bml-arcanai-onnx/plugins/transformersjs/test/budget-runtime.test.mjs:19:36)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: strict context above observed model capacity is rejected and loaded resources disposed
+not ok 3 - strict context above observed model capacity is rejected and loaded resources disposed
+  ---
+  duration_ms: 0.76263
+  type: 'test'
+  location: '/tmp/bml-arcanai-onnx/plugins/transformersjs/test/budget-runtime.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///tmp/bml-arcanai-onnx/plugins/transformersjs/test/budget-runtime.test.mjs:37:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.217

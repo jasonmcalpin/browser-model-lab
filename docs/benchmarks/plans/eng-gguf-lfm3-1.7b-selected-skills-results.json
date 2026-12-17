@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-gguf-lfm3-1.7b-selected-skills",
+  "planDigest": "2af4224b0f65f07d0a997f9746bc40ceac755a0899fe88c370064c1412273100",
+  "startedAt": "2026-12-17T07:01:50.053Z",
+  "updatedAt": "2026-12-17T07:13:17.138Z",
+  "machine": "mini",
+  "sourceRevision": "6c1b76ef6950d30257fe413d76a85b0477955a8d",
+  "jobs": [
+    {
+      "model": "gguf-lfm3-1.7b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental-gguf/manifest.json"
+      },
+      "id": "0b676d545ebe91cb"
+    }
+  ],
+  "results": [
+    {
+      "id": "0b676d545ebe91cb",
+      "exitCode": 0,
+      "durationMs": 687084
+    }
+  ],
+  "status": "complete"
+}

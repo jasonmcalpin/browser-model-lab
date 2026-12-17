@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "eng-gguf-llama32-1b-none-output4096",
+  "cardsDir": "experiments/engineering-supplemental-gguf/cards/gguf-llama32-1b",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/builtin",
+    "ids": [
+      "ENG-evolution"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/none.json",
+    "variants": [
+      "reference"
+    ],
+    "freeze": "experiments/engineering-supplemental-gguf/manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "runtimeConfig": "experiments/engineering-supplemental-gguf/runtime/gguf-llama32-1b.json",
+    "machine": "mini"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      4096
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}

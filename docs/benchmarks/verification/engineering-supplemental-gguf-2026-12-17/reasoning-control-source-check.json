@@ -1,0 +1,65 @@
+{
+  "purpose": "Read-only verification of server reasoning-disable semantics, no inference",
+  "sourceRoot": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp",
+  "sourceCommit": "42db93ea2bf0b25015d3daa2013a007dd565610b",
+  "file": "common/arg.cpp",
+  "lines": [
+    {
+      "line": 3782,
+      "text": "    add_opt(common_arg("
+    },
+    {
+      "line": 3783,
+      "text": "        {\"-rea\", \"--reasoning\"}, \"[on|off|auto]\","
+    },
+    {
+      "line": 3784,
+      "text": "        \"Use reasoning/thinking in the chat ('on', 'off', or 'auto', default: 'auto' (detect from template))\","
+    },
+    {
+      "line": 3785,
+      "text": "        [](common_params & params, const std::string & value) {"
+    },
+    {
+      "line": 3786,
+      "text": "            if (is_truthy(value)) {"
+    },
+    {
+      "line": 3787,
+      "text": "                params.enable_reasoning = 1;"
+    },
+    {
+      "line": 3788,
+      "text": "                params.default_template_kwargs[\"enable_thinking\"] = \"true\";"
+    },
+    {
+      "line": 3789,
+      "text": "            } else if (is_falsey(value)) {"
+    },
+    {
+      "line": 3790,
+      "text": "                params.enable_reasoning = 0;"
+    },
+    {
+      "line": 3791,
+      "text": "                params.default_template_kwargs[\"enable_thinking\"] = \"false\";"
+    },
+    {
+      "line": 3792,
+      "text": "            } else if (is_autoy(value)) {"
+    },
+    {
+      "line": 3793,
+      "text": "                params.enable_reasoning = -1;"
+    },
+    {
+      "line": 3794,
+      "text": "            } else {"
+    },
+    {
+      "line": 3795,
+      "text": "                throw std::invalid_argument("
+    }
+  ],
+  "conclusion": "--reasoning off sets enable_reasoning=0 and template enable_thinking=false; native supplement also pins explicit template false."
+}

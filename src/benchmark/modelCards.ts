@@ -48,7 +48,9 @@ function validateCompatibilityProfile(value: unknown, label: string): ModelCompa
   onlyKeys(profile, ["id", "family", "runtime", "chat", "tools", "reasoning", "profiles", "visionProfile", "adapterId", "sources"], label);
 
   const runtime = object(profile.runtime, `${label}.runtime`);
-  onlyKeys(runtime, ["kind", "pipelineTask", "modelClass", "processorClass", "dtype", "minimumTransformersJs"], `${label}.runtime`);
+  onlyKeys(runtime, ["kind", "pipelineTask", "modelClass", "processorClass", "dtype", "minimumTransformersJs", "contextTokens"], `${label}.runtime`);
+  if (runtime.contextTokens !== undefined && (!Number.isSafeInteger(runtime.contextTokens) || Number(runtime.contextTokens) < 1))
+    throw new Error(`${label}.runtime.contextTokens must be a positive integer.`);
   const dtype = runtime.dtype;
   if (dtype && typeof dtype === "object" && !Array.isArray(dtype))
     onlyKeys(dtype as Record<string, unknown>, ["embed_tokens", "vision_encoder", "decoder_model_merged"], `${label}.runtime.dtype`);

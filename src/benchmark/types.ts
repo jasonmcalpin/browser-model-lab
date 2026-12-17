@@ -105,6 +105,7 @@ export interface ModelCompatibilityProfile {
     readonly processorClass?: "AutoProcessor" | "auto";
     readonly dtype: BrowserModelCandidate["dtype"] | "auto" | Readonly<Record<string, "q4" | "fp16" | "auto">>;
     readonly minimumTransformersJs?: string;
+    readonly contextTokens?: number;
   };
   readonly chat: {
     readonly renderer: "tokenizer-template" | "message-format";
@@ -257,7 +258,7 @@ export interface GenerationResult {
   readonly providerResponse?: unknown;
   readonly contextUsage?: { readonly allocated: number; readonly required: number; readonly evaluationMinimumTokens?: number; readonly modelAdvertisedMaximum?: number;
     readonly inputTokens?: number; readonly outputAllocation: number; readonly outputTokens: number;
-    readonly totalConsumed?: number; readonly counting: "server-tokenizer" | "provider-usage" };
+    readonly totalConsumed?: number; readonly counting: "server-tokenizer" | "provider-usage" | "arcanai-tokenizer" };
 }
 
 export type ToolName = "inspect_relay" | "retire_relay" | "wikipedia_search" | "wikipedia_page";

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-gemma4-e2b-selected-skills",
+  "planDigest": "084356c82f115d558c70b9fdef90762f4b97b09300c3fb0524abceaf1964fcdb",
+  "startedAt": "2026-12-17T07:20:57.038Z",
+  "updatedAt": "2026-12-17T07:21:02.759Z",
+  "machine": "mini",
+  "sourceRevision": "a021e1f8d72ced06973b1b5cac948f03f23ccdd2",
+  "jobs": [
+    {
+      "model": "gguf-gemma4-e2b-it",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental-gemma4/manifest.json"
+      },
+      "id": "362445b8d7225e21"
+    }
+  ],
+  "results": [
+    {
+      "id": "362445b8d7225e21",
+      "exitCode": 0,
+      "durationMs": 5719
+    }
+  ],
+  "status": "complete"
+}

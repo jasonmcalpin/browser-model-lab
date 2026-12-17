@@ -14,6 +14,7 @@ export interface ModelRuntime {
   readonly plugin: ModelPlugin;
   readonly stoppingCriteria: { interrupt(): void; reset(): void };
   renderPrompt(messages: readonly ModelMessage[], tokenizerOptions?: Readonly<Record<string, unknown>>): string;
+  countPreparedInput?(messages: readonly ModelMessage[], tokenizerOptions?: Readonly<Record<string, unknown>>): Promise<number>;
   generate(messages: readonly ModelMessage[], options: Record<string, unknown>): Promise<unknown>;
   generateVision?(imageUrl: string, prompt: string, options: Record<string, unknown>): Promise<unknown>;
   observe(callbacks?: { onText?(text: string): void; onToken?(): void }): void;
@@ -39,6 +40,11 @@ export async function createModelRuntime(runtime: TransformersRuntime, candidate
     renderPrompt(messages, tokenizerOptions) {
       return loaded.runtime.renderPrompt(messages, tokenizerOptions);
     },
+    ...(loaded.runtime.countPreparedInput ? {
+      countPreparedInput(messages: readonly ModelMessage[], tokenizerOptions?: Readonly<Record<string, unknown>>) {
+        return loaded.runtime.countPreparedInput!(messages, tokenizerOptions);
+      }
+    } : {}),
     generate(messages, options) { return loaded.runtime.generate(messages, options); },
     ...(loaded.runtime.generateVision ? {
       generateVision(imageUrl: string, prompt: string, options: Record<string, unknown>) {
