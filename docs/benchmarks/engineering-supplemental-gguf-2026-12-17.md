@@ -66,3 +66,7 @@ kernel fault events and production service identities. A new native GPU fault
 stops further experiments. Experimental units require affirmative process/cgroup
 cleanup before another group can launch. Final measurements and operational
 status are in the generated report and verification ledger.
+
+The [combined native comparison](engineering-supplemental-native-2026-12-17.md)
+adds a separately frozen Gemma4 instruction-family alternative. This first native
+projection and all of its condition records remain unchanged.

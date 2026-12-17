@@ -78,9 +78,9 @@ That investigation is deferred by user instruction. No repair is claimed here.
 
 ## Results and evidence
 
-[Generated comparison](engineering-supplemental-2026-12-16.generated.md),
-[stage/request JSON](engineering-supplemental-2026-12-16.generated.json) and
-[stage SVG](engineering-supplemental-2026-12-16.generated.svg) project the new raw
+[Generated comparison](engineering-supplemental-2026-12-16.results-v2.md),
+[stage/request JSON](engineering-supplemental-2026-12-16.results-v2.json) and
+[stage SVG](engineering-supplemental-2026-12-16.results-v2.svg) join the original and separately frozen continuation ledgers and project the raw
 collection artifacts and durable journal prefixes. The operator ledger is the
 execution-completion authority; a successful CLI exit is not a successful model
 solution. Partial observations, initialization failures, unknown measurements,
@@ -122,3 +122,9 @@ Taro, model and Ollama services remain outside the operator's ownership. Experim
 units require affirmative process/cgroup cleanup; unresolved ownership blocks
 further work. Final operational and preservation dispositions are recorded with
 the completed campaign rather than inferred from builds or service health alone.
+
+The original frozen `.generated` projection is retained for provenance. The additive
+`results-v2` projection corrects operational coverage and exposes execution/runtime
+detail without changing any stored stage acceptance. The completed
+[native comparison](engineering-supplemental-native-2026-12-17.md) includes the
+separately frozen GGUF conditions and counts each external reference once.
