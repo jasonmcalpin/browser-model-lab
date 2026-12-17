@@ -22,6 +22,7 @@ export function arcanaiCardForCandidate(candidate: BrowserModelCandidate) {
         dtype: config.dtype,
         revision: candidate.revision,
         device: "webgpu",
+        ...(config.contextTokens === undefined ? {} : { contextTokens: config.contextTokens }),
         ...(config.modelClass && config.modelClass !== "auto" ? { modelClass: config.modelClass } : {}),
         ...(config.processorClass && config.processorClass !== "auto" ? { processorClass: config.processorClass } : {}),
         renderer: profile.chat.renderer,

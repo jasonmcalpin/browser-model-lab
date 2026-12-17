@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "runOrder": 110,
+  "candidate": {
+    "id": "granite4-1b-q4f16",
+    "label": "Granite 4.0 1B q4f16 supplemental Node ONNX",
+    "modelId": "onnx-community/granite-4.0-1b-ONNX-web",
+    "revision": "d65b1a480bfab70bc828208d7903cf9de4bdfaa1",
+    "backend": "webgpu",
+    "dtype": "q4f16",
+    "pipelineTask": "text-generation",
+    "family": "granite4",
+    "adapterId": "declarative-v1",
+    "compatibilityProfileId": "granite4-native-tools-v1-engineering-onnx-budgeted-v1",
+    "template": {
+      "kind": "hf-chat-template"
+    },
+    "structuredOutput": "json-fallback",
+    "compatibilityProfile": {
+      "id": "granite4-native-tools-v1-engineering-onnx-budgeted-v1",
+      "family": "granite4",
+      "runtime": {
+        "kind": "pipeline",
+        "pipelineTask": "text-generation",
+        "dtype": "q4f16",
+        "contextTokens": 32768
+      },
+      "chat": {
+        "promptPlacement": "preserve-roles",
+        "historyReasoning": "unknown",
+        "renderer": "tokenizer-template"
+      },
+      "tools": {
+        "mode": "native-template",
+        "callFormat": "tagged-json",
+        "tokenizerTools": true,
+        "callParser": "json-or-tagged-json",
+        "definitionFormat": "openai-functions"
+      },
+      "reasoning": {
+        "supported": false,
+        "defaultMode": "non-thinking",
+        "enabledForBenchmark": false
+      },
+      "profiles": {
+        "production": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "direct": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        },
+        "tool": {
+          "doSample": false,
+          "temperature": 0,
+          "topP": 1
+        }
+      },
+      "adapterId": "declarative-v1"
+    },
+    "maxContextTokens": 131072
+  },
+  "default": false
+}

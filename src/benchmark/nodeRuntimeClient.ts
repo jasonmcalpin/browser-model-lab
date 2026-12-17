@@ -1,4 +1,4 @@
-import { validateOutputBudget } from "./executionPolicy";
+import executionPolicy, { validateOutputBudget } from "./executionPolicy";
 import { buildModelInvocation, buildVisionInvocation, parseAdapterOutput } from "./modelAdapters";
 import { createModelRuntime, type ModelRuntime } from "./modelRuntime";
 import { createArcanAIModelExecutor, type ArcanAIModelExecutor } from "./arcanaiExecution";
@@ -75,6 +75,7 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   private cancelled = false;
   private activeAbort: AbortController | undefined;
   private arcanai: ArcanAIModelExecutor | undefined;
+  countPreparedInput?: NonNullable<BenchmarkRuntimeClient["countPreparedInput"]>;
 
   constructor(private readonly onProgress: RuntimeProgressListener = () => undefined,
     private readonly executor: "native" | "arcanai" = "arcanai") {}
@@ -96,6 +97,8 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       this.onProgress(progress.status ?? "LOADING", progress.file);
     });
     this.candidate = candidate;
+    if (this.modelRuntime.countPreparedInput) this.countPreparedInput = request => this.countInput(request);
+    else delete this.countPreparedInput;
     this.stoppingCriteria = this.modelRuntime.stoppingCriteria;
     this.cancelled = false;
     this.arcanai = this.executor === "arcanai"
@@ -112,10 +115,20 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
   }
 
   async generate(request: CanonicalGenerationRequest): Promise<GenerationResult> {
+    const requestStarted = performance.now();
     if(request.structuredOutput)throw new Error("UNSUPPORTED_EVALUATION: structured-output condition requires an external runtime");
     validateOutputBudget(request.maxNewTokens, "node");
     if (!this.modelRuntime || !this.candidate || !this.runtimeModule || !this.stoppingCriteria)
       throw new Error("Benchmark model is not initialized.");
+    const allocated = this.candidate.compatibilityProfile.runtime.contextTokens;
+    if (request.maxNewTokens > executionPolicy.runtimes.node.unbudgetedOutputTokens && allocated === undefined)
+      throw new Error("UNSUPPORTED_EVALUATION: extended Node output requires a card-declared strict context allocation");
+    const prepared = allocated === undefined ? undefined : await this.countInput(request);
+    if (prepared && prepared.tokens + request.maxNewTokens > allocated!)
+      throw Object.assign(new Error("ADAPTER_FAILURE: input tokens plus output allocation exceed Node context"), {
+        evidence: { contextUsage:{inputTokens:prepared.tokens,allocated:allocated,outputAllocation:request.maxNewTokens,outputTokens:null},
+          preflightMs:prepared.durationMs,requestInclusiveMs:performance.now()-requestStarted },
+      });
     const invocation = buildModelInvocation(this.candidate, request);
     if (this.executor === "arcanai") {
       if (!this.arcanai) throw new Error("ArcanAI executor is not initialized.");
@@ -123,15 +136,30 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       this.activeAbort = controller;
       this.cancelled = false;
       try {
-        const { raw, metrics } = await this.arcanai.generate(invocation, controller.signal);
+        const { raw, metrics, providerResponse } = await this.arcanai.generate(invocation, controller.signal);
         if (this.cancelled) throw new Error("Generation cancelled.");
+        if (prepared && (providerResponse?.usage?.inputTokens !== prepared.tokens || !Number.isSafeInteger(providerResponse?.usage?.outputTokens)))
+          throw Object.assign(new Error("ADAPTER_FAILURE: Node provider usage disagrees with prepared input or output usage is unavailable"),{evidence:{providerResponse}});
         const extracted = parseAdapterOutput(this.candidate, raw);
         return {
           raw, final: extracted.final,
-          metrics: { ...metrics, ...(extracted.reasoningTokens === undefined ? {} : { reasoningTokens: extracted.reasoningTokens }) },
+          metrics: { ...metrics, ...(prepared ? {inputTokens:prepared.tokens,preflightMs:prepared.durationMs,requestInclusiveMs:performance.now()-requestStarted} : {}), ...(extracted.reasoningTokens === undefined ? {} : { reasoningTokens: extracted.reasoningTokens }) },
           invocation,
+          ...(providerResponse ? {providerResponse} : {}),
+          ...(prepared ? {contextUsage:{allocated:allocated!, required:prepared.tokens+request.maxNewTokens,
+            ...(this.candidate.maxContextTokens ? {modelAdvertisedMaximum:this.candidate.maxContextTokens} : {}),
+            inputTokens:prepared.tokens,outputAllocation:request.maxNewTokens,outputTokens:providerResponse!.usage!.outputTokens!,
+            totalConsumed:prepared.tokens+providerResponse!.usage!.outputTokens!,counting:"arcanai-tokenizer"}} : {}),
           ...(extracted.turn ? { turn: extracted.turn } : {})
         };
+      } catch (error) {
+        if (prepared && error && typeof error === "object") {
+          const retained = error as {evidence?:Record<string,unknown>};
+          retained.evidence={...retained.evidence,
+            contextUsage:{allocated:allocated,inputTokens:prepared.tokens,outputAllocation:request.maxNewTokens},
+            preflightMs:prepared.durationMs,requestInclusiveMs:performance.now()-requestStarted};
+        }
+        throw error;
       } finally {
         if (this.activeAbort === controller) this.activeAbort = undefined;
       }
@@ -169,6 +197,15 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
       invocation,
       ...(extracted.turn ? { turn: extracted.turn } : {}),
     };
+  }
+
+  private async countInput(request: CanonicalGenerationRequest) {
+    if (!this.modelRuntime?.countPreparedInput || !this.candidate)
+      throw new Error("UNSUPPORTED_EVALUATION: Node runtime has no exact prepared-input counter");
+    const started = performance.now();
+    const invocation = buildModelInvocation(this.candidate,request);
+    const tokens = await this.modelRuntime.countPreparedInput(invocation.messages,invocation.tokenizerEncodeOptions);
+    return {tokens,counting:"arcanai-tokenizer",durationMs:performance.now()-started};
   }
 
   async generateVision(imageUrl: string, prompt: string, maxNewTokens = 96): Promise<VisionGenerationResult> {
@@ -232,6 +269,7 @@ export class NodeBenchmarkRuntimeClient implements BenchmarkRuntimeClient {
     this.arcanai = undefined;
     this.activeAbort = undefined;
     this.candidate = undefined;
+    delete this.countPreparedInput;
     this.cancelled = false;
   }
 

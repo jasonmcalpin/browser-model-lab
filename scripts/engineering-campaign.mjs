@@ -31,7 +31,7 @@ export function checkEngineeringCampaign(root, filename, planId) {
   const manifest = readBoundedJson(root, filename);
   if (
     manifest.schemaVersion !== 1 ||
-    manifest.revision !== "engineering-mini-reference-v1" ||
+    typeof manifest.revision !== "string" || !manifest.revision.trim() ||
     !manifest.files ||
     !Array.isArray(manifest.plans)
   )
@@ -59,8 +59,7 @@ export function checkEngineeringCampaign(root, filename, planId) {
   return { ...manifest, manifestDigest: sha(content(root, filename)) };
 }
 /** Explicitly associated diagnostic campaigns are distinct from reference selection. */
-export function engineeringCampaigns(root) {
-  const filename = "experiments/engineering-lab/campaign.json";
+export function engineeringCampaigns(root, filename = "experiments/engineering-lab/campaign.json") {
   const definition = readBoundedJson(root, filename);
   const campaigns = [
     { filename, kind: "reference", definition },
@@ -88,8 +87,8 @@ export function engineeringCampaigns(root) {
   }
   return campaigns;
 }
-export function freezeEngineeringCampaign(root, output, guidelinesRoot) {
-  const campaigns = engineeringCampaigns(root),
+export function freezeEngineeringCampaign(root, output, guidelinesRoot, definitionFile) {
+  const campaigns = engineeringCampaigns(root, definitionFile),
     campaign = campaigns[0].definition;
   const listed = spawnSync(
     "git",
@@ -113,10 +112,11 @@ export function freezeEngineeringCampaign(root, output, guidelinesRoot) {
     "package.json",
     "pnpm-lock.yaml",
     "vite.config.ts",
-    "experiments/engineering-lab/campaign.json",
+    campaigns[0].filename,
   ])
     files.add(file);
   for (const c of campaigns) files.add(c.filename);
+  for (const file of campaign.additionalFrozenInputs ?? []) files.add(file);
   const plans = [];
   for (const source of campaigns)
     for (const group of source.definition.groups)
@@ -124,7 +124,7 @@ export function freezeEngineeringCampaign(root, output, guidelinesRoot) {
         const file = "plans/" + id + ".json",
           plan = readEvaluationPlan(root, file);
         files.add(file);
-        files.add(plan.execution.runtimeConfig);
+        if (plan.execution.runtimeConfig) files.add(plan.execution.runtimeConfig);
         const models = modelSources(root, plan.cardsDir);
         for (const source of models) files.add(source);
         files.add(plan.tests.guidance);
@@ -206,8 +206,16 @@ export function freezeEngineeringCampaign(root, output, guidelinesRoot) {
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const root = path.resolve(import.meta.dirname, "..");
+  const args = process.argv.slice(2);
+  let definitionFile;
+  const campaignIndex = args.indexOf("--campaign");
+  if (campaignIndex !== -1) {
+    if (!args[campaignIndex + 1]) throw Error("--campaign requires a repository-relative definition");
+    definitionFile = args[campaignIndex + 1];
+    args.splice(campaignIndex, 2);
+  }
   const manifests = new Set(
-    engineeringCampaigns(root).flatMap((c) =>
+    engineeringCampaigns(root, definitionFile).flatMap((c) =>
       c.definition.groups.flatMap((g) =>
         g.plans.map(
           (id) =>
@@ -219,11 +227,10 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   if (manifests.size !== 1 || typeof [...manifests][0] !== "string")
     throw Error("Campaign plans must select one common freeze manifest");
   const filename = [...manifests][0];
-  const args = process.argv.slice(2);
   if (args[0] === "--write" && args[1] === "--guidelines" && args.length === 3)
     console.log(
       JSON.stringify({
-        plans: freezeEngineeringCampaign(root, filename, args[2]).plans.map(
+        plans: freezeEngineeringCampaign(root, filename, args[2], definitionFile).plans.map(
           (p) => p.id,
         ),
       }),
@@ -237,6 +244,6 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     );
   else
     throw Error(
-      "Use --write --guidelines <authorized engineering-guidelines checkout> | --check",
+      "Use [--campaign <definition>] --write --guidelines <authorized engineering-guidelines checkout> | --check",
     );
 }

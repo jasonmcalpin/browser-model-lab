@@ -681,6 +681,10 @@ export async function runTestCollection(options: TestRunOptions) {
       ...(options.selection.engineeringGuidance?{engineeringGuidance:structuredClone(options.selection.engineeringGuidance),engineeringGuidanceDigest:await digest(options.selection.engineeringGuidance)}:{}),
       backend: options.externalRuntime?.accelerator ?? "webgpu",
       reasoningBudgets: [options.budget],
+      ...(!options.externalRuntime && options.candidates.some(c=>c.compatibilityProfile.runtime.contextTokens !== undefined) ? {
+        nodeExecutionContract:"onnx-budgeted-text-v1",
+        nodeContextAllocations:Object.fromEntries(options.candidates.map(c=>[c.id,c.compatibilityProfile.runtime.contextTokens??null])),
+      } : {}),
       ...(options.selection.structuredOutput?{structuredOutput:structuredClone(options.selection.structuredOutput)}:{}),
       ...(options.externalRuntime
         ? { allocatedContextTokens: options.externalRuntime.context }

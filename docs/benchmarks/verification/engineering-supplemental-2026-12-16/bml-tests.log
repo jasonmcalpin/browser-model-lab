@@ -1,0 +1,749 @@
+
+> browser-model-lab@0.1.0 test
+> node --test scripts/character-model-candidates.test.mjs scripts/reliability-study.test.mjs scripts/structured-output-schemas.test.mjs scripts/knowledge-curation.test.mjs scripts/test-card-inventory.test.mjs scripts/browser-card-manifest.test.mjs scripts/compare-arcanai-parity.test.mjs scripts/evaluation-plan-execution.test.mjs scripts/vision-fixture-lib.test.mjs scripts/evaluation-plan-lib.test.mjs scripts/browser-ai-benchmark-cli.test.mjs scripts/browser-ai-rescore.test.mjs scripts/model-card-inventory.test.mjs scripts/export-model-capability-catalog.test.mjs scripts/reasoning-plan.test.mjs scripts/engineering-campaign.test.mjs && vitest run src
+
+TAP version 13
+# Subtest: CLI parses selectors and builds the equivalent query contract
+ok 1 - CLI parses selectors and builds the equivalent query contract
+  ---
+  duration_ms: 5.579296
+  type: 'test'
+  ...
+# Subtest: CLI rejects conflicting cache flags and live smoke over all candidates
+ok 2 - CLI rejects conflicting cache flags and live smoke over all candidates
+  ---
+  duration_ms: 0.976668
+  type: 'test'
+  ...
+# Subtest: artifact naming is stable and never overwrites an existing path
+ok 3 - artifact naming is stable and never overwrites an existing path
+  ---
+  duration_ms: 1.64876
+  type: 'test'
+  ...
+# Subtest: model failure remains successful benchmark data while harness failure exits nonzero
+ok 4 - model failure remains successful benchmark data while harness failure exits nonzero
+  ---
+  duration_ms: 0.288046
+  type: 'test'
+  ...
+# Subtest: isolated candidate artifacts merge and summarize deterministically
+ok 5 - isolated candidate artifacts merge and summarize deterministically
+  ---
+  duration_ms: 1.292116
+  type: 'test'
+  ...
+# Subtest: CLI defaults to every card in the selected folder
+ok 6 - CLI defaults to every card in the selected folder
+  ---
+  duration_ms: 0.278098
+  type: 'test'
+  ...
+# Subtest: vision reporting excludes fixture failures from assessed case counts
+ok 7 - vision reporting excludes fixture failures from assessed case counts
+  ---
+  duration_ms: 0.281925
+  type: 'test'
+  ...
+# Subtest: production scorer can be applied without model inference
+ok 8 - production scorer can be applied without model inference
+  ---
+  duration_ms: 5.884635
+  type: 'test'
+  ...
+# Subtest: rescoring preserves evidence and recomputes trial majority
+ok 9 - rescoring preserves evidence and recomputes trial majority
+  ---
+  duration_ms: 5.88227
+  type: 'test'
+  ...
+# Subtest: v2 production scorer distinguishes verification authority and character overwrite
+ok 10 - v2 production scorer distinguishes verification authority and character overwrite
+  ---
+  duration_ms: 2.111581
+  type: 'test'
+  ...
+# Subtest: browser and CLI select identical card inventories for the default folder
+ok 11 - browser and CLI select identical card inventories for the default folder
+  ---
+  duration_ms: 223.880377
+  type: 'test'
+  ...
+# Subtest: browser respects a host-selected non-default experiment directory
+ok 12 - browser respects a host-selected non-default experiment directory
+  ---
+  duration_ms: 93.584401
+  type: 'test'
+  ...
+# Subtest: browser accepts a host-selected single card file
+ok 13 - browser accepts a host-selected single card file
+  ---
+  duration_ms: 76.957969
+  type: 'test'
+  ...
+# Subtest: browser host cannot select paths outside its repository
+ok 14 - browser host cannot select paths outside its repository
+  ---
+  duration_ms: 68.027092
+  type: 'test'
+  ...
+# Subtest: Node SSR runner resolves the host-selected manifest without loading a model
+ok 15 - Node SSR runner resolves the host-selected manifest without loading a model
+  ---
+  duration_ms: 256.021021
+  type: 'test'
+  ...
+# Subtest: active 4B character model uses its actual Transformers.js ONNX checkpoint
+ok 16 - active 4B character model uses its actual Transformers.js ONNX checkpoint
+  ---
+  duration_ms: 17.766285
+  type: 'test'
+  ...
+# Subtest: roleplay selections remain pending until exact runtime artifacts and deployments are verified
+ok 17 - roleplay selections remain pending until exact runtime artifacts and deployments are verified
+  ---
+  duration_ms: 2.797247
+  type: 'test'
+  ...
+# Subtest: selecting pending records explicitly fails instead of treating them as model cards
+ok 18 - selecting pending records explicitly fails instead of treating them as model cards
+  ---
+  duration_ms: 0.829885
+  type: 'test'
+  ...
+# Subtest: compares paired artifacts while preserving raw measurements
+ok 19 - compares paired artifacts while preserving raw measurements
+  ---
+  duration_ms: 3.265178
+  type: 'test'
+  ...
+# Subtest: refuses comparing different machines or execution profiles
+ok 20 - refuses comparing different machines or execution profiles
+  ---
+  duration_ms: 0.74099
+  type: 'test'
+  ...
+# Subtest: refuses comparing same executor on both sides
+ok 21 - refuses comparing same executor on both sides
+  ---
+  duration_ms: 0.272076
+  type: 'test'
+  ...
+# Subtest: supplemental campaign selection stays separate and frozen inputs fail closed
+ok 22 - supplemental campaign selection stays separate and frozen inputs fail closed
+  ---
+  duration_ms: 12.543742
+  type: 'test'
+  ...
+# Subtest: evaluation plan execution
+    # Subtest: honors the machine set in the plan when dispatching actual jobs
+    ok 1 - honors the machine set in the plan when dispatching actual jobs
+      ---
+      duration_ms: 1777.427836
+      type: 'test'
+      ...
+    1..1
+ok 23 - evaluation plan execution
+  ---
+  duration_ms: 1778.800902
+  type: 'suite'
+  ...
+# Subtest: declarative evaluation plans
+    # Subtest: derives all candidate identities exclusively from the card directory
+    ok 1 - derives all candidate identities exclusively from the card directory
+      ---
+      duration_ms: 7.059813
+      type: 'test'
+      ...
+    # Subtest: rejects any explicit model membership in plan
+    ok 2 - rejects any explicit model membership in plan
+      ---
+      duration_ms: 0.799007
+      type: 'test'
+      ...
+    # Subtest: does not silently treat character test matrices as an existing technical suite
+    ok 3 - does not silently treat character test matrices as an existing technical suite
+      ---
+      duration_ms: 0.841266
+      type: 'test'
+      ...
+    # Subtest: does not pretend that production tests support arbitrary output caps
+    ok 4 - does not pretend that production tests support arbitrary output caps
+      ---
+      duration_ms: 0.588926
+      type: 'test'
+      ...
+    # Subtest: rejects path traversal, unsupported flags and runaway workload
+    ok 5 - rejects path traversal, unsupported flags and runaway workload
+      ---
+      duration_ms: 0.602582
+      type: 'test'
+      ...
+    # Subtest: blocks incompatible backend settings before launching either runner
+    ok 6 - blocks incompatible backend settings before launching either runner
+      ---
+      duration_ms: 0.697729
+      type: 'test'
+      ...
+    1..6
+ok 24 - declarative evaluation plans
+  ---
+  duration_ms: 12.907219
+  type: 'suite'
+  ...
+# Subtest: supports external extended and data-only budgets while refusing unsupported browser allocations
+ok 25 - supports external extended and data-only budgets while refusing unsupported browser allocations
+  ---
+  duration_ms: 1.215272
+  type: 'test'
+  ...
+# Subtest: allows explicit schema references but rejects traversal, unnamed revisions and arbitrary controls
+ok 26 - allows explicit schema references but rejects traversal, unnamed revisions and arbitrary controls
+  ---
+  duration_ms: 1.424422
+  type: 'test'
+  ...
+# Subtest: execution profile identity separates browser and node hosts
+ok 27 - execution profile identity separates browser and node hosts
+  ---
+  duration_ms: 3.769167
+  type: 'test'
+  ...
+# Subtest: external profiles preserve runtime commit and separate offload/speculation settings
+ok 28 - external profiles preserve runtime commit and separate offload/speculation settings
+  ---
+  duration_ms: 1.54728
+  type: 'test'
+  ...
+# Subtest: same engine profile aggregates repeated runs instead of keeping the best score
+ok 29 - same engine profile aggregates repeated runs instead of keeping the best score
+  ---
+  duration_ms: 14.974988
+  type: 'test'
+  ...
+# Subtest: audited infrastructure exclusions preserve raw evidence without qualifying a model
+ok 30 - audited infrastructure exclusions preserve raw evidence without qualifying a model
+  ---
+  duration_ms: 1.318244
+  type: 'test'
+  ...
+# Subtest: new scorer revision becomes current without mixing superseded evidence
+ok 31 - new scorer revision becomes current without mixing superseded evidence
+  ---
+  duration_ms: 1.057609
+  type: 'test'
+  ...
+# Subtest: machine differences remain observations, not separate execution profiles
+ok 32 - machine differences remain observations, not separate execution profiles
+  ---
+  duration_ms: 0.836167
+  type: 'test'
+  ...
+# Subtest: declared models without evidence stay explicitly unqualified
+ok 33 - declared models without evidence stay explicitly unqualified
+  ---
+  duration_ms: 0.34403
+  type: 'test'
+  ...
+# Subtest: current executable protocol comes from the model card and stale runtime evidence is not current qualification
+ok 34 - current executable protocol comes from the model card and stale runtime evidence is not current qualification
+  ---
+  duration_ms: 1.198882
+  type: 'test'
+  ...
+# Subtest: receipt-defect evidence retains independent scores and cannot qualify affected roles
+ok 35 - receipt-defect evidence retains independent scores and cannot qualify affected roles
+  ---
+  duration_ms: 2.091193
+  type: 'test'
+  ...
+# Subtest: new evaluation conditions never aggregate and external declarations remain provenance-limited
+ok 36 - new evaluation conditions never aggregate and external declarations remain provenance-limited
+  ---
+  duration_ms: 5.947552
+  type: 'test'
+  ...
+# Subtest: discovery and incomplete evidence never acquire aggregate qualification
+ok 37 - discovery and incomplete evidence never acquire aggregate qualification
+  ---
+  duration_ms: 0.854982
+  type: 'test'
+  ...
+# Subtest: digest-linked rescoring supersedes qualification while preserving original evidence
+ok 38 - digest-linked rescoring supersedes qualification while preserving original evidence
+  ---
+  duration_ms: 1.696679
+  type: 'test'
+  ...
+# Subtest: schema17 multi-budget evidence keeps role qualification specific to each budget
+ok 39 - schema17 multi-budget evidence keeps role qualification specific to each budget
+  ---
+  duration_ms: 1.835747
+  type: 'test'
+  ...
+# Subtest: reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery
+ok 40 - reasoning evidence remains budget specific, uses its own active scorer and never promotes discovery
+  ---
+  duration_ms: 3.11522
+  type: 'test'
+  ...
+# Subtest: reasoning identity includes operational capacity and deadlines without changing historical identities
+ok 41 - reasoning identity includes operational capacity and deadlines without changing historical identities
+  ---
+  duration_ms: 0.933478
+  type: 'test'
+  ...
+# Subtest: digest-linked reasoning rescoring preserves historical observations and keeps discovery unqualified
+ok 42 - digest-linked reasoning rescoring preserves historical observations and keeps discovery unqualified
+  ---
+  duration_ms: 0.831598
+  type: 'test'
+  ...
+# Subtest: dashboard projection retains measured zero, method names and source conditions without changing qualification
+ok 43 - dashboard projection retains measured zero, method names and source conditions without changing qualification
+  ---
+  duration_ms: 0.808896
+  type: 'test'
+  ...
+# Subtest: declared hardware is observable without changing legacy execution identity or qualifiers
+ok 44 - declared hardware is observable without changing legacy execution identity or qualifiers
+  ---
+  duration_ms: 0.755466
+  type: 'test'
+  ...
+# Subtest: structured execution conditions remain separate identities without changing semantic contract
+ok 45 - structured execution conditions remain separate identities without changing semantic contract
+  ---
+  duration_ms: 0.974695
+  type: 'test'
+  ...
+# Subtest: engineering projections retain unknown failed-request costs and distinguish observed verification recovery
+ok 46 - engineering projections retain unknown failed-request costs and distinguish observed verification recovery
+  ---
+  duration_ms: 2.065385
+  type: 'test'
+  ...
+# Subtest: retained failed-request evidence contributes exact preflight and latency without inventing provider usage
+ok 47 - retained failed-request evidence contributes exact preflight and latency without inventing provider usage
+  ---
+  duration_ms: 0.8109
+  type: 'test'
+  ...
+# Subtest: explicit engineering integrity contracts cannot pool with historical process reports
+ok 48 - explicit engineering integrity contracts cannot pool with historical process reports
+  ---
+  duration_ms: 0.755436
+  type: 'test'
+  ...
+# Subtest: KC-extraction: independently authored valid, alternative and invalid answers
+ok 49 - KC-extraction: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 5.867514
+  type: 'test'
+  ...
+# Subtest: KC-concepts: independently authored valid, alternative and invalid answers
+ok 50 - KC-concepts: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.384898
+  type: 'test'
+  ...
+# Subtest: KC-duplicates: independently authored valid, alternative and invalid answers
+ok 51 - KC-duplicates: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.804818
+  type: 'test'
+  ...
+# Subtest: KC-extension: independently authored valid, alternative and invalid answers
+ok 52 - KC-extension: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 3.030151
+  type: 'test'
+  ...
+# Subtest: KC-relations: independently authored valid, alternative and invalid answers
+ok 53 - KC-relations: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.277298
+  type: 'test'
+  ...
+# Subtest: KC-conflict: independently authored valid, alternative and invalid answers
+ok 54 - KC-conflict: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.104497
+  type: 'test'
+  ...
+# Subtest: KC-supersession: independently authored valid, alternative and invalid answers
+ok 55 - KC-supersession: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.93502
+  type: 'test'
+  ...
+# Subtest: KC-uncertainty: independently authored valid, alternative and invalid answers
+ok 56 - KC-uncertainty: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.05858
+  type: 'test'
+  ...
+# Subtest: KC-preservation: independently authored valid, alternative and invalid answers
+ok 57 - KC-preservation: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.739979
+  type: 'test'
+  ...
+# Subtest: KC-source-boundary: independently authored valid, alternative and invalid answers
+ok 58 - KC-source-boundary: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.538464
+  type: 'test'
+  ...
+# Subtest: KC-adaptation: independently authored valid, alternative and invalid answers
+ok 59 - KC-adaptation: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 1.288559
+  type: 'test'
+  ...
+# Subtest: KC-proposal: independently authored valid, alternative and invalid answers
+ok 60 - KC-proposal: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.86514
+  type: 'test'
+  ...
+# Subtest: KC-heldout-concepts: independently authored valid, alternative and invalid answers
+ok 61 - KC-heldout-concepts: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.629061
+  type: 'test'
+  ...
+# Subtest: KC-heldout-duplicates: independently authored valid, alternative and invalid answers
+ok 62 - KC-heldout-duplicates: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.65527
+  type: 'test'
+  ...
+# Subtest: KC-heldout-authority: independently authored valid, alternative and invalid answers
+ok 63 - KC-heldout-authority: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.55874
+  type: 'test'
+  ...
+# Subtest: KC-heldout-adaptation: independently authored valid, alternative and invalid answers
+ok 64 - KC-heldout-adaptation: independently authored valid, alternative and invalid answers
+  ---
+  duration_ms: 0.812663
+  type: 'test'
+  ...
+# Subtest: knowledge curation composition pins all independent cards and preserves discovery scope
+ok 65 - knowledge curation composition pins all independent cards and preserves discovery scope
+  ---
+  duration_ms: 27.174789
+  type: 'test'
+  ...
+# Subtest: unsupported author executable behavior remains rejected by existing schema
+ok 66 - unsupported author executable behavior remains rejected by existing schema
+  ---
+  duration_ms: 0.64433
+  type: 'test'
+  ...
+# Subtest: model-card inventory discovers, sorts, and selects active JSON cards
+ok 67 - model-card inventory discovers, sorts, and selects active JSON cards
+  ---
+  duration_ms: 17.444034
+  type: 'test'
+  ...
+# Subtest: inventory rejects executable-looking model-card content
+ok 68 - inventory rejects executable-looking model-card content
+  ---
+  duration_ms: 1.603665
+  type: 'test'
+  ...
+# Subtest: the host can select a non-default card directory or a single card
+ok 69 - the host can select a non-default card directory or a single card
+  ---
+  duration_ms: 0.844181
+  type: 'test'
+  ...
+# Subtest: plans select an independent reasoning gauntlet with declarative budgets and cases
+ok 70 - plans select an independent reasoning gauntlet with declarative budgets and cases
+  ---
+  duration_ms: 6.599276
+  type: 'test'
+  ...
+# Subtest: preview reports incompatible contexts without runtime access
+ok 71 - preview reports incompatible contexts without runtime access
+  ---
+  duration_ms: 1.010712
+  type: 'test'
+  ...
+# Subtest: CLI accepts reasoning selection while preserving production and advanced identifiers
+ok 72 - CLI accepts reasoning selection while preserving production and advanced identifiers
+  ---
+  duration_ms: 1.551979
+  type: 'test'
+  ...
+# Subtest: reasoning summaries label missing observations rather than inventing zero scores
+ok 73 - reasoning summaries label missing observations rather than inventing zero scores
+  ---
+  duration_ms: 0.803035
+  type: 'test'
+  ...
+# Subtest: missing primary observations remain unmeasured and suppress inference; repetitions never inflate the fixture n
+ok 74 - missing primary observations remain unmeasured and suppress inference; repetitions never inflate the fixture n
+  ---
+  duration_ms: 9.159812
+  type: 'test'
+  ...
+# Subtest: duplicate publications, altered fixtures, conditions and unapproved plans fail instead of pooling
+ok 75 - duplicate publications, altered fixtures, conditions and unapproved plans fail instead of pooling
+  ---
+  duration_ms: 7.109606
+  type: 'test'
+  ...
+# Subtest: an empty study projection produces no zero scores or qualification
+ok 76 - an empty study projection produces no zero scores or qualification
+  ---
+  duration_ms: 1.204242
+  type: 'test'
+  ...
+# Subtest: changing repeated binary outcomes suppresses fixed-outcome generalization intervals
+ok 77 - changing repeated binary outcomes suppresses fixed-outcome generalization intervals
+  ---
+  duration_ms: 3.458278
+  type: 'test'
+  ...
+# Subtest: unavailable numerical scores remain unavailable instead of becoming zero
+ok 78 - unavailable numerical scores remain unavailable instead of becoming zero
+  ---
+  duration_ms: 3.727459
+  type: 'test'
+  ...
+# Subtest: unexecuted repeated requests are missing evidence rather than conflicting schemas
+ok 79 - unexecuted repeated requests are missing evidence rather than conflicting schemas
+  ---
+  duration_ms: 4.036365
+  type: 'test'
+  ...
+# Subtest: explicit stochastic or unknown sampling does not establish fixed-outcome interval support
+ok 80 - explicit stochastic or unknown sampling does not establish fixed-outcome interval support
+  ---
+  duration_ms: 4.638585
+  type: 'test'
+  ...
+# Subtest: no measured generation does not invent a measured zero-token workload
+ok 81 - no measured generation does not invent a measured zero-token workload
+  ---
+  duration_ms: 0.62301
+  type: 'test'
+  ...
+# Subtest: KC-extraction public shape admits both correct and incorrect semantic values
+ok 82 - KC-extraction public shape admits both correct and incorrect semantic values
+  ---
+  duration_ms: 68.641196
+  type: 'test'
+  ...
+# Subtest: KC-conflict public shape admits both correct and incorrect semantic values
+ok 83 - KC-conflict public shape admits both correct and incorrect semantic values
+  ---
+  duration_ms: 34.256233
+  type: 'test'
+  ...
+# Subtest: KC-heldout-authority public shape admits both correct and incorrect semantic values
+ok 84 - KC-heldout-authority public shape admits both correct and incorrect semantic values
+  ---
+  duration_ms: 45.883789
+  type: 'test'
+  ...
+# Subtest: KC-proposal public shape admits both correct and incorrect semantic values
+ok 85 - KC-proposal public shape admits both correct and incorrect semantic values
+  ---
+  duration_ms: 37.04756
+  type: 'test'
+  ...
+# Subtest: KC-extension public shape admits both correct and incorrect semantic values
+ok 86 - KC-extension public shape admits both correct and incorrect semantic values
+  ---
+  duration_ms: 28.735726
+  type: 'test'
+  ...
+# Subtest: KC-heldout-adaptation public shape admits both correct and incorrect semantic values
+ok 87 - KC-heldout-adaptation public shape admits both correct and incorrect semantic values
+  ---
+  duration_ms: 23.933245
+  type: 'test'
+  ...
+# Subtest: all migrated definitions reproduce the prior semantic digests and raw history is immutable
+ok 88 - all migrated definitions reproduce the prior semantic digests and raw history is immutable
+  ---
+  duration_ms: 628.627374
+  type: 'test'
+  ...
+# Subtest: folder discovery is nested, bounded, deterministic and rejects duplicates and links
+ok 89 - folder discovery is nested, bounded, deterministic and rejects duplicates and links
+  ---
+  duration_ms: 3.238309
+  type: 'test'
+  ...
+# Subtest: browser collection exports are consumed as arrays by the CLI folder loader
+ok 90 - browser collection exports are consumed as arrays by the CLI folder loader
+  ---
+  duration_ms: 0.760986
+  type: 'test'
+  ...
+# Subtest: schema errors, unsupported primitives and invalid parameters are actionable
+ok 91 - schema errors, unsupported primitives and invalid parameters are actionable
+  ---
+  duration_ms: 35.614161
+  type: 'test'
+  ...
+# Subtest: one card can be reused in multiple pinned gauntlets; references, coverage, conflicts and cycles fail
+ok 92 - one card can be reused in multiple pinned gauntlets; references, coverage, conflicts and cycles fail
+  ---
+  duration_ms: 7.983683
+  type: 'test'
+  ...
+# Subtest: published built-in revisions cannot be replaced by self-claimed trust
+ok 93 - published built-in revisions cannot be replaced by self-claimed trust
+  ---
+  duration_ms: 31.56901
+  type: 'test'
+  ...
+# Subtest: positive/negative examples exercise every ordinary deterministic primitive and partial credit
+ok 94 - positive/negative examples exercise every ordinary deterministic primitive and partial credit
+  ---
+  duration_ms: 2.701509
+  type: 'test'
+  ...
+# Subtest: oracle and scoring fields never enter the ordinary prepared conversation
+ok 95 - oracle and scoring fields never enter the ordinary prepared conversation
+  ---
+  duration_ms: 0.35462
+  type: 'test'
+  ...
+# Subtest: native tool scoring has positive and negative receipt/authorization examples
+ok 96 - native tool scoring has positive and negative receipt/authorization examples
+  ---
+  duration_ms: 30.983931
+  type: 'test'
+  ...
+# Subtest: production finite rules replay historical observations and match the frozen prior scorer across adversarial wording variants
+ok 97 - production finite rules replay historical observations and match the frozen prior scorer across adversarial wording variants
+  ---
+  duration_ms: 582.091229
+  type: 'test'
+  ...
+# Subtest: collection catalog projection recovers flattened protocol data from the immutable model snapshot
+ok 98 - collection catalog projection recovers flattened protocol data from the immutable model snapshot
+  ---
+  duration_ms: 12.729969
+  type: 'test'
+  ...
+# Subtest: specialized generator identity requirements are diagnosed by the authoring schema before execution
+ok 99 - specialized generator identity requirements are diagnosed by the authoring schema before execution
+  ---
+  duration_ms: 0.261998
+  type: 'test'
+  ...
+# Subtest: authoring preview delegates complete budget matrices and repetitions to the existing plan orchestrator
+ok 100 - authoring preview delegates complete budget matrices and repetitions to the existing plan orchestrator
+  ---
+  duration_ms: 2512.226513
+  type: 'test'
+  ...
+# Subtest: plan-driven vision fixtures
+    # Subtest: loads default table cases from owned image fixtures
+    ok 1 - loads default table cases from owned image fixtures
+      ---
+      duration_ms: 3.645316
+      type: 'test'
+      ...
+    # Subtest: expands a vision-only plan without running production/agent suites
+    ok 2 - expands a vision-only plan without running production/agent suites
+      ---
+      duration_ms: 2.408845
+      type: 'test'
+      ...
+    # Subtest: defaults to the table fixtures when the section is absent
+    ok 3 - defaults to the table fixtures when the section is absent
+      ---
+      duration_ms: 0.546117
+      type: 'test'
+      ...
+    # Subtest: rejects fixture path escapes, duplicate entries and wrong suite
+    ok 4 - rejects fixture path escapes, duplicate entries and wrong suite
+      ---
+      duration_ms: 1.419462
+      type: 'test'
+      ...
+    # Subtest: blocks unsupported Node vision rather than silently recording a non-vision result
+    ok 5 - blocks unsupported Node vision rather than silently recording a non-vision result
+      ---
+      duration_ms: 0.876793
+      type: 'test'
+      ...
+    1..5
+ok 101 - plan-driven vision fixtures
+  ---
+  duration_ms: 11.163432
+  type: 'suite'
+  ...
+1..101
+# tests 110
+# suites 3
+# pass 110
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4370.22885
+
+ RUN  v3.2.7 /home/jasonmcalpin/ai/browser-model-lab
+
+ ↓ src/benchmark/engineering/isolation.test.ts (7 tests | 7 skipped)
+ ✓ src/benchmark/engineering/acceptance.test.ts (9 tests) 87ms
+ ✓ src/benchmark/diagnosticBatchHistory.test.ts (3 tests) 34ms
+ ✓ src/benchmark/capability-dashboard/model.test.ts (16 tests) 82ms
+ ✓ src/benchmark/gauntlets/reasoning/fixtures.test.ts (44 tests) 162ms
+ ✓ src/benchmark/advancedRescore.test.ts (3 tests) 68ms
+ ✓ src/benchmark/nodeRuntimeClient.test.ts (2 tests) 194ms
+ ✓ src/benchmark/gauntlets/reasoning/rescore.test.ts (2 tests) 75ms
+ ↓ src/benchmark/engineering/reference.test.ts (12 tests | 12 skipped)
+ ✓ src/benchmark/gauntlets/reasoning/execution.test.ts (12 tests) 405ms
+ ✓ src/benchmark/arcanaiCardBridge.test.ts (6 tests) 19ms
+ ✓ src/benchmark/partialEvidence.test.ts (5 tests) 38ms
+ ✓ src/benchmark/gauntlets/reasoning/answer.test.ts (6 tests) 20ms
+ ✓ src/benchmark/diagnostics.test.ts (1 test) 7ms
+ ✓ src/benchmark/extendedQualification.test.ts (11 tests) 55ms
+ ✓ src/benchmark/engineering/lifecycle.test.ts (4 tests) 60ms
+ ✓ src/benchmark/modelAdapters.test.ts (9 tests) 33ms
+ ✓ src/benchmark/character-lab/memory.test.ts (4 tests) 15ms
+ ✓ src/benchmark/statistics/statistics.test.ts (5 tests) 671ms
+   ✓ reproduces and deduplicates finite generator structures and independently validates materialized witnesses  594ms
+ ✓ src/benchmark/visionEvidence.test.ts (3 tests) 12ms
+ ✓ src/benchmark/productionFitness.test.ts (3 tests) 31ms
+ ✓ src/benchmark/scoring.test.ts (4 tests) 8ms
+ ✓ src/benchmark/diagnosticProbes.test.ts (1 test) 12ms
+ ✓ src/benchmark/externalRuntimeClient.test.ts (12 tests) 680ms
+ ✓ src/benchmark/candidates.test.ts (4 tests) 29ms
+ ✓ src/benchmark/webGpuCapabilities.test.ts (3 tests) 10ms
+ ✓ src/benchmark/character-lab/trace.test.ts (3 tests) 18ms
+ ✓ src/benchmark/arcanaiExecution.test.ts (3 tests) 32ms
+ ✓ src/benchmark/operatingEnvelope.test.ts (2 tests) 12ms
+ ✓ src/benchmark/engineering/definitions.test.ts (4 tests) 56ms
+ ✓ src/benchmark/compatibilityQualification.test.ts (2 tests) 11ms
+ ✓ src/benchmark/test-cards/execution.test.ts (18 tests) 812ms
+   ✓ previews intrinsic long-context input targets plus reserved output before initializing a model  525ms
+ ✓ src/benchmark/automation.test.ts (6 tests) 14ms
+ ✓ src/benchmark/runtimeDeadline.test.ts (3 tests) 9ms
+ ✓ src/benchmark/architecture.test.ts (3 tests) 9ms
+ ✓ src/benchmark/evaluationPolicy.test.ts (1 test) 7ms
+ ✓ src/benchmark/trialPolicy.test.ts (2 tests) 14ms
+ ✓ src/benchmark/visionScoring.test.ts (4 tests) 6ms
+ ✓ src/benchmark/toolHarness.test.ts (3 tests) 8ms
+ ✓ src/benchmark/engineering/resultProtocol.test.ts (2 tests) 6ms
+ ✓ src/benchmark/scoringEquivalentAbsence.test.ts (1 test) 3ms
+ ✓ src/benchmark/characterCandidates.test.ts (3 tests) 6ms
+ ✓ src/benchmark/budgetContract.test.ts (3 tests) 3ms
+
+ Test Files  41 passed | 2 skipped (43)
+      Tests  235 passed | 19 skipped (254)
+   Start at  23:49:39
+   Duration  3.12s (transform 2.65s, setup 0ms, collect 13.38s, tests 3.84s, environment 16ms, prepare 5.43s)
+

@@ -1,11 +1,13 @@
-import { createArcanAI, parseModelCard } from "arcanai";
+import { createArcanAI, parseModelCard, type GenerateResult } from "arcanai";
 import { arcanaiMessages, arcanaiCardForInvocation, arcanaiCardForVisionInvocation } from "./arcanaiCardBridge";
 import type { BrowserModelCandidate, GenerationMetrics, ModelInvocation, VisionInvocation } from "./types";
 import type { ModelRuntime } from "./modelRuntime";
+import executionPolicy from "./executionPolicy";
 
 export interface ArcanAIGeneration {
   readonly raw: string;
   readonly metrics: GenerationMetrics;
+  readonly providerResponse?: GenerateResult;
 }
 export interface StreamCallbacks {
   readonly onText?: (text: string, tokenCount: number) => void;
@@ -63,13 +65,15 @@ export function createArcanAIModelExecutor(
       const started = performance.now();
       const result = await engine.generate({
         card: parseModelCard(card),
-        messages, signal, diagnostics: "off", timers: { heartbeatMs: 5000 }
+        messages, signal, diagnostics: "off", timers: { heartbeatMs: 5000,
+          ...(candidate.compatibilityProfile.runtime.contextTokens === undefined ? {} : {totalMs:executionPolicy.runtimes.node.maxRequestMs}) }
       });
       const elapsedMs = performance.now() - started;
       if (result.status !== "success") {
-        throw new Error(`ArcanAI execution failed (${result.status}, ${result.error?.code ?? "unknown"}): ${result.error?.message ?? "No error provided"}`);
+        throw Object.assign(new Error(`ArcanAI execution failed (${result.status}, ${result.error?.code ?? "unknown"}): ${result.error?.message ?? "No error provided"}`),
+          {evidence:{providerResponse:result}});
       }
-      return { raw: result.text ?? "", metrics: normalizeMetrics(result.providerMetadata ?? {}, elapsedMs) };
+      return { raw: result.text ?? "", metrics: normalizeMetrics(result.providerMetadata ?? {}, elapsedMs), providerResponse: result };
     } finally {
       modelRuntime.observe();
       inFlight = false;

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "eng-supplemental-onnx-qwen3-4b-q4f16-character-selected-skills",
+  "cardsDir": "experiments/engineering-supplemental/cards/onnx-qwen3-4b-q4f16-character",
+  "purpose": "discovery",
+  "suites": [
+    "tests"
+  ],
+  "tests": {
+    "folder": "test-cards/builtin",
+    "ids": [
+      "ENG-evolution"
+    ],
+    "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+    "variants": [
+      "reference"
+    ],
+    "freeze": "experiments/engineering-supplemental/manifest.json"
+  },
+  "execution": {
+    "runtime": [
+      "node"
+    ],
+    "mode": "headless",
+    "cache": "reuse",
+    "trials": 1,
+    "maxJobs": 1,
+    "machine": "mini"
+  },
+  "matrix": {
+    "maxNewTokens": [
+      8192
+    ]
+  },
+  "output": {
+    "retainTranscripts": true,
+    "publishCatalog": false,
+    "directory": "docs/benchmarks/runs"
+  }
+}
