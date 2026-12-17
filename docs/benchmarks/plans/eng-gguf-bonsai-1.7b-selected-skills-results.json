@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "planId": "eng-gguf-bonsai-1.7b-selected-skills",
+  "planDigest": "37d2fae643d55bb8248f49407f9450b5fda1e2ae4f6c1cb2fb38eeaa46f53b44",
+  "startedAt": "2026-12-17T07:13:37.707Z",
+  "updatedAt": "2026-12-17T07:13:48.103Z",
+  "machine": "mini",
+  "sourceRevision": "18145a8348629721752115854b652077a3a9c6bc",
+  "jobs": [
+    {
+      "model": "gguf-bonsai-1.7b",
+      "runtime": "node",
+      "suite": "tests",
+      "parameters": {
+        "maxNewTokens": 8192
+      },
+      "trial": 1,
+      "blocked": [],
+      "purpose": "discovery",
+      "tests": {
+        "folder": "test-cards/builtin",
+        "ids": [
+          "ENG-evolution"
+        ],
+        "guidance": "experiments/engineering-lab/guidance/selected-skills.json",
+        "variants": [
+          "reference"
+        ],
+        "freeze": "experiments/engineering-supplemental-gguf/manifest.json"
+      },
+      "id": "e33d70a7d018cb82"
+    }
+  ],
+  "results": [
+    {
+      "id": "e33d70a7d018cb82",
+      "exitCode": 0,
+      "durationMs": 10396
+    }
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,3886 @@
+{
+  "startedAt": "2026-12-17T06:55:25.210729+00:00",
+  "revision": "engineering-supplemental-gguf-v3-2026-12-17",
+  "configurations": [
+    {
+      "key": "gguf-qwen3-0.6b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-qwen3-0.6b-none",
+          "startedAt": "2026-12-17T06:55:28.045921+00:00",
+          "exitCode": 0,
+          "wallSeconds": 10.347744953003712,
+          "finishedAt": "2026-12-17T06:55:38.393929+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-qwen3-0.6b-selected-skills",
+          "startedAt": "2026-12-17T06:55:39.222288+00:00",
+          "exitCode": 0,
+          "wallSeconds": 12.445395754999481,
+          "finishedAt": "2026-12-17T06:55:51.667971+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-55-34-319Z-1598904.json",
+          "baselinePlan": "eng-gguf-qwen3-0.6b-none",
+          "fallbackPlan": "eng-gguf-qwen3-0.6b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-55-45-222Z-1599115.json",
+          "baselinePlan": "eng-gguf-qwen3-0.6b-selected-skills",
+          "fallbackPlan": "eng-gguf-qwen3-0.6b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-0.6B-Q8_0.gguf",
+          "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-0.6B-Q8_0.gguf",
+        "--alias",
+        "gguf-qwen3-0.6b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: 4741bff2d18a4d4d910c8035cf29a3d6\n"
+      },
+      "launchToReadySeconds": 2.3980788509361446,
+      "pid": 1598803,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-qwen3-0.6b",
+        "model_ftype": "Q8_0",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-0.6B-Q8_0.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_XWIc0vjFhGcNMqB4CWjPH41kLKPxvDyX__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": false,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<|endoftext|>",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-qwen3-0.6b",
+            "model": "gguf-qwen3-0.6b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-qwen3-0.6b",
+            "aliases": [
+              "gguf-qwen3-0.6b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490528,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 151936,
+              "n_ctx": 32768,
+              "n_ctx_train": 40960,
+              "n_embd": 1024,
+              "n_params": 596049920,
+              "size": 633495552,
+              "ftype": "Q8_0"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-0.6B-Q8_0.gguf",
+        "--alias",
+        "gguf-qwen3-0.6b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-qwen3-1.7b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-qwen3-1.7b-none",
+          "startedAt": "2026-12-17T06:55:55.711185+00:00",
+          "exitCode": 0,
+          "wallSeconds": 22.92883548804093,
+          "finishedAt": "2026-12-17T06:56:18.640357+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-qwen3-1.7b-selected-skills",
+          "startedAt": "2026-12-17T06:56:19.366136+00:00",
+          "exitCode": 0,
+          "wallSeconds": 16.705300981993787,
+          "finishedAt": "2026-12-17T06:56:36.071822+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-56-04-046Z-1599376.json",
+          "baselinePlan": "eng-gguf-qwen3-1.7b-none",
+          "fallbackPlan": "eng-gguf-qwen3-1.7b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-56-25-389Z-1599645.json",
+          "baselinePlan": "eng-gguf-qwen3-1.7b-selected-skills",
+          "fallbackPlan": "eng-gguf-qwen3-1.7b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-1.7B-Q8_0.gguf",
+          "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-1.7B-Q8_0.gguf",
+        "--alias",
+        "gguf-qwen3-1.7b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: 35ade7f5c1dc4318a21aa929073e9a2c\n"
+      },
+      "launchToReadySeconds": 2.1772100790403783,
+      "pid": 1599282,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-qwen3-1.7b",
+        "model_ftype": "Q8_0",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-1.7B-Q8_0.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_DUpjpJilKP6VoFYgPpn1CFiqPlKpcJOm__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": false,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<|endoftext|>",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-qwen3-1.7b",
+            "model": "gguf-qwen3-1.7b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-qwen3-1.7b",
+            "aliases": [
+              "gguf-qwen3-1.7b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490555,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 151936,
+              "n_ctx": 32768,
+              "n_ctx_train": 40960,
+              "n_embd": 2048,
+              "n_params": 1720574976,
+              "size": 1828474880,
+              "ftype": "Q8_0"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3-1.7B-Q8_0.gguf",
+        "--alias",
+        "gguf-qwen3-1.7b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-qwen35-0.8b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-qwen35-0.8b-none",
+          "startedAt": "2026-12-17T06:56:38.735128+00:00",
+          "exitCode": 0,
+          "wallSeconds": 16.523802426061593,
+          "finishedAt": "2026-12-17T06:56:55.259286+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-qwen35-0.8b-selected-skills",
+          "startedAt": "2026-12-17T06:56:55.987801+00:00",
+          "exitCode": 0,
+          "wallSeconds": 20.74383289704565,
+          "finishedAt": "2026-12-17T06:57:16.732107+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-56-44-719Z-1599927.json",
+          "baselinePlan": "eng-gguf-qwen35-0.8b-none",
+          "fallbackPlan": "eng-gguf-qwen35-0.8b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-57-04-781Z-1600185.json",
+          "baselinePlan": "eng-gguf-qwen35-0.8b-selected-skills",
+          "fallbackPlan": "eng-gguf-qwen35-0.8b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-0.8B-Q8_0.gguf",
+          "sha256": "49738991d8d1441056f9048043a518bf61ff8c83bb51eed9b621358f7797da30",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-0.8B-Q8_0.gguf",
+        "--alias",
+        "gguf-qwen35-0.8b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: e721e5e6ba344f82b8279622792873f6\n"
+      },
+      "launchToReadySeconds": 1.0885929580545053,
+      "pid": 1599838,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-qwen35-0.8b",
+        "model_ftype": "Q8_0",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-0.8B-Q8_0.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_ELb1ziz2Hsyao864cmCfEmu2S4dH6rsf__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n            {%- elif 'video' in item or item.type == 'video' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain videos.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Video ' ~ video_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n            {%- elif 'text' in item %}\n                {{- item.text }}\n            {%- else %}\n                {{- raise_exception('Unexpected item type in content.') }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {{- '<|im_start|>system\\n' + content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" %}\n        {%- set content = render_content(message.content, false)|trim %}\n        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if ns.multi_step_tool %}\n    {{- raise_exception('No user query found in messages.') }}\n{%- endif %}\n{%- for message in messages %}\n    {%- set content = render_content(message.content, true)|trim %}\n    {%- if message.role == \"system\" %}\n        {%- if not loop.first %}\n            {{- raise_exception('System message must be at the beginning.') }}\n        {%- endif %}\n    {%- elif message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content|trim %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {%- if loop.first %}\n                    {%- if content|trim %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- else %}\n                        {{- '<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- endif %}\n                {%- else %}\n                    {{- '\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                {%- endif %}\n                {%- if tool_call.arguments is defined %}\n                    {%- for args_name, args_value in tool_call.arguments|items %}\n                        {{- '<parameter=' + args_name + '>\\n' }}\n                        {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}\n                        {{- args_value }}\n                        {{- '\\n</parameter>\\n' }}\n                    {%- endfor %}\n                {%- endif %}\n                {{- '</function>\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- raise_exception('Unexpected message role.') }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is true %}\n        {{- '<think>\\n' }}\n    {%- else %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": true,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": ",",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-qwen35-0.8b",
+            "model": "gguf-qwen35-0.8b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-qwen35-0.8b",
+            "aliases": [
+              "gguf-qwen35-0.8b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490598,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 248320,
+              "n_ctx": 32768,
+              "n_ctx_train": 262144,
+              "n_embd": 1024,
+              "n_params": 772845888,
+              "size": 822629632,
+              "ftype": "Q8_0"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-0.8B-Q8_0.gguf",
+        "--alias",
+        "gguf-qwen35-0.8b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-qwen35-2b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-qwen35-2b-none",
+          "startedAt": "2026-12-17T06:57:19.420566+00:00",
+          "exitCode": 0,
+          "wallSeconds": 14.458159517962486,
+          "finishedAt": "2026-12-17T06:57:33.879181+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-qwen35-2b-selected-skills",
+          "startedAt": "2026-12-17T06:57:34.644530+00:00",
+          "exitCode": 0,
+          "wallSeconds": 16.68849650293123,
+          "finishedAt": "2026-12-17T06:57:51.333732+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-57-25-406Z-1600520.json",
+          "baselinePlan": "eng-gguf-qwen35-2b-none",
+          "fallbackPlan": "eng-gguf-qwen35-2b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-57-40-669Z-1600765.json",
+          "baselinePlan": "eng-gguf-qwen35-2b-selected-skills",
+          "fallbackPlan": "eng-gguf-qwen35-2b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-2B-Q4_K_M.gguf",
+          "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-2B-Q4_K_M.gguf",
+        "--alias",
+        "gguf-qwen35-2b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: e6ef16a11afe433a9f04b589201a6b6f\n"
+      },
+      "launchToReadySeconds": 1.091733681038022,
+      "pid": 1600433,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-qwen35-2b",
+        "model_ftype": "Q4_K - Medium",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-2B-Q4_K_M.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_Pu2ijlizRrWH8LRRIobgxlFEeLFtCQMg__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n            {%- elif 'video' in item or item.type == 'video' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain videos.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Video ' ~ video_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n            {%- elif 'text' in item %}\n                {{- item.text }}\n            {%- else %}\n                {{- raise_exception('Unexpected item type in content.') }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {{- '<|im_start|>system\\n' + content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" %}\n        {%- set content = render_content(message.content, false)|trim %}\n        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if ns.multi_step_tool %}\n    {{- raise_exception('No user query found in messages.') }}\n{%- endif %}\n{%- for message in messages %}\n    {%- set content = render_content(message.content, true)|trim %}\n    {%- if message.role == \"system\" %}\n        {%- if not loop.first %}\n            {{- raise_exception('System message must be at the beginning.') }}\n        {%- endif %}\n    {%- elif message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content|trim %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {%- if loop.first %}\n                    {%- if content|trim %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- else %}\n                        {{- '<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- endif %}\n                {%- else %}\n                    {{- '\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                {%- endif %}\n                {%- if tool_call.arguments is mapping %}\n                    {%- for args_name in tool_call.arguments %}\n                        {%- set args_value = tool_call.arguments[args_name] %}\n                        {{- '<parameter=' + args_name + '>\\n' }}\n                        {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}\n                        {{- args_value }}\n                        {{- '\\n</parameter>\\n' }}\n                    {%- endfor %}\n                {%- endif %}\n                {{- '</function>\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- raise_exception('Unexpected message role.') }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is true %}\n        {{- '<think>\\n' }}\n    {%- else %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": true,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": ",",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-qwen35-2b",
+            "model": "gguf-qwen35-2b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-qwen35-2b",
+            "aliases": [
+              "gguf-qwen35-2b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490639,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 248320,
+              "n_ctx": 32768,
+              "n_ctx_train": 262144,
+              "n_embd": 2048,
+              "n_params": 1881825088,
+              "size": 1269873920,
+              "ftype": "Q4_K - Medium"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Qwen3.5-2B-Q4_K_M.gguf",
+        "--alias",
+        "gguf-qwen35-2b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-gemma3-1b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-gemma3-1b-none",
+          "startedAt": "2026-12-17T06:57:53.746916+00:00",
+          "exitCode": 0,
+          "wallSeconds": 10.323149733943865,
+          "finishedAt": "2026-12-17T06:58:04.070799+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-gemma3-1b-selected-skills",
+          "startedAt": "2026-12-17T06:58:05.325452+00:00",
+          "exitCode": 0,
+          "wallSeconds": 141.03644981689285,
+          "finishedAt": "2026-12-17T07:00:26.362560+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-58-01-167Z-1601139.json",
+          "baselinePlan": "eng-gguf-gemma3-1b-none",
+          "fallbackPlan": "eng-gguf-gemma3-1b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T06-58-13-093Z-1601287.json",
+          "baselinePlan": "eng-gguf-gemma3-1b-selected-skills",
+          "fallbackPlan": "eng-gguf-gemma3-1b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/gemma-3-1b-it-Q4_K_M.gguf",
+          "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/gemma-3-1b-it-Q4_K_M.gguf",
+        "--alias",
+        "gguf-gemma3-1b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: 66bcc65a7f3d4ff08ef0feb1176f36f1\n"
+      },
+      "launchToReadySeconds": 1.0842193750431761,
+      "pid": 1601050,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-gemma3-1b",
+        "model_ftype": "Q4_K - Medium",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/gemma-3-1b-it-Q4_K_M.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_euAECpts2WCiKrpjcTt0T4DOk7ElFGMa__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{{ bos_token }}\n{%- if messages[0]['role'] == 'system' -%}\n    {%- if messages[0]['content'] is string -%}\n        {%- set first_user_prefix = messages[0]['content'] + '\n\n' -%}\n    {%- else -%}\n        {%- set first_user_prefix = messages[0]['content'][0]['text'] + '\n\n' -%}\n    {%- endif -%}\n    {%- set loop_messages = messages[1:] -%}\n{%- else -%}\n    {%- set first_user_prefix = \"\" -%}\n    {%- set loop_messages = messages -%}\n{%- endif -%}\n{%- for message in loop_messages -%}\n    {%- if (message['role'] == 'user') != (loop.index0 % 2 == 0) -%}\n        {{ raise_exception(\"Conversation roles must alternate user/assistant/user/assistant/...\") }}\n    {%- endif -%}\n    {%- if (message['role'] == 'assistant') -%}\n        {%- set role = \"model\" -%}\n    {%- else -%}\n        {%- set role = message['role'] -%}\n    {%- endif -%}\n    {{ '<start_of_turn>' + role + '\n' + (first_user_prefix if loop.first else \"\") }}\n    {%- if message['content'] is string -%}\n        {{ message['content'] | trim }}\n    {%- elif message['content'] is iterable -%}\n        {%- for item in message['content'] -%}\n            {%- if item['type'] == 'image' -%}\n                {{ '<start_of_image>' }}\n            {%- elif item['type'] == 'text' -%}\n                {{ item['text'] | trim }}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- else -%}\n        {{ raise_exception(\"Invalid content type\") }}\n    {%- endif -%}\n    {{ '<end_of_turn>\n' }}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{'<start_of_turn>model\n'}}\n{%- endif -%}",
+        "chat_template_caps": {
+          "supports_object_arguments": false,
+          "supports_parallel_tool_calls": false,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": false,
+          "supports_tools": false,
+          "supports_typed_content": true,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<bos>",
+        "eos_token": "<eos>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-gemma3-1b",
+            "model": "gguf-gemma3-1b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-gemma3-1b",
+            "aliases": [
+              "gguf-gemma3-1b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490673,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 1,
+              "n_vocab": 262144,
+              "n_ctx": 32768,
+              "n_ctx_train": 32768,
+              "n_embd": 1152,
+              "n_params": 999885952,
+              "size": 799525120,
+              "ftype": "Q4_K - Medium"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/gemma-3-1b-it-Q4_K_M.gguf",
+        "--alias",
+        "gguf-gemma3-1b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-llama32-1b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-llama32-1b-none",
+          "startedAt": "2026-12-17T07:00:28.755188+00:00",
+          "exitCode": 0,
+          "wallSeconds": 8.28420718992129,
+          "finishedAt": "2026-12-17T07:00:37.039965+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-llama32-1b-selected-skills",
+          "startedAt": "2026-12-17T07:00:37.798073+00:00",
+          "exitCode": 0,
+          "wallSeconds": 8.247627074015327,
+          "finishedAt": "2026-12-17T07:00:46.046404+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-00-34-969Z-1601825.json",
+          "baselinePlan": "eng-gguf-llama32-1b-none",
+          "fallbackPlan": "eng-gguf-llama32-1b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-00-43-857Z-1601973.json",
+          "baselinePlan": "eng-gguf-llama32-1b-selected-skills",
+          "fallbackPlan": "eng-gguf-llama32-1b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+          "sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+        "--alias",
+        "gguf-llama32-1b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: ec684c7b71a840c382ef24a8df16874d\n"
+      },
+      "launchToReadySeconds": 1.087610136019066,
+      "pid": 1601733,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-llama32-1b",
+        "model_ftype": "Q4_K - Medium",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_fdwxgVaPQGXy1rHzMspmpR6jqfVQ3GqS__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{{- bos_token }}\n{%- if custom_tools is defined %}\n    {%- set tools = custom_tools %}\n{%- endif %}\n{%- if not tools_in_user_message is defined %}\n    {%- set tools_in_user_message = true %}\n{%- endif %}\n{%- if not date_string is defined %}\n    {%- if strftime_now is defined %}\n        {%- set date_string = strftime_now(\"%d %b %Y\") %}\n    {%- else %}\n        {%- set date_string = \"26 Jul 2024\" %}\n    {%- endif %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = none %}\n{%- endif %}\n\n{#- This block extracts the system message, so we can slot it into the right place. #}\n{%- if messages[0]['role'] == 'system' %}\n    {%- set system_message = messages[0]['content']|trim %}\n    {%- set messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n{%- endif %}\n\n{#- System message #}\n{{- \"<|start_header_id|>system<|end_header_id|>\\n\\n\" }}\n{%- if tools is not none %}\n    {{- \"Environment: ipython\\n\" }}\n{%- endif %}\n{{- \"Cutting Knowledge Date: December 2023\\n\" }}\n{{- \"Today Date: \" + date_string + \"\\n\\n\" }}\n{%- if tools is not none and not tools_in_user_message %}\n    {{- \"You have access to the following functions. To call a function, please respond with JSON for a function call.\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n{%- endif %}\n{{- system_message }}\n{{- \"<|eot_id|>\" }}\n\n{#- Custom tools are passed in a user message with some extra guidance #}\n{%- if tools_in_user_message and not tools is none %}\n    {#- Extract the first user message so we can plug it in here #}\n    {%- if messages | length != 0 %}\n        {%- set first_user_message = messages[0]['content']|trim %}\n        {%- set messages = messages[1:] %}\n    {%- else %}\n        {{- raise_exception(\"Cannot put tools in the first user message when there's no first user message!\") }}\n{%- endif %}\n    {{- '<|start_header_id|>user<|end_header_id|>\\n\\n' -}}\n    {{- \"Given the following functions, please respond with a JSON for a function call \" }}\n    {{- \"with its proper arguments that best answers the given prompt.\\n\\n\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n    {{- first_user_message + \"<|eot_id|>\"}}\n{%- endif %}\n\n{%- for message in messages %}\n    {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}\n        {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n'+ message['content'] | trim + '<|eot_id|>' }}\n    {%- elif 'tool_calls' in message %}\n        {%- if not message.tool_calls|length == 1 %}\n            {{- raise_exception(\"This model only supports single tool-calls at once!\") }}\n        {%- endif %}\n        {%- set tool_call = message.tool_calls[0].function %}\n        {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' -}}\n        {{- '{\"name\": \"' + tool_call.name + '\", ' }}\n        {{- '\"parameters\": ' }}\n        {{- tool_call.arguments | tojson }}\n        {{- \"}\" }}\n        {{- \"<|eot_id|>\" }}\n    {%- elif message.role == \"tool\" or message.role == \"ipython\" %}\n        {{- \"<|start_header_id|>ipython<|end_header_id|>\\n\\n\" }}\n        {%- if message.content is mapping or message.content is iterable %}\n            {{- message.content | tojson }}\n        {%- else %}\n            {{- message.content }}\n        {%- endif %}\n        {{- \"<|eot_id|>\" }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' }}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": false,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": false,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<|begin_of_text|>",
+        "eos_token": "<|eot_id|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-llama32-1b",
+            "model": "gguf-llama32-1b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-llama32-1b",
+            "aliases": [
+              "gguf-llama32-1b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490828,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 128256,
+              "n_ctx": 32768,
+              "n_ctx_train": 131072,
+              "n_embd": 2048,
+              "n_params": 1235814432,
+              "size": 799862912,
+              "ftype": "Q4_K - Medium"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+        "--alias",
+        "gguf-llama32-1b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-granite4-1b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-granite4-1b-none",
+          "startedAt": "2026-12-17T07:00:48.589333+00:00",
+          "exitCode": 0,
+          "wallSeconds": 16.534508869983256,
+          "finishedAt": "2026-12-17T07:01:05.124562+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-granite4-1b-selected-skills",
+          "startedAt": "2026-12-17T07:01:06.441150+00:00",
+          "exitCode": 0,
+          "wallSeconds": 16.58519246103242,
+          "finishedAt": "2026-12-17T07:01:23.027158+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-00-54-656Z-1602151.json",
+          "baselinePlan": "eng-gguf-granite4-1b-none",
+          "fallbackPlan": "eng-gguf-granite4-1b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-01-14-144Z-1602391.json",
+          "baselinePlan": "eng-gguf-granite4-1b-selected-skills",
+          "fallbackPlan": "eng-gguf-granite4-1b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/granite-4.0-1b-Q4_K_M.gguf",
+          "sha256": "22ec0f9cc99a90185312de3c882c84e7bd6789bdd050389844380a01a831d7f1",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/granite-4.0-1b-Q4_K_M.gguf",
+        "--alias",
+        "gguf-granite4-1b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: f2b7655975fe4a2abb1347cbeb59efdf\n"
+      },
+      "launchToReadySeconds": 1.0951781900366768,
+      "pid": 1602062,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-granite4-1b",
+        "model_ftype": "Q4_K - Medium",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/granite-4.0-1b-Q4_K_M.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_ciHjjABKlHZqbarDo9XAtu0qwXEEzN9d__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- set tools_system_message_prefix = 'You are a helpful assistant with access to the following tools. You may call one or more tools to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>'  %}\n{%- set tools_system_message_suffix = '\\n</tools>\\n\\nFor each tool call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call>. If a tool does not exist in the provided list of tools, notify the user that you do not have the ability to fulfill the request.' %}\n{%- set documents_system_message_prefix = 'You are a helpful assistant with access to the following documents. You may use one or more documents to assist with the user query.\\n\\nYou are given a list of documents within <documents></documents> XML tags:\\n<documents>' %}\n{%- set documents_system_message_suffix = '\\n</documents>\\n\\nWrite the response to the user\\'s input by strictly aligning with the facts in the provided documents. If the information needed to answer the question is not available in the documents, inform the user that the question cannot be answered based on the available data.' %}\n{%- set g4_default_system_message = 'You are a helpful assistant. Please ensure responses are professional, accurate, and safe.' %}\n{%- if available_tools is defined and available_tools %}\n    {%- set tools = available_tools %}\n{%- endif %}\n{%- set ns = namespace(tools_system_message=tools_system_message_prefix,\n                       documents_system_message=documents_system_message_prefix,\n                       default_system_message=g4_default_system_message,\n                       system_message=''\n                       ) %}\n{%- if tools %}\n    {%- for tool in tools %}\n        {%- set ns.tools_system_message = ns.tools_system_message + '\\n' + (tool | tojson) %}\n    {%- endfor %}\n    {%- set ns.tools_system_message = ns.tools_system_message + tools_system_message_suffix %}\n{%- else %}\n    {%- set ns.tools_system_message = '' %}\n{%- endif %}\n{%- if documents %}\n    {%- for document in documents %}\n        {%- set ns.documents_system_message = ns.documents_system_message + '\\n' + (document | tojson) %}\n    {%- endfor %}\n    {%- set ns.documents_system_message = ns.documents_system_message + documents_system_message_suffix %}\n{%- else %}\n    {%- set ns.documents_system_message = '' %}\n{%- endif %}\n{%- if messages[0].role == 'system' %}\n    {%- if messages[0].content is string %}\n        {%- set ns.system_message = messages[0].content %}\n    {%- elif messages[0].content is iterable %}\n        {%- for entry in messages[0].content %}\n            {%- if entry.type== 'text' %}\n                {%- if ns.system_message != '' %}\n                    {%- set ns.system_message = ns.system_message + '\\n' %}\n                {%- endif %}\n                {%- set ns.system_message = ns.system_message + entry.text %}\n            {%- endif %}\n        {%- endfor %}\n    {%- endif %}\n    {%- if tools and documents %}\n        {%- set ns.system_message = ns.system_message + '\\n\\n' +  ns.tools_system_message + '\\n\\n' + ns.documents_system_message %}\n    {%- elif tools %}\n        {%- set ns.system_message = ns.system_message + '\\n\\n' + ns.tools_system_message %}\n    {%- elif documents %}\n        {%- set ns.system_message = ns.system_message + '\\n\\n' + ns.documents_system_message %}\n    {%- endif %}\n{%- else %}\n    {%- if tools and documents %}\n        {%- set ns.system_message = ns.tools_system_message + '\\n\\n' + ns.documents_system_message  %}\n    {%- elif tools %}\n        {%- set ns.system_message = ns.tools_system_message %}\n    {%- elif documents %}\n        {%- set ns.system_message = ns.documents_system_message %}\n    {%- endif %}\n{%- endif %}\n{%- if ns.system_message %}\n    {{- '<|start_of_role|>system<|end_of_role|>' + ns.system_message + '<|end_of_text|>\\n' }}\n{%- else %}\n    {{- '<|start_of_role|>system<|end_of_role|>' + ns.default_system_message + '<|end_of_text|>\\n' }}\n{%- endif %}\n{%- for message in messages %}\n    {%- set content = namespace(val='') %}\n    {%- if message.content is string %}\n        {%- set content.val = message.content %}\n    {%- else %}\n        {%- if message.content is iterable %}\n            {%- for entry in message.content %}\n                {%- if entry.type== 'text' %}\n                    {%- if content.val != '' %}\n                        {%- set content.val = content.val + '\\n' %}\n                    {%- endif %}\n                    {%- set content.val = content.val + entry.text %}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n    {%- endif %}\n    {%- if (message.role == 'user') or (message.role == 'system' and not loop.first) %}\n        {{- '<|start_of_role|>' + message.role + '<|end_of_role|>' + content.val + '<|end_of_text|>\\n' }}\n    {%- elif message.role == 'assistant' %}\n        {{- '<|start_of_role|>' + message.role + '<|end_of_role|>' + content.val }}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content.val) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|end_of_text|>\\n' }}\n    {%- elif message.role == 'tool' %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != 'tool') %}\n            {{- '<|start_of_role|>user<|end_of_role|>' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content.val }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != 'tool') %}\n            {{- '<|end_of_text|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|start_of_role|>assistant<|end_of_role|>' }}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": true,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<|end_of_text|>",
+        "eos_token": "<|end_of_text|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-granite4-1b",
+            "model": "gguf-granite4-1b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-granite4-1b",
+            "aliases": [
+              "gguf-granite4-1b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490848,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 100352,
+              "n_ctx": 32768,
+              "n_ctx_train": 131072,
+              "n_embd": 2048,
+              "n_params": 1631750144,
+              "size": 1020076032,
+              "ftype": "Q4_K - Medium"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/granite-4.0-1b-Q4_K_M.gguf",
+        "--alias",
+        "gguf-granite4-1b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-lfm3-1.7b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-lfm3-1.7b-none",
+          "startedAt": "2026-12-17T07:01:25.606305+00:00",
+          "exitCode": 0,
+          "wallSeconds": 20.6645791180199,
+          "finishedAt": "2026-12-17T07:01:46.271707+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-lfm3-1.7b-selected-skills",
+          "startedAt": "2026-12-17T07:01:47.048427+00:00",
+          "exitCode": 0,
+          "wallSeconds": 690.9447917010402,
+          "finishedAt": "2026-12-17T07:13:17.994122+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-01-31-607Z-1602650.json",
+          "baselinePlan": "eng-gguf-lfm3-1.7b-none",
+          "fallbackPlan": "eng-gguf-lfm3-1.7b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-01-53-014Z-1602928.json",
+          "baselinePlan": "eng-gguf-lfm3-1.7b-selected-skills",
+          "fallbackPlan": "eng-gguf-lfm3-1.7b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/LFM3-1.7B-Q4_K_M.gguf",
+          "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/LFM3-1.7B-Q4_K_M.gguf",
+        "--alias",
+        "gguf-lfm3-1.7b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: d6d87b5aa300445a9a4cbcb6ef10fbb3\n"
+      },
+      "launchToReadySeconds": 1.088502237922512,
+      "pid": 1602562,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-lfm3-1.7b",
+        "model_ftype": "Q4_K - Medium",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/LFM3-1.7B-Q4_K_M.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_d2uxjCSGgp6CRFcs9PG8pUJpMQZmU4J7__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{{- bos_token -}}\n{%- set preserve_thinking = preserve_thinking | default(false) -%}\n{%- set enable_thinking = enable_thinking | default(true) -%}\n\n{%- macro render_value(v) -%}\n    {%- if v is string -%}\n        {{- v -}}\n    {%- elif v is boolean -%}\n        {{- \"true\" if v else \"false\" -}}\n    {%- elif v is none -%}\n        {{- \"null\" -}}\n    {%- elif v is mapping or (v is sequence and v is not string) -%}\n        {{- v | tojson -}}\n    {%- else -%}\n        {{- v -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro parse_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is mapping and content.get(\"type\") == \"image\" -%}\n        {{- \"<|vision_start|><|image|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"video\" -%}\n        {{- \"<|vision_start|><|video|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"text\" -%}\n        {{- (content.get(\"text\") or \"\") | string -}}\n    {%- elif content is mapping -%}\n        {{- content | tojson -}}\n    {%- elif content is iterable -%}\n        {%- set _ns = namespace(result=\"\") -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {%- set _ns.result = _ns.result + item -%}\n            {%- elif item is mapping and item.get(\"type\") == \"image\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|image|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"video\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|video|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"text\" -%}\n                {%- set _ns.result = _ns.result + ((item.get(\"text\") or \"\") | string) -%}\n            {%- else -%}\n                {%- set _ns.result = _ns.result + (item | tojson) -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {{- _ns.result -}}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if not loop.first -%}{{- \"\\n\\n\" -}}{%- endif -%}\n        {%- set func = tool_call[\"function\"] if \"function\" in tool_call else tool_call -%}\n        {%- set func_args = func.get(\"arguments\") -%}\n        {%- if func_args is string and (func_args | trim) not in [\"\", \"{}\", \"null\"] -%}\n            {{- raise_exception(\"Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before applying the chat template\") -}}\n        {%- endif -%}\n        {{- \"<tool_call>\\n<function=\" + func[\"name\"] + \">\\n\" -}}\n        {%- if func_args is mapping -%}\n            {%- for arg_name, arg_value in func_args.items() -%}\n                {{- \"<parameter=\" + arg_name + \">\\n\" + render_value(arg_value) + \"\\n</parameter>\\n\" -}}\n            {%- endfor -%}\n        {%- endif -%}\n        {{- \"</function>\\n</tool_call>\" -}}\n    {%- endfor -%}\n{%- endmacro -%}\n\n{%- macro tool_to_json(tool) -%}\n    {%- set fn = tool.function if tool.function is defined else tool -%}\n    {%- set ns_t = namespace(first=true) -%}\n    {{- \"{\" -}}\n    {%- for k, v in fn.items() -%}\n        {%- if k != \"defer_loading\" -%}\n            {%- if not ns_t.first -%}{{- \", \" -}}{%- endif -%}\n            {%- set ns_t.first = false -%}\n            {{- k | tojson -}}{{- \": \" -}}{{- v | tojson -}}\n        {%- endif -%}\n    {%- endfor -%}\n    {{- \"}\" -}}\n{%- endmacro -%}\n\n{%- macro is_tool_reference(item) -%}\n    {{- \"1\" if item is mapping and item.get(\"type\") == \"tool_reference\" else \"\" -}}\n{%- endmacro -%}\n\n{%- macro referenced_tool_to_json(name) -%}\n    {%- set _ns = namespace(found=none) -%}\n    {%- for tool in tools or [] -%}\n        {%- set fn = tool.function if tool.function is defined else tool -%}\n        {%- if fn.name == name -%}\n            {%- set _ns.found = fn -%}\n        {%- endif -%}\n    {%- endfor -%}\n    {%- if _ns.found is none -%}\n        {{- raise_exception(\"Tool reference '\" + name | string + \"' not found in available tools. Every tool referenced by a tool_reference must be in `tools` on every request.\") -}}\n    {%- endif -%}\n    {{- tool_to_json(_ns.found) -}}\n{%- endmacro -%}\n\n{%- macro render_tool_response(content) -%}\n    {%- if content is string and \"<tool_response>\" in content -%}\n        {{- content -}}\n    {%- else -%}\n    {{- \"<tool_response>\\n\" -}}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is mapping -%}\n        {{- parse_content(content) -}}\n    {%- elif content is iterable -%}\n        {%- for item in content -%}\n            {%- if not loop.first -%}{{- \"\\n\" -}}{%- endif -%}\n            {%- if is_tool_reference(item) -%}\n                {%- if loop.first or not is_tool_reference(loop.previtem) -%}\n                    {{- \"<additional_tools>\\n\" -}}\n                {%- endif -%}\n                {{- referenced_tool_to_json(item.name) -}}\n                {%- if loop.last or not is_tool_reference(loop.nextitem) -%}\n                    {{- \"\\n</additional_tools>\" -}}\n                {%- endif -%}\n            {%- elif item is mapping and item.result is defined and item.result is mapping and item.result.tools is defined -%}\n                {{- \"<additional_tools>\\n\" -}}\n                {%- set _tl = item.result.tools -%}\n                {%- if _tl is string -%}\n                    {{- _tl -}}\n                {%- elif _tl is mapping -%}\n                    {{- tool_to_json(_tl) -}}\n                {%- else -%}\n                    {%- for t in _tl -%}\n                        {%- if not loop.first -%}{{- \"\\n\" -}}{%- endif -%}\n                        {{- tool_to_json(t) -}}\n                    {%- endfor -%}\n                {%- endif -%}\n                {{- \"\\n</additional_tools>\" -}}\n            {%- else -%}\n                {{- parse_content(item) -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n    {{- \"\\n</tool_response>\" -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- set ns = namespace(system_prompt=\"\", last_user_index=-1) -%}\n{%- if messages and messages[0][\"role\"] == \"system\" -%}\n    {%- if messages[0].get(\"content\") -%}\n        {%- set ns.system_prompt = parse_content(messages[0][\"content\"]) -%}\n    {%- endif -%}\n    {%- set messages = messages[1:] -%}\n{%- endif -%}\n{%- if tools -%}\n    {%- set tools_ns = namespace(lines=[]) -%}\n    {%- for tool in tools -%}\n        {%- set fn = tool.function if tool.function is defined else tool -%}\n        {%- set _dyn = (fn.defer_loading is defined and fn.defer_loading) or (tool.defer_loading is defined and tool.defer_loading) -%}\n        {%- if not _dyn -%}\n            {%- set tools_ns.lines = tools_ns.lines + [tool_to_json(fn)] -%}\n        {%- endif -%}\n    {%- endfor -%}\n    {%- if tools_ns.lines -%}\n        {%- set ns.system_prompt = ns.system_prompt + (\"\\n\\n\" if ns.system_prompt else \"\") + \"<tools>\\n\" + (tools_ns.lines | join(\"\\n\")) + \"\\n</tools>\" -%}\n    {%- endif -%}\n{%- endif -%}\n{%- if ns.system_prompt -%}\n    {{- \"<|im_start|>system\\n\" + ns.system_prompt + \"<|im_end|>\\n\" -}}\n{%- endif -%}\n{%- for message in messages -%}\n    {%- if message[\"role\"] == \"user\" -%}\n        {%- set ns.last_user_index = loop.index0 -%}\n    {%- endif -%}\n{%- endfor -%}\n{%- set carry = namespace(pending=[]) -%}\n{%- for message in messages -%}\n    {%- set _next = messages[loop.index0 + 1] if not loop.last else none -%}\n    {%- set _merge = message.role == \"tool\" and not message.get(\"additional_tools\")\n        and _next is not none and _next.role == \"tool\" and not _next.get(\"additional_tools\")\n        and message.get(\"tool_call_id\") and _next.get(\"tool_call_id\") == message.get(\"tool_call_id\") -%}\n    {%- set _items = [] -%}\n    {%- if message.role == \"tool\" and not message.get(\"additional_tools\") -%}\n        {%- set _c = message.get(\"content\") -%}\n        {%- if _c is string -%}\n            {%- set _items = [{\"type\": \"text\", \"text\": _c}] if _c else [] -%}\n        {%- elif _c is mapping -%}\n            {%- set _items = [_c] -%}\n        {%- elif _c is iterable -%}\n            {%- set _items = _c | list -%}\n        {%- elif _c is not none -%}\n            {%- set _items = [_c] -%}\n        {%- endif -%}\n    {%- endif -%}\n    {%- if _merge -%}\n        {%- set carry.pending = carry.pending + _items -%}\n    {%- else -%}\n    {{- \"<|im_start|>\" + message.role + \"\\n\" -}}\n    {%- if message.role == \"assistant\" -%}\n        {%- generation -%}\n        {%- set thinking = message.thinking if message.thinking is defined else message.reasoning if message.reasoning is defined else message.reasoning_content -%}\n        {%- set keep_thinking = preserve_thinking or loop.index0 > ns.last_user_index -%}\n        {%- if thinking is defined and keep_thinking -%}\n            {{- \"<think>\" + (thinking or \"\") + \"</think>\" -}}\n        {%- elif keep_thinking and \"</think>\" not in (message.get(\"content\") if message.get(\"content\") is string else \"\") -%}\n            {{- \"<think></think>\" -}}\n        {%- endif -%}\n        {%- set _cfm_tag = \"CONTINUE_FINAL_MESSAGE_TAG \" -%}\n        {%- set _has_cfm = false -%}\n        {%- set content = \"\" -%}\n        {%- if message.get(\"content\") -%}\n            {%- set content = parse_content(message.content) -%}\n        {%- endif -%}\n        {%- if not keep_thinking -%}\n            {%- if \"</think>\" in content -%}\n                {%- set content = content.split(\"</think>\")[-1] | trim -%}\n            {%- endif -%}\n            {%- set content = \"<think></think>\" + content -%}\n        {%- endif -%}\n        {%- if content.endswith(_cfm_tag) -%}\n            {%- set _has_cfm = true -%}\n            {%- set _trunc_len = (content | length) - (_cfm_tag | length) -%}\n            {%- set content = content[:_trunc_len] -%}\n        {%- endif -%}\n        {{- content -}}\n        {%- if message.tool_calls -%}\n            {{- render_tool_calls(message.tool_calls) -}}\n        {%- endif -%}\n        {%- if _has_cfm -%}\n            {{- _cfm_tag -}}\n        {%- endif -%}\n        {{- \"<|im_end|>\\n\" -}}\n        {%- endgeneration -%}\n    {%- elif message.role == \"tool\" -%}\n        {%- if message.get(\"additional_tools\") -%}\n            {%- set _at = message[\"additional_tools\"] -%}\n            {%- if _at is mapping or (_at is sequence and _at is not string) -%}\n                {%- set _src = _at -%}\n            {%- else -%}\n                {%- set _src = message.get(\"content\") -%}\n            {%- endif -%}\n            {%- if _src is string and \"<tool_response>\" in _src -%}\n                {{- _src -}}\n            {%- elif _src is string and \"<additional_tools>\" in _src -%}\n                {{- \"<tool_response>\\n\" + _src + \"\\n</tool_response>\" -}}\n            {%- elif _src -%}\n                {{- \"<tool_response>\\n<additional_tools>\\n\" -}}\n                {%- if _src is string -%}\n                    {{- _src -}}\n                {%- elif _src is mapping -%}\n                    {{- tool_to_json(_src) -}}\n                {%- else -%}\n                    {%- for t in _src -%}\n                        {%- if not loop.first -%}{{- \"\\n\" -}}{%- endif -%}\n                        {{- tool_to_json(t) -}}\n                    {%- endfor -%}\n                {%- endif -%}\n                {{- \"\\n</additional_tools>\\n</tool_response>\" -}}\n            {%- endif -%}\n        {%- elif carry.pending -%}\n            {{- render_tool_response(carry.pending + _items) -}}\n            {%- set carry.pending = [] -%}\n        {%- else -%}\n            {{- render_tool_response(\"\" if message.get(\"content\") is none else message.get(\"content\")) -}}\n        {%- endif -%}\n        {{- \"<|im_end|>\\n\" -}}\n    {%- else %}\n        {%- if message.get(\"content\") -%}\n            {{- parse_content(message[\"content\"]) -}}\n        {%- endif -%}\n        {{- \"<|im_end|>\\n\" -}}\n    {%- endif %}\n    {%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- \"<|im_start|>assistant\\n\" -}}\n    {%- if enable_thinking -%}\n        {{- \"<think>\" -}}\n    {%- else -%}\n        {{- \"<think></think>\" -}}\n    {%- endif -%}\n{%- endif -%}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": true,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": true,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": "<|startoftext|>",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-lfm3-1.7b",
+            "model": "gguf-lfm3-1.7b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-lfm3-1.7b",
+            "aliases": [
+              "gguf-lfm3-1.7b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797490885,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 128000,
+              "n_ctx": 32768,
+              "n_ctx_train": 262144,
+              "n_embd": 2048,
+              "n_params": 1728801600,
+              "size": 1091380480,
+              "ftype": "Q4_K - Medium"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/LFM3-1.7B-Q4_K_M.gguf",
+        "--alias",
+        "gguf-lfm3-1.7b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    },
+    {
+      "key": "gguf-bonsai-1.7b",
+      "runtime": "external-llama-cpp",
+      "plans": [
+        {
+          "plan": "eng-gguf-bonsai-1.7b-none",
+          "startedAt": "2026-12-17T07:13:21.396252+00:00",
+          "exitCode": 0,
+          "wallSeconds": 12.399386856006458,
+          "finishedAt": "2026-12-17T07:13:33.796641+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        },
+        {
+          "plan": "eng-gguf-bonsai-1.7b-selected-skills",
+          "startedAt": "2026-12-17T07:13:34.643231+00:00",
+          "exitCode": 0,
+          "wallSeconds": 14.513008067035116,
+          "finishedAt": "2026-12-17T07:13:49.157081+00:00",
+          "terminalUnitQuery": {
+            "exitCode": 0,
+            "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+            "stderr": ""
+          },
+          "terminalUnitProperties": {
+            "LoadState": "not-found",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "MainPID": "0",
+            "Result": "success",
+            "ControlGroup": ""
+          }
+        }
+      ],
+      "fallbackDecisions": [
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-13-27-686Z-1607707.json",
+          "baselinePlan": "eng-gguf-bonsai-1.7b-none",
+          "fallbackPlan": "eng-gguf-bonsai-1.7b-none-output4096"
+        },
+        {
+          "run": false,
+          "reason": "no explicit generation failure establishing output-budget relevance",
+          "artifact": "docs/benchmarks/runs/test-collection-2026-12-17T07-13-40-705Z-1607948.json",
+          "baselinePlan": "eng-gguf-bonsai-1.7b-selected-skills",
+          "fallbackPlan": "eng-gguf-bonsai-1.7b-selected-skills-output4096"
+        }
+      ],
+      "artifactVerification": [
+        {
+          "path": "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+          "sha256": "2f2949b103efec68329300fbd1ce4a7626fe79359ab1b6007dfc678f6469b15f",
+          "matched": true
+        },
+        {
+          "path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Bonsai-1.7B.gguf",
+          "sha256": "3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3",
+          "matched": true
+        }
+      ],
+      "argv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Bonsai-1.7B.gguf",
+        "--alias",
+        "gguf-bonsai-1.7b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ],
+      "launch": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "Running as unit: bml-engineering-supplemental-model.service; invocation ID: 8acd33251d4f4d24b3331e18d9619414\n"
+      },
+      "launchToReadySeconds": 2.167741008917801,
+      "pid": 1607616,
+      "observedProps": {
+        "default_generation_settings": {
+          "params": {
+            "seed": 4294967295,
+            "temperature": 0.0,
+            "dynatemp_range": 0.0,
+            "dynatemp_exponent": 1.0,
+            "top_k": 0,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "top_n_sigma": -1.0,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.10000000149011612,
+            "typical_p": 1.0,
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "presence_penalty": 0.0,
+            "frequency_penalty": 0.0,
+            "dry_multiplier": 0.0,
+            "dry_base": 1.75,
+            "dry_allowed_length": 2,
+            "dry_penalty_last_n": 64,
+            "mirostat": 0,
+            "mirostat_tau": 5.0,
+            "mirostat_eta": 0.10000000149011612,
+            "adaptive_target": -1.0,
+            "adaptive_decay": 0.8999999761581421,
+            "max_tokens": -1,
+            "n_predict": -1,
+            "n_keep": 0,
+            "n_discard": 0,
+            "ignore_eos": false,
+            "stream": false,
+            "n_probs": 0,
+            "min_keep": 0,
+            "chat_format": "Content-only",
+            "reasoning_format": "none",
+            "reasoning_in_content": false,
+            "generation_prompt": "",
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "speculative.types": "none",
+            "timings_per_token": false,
+            "post_sampling_probs": false,
+            "backend_sampling": false,
+            "lora": []
+          },
+          "n_ctx": 32768
+        },
+        "total_slots": 1,
+        "model_alias": "gguf-bonsai-1.7b",
+        "model_ftype": "Q1_0",
+        "model_path": "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Bonsai-1.7B.gguf",
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        },
+        "media_marker": "<__media_CcVcbELdRpZPVSdINJ2Q46aBCcgDqbnn__>",
+        "endpoint_slots": true,
+        "endpoint_props": false,
+        "endpoint_metrics": false,
+        "ui": true,
+        "ui_settings": {},
+        "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n' }}\n{%- endif %}",
+        "chat_template_caps": {
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": false,
+          "reasoning_effort_levels": [],
+          "reasoning_effort_rejected": []
+        },
+        "bos_token": ",",
+        "eos_token": "<|im_end|>",
+        "build_info": "b13178-42db93ea2",
+        "is_sleeping": false,
+        "cors_proxy_enabled": false
+      },
+      "observedModels": {
+        "models": [
+          {
+            "name": "gguf-bonsai-1.7b",
+            "model": "gguf-bonsai-1.7b",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "gguf-bonsai-1.7b",
+            "aliases": [
+              "gguf-bonsai-1.7b"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797491601,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 151669,
+              "n_ctx": 32768,
+              "n_ctx_train": 32768,
+              "n_embd": 2048,
+              "n_params": 1720028160,
+              "size": 242357152,
+              "ftype": "Q1_0"
+            }
+          }
+        ]
+      },
+      "observedArgv": [
+        "/home/jasonmcalpin/ai/experiments/qwen4-mini/llama.cpp/build/bin/llama-server",
+        "-m",
+        "/home/jasonmcalpin/ai/browser-model-lab/.artifacts/supplemental-models/Bonsai-1.7B.gguf",
+        "--alias",
+        "gguf-bonsai-1.7b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8086",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "8",
+        "-b",
+        "128",
+        "-ub",
+        "128",
+        "-ngl",
+        "99",
+        "--device",
+        "Vulkan0",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--spec-type",
+        "none",
+        "--temp",
+        "0",
+        "--top-p",
+        "1",
+        "--top-k",
+        "0",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1",
+        "--no-context-shift",
+        "--verbosity",
+        "4",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "on",
+        "--cors-origins",
+        "http://127.0.0.1:8086"
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:55:38.404090+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:55:51.677982+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T06:55:52.504651+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:56:18.651861+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:56:36.083293+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T06:56:36.954980+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:56:55.270044+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:57:16.742387+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T06:57:17.602693+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:57:33.889920+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:57:51.344848+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T06:57:52.186417+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T06:58:04.084525+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:00:26.373502+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T07:00:27.192275+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:00:37.051252+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:00:46.057605+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T07:00:46.901236+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:01:05.137604+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:01:23.038390+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T07:01:23.885136+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:01:46.283907+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:13:18.005320+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T07:13:19.057846+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:13:33.809351+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-job",
+      "time": "2026-12-17T07:13:49.167919+00:00",
+      "stop": {
+        "exitCode": 5,
+        "stdout": "",
+        "stderr": "Failed to stop bml-engineering-supplemental-job.service: Unit bml-engineering-supplemental-job.service not loaded.\n"
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-job.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    },
+    {
+      "unit": "bml-engineering-supplemental-model",
+      "time": "2026-12-17T07:13:50.175361+00:00",
+      "stop": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "query": {
+        "exitCode": 0,
+        "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nControlGroup=\n",
+        "stderr": ""
+      },
+      "cgroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/bml-engineering-supplemental-model.service",
+      "cgroupState": "absent",
+      "confirmed": true
+    }
+  ],
+  "initialProduction": {
+    "time": "2026-12-17T06:55:25.210707+00:00",
+    "exitCode": 0,
+    "services": {
+      "ai-gateway.service": {
+        "Id": "ai-gateway.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "3535"
+      },
+      "taro-mcp.service": {
+        "Id": "taro-mcp.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "1398"
+      },
+      "llama-server.service": {
+        "Id": "llama-server.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "1272"
+      },
+      "ollama.service": {
+        "Id": "ollama.service",
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "1395"
+      }
+    },
+    "stderr": ""
+  },
+  "initialKernelCursor": "s=b5dfb73976bc4d799024e1c96e56ae65;i=10a33a;b=272184db4d564e3d9ffcbef0cdd32f07;m=82a0341745;t=662cd91efe6f6;x=f57fc416e0ca6274",
+  "productionChecks": [
+    {
+      "time": "2026-12-17T06:55:52.515598+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T06:56:36.965635+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T06:57:17.613562+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T06:57:52.199080+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T07:00:27.204085+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T07:00:46.912281+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T07:01:23.896790+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T07:13:19.069864+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "time": "2026-12-17T07:13:50.187222+00:00",
+      "exitCode": 0,
+      "services": {
+        "ai-gateway.service": {
+          "Id": "ai-gateway.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "3535"
+        },
+        "taro-mcp.service": {
+          "Id": "taro-mcp.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1398"
+        },
+        "llama-server.service": {
+          "Id": "llama-server.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1272"
+        },
+        "ollama.service": {
+          "Id": "ollama.service",
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "1395"
+        }
+      },
+      "stderr": ""
+    }
+  ],
+  "finishedAt": "2026-12-17T07:13:50.188650+00:00"
+}
