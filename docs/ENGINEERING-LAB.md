@@ -357,3 +357,26 @@ makes completion partial rather than “completed with failed cases.” Qualific
 coverage also requires measured required ratios. A successful case followed by
 cancellation retains the success and a null unexecuted case; neither becomes a
 model failure. The release freeze records this consumer correction separately.
+
+## Verifying historical releases from a later development head
+
+The execution guard (`scripts/engineering-campaign.mjs --check`) checks the current
+working tree and remains strict. A later dependency or runtime change must not
+make an old campaign executable under different source inputs.
+
+To audit the preserved release from a later head, use:
+
+```sh
+node scripts/verify-frozen-engineering-history.mjs --manifest experiments/engineering-lab/failure-semantics-release-manifest.json
+```
+
+This checks frozen file hashes, model/test inventory membership and published test
+identities against the manifest's immutable `implementationRevision`. It reads an
+owned temporary Git archive, uses that snapshot's inventories and publication lock,
+and removes the snapshot on success or failure. It does not run historical code,
+install the historical SDK, generate model output, rescore artifacts or rewrite a
+manifest. Missing source history fails visibly; CI fetches full history explicitly.
+
+CI audits the historical release this way, checks each supplemental campaign's
+freeze against the current tree, and separately reproduces evidence projections.
+The strict guard used for actual campaign execution is unchanged.
